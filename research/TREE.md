@@ -154,7 +154,7 @@ Dropped 12 (T37b, T36, T50, T101, T117, T118, T121, T122, T123, T124, T140, T148
 esearch/stage3/census_union/T139-UNION-RESULT-2026-11-24.md.
 - **Codex 035 Census period finder** (24 Nov, T139; PARTIAL 11:37 pm, merged): 150-star sample fixed, 0 fence overlaps; 36 stars have local light, 114 need downloads; draft finder's synthetic period 0.146% off (gate 0.1%), real validation not run; Codex stopped at its 77% meter.
 - **Codex 035b period finder continue** (24 Nov, T139; launches 1:58 am after Codex's 1:55 am reset): Stage 2 period from 032 eclipse times; truth-side eclipse counts before validation; download the 114 stars' 2-minute light (2 GB cap); then the unchanged 035 validation.
-- **RS-046 Census size for the fork** (24 Nov, T139; DONE 11:25 pm): CORRECTED 30 Nov: at most 495 bright slow binaries could be searchable now, before gates (was "about 600"); 3,000 to 5,000 plausible after 035 and T152; by RS-039 A5, 3,000 stars at today's P beats P 75 on 1,400. Feeds the post-D1 fork; decides nothing alone. `research/stage3/rs046/`.
+- **RS-046 Census size for the fork** (24 Nov, T139; DONE 11:25 pm): CORRECTED 30 Nov: at most 495 bright slow binaries could be searchable now, before gates (was "about 600"); only 15 of them have ever been 2-minute targets, but 493 of 495 have QLP full-frame light listed (30 Nov, control 40 of 40); 3,000 to 5,000 plausible after 035 and T152; by RS-039 A5, 3,000 stars at today's P beats P 75 on 1,400. Feeds the post-D1 fork; decides nothing alone. `research/stage3/rs046/`.
 
 **2.2 G1: the last unseen list (552 rows, one shot).** *Weight 5.* *Status: WAITS: FIX FIRST verdict, then Amendment 4 and a frozen Petrova version that passes the bar.* T37b (a fresh-set test) folds into this.
 

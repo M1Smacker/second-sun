@@ -1,3 +1,9 @@
+# LATEST (30 Nov 2026, 2:27 am Kuwait): the 495 Census stars have full-frame light
+
+- Of the 495 stars that might be ready, only 15 have ever been 2-minute targets (sectors 1 to 111). **493 have QLP full-frame light listed** (median 5 sectors), 144 also have TESS-SPOC, and 2 have no row under their exact name. Control: 40 of 40. Listings only, nothing opened. Data in data\census_ttc_ffi; scripts are `coverage_2min.py` and `ttc_ffi_coverage.py` in research/stage3/census_union.
+- What it changes: T152 is not needed just to start on these stars, since Petrova already reads QLP and TESS-SPOC. (The 2:18 block says T152 waits on 035b; it is PARKED until the Census full-frame stage.) NOT TESTED: the gates, usable sectors, and Petrova's recovery on this full-frame sample. 035b used only 2-minute light, so it cannot test the period finder on full-frame light; that needs a separate, preregistered check after 035b.
+- **Next book publish:** add to the 30 Nov field note that only 15 of the 495 have had 2-minute light but 493 have QLP full-frame light listed. It is not in 3.14.1.
+- RUNNING: D1 (generation for the second campaign, g3, next, then scoring, then the summary, verification and report); 035b acquisition; the Book 3.14.1 publish (task br3yf088k, browser tests).
 # LATEST (30 Nov 2026, 2:24 am Kuwait): Codex 035b merged (PARTIAL), real validation running
 
 - **Do NOT switch the branch of D:\second-sun-astra2** until data\astra\035b\progress.json leaves `running` (supervisor pid 15496): its sources are locked. D:\second-sun-astra is the same for D1. So 036 (lesson fact-check) waits for 035b to finish. D2 (033) waits for D1 in the first folder.
