@@ -1,6 +1,6 @@
 """Draft blind binary-period finder. No catalogue arguments, pipeline imports or I/O.
 
-CLI reads one prepared NPZ (time, flux, sector) only inside data/astra/035.
+CLI reads one prepared NPZ (time, flux, sector) only inside data/astra/035b.
 The validation runner must separately verify FITS identity, cadence and fences.
 """
 import ast
@@ -16,11 +16,12 @@ os.environ['OPENBLAS_NUM_THREADS'] = '1'
 import numpy as np
 from astropy.timeseries import BoxLeastSquares
 from scipy.ndimage import median_filter
+from scipy.optimize import minimize_scalar, brentq
 
 ROOT = Path(__file__).resolve().parents[3]
-OUT = ROOT / 'data/astra/035'
+OUT = ROOT / 'data/astra/035b'
 NAMES = ('robust_sigma', 'folded_distance', 'streams_for_fit', 'combined',
-         'support', 'primary', 'secondary')
+         'support', 'primary', 'secondary', 'template', 'measure')
 
 
 def inherited():
@@ -35,13 +36,51 @@ def inherited():
         if ast.dump(aa[name]) != ast.dump(bb[name]):
             raise RuntimeError('Inherited function AST differs: ' + name)
     ns = dict(np=np, BoxLeastSquares=BoxLeastSquares, median_filter=median_filter,
-              EPS=np.finfo(float).eps)
+              minimize_scalar=minimize_scalar, EPS=np.finfo(float).eps)
     exec(compile(ast.Module(body=[aa[n] for n in NAMES], type_ignores=[]),
                  str(source), 'exec'), ns)
     return ns, hashlib.sha256(source.read_bytes()).hexdigest()
 
 
 OLD, ALIAS_SOURCE_SHA256 = inherited()
+
+
+def timing_model():
+    """Load the unchanged 032 error model without importing any harness."""
+    source = Path(__file__).with_name('032_error_model.py')
+    tree = ast.parse(source.read_text(encoding='utf-8'))
+    nodes = {n.name: n for n in tree.body if isinstance(n, ast.FunctionDef)}
+    ns = dict(np=np, brentq=brentq)
+    exec(compile(ast.Module(body=[nodes[n] for n in ('mad', 'fit_track')],
+                            type_ignores=[]), str(source), 'exec'), ns)
+    return ns, hashlib.sha256(source.read_bytes()).hexdigest()
+
+
+TIMING, TIMING_SOURCE_SHA256 = timing_model()
+
+
+def time_eclipses(t, f, streams, period, epoch, width):
+    """Measure primary centers using unchanged 032 template/measure functions."""
+    profile = OLD['template'](t, f, period, epoch, width)
+    events = []
+    attempted = 0
+    if profile is None:
+        return events, None, dict(attempted=0, reason='no_template')
+    lo = int(np.floor((t[0]-epoch)/period))
+    hi = int(np.ceil((t[-1]-epoch)/period))
+    for cycle in range(lo, hi+1):
+        center = epoch+cycle*period
+        for sec, rank, product, _, tt, ff in streams:
+            if not tt[0]-width <= center <= tt[-1]+width:
+                continue
+            attempted += 1
+            event = OLD['measure'](tt, ff, center, width, profile)
+            if event is not None:
+                events.append(dict(event, cycle=cycle, sector=sec, product=product,
+                                   width=width))
+                break
+    fit = TIMING['fit_track'](events, period, epoch, width)
+    return events, fit, dict(attempted=attempted, measured=len(events))
 
 
 def episodes(t, f):
@@ -154,8 +193,7 @@ def find_period(raw, mutate_alias=False):
             if doubled:
                 score, p, e, w, alias = doubled
                 reason = 'odd/even split; ' + why
-    # Resolve box-grid discretization before quoting 0.1-percent accuracy.
-    # This refinement is identical for the normal and deliberately broken arm.
+    # Stage 1 only: these box coordinates locate eclipses, not the final period.
     base = float(t[0])
     ngrid = max(1001, int(np.ceil(.01*p*8*np.ptp(t)/(w*p)))+1)
     grid = np.linspace(.995*p, 1.005*p, ngrid)
@@ -167,6 +205,15 @@ def find_period(raw, mutate_alias=False):
     if n < 3:
         result.update(quality='fewer_than_three_supported', n_eclipses=n)
         return result
+    events, fit, trace = time_eclipses(t, f, streams, p, e, w)
+    result.update(coarse=dict(period=p, epoch=e, width=w, supported=n),
+                  timing_trace=trace, timing_fit=fit, timing_events=events)
+    if fit is None or fit['n'] < 3 or not np.isfinite(fit['period']) or fit['period'] <= 0:
+        result.update(quality='insufficient_timed_eclipses', n_eclipses=len(events))
+        return result
+    # fit_track retains 032's two-sector usability flag. A one-sector estimate
+    # is still a candidate under 035, whose gate requires three eclipses.
+    p, e, n = fit['period'], fit['epoch'], fit['n']
     sec = OLD['secondary'](t, f, p, e, w, w)
     result.update(period=float(p), epoch_btjd=float(e), primary_width_d=float(w),
                   secondary_phase=None if sec is None else float((sec-e)/p % 1),
@@ -183,7 +230,7 @@ def main():
     args = parser.parse_args()
     paths = [Path(x).resolve() for x in (args.input_npz, args.output_json)]
     if not all(p.is_relative_to(OUT.resolve()) for p in paths):
-        raise PermissionError('CLI input and output must be inside data/astra/035')
+        raise PermissionError('CLI input and output must be inside data/astra/035b')
     print('ROOT', ROOT, 'WRITE', OUT, flush=True)
     with np.load(paths[0], allow_pickle=False) as z:
         raw = [(int(s), 0, 'SPOC', z['time'][z['sector'] == s],
