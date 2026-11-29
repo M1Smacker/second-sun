@@ -1,0 +1,11 @@
+check: n 968; found 48.4, too faint 23.4 (232 planets), held 16.7
+too faint WITH a scored crossing in sectors 1 to 13: 65 planets = 6.4 points (per bin n [36, 12, 10, 4, 3])
+  of them with a Cycle 1 crossing scored ONLY in QLP (no SPOC-type light scored it): 31 = 3.1 points
+  products on those Cycle 1 rows: {'QLP': 88, 'TESS-SPOC': 65, 'SPOC': 28}
+SNR factor: too-faint planets lifted to SNR 7 or more, in points. Detected, NOT tier 1:
+  x1.1: every Cycle 1 crossing 0.6 | only its QLP-only crossings 0.3 | (for scale, every crossing in every sector 2.4)
+  x1.2: every Cycle 1 crossing 1.0 | only its QLP-only crossings 0.5 | (for scale, every crossing in every sector 4.4)
+  x1.3: every Cycle 1 crossing 1.8 | only its QLP-only crossings 0.7 | (for scale, every crossing in every sector 7.0)
+  x1.5: every Cycle 1 crossing 2.4 | only its QLP-only crossings 0.9 | (for scale, every crossing in every sector 10.6)
+  x2.0: every Cycle 1 crossing 3.4 | only its QLP-only crossings 1.5 | (for scale, every crossing in every sector 16.1)
+If today's 75% of detections survive, multiply each by 48.4 / 65.1 = 0.74

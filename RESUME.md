@@ -1,3 +1,20 @@
+# LATEST (30 Nov 2026, 2:54 am Kuwait): GO given; D1 FAILED; Codex building D2; overnight plan running
+
+- **Ahmed, 2:46 am: "go".** Claude runs on Opus 5.5 high. The weekly cap is **80%** (65% at 2:49 am; reset Tue 1 Dec, 1 am). The only target is **P 75**. When the plan is done, find more: research for P, housekeeping, planning the next phases and book lessons. Keep the ledger warm. **New rule: read every paper in full, never only a summary** (memory, CLAUDE.md, blueprint and Codex kit). At 2:29 am he approved FIX 106 ("do wahtever u want with codex second work folder"); a third folder only if needed, with the same limits.
+- **D1 verdict: FAIL on a, b, f and g. Two programs agree.** New planets +1.14 (needed +2; -0.79 to +3.06), alarms 165 and 80, T156 R 28.52 against 29.07, TOI-1338 b 5 of 13. Details and how it was finished: `research/stage3/rs040/D1-RESULT-2026-11-30.md`. The locked script was not edited (`d1_summary_1998.py`, committed before scores were opened). Copies of the locked files: data\astra\031\locked-sources-2026-11-30. Merged; the fence check was CLEAN.
+- **FIX 106 done** (19 tests; no folder flags on the next real check).
+- **RUNNING:** Codex 033 builds D2 in D:\second-sun-astra (task bf2naehvo). Base is B, because D1 failed. Do not switch that branch. 035b is still validating (pid 15496, D:\second-sun-astra2; watcher bq0r72gaj). Book 3.14.1 is publishing (task br3yf088k). Watchdog cron e751a2e4 checks every 45 min. One-time timer d49b4a06 fires at 6:47 am for Codex's next job. Codex meter: 42% of 5 hours (resets 6:42 am), 7% weekly.
+- **PLAN, in order:**
+  1. Test A: the best a linear search could do on the 160 design stars. Stop that type of search if it finds fewer than 5 points more dips than the notch. Reaching 5 is worth a build, but is not a P gain.
+  2. Test B: check how many of our stars match the ordinary witness stars, then compare their noise. An unclear result means no build.
+  3. Test C: which checks hold back planets, alone and together. No check is loosened.
+  4. T167, the pixel test: count known fakes first (asteroids too). Too few means no trial. Otherwise write the rules first, use design stars only and download at most 10 GB.
+  5. RS-048: papers on more P, read in full (cap 2 points). T16 is last; no T16 download tonight.
+  6. Recount 035b with `recount_035b.py` when it ends. Confirm the 76 no-light stars' source. Every band must end PARTIAL.
+  7. Codex's second job after 6:42 am: a fix A or B supports, then T167 if it is ready, or a check of A, B and C. Run a full P test only after a small test passes. New Census work stays paused.
+  8. Backup for P: T34, then T155. Then housekeeping, the next-phase plan and lessons (fix the lesson caveats below first). Check Gaia DR4's epoch before 2 Dec.
+- **Lesson caveats to fix:** the 5.x scripts call the deepest sector 46 dip the primary, but both visible dips are secondaries, so the extra cut at 11.879 d may remove clean light. 4.3 says "2 to 3 points deeper", but the measured range is about 1.7 to 3.4. Add to the field note: 15 of 495 have had 2-minute light, and 493 have QLP listed. The 13 windows in 6.1 overlap.
+- **CPU:** up to 8 of 12 threads (D2 6, 035b 1, Claude's tests 1, or 2 after 035b). The limits are: save and stop at 80% Claude weekly, and at 90% of Codex's 5-hour limit.
 # LATEST (30 Nov 2026, 2:27 am Kuwait): the 495 Census stars have full-frame light
 
 - Of the 495 stars that might be ready, only 15 have ever been 2-minute targets (sectors 1 to 111). **493 have QLP full-frame light listed** (median 5 sectors), 144 also have TESS-SPOC, and 2 have no row under their exact name. Control: 40 of 40. Listings only, nothing opened. Data in data\census_ttc_ffi; scripts are `coverage_2min.py` and `ttc_ffi_coverage.py` in research/stage3/census_union.
