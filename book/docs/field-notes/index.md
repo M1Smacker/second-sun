@@ -25,6 +25,7 @@ Each note has the same parts: **in plain words** · **what we did and why** · *
 | [10 November 2026](2026-11-10.md) | Our eclipse mask was deleting planets and our tests could not see it: what the audit found, how we measured it, and what every floor number in the book now means |
 | [11 November 2026](2026-11-11.md) | We searched the hidden light again, found nothing, and learned how to read a null |
 | [14 November 2026](2026-11-14.md) | The spacecraft's own hiccups make fake dips, and a fairness check that only sees bumps cannot catch them |
+| [30 November 2026](2026-11-30.md) | A big eclipse hid a small-dip problem: planted planet dips lose far more to smoothing than our deep eclipse did, and two of our lesson explanations were wrong |
 | [24 November 2026](2026-11-24.md) | The lists run out, the light does not: every public eclipsing-binary list merged, and why the Census must find periods itself |
 | [23 November 2026](2026-11-23.md) | When the reference table is the thing that is wrong: Gaia's slow-binary periods, and our eclipse timer failing by one star on catalogue errors |
 | [22 November 2026](2026-11-22.md) | Back to work: one learned score for held-back planets does not help; the work moves to fainter dips |

@@ -1,3 +1,14 @@
+# LATEST (30 Nov 2026, 2:18 am Kuwait): FIX 105, seven lessons corrected, Book 3.14.1 publishing
+
+- FIX 105 committed. Lessons 4.3, 4.4, 4.5, 5.1, 5.3, 5.4 and 6.1 corrected, with a field note for 30 Nov. Evidence: `book/tools/lesson_checks_2026_11_30.py` (run in full, exit 0) and primary sources. Local strict build passes, grader 19 of 19, tree_check passes.
+- New results:
+  - 4.3: even discs already give 88.5% and 90.6% of the true eclipse lengths, so round-disc shape is the main cause. Limb darkening takes about 2 points more. The 0.2% agreement puts the tilt within about 1 degree of edge-on, using the paper's sizes.
+  - 5.1: the 12 h median removes 5% of white noise at 2 h and 13% at 236 min. The rest of the drop is unexplained. 159 ppm at exactly 60 min is confirmed.
+  - 6.1: the 100% was for a 36% eclipse. With a 2-day median, planted 1,000 ppm dips of 13, 15 and 20 h keep 72%, 68% and 56%. Petrova's biweight keeps 73%, 68% and 56%. One star, one sector. This agrees with FIX 11 (68% and 57% at 15 and 20 h). Petrova is unchanged.
+  - 4.5: the Holman and Wiegert coefficients match the paper. The plot now stops at e 0.7.
+  - FIX 80: the failure log has only the 3.13.0 failures, so the 3.14.0 note is now supported.
+- Book 3.14.1 publish started after this commit. Confirm it is live (footer 3.14.1, field note 30 Nov).
+- Waiting: the D1 verdict and D2 wait on the bench; 036 (lesson fact-check) and T152 wait on 035b; DR4 waits for its release.
 # LATEST (30 Nov 2026, 2:05 am Kuwait): Ahmed back; D1 and Codex 035b RUNNING; ChatGPT report checked
 
 - Ahmed 1:53 am: asked for a recap and an opinion on his ChatGPT report. Weekly cap today 80%. Meter 62% weekly and 9% 5-hour at 1:56 am (it was 11% on 25 Nov; this session did no work between). Weekly reset Tue 1 Dec 1 am.
@@ -5,17 +16,9 @@
 - **Codex 035b started 2:03 am** in astra2 (task bg8keg6ip), then 036. Codex meter: the last reading was 25 Nov (81% 5-hour, 44% weekly); both reset times have passed; no new reading yet.
 - D:\second-sun-astra shows 14 modified 031 scripts (line endings only, git content diff empty). They are the LOCKED bytes. Leave them until D1 ends, then clean them before launching 033, because codex_run refuses a dirty worktree.
 - RS-047: ChatGPT's report is mostly right, no plan change; T167 filed (pixel test on held dips, not started). RS-046, jobs, downloads and Tree corrected: TIC 5,150 unique (232 unmatched), and "about 600 ready" is at most 495 before gates.
-- **Lesson corrections NOT done yet (live in 3.14.0; fix, then publish):**
-  - 4.3: eclipse lengths come out about 12% short, so equal size limits are weak evidence for edge-on; limb darkening is untested.
-  - 4.4: the star-speed examples still use point-planet values.
-  - 4.5: Armstrong's 10% is an overall, conditional rate, not one for slower binaries. "About as common as single stars" must be "higher than but consistent with". Holman and Wiegert coefficients are unchecked, and "orbits turn fastest near the edge" has no source. Fix versions.md too.
-  - 5.1: the noise ratio is not 1.4 everywhere (1.13 at 236 minutes; cause untested); 159 ppm at 60 min came from the old grid (now 161 at 62 min).
-  - 5.3 and 5.4: check aperture-bit and flag meanings in the documents; Smith 2012 was cited but not opened.
-  - 6.1: our median keeps 100% of a 13 h eclipse but FIX 11 says Petrova keeps 68% at 15 h; the lesson does not explain why.
-  - 3.13.0 note in versions.md is not live yet. The FIX 80 note claims no flaky failures, but the failure log was not read.
-  - The seven new lessons have had no outside fact-check, and no "pending" label says so (036 covers them).
+- **Lesson corrections: DONE, see the newer block above** (FIX 105).
 - Still open: Claude for Open Source advice stands (not eligible), but his age, the OpenSSF score and the full terms were not checked. He has not answered the LICENSE offer. v3 Part B: ask only when he says to ask. Gaia DR4 planned 2 Dec.
-- Next: fix the lessons and publish. When D1 ends, run recount_031.py (first key), give the plain verdict, then 033 D2.
+- Next: confirm 3.14.1 is live. When D1 ends, run recount_031.py (first key), give the plain verdict, then 033 D2.
 # LATEST (25 Nov 2026, 1:29 am Kuwait): SAFE STOP for the night (Ahmed: sleep, PC off). RESTART ORDER BELOW.
 
 Nothing is running. All work committed and pushed. Live book: 3.14.0 (confirmed 12:43 am).

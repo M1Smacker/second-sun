@@ -19,7 +19,7 @@ For our star the cut-out, the **stamp**, is 11 by 11 pixels. Each pixel covers 2
 **Aperture.** The pixels chosen to add up for a star's brightness. Too few, and some of the star's light is left out; too many, and more sky and more neighbouring stars come in.
 </aside>
 
-TESS's pipeline (SPOC) chose 20 of the 121 pixels as the aperture and 29 others, away from the star, to measure the sky's own glow, the **background**. Each 2 minutes: add up the 20 aperture pixels, subtract the background, and you have the **simple aperture photometry**, SAP, the plot above. For our star the background subtracted is 2,480 electrons per second, 11.7% as much as the star's own 21,210.
+TESS's pipeline (SPOC) chose 20 of the 121 pixels as the aperture and 29 others to measure the sky's own glow, the **background**. Each 2 minutes: add up the 20 aperture pixels, subtract the background, and you have the **simple aperture photometry**, SAP, the plot above. For our star the background subtracted is 2,480 electrons per second, 11.7% as much as the star's own 21,210.
 
 ## Two corrections for the level
 
@@ -113,5 +113,6 @@ TESS sends pixels; a light curve is the sum of the aperture pixels minus the sky
 ## Sources
 
 - Our file (`book/tools/lesson_plots_u5c.py`, 24 Nov 2026): TESS sector 46 SPOC 2-minute light curve of TIC 172900988 from MAST. Header and columns read directly: 11 by 11 stamp, 20 aperture and 29 background pixels, CROWDSAP 0.99878 ("Ratio of target flux to total flux in op. ap."), FLFRCSAP 0.93508 ("Frac. of target flux w/in the op. aperture"), PDCMETHD MAP, median SAP 21,209.7 and PDCSAP 22,654.8 electrons per second, background 2,479.7. The script stops unless the PDCSAP to SAP ratio equals CROWDSAP / FLFRCSAP within 0.5% (they agree to 0.001%).
-- The corrections and their purpose: Stumpe et al. 2012, "Kepler Presearch Data Conditioning I" ([arXiv 1203.1382](https://arxiv.org/abs/1203.1382), read 24 Nov 2026): corrections "for incompletely captured target flux (the flux fraction ...), and for excess light from neighboring stars into the aperture (crowding metric)", while "preserving planet-transits". The MAP method: Smith et al. 2012, "Kepler Presearch Data Conditioning II" ([arXiv 1203.1383](https://arxiv.org/abs/1203.1383)). Our TESS file names the same MAP method.
+- The corrections and their purpose: Stumpe et al. 2012, "Kepler Presearch Data Conditioning I" ([arXiv 1203.1382](https://arxiv.org/abs/1203.1382), read 24 Nov 2026): corrections "for incompletely captured target flux (the flux fraction ...), and for excess light from neighboring stars into the aperture (crowding metric)", while "preserving planet-transits". The MAP method: Smith et al. 2012, "Kepler Presearch Data Conditioning II" ([arXiv 1203.1383](https://arxiv.org/abs/1203.1383), abstract read 30 Nov 2026): it builds the shared trends from a set of "highly correlated and quiet stars". Our TESS file names the same MAP method.
+- Which pixels are which: MAST's [TESS data product overview](https://outerspace.stsci.edu/display/TESS/2.0+-+Data+Product+Overview) (read 30 Nov 2026). In the aperture image, value 2 marks pixels summed for SAP and value 4 marks background pixels, the two values our script counts.
 - Pixel size: NASA HEASARC TESS Telescope Information (lesson 5.2).

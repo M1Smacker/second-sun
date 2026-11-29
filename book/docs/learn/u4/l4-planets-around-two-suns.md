@@ -62,7 +62,7 @@ The planet moves at about \(2\pi \times 0.9\) AU in 200 days, about 49 km/s. The
 
 \(0.27 \times 86{,}400 = 23{,}328\) s, and \(1.83 \times 10^{6} / 23{,}328 = 78\) km/s.
 
-The planet passed the second star at up to 78 km/s and the first at up to 56 km/s, with the planet itself moving at about 49 km/s. Both are faster than the planet's own 49 km/s, so if both crossings went near the middle of the stars, both stars were moving against the planet: star 1 slowly (about 7 km/s, since 49 + 7 = 56) and star 2 faster (about 29 km/s, since 49 + 29 = 78). We do not know the chords, so this is a reading of the numbers in a simple model, not a measurement.
+The planet passed the second star at up to 78 km/s and the first at up to 56 km/s, with the planet itself moving at about 49 km/s. Both are faster than the planet's own 49 km/s, so if both crossings went near the middle of the stars, both stars were moving against the planet: star 1 slowly (about 7 km/s, since 49 + 7 = 56) and star 2 faster (about 29 km/s, since 49 + 29 = 78). These use the point-planet limits. Counting the planet's own size, the limits are about 60 and 84 km/s, and the same steps give about 11 and 35 km/s. We do not know the chords, so both pairs of numbers are readings of a simple model, not measurements.
 
 The rule: **dip length = chord / relative speed**.
 

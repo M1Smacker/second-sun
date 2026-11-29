@@ -30,7 +30,7 @@ print(f"equal stars, circular orbit: {hw(0, 0.5):.3f}; our mass share, circular:
 if abs(A_PL / a_crit - 1.34) > 0.01: sys.exit("check failed: a / a_crit does not reproduce Kostov's 1.34")
 if abs(p_crit - 129.7) > 1.0: sys.exit("check failed: P_crit does not reproduce Kostov's 129.7 days")
 
-es = np.round(np.linspace(0, 0.8, 81), 3)
+es = np.round(np.linspace(0, 0.7, 71), 3)   # the paper states its fit for e up to 0.7 (30 Nov 2026; it first ran to 0.8)
 doc = {"tic": None, "sector": None, "title": "How far out a planet must be to survive",
        "note": "The closest stable orbit around both stars, in units of the stars' own orbit size, for a pair whose masses are nearly equal like TIC 172900988's. The more stretched the stars' orbit, the farther out the edge.",
        "x": "Stretch of the stars' orbit (e)", "y": "Closest stable planet orbit / stars' orbit", "unit": "", "xabs": True,

@@ -85,3 +85,4 @@ abtsevich_zenodo | zenodo.org | RS-007 research; each logged in research/downloa
 | 2026-11-30 02:02 | Claude | D1 bench (031) RESUMED: 031 source lock and all 12 pipeline hashes match; 2,362 partial files all readable and reused; supervisor pid 13120, log data\astra\031\resume-3.log; 11 of 101 tasks left; finish time not measured | running |
 | 2026-11-30 02:03 | Codex | 035b period finder, stage 2 (worktree astra2; the brief allows up to 2 GB of light curves for 114 stars, not yet downloaded at this time); 036 lesson fact-check starts after it | running |
 | 2026-11-30 02:05 | Claude | CORRECTION to the 25 Nov 1:11 am row: 5,150 unique stars matched (not 5,192); 96 with 2-minute light S27+ (1.9%); transfer size not measured | done |
+| 2026-11-30 02:18 | Claude | Book 3.14.1 publish (publish_book.ps1 -Test): FIX 105 lesson corrections | running |
