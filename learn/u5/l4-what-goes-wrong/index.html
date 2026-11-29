@@ -552,6 +552,8 @@
       
         
       
+        
+      
     
     
     
@@ -621,6 +623,34 @@
     
   
     18 Nov 2026
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../field-notes/2026-11-30/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    30 Nov 2026
   
 
     
@@ -1702,7 +1732,7 @@
 <h2 id="light-that-should-not-be-there">Light that should not be there<a class="headerlink" href="#light-that-should-not-be-there" title="Permanent link">&para;</a></h2>
 <p><a href="../../../glossary/#tess">TESS</a>'s cameras look out into space, but parts of each orbit bring Earth and the Moon close to where they point. Their light bounces inside the camera hoods and spreads across the images: <strong><a href="../../../glossary/#scattered-light">scattered light</a></strong>. On the plot it is the surges, up to 29,166 electrons per second at day 0.45, about twelve times the usual sky. The pipeline subtracts the background, but when the background is huge and changing fast, small errors in it become large errors in the star's light.</p>
 <aside class="tw-mn">
-<p><strong>Quality <a href="../../../glossary/#flag">flag</a>.</strong> A marker stored beside each 2-minute measurement, saying what was going on: pointing at Earth, scattered light, a thruster firing, a bad calibration. Measurements with any flag set are usually left out.</p>
+<p><strong>Quality <a href="../../../glossary/#flag">flag</a>.</strong> A marker stored beside each 2-minute measurement, saying what was going on: pointing at Earth, scattered light, a thruster firing, a bad calibration. Some flags mean bad data; others only note a correction that was made, so each search chooses which flags to leave out.</p>
 </aside>
 <h2 id="what-the-file-admits">What the file admits<a class="headerlink" href="#what-the-file-admits" title="Permanent link">&para;</a></h2>
 <p>Every TESS light curve carries a <a href="../../../glossary/#quality-flag">quality flag</a> for every measurement. In sector 46 of our star, 2,825 of 19,542 measurements are flagged, 14.5%:</p>
@@ -1732,13 +1762,13 @@
 <td>Manual exclude</td>
 <td>376</td>
 <td>12.5</td>
-<td>marked bad by the mission team</td>
+<td>left out by hand because of an anomaly</td>
 </tr>
 <tr>
 <td>Bad calibration</td>
 <td>306</td>
 <td>10.2</td>
-<td>the pixels could not be calibrated</td>
+<td>excluded for bad calibration (the guide gives no more detail)</td>
 </tr>
 <tr>
 <td>Too few stars to correct</td>
@@ -1750,7 +1780,7 @@
 <td>Argabrightening</td>
 <td>25</td>
 <td>0.8</td>
-<td>a brief brightening of the whole image</td>
+<td>a sudden brightening (the guide gives only the name)</td>
 </tr>
 <tr>
 <td>Momentum dump</td>
@@ -1772,11 +1802,11 @@
 <p><strong>a.</strong> The usual background is 2,482 and the highest surge 29,166 electrons per second. How many times the usual level is that?</p>
 </div>
 <div class="admonition example">
-<p class="admonition-title">Worked example: how much is left out</p>
+<p class="admonition-title">Worked example: how much is flagged</p>
 <p>Sector 46 has 19,542 measurements, of which 2,825 are flagged.</p>
 <p><strong>Step 1. The share flagged.</strong> <span class="arithmatex">\(2{,}825 / 19{,}542 = 0.145\)</span>.</p>
 <p><strong>Step 2. In days.</strong> Each measurement is 2 minutes: <span class="arithmatex">\(2{,}825 \times 2 = 5{,}650\)</span> minutes, or 3.9 days.</p>
-<p><strong>Step 3.</strong> About <strong>15%</strong>, nearly 4 days of a 27-day sector, is set aside before any search.</p>
+<p><strong>Step 3.</strong> About <strong>15%</strong>, nearly 4 days of a 27-day sector, carries at least one flag. Petrova leaves out 2,648 of these (13.6% of the sector). It keeps the other 177, whose only flag is "too few stars to correct".</p>
 </div>
 <div class="admonition question">
 <p class="admonition-title">Your turn, half done: the momentum dumps</p>
@@ -1791,9 +1821,9 @@
 </details>
 </div>
 <h2 id="why-this-matters-for-second-sun">Why this matters for Second Sun<a class="headerlink" href="#why-this-matters-for-second-sun" title="Permanent link">&para;</a></h2>
-<p>These are exactly the places where Petrova's <a href="../../../glossary/#false-alarm">false alarms</a> live. Next to the holes, the dumps and the steps, a search sees more fake dips than fake bumps, and the upside-down test (Unit 6) cannot catch them, because flipping the light turns a fake dip into a fake bump that the search then ignores. Our measurements (22 Nov) found this is the main thing blocking the next gain in how many planets Petrova catches. Leaving out flagged measurements removes much of the trouble, but not all: the unflagged edges just beside a flagged stretch are where it lingers.</p>
+<p>These are exactly the places where Petrova's <a href="../../../glossary/#false-alarm">false alarms</a> live. Next to the holes, the dumps and the steps, a search sees more fake dips than fake bumps, and the upside-down test (Unit 6) cannot catch them, because flipping the light turns a fake dip into a fake bump that the search then ignores. Our measurements (22 Nov) found this is the main thing blocking the next gain in how many planets Petrova catches. Leaving out flagged measurements does not solve it: the fake dips still gather in the measurements that are kept, beside the holes, dumps and steps.</p>
 <h2 id="in-a-few-sentences">In a few sentences<a class="headerlink" href="#in-a-few-sentences" title="Permanent link">&para;</a></h2>
-<p>A TESS light curve hides a busy spacecraft: it points at Earth to send data, it fires thrusters about once a week, and scattered light from Earth and the Moon floods the images for hours. Each measurement carries a quality flag; in our sector 46, 14.5% are flagged, nearly 4 days, mostly the data-sending hole and scattered light that raised the background twelvefold. Searches leave flagged data out, but fake dips still gather next to the holes, dumps and steps.</p>
+<p>A TESS light curve hides a busy spacecraft: it points at Earth to send data, it fires thrusters about once a week, and scattered light from Earth and the Moon floods the images for hours. Each measurement carries a quality flag; in our sector 46, 14.5% are flagged, nearly 4 days, mostly the data-sending hole and scattered light that raised the background twelvefold. Searches leave most flagged data out, but fake dips still gather next to the holes, dumps and steps.</p>
 <h2 id="problems">Problems<a class="headerlink" href="#problems" title="Permanent link">&para;</a></h2>
 <div class="tw-prob" data-answer="33.5|33" data-hints="{&quot;2008&quot;:&quot;That is in minutes. Divide by 60.&quot;}" data-tol="0.03" data-unit="hours" data-why="1,004 x 2 = 2,008 minutes = 33.5 hours.">
 <p><strong>1.</strong> The Earth-point flag covers 1,004 measurements, one every 2 minutes. How many hours is that?</p>
@@ -1802,8 +1832,8 @@
 <p><span class="arithmatex">\(1{,}004 \times 2 = 2{,}008\)</span> minutes, and <span class="arithmatex">\(2{,}008 / 60 = 33.5\)</span> hours: lesson 5.2's 1.39-day hole.</p>
 </details>
 </div>
-<div class="tw-prob" data-answer="85.5|85" data-hints="{&quot;14.5&quot;:&quot;That is the share flagged. The question asks for the share kept.&quot;}" data-tol="0.02" data-unit="percent" data-why="100% - 14.5% = 85.5% kept.">
-<p><strong>2.</strong> 14.5% of the sector's measurements are flagged. What share is kept for the search, in percent?</p>
+<div class="tw-prob" data-answer="85.5|85" data-hints="{&quot;14.5&quot;:&quot;That is the share flagged. The question asks for the share with no flag.&quot;}" data-tol="0.02" data-unit="percent" data-why="100% - 14.5% = 85.5% with no flag.">
+<p><strong>2.</strong> 14.5% of the sector's measurements carry a flag. What share carries none, in percent?</p>
 <details class="tw-sol">
 <summary>Worked solution</summary>
 <p><span class="arithmatex">\(100 - 14.5 = 85.5\%\)</span>.</p>
@@ -1818,7 +1848,7 @@
 </div>
 <h2 id="sources">Sources<a class="headerlink" href="#sources" title="Permanent link">&para;</a></h2>
 <ul>
-<li>Our file (<code>book/tools/lesson_plots_u5d.py</code>, 24 Nov 2026): TESS sector 46 SPOC 2-minute light curve of TIC 172900988 from MAST: QUALITY and SAP_BKG columns read directly; flag names from the installed lightkurve 2.6 (TessQualityFlags). The script stops unless the flagged share is 5% to 30%, the Earth-point measurements hold no light, and the background's peak sits on a scattered-light flag.</li>
+<li>Our file (<code>book/tools/lesson_plots_u5d.py</code>, 24 Nov 2026): TESS sector 46 SPOC 2-minute light curve of TIC 172900988 from MAST: QUALITY and SAP_BKG columns read directly; flag names from the installed lightkurve 2.6 (TessQualityFlags). On 30 Nov 2026 we checked them against MAST's <a href="https://outerspace.stsci.edu/display/TESS/2.0+-+Data+Product+Overview">TESS data product overview</a>, which also says some flags only note a correction. The 2,648 are the measurements removed by lightkurve's "hard" setting, which Petrova uses. In this file, MAST's suggested starting list of flags removes 2,648 too. The script stops unless the flagged share is 5% to 30%, the Earth-point measurements hold no light, and the background's peak sits on a scattered-light flag.</li>
 <li>Scattered light from Earth and the Moon, and the hoods that reduce it: NASA HEASARC, TESS Telescope Information (read 24 Nov 2026). Argabrightenings among the errors a pipeline must handle: Stumpe et al. 2012 (<a href="https://arxiv.org/abs/1203.1382">arXiv 1203.1382</a>).</li>
 <li>Fake dips next to gaps, dumps and steps outnumbering fake bumps: our own measurement, <code>research/stage3/rs041/P75-REESTIMATE-2026-11-22.md</code>.</li>
 </ul>
@@ -1866,7 +1896,7 @@
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Book 3.14.0 · Text CC BY 4.0, code MIT. Work in progress, not announced.
+      Book 3.14.1 · Text CC BY 4.0, code MIT. Work in progress, not announced.
     </div>
   
   

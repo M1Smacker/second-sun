@@ -552,6 +552,8 @@
       
         
       
+        
+      
     
     
     
@@ -621,6 +623,34 @@
     
   
     18 Nov 2026
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../field-notes/2026-11-30/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    30 Nov 2026
   
 
     
@@ -1759,15 +1789,15 @@
 <aside class="tw-mn">
 <p><strong>Inclination <span class="arithmatex">\(i\)</span>.</strong> The tilt of an orbit as we see it: 90 degrees is exactly edge-on, 0 degrees face-on. Eclipses need it very close to 90 degrees.</p>
 </aside>
-<p>For our pair, <span class="arithmatex">\(R_1 + R_2\)</span> is 2.70 Sun radii in Kostov et al. 2021. At a tilt of 88 degrees, the centres would miss by 0.81 Sun radii at the near eclipse and 1.99 at the far one, so the far eclipse would come out clearly shorter than our rule predicts. At 85 degrees the far offset would be 4.98 Sun radii: more than 2.70, so the far eclipse would <strong>not happen at all</strong>, and the pair would show only one eclipse per orbit. Both of ours give the same size, so the offsets must be tiny: the orbit is almost exactly edge-on. The paper's value is 89.42 degrees.</p>
+<p>For our pair, <span class="arithmatex">\(R_1 + R_2\)</span> is 2.70 Sun radii in Kostov et al. 2021. At a tilt of 88 degrees, the centres would miss by 0.81 Sun radii at the near eclipse and 1.99 at the far one, so the far eclipse would come out clearly shorter than our rule predicts. At 85 degrees the far offset would be 4.98 Sun radii: more than 2.70, so the far eclipse would <strong>not happen at all</strong>, and the pair would show only one eclipse per orbit. Our two limits agree to 0.2%. To see how tightly that holds the tilt, our test script draws both eclipses from the paper's sizes at several tilts and fits them the way we fitted ours. The far eclipse's limit comes out at 1.00 times the near one's at 89.42 degrees, 0.97 at 89, 0.89 at 88.5 and 0.74 at 88. So an agreement as close as ours points to an orbit within about 1 degree of edge-on, if the paper's sizes are right. The paper's own full fit gives 89.42 degrees.</p>
 <h2 id="why-our-size-comes-out-small">Why our size comes out small<a class="headerlink" href="#why-our-size-comes-out-small" title="Permanent link">&para;</a></h2>
-<p>Our 2.35 Sun radii is 87% of the paper's 2.70. With the paper's tilt, our script predicts full lengths of 6.15 and 14.86 hours; ours are 5.37 and 13.25, both about 12% short. The likely cause: at first and last contact the front star covers only a thin sliver of the back star's edge, and the edge is the darkest part of the disc (limb darkening, lesson 4.1). The first and last half hour of each eclipse barely dims the light, so our straight-sided fitted shape starts late and ends early. We have not tested this; the paper fits the full curved shape, with limb darkening, and so gets the true contact times.</p>
+<p>Our 2.35 Sun radii is 87% of the paper's 2.70. With the paper's tilt, our script predicts full lengths of 6.15 and 14.86 hours; ours are 5.37 and 13.25, both about 12% short. We tested why, by drawing the eclipses from the paper's sizes and fitting them the same way. Even two evenly bright discs come out short: 88% and 91% of their true lengths. The main cause is the shape of two round discs. Near first and last contact the front star covers only a thin sliver, so the light barely dims and our straight-sided shape starts late and ends early. Making the edges darker (limb darkening, lesson 4.1) shortens the fits by only about 2 points more, to 86 to 87% and 88 to 89%. Ours are 87% and 89%. (This is a simple model: its deeper eclipse is 2 to 3 points deeper than the real one.)</p>
 <h2 id="what-professionals-add">What professionals add<a class="headerlink" href="#what-professionals-add" title="Permanent link">&para;</a></h2>
 <p>Eclipses give sizes and the tilt. Spectra give the speeds of both stars directly (lesson 3.4's Doppler shifts), and with the tilt known, <a href="../../../glossary/#kepler">Kepler</a>'s laws turn those speeds into masses, not just lower limits. For pairs measured both ways, the masses and radii of both stars are known to 3% or better: 95 such systems in Torres, Andersen and Giménez 2010. They are the best measurements of stars we have, and models of how stars live are tested on them.</p>
 <h2 id="why-this-matters-for-second-sun">Why this matters for Second Sun<a class="headerlink" href="#why-this-matters-for-second-sun" title="Permanent link">&para;</a></h2>
-<p>Before searching a pair for a planet, our filter hides each eclipse with a window in time. The window's width comes from the eclipse's length in a catalogue. Catalogues measure that length in different ways, the Census list records which way each one used, and this lesson shows why it matters: a straight-sided fit gives lengths about 12% shorter than first-to-last contact. A window that is too narrow leaves the faint edges of an eclipse in the light, where they can look like a planet's dip.</p>
+<p>Before searching a pair for a planet, our filter hides each eclipse with a window in time. The window's width comes from the eclipse's length in a catalogue. Catalogues measure that length in different ways, the Census list records which way each one used, and this lesson shows why it matters: for this pair, a straight-sided fit gives lengths about 12% shorter than first-to-last contact. A window that is too narrow leaves the faint edges of an eclipse in the light, where they can look like a planet's dip.</p>
 <h2 id="in-a-few-sentences">In a few sentences<a class="headerlink" href="#in-a-few-sentences" title="Permanent link">&para;</a></h2>
-<p>An eclipse lasts as long as the stars take to cross from first to last contact, so its length times the crossing speed is a path no longer than <span class="arithmatex">\(2(R_1 + R_2)\)</span>. For TIC 172900988 the eclipses last 5.37 and 13.25 hours at 169 and 68.6 km/s, and both give <span class="arithmatex">\(R_1 + R_2\)</span> of at least 2.35 Sun radii. That they agree means the orbit is almost exactly edge-on (the paper: 89.42 degrees). Our straight-sided fit misses the faint first and last moments, so the true size, 2.70 Sun radii, is 15% larger.</p>
+<p>An eclipse lasts as long as the stars take to cross from first to last contact, so its length times the crossing speed is a path no longer than <span class="arithmatex">\(2(R_1 + R_2)\)</span>. For TIC 172900988 the eclipses last 5.37 and 13.25 hours at 169 and 68.6 km/s, and both give <span class="arithmatex">\(R_1 + R_2\)</span> of at least 2.35 Sun radii. That they agree so closely points to an orbit within about 1 degree of edge-on (the paper: 89.42 degrees). Our straight-sided fit misses the faint first and last moments, so the true size, 2.70 Sun radii, is 15% larger.</p>
 <h2 id="problems">Problems<a class="headerlink" href="#problems" title="Permanent link">&para;</a></h2>
 <div class="tw-prob" data-answer="0.58|0.578" data-hints="{&quot;57.1&quot;:&quot;That is the distance itself. Multiply by cos(89.42 degrees), about 0.0101.&quot;,&quot;0.235&quot;:&quot;That is the near eclipse. Use the far one, 57.1 Sun radii.&quot;}" data-tol="0.05" data-unit="Sun radii" data-why="57.1 x cos(89.42 degrees) = 57.1 x 0.0101 = 0.58 Sun radii.">
 <p><strong>1.</strong> At the shallower eclipse the stars are 0.266 AU apart, which is 57.1 Sun radii. With the paper's tilt of 89.42 degrees (<span class="arithmatex">\(\cos i = 0.0101\)</span>), how far apart are their centres on the sky at mid-eclipse, in Sun radii?</p>
@@ -1787,7 +1817,7 @@
 <p><strong>3.</strong> The paper's sizes and tilt predict the deeper eclipse lasts 6.15 hours. Ours is 5.37 hours. What share of the true length did our fit catch?</p>
 <details class="tw-sol">
 <summary>Worked solution</summary>
-<p><span class="arithmatex">\(5.37 / 6.15 = 0.87\)</span>. The missing 13% is the faint first and last part of the eclipse, when only a sliver of the darker edge is covered.</p>
+<p><span class="arithmatex">\(5.37 / 6.15 = 0.87\)</span>. The missing 13% is the faint first and last part of the eclipse, when only a thin sliver is covered.</p>
 </details>
 </div>
 <div class="tw-prob" data-answer="spectra|spectrum|doppler|doppler shifts|speeds|radial velocities|radial velocity" data-hints="{&quot;eclipses&quot;:&quot;Eclipses give sizes and tilt. What gave the speed of 51 Pegasi in lesson 3.4?&quot;}" data-why="Spectra: their Doppler shifts give both stars' speeds, and with the tilt from the eclipses Kepler's laws give the masses.">
@@ -1800,6 +1830,7 @@
 <h2 id="sources">Sources<a class="headerlink" href="#sources" title="Permanent link">&para;</a></h2>
 <ul>
 <li>The light: TESS sectors 44 to 47, SPOC 2-minute light curves of TIC 172900988, from MAST, as in lessons 4.1 and 4.2. Our script <code>book/tools/lesson_plots_u4c.py</code> (24 Nov 2026) fits each folded eclipse with a straight-sided shape (a trapezoid): full lengths 5.37 and 13.25 hours. It takes the speeds from Kepler's laws with the paper's period, stretch and masses and lesson 4.2's orientation, and stops if the two eclipses' size limits differ by more than 5% (they differ by 0.2%) or if the limit is not between 75% and 100% of the paper's size (it is 87%).</li>
+<li>Why the fits come out short, and how tightly the two limits hold the tilt: our test <code>book/tools/lesson_checks_2026_11_30.py</code> part A (30 Nov 2026). It draws the eclipses from the paper's sizes and tilt, with even discs and with two choices of limb darkening, and repeats the even-disc fits at other tilts. This replaces our first, untested explanation, which blamed limb darkening.</li>
 <li>The system: Kostov et al. 2021, AJ 162, 234 (<a href="https://arxiv.org/abs/2105.08614">arXiv 2105.08614</a>, HTML tables read 24 Nov 2026): binary inclination 89.4182 degrees (or the mirror value 90.59), star 1 radius 1.3846 Sun radii and radius ratio 1.0527, so <span class="arithmatex">\(R_1 + R_2 = 2.70\)</span> Sun radii; the orbit's orientation 69.6 degrees, within 1 degree of the 70.6 degrees lesson 4.2 read from our own eclipses.</li>
 <li>Masses and radii to 3%: Torres, Andersen and Giménez 2010, "Accurate masses and radii of normal stars", A&amp;ARv 18, 67 (<a href="https://arxiv.org/abs/0908.2624">arXiv 0908.2624</a>, abstract read 24 Nov 2026): 95 detached binaries, 94 of them eclipsing, with both stars' mass and radius known to 3% or better.</li>
 <li>1 AU = 215.0 Sun radii and the Sun's radius 695,700 km: IAU 2015 nominal values.</li>
@@ -1848,7 +1879,7 @@
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Book 3.14.0 · Text CC BY 4.0, code MIT. Work in progress, not announced.
+      Book 3.14.1 · Text CC BY 4.0, code MIT. Work in progress, not announced.
     </div>
   
   

@@ -552,6 +552,8 @@
       
         
       
+        
+      
     
     
     
@@ -621,6 +623,34 @@
     
   
     18 Nov 2026
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../field-notes/2026-11-30/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    30 Nov 2026
   
 
     
@@ -1704,7 +1734,7 @@
 <aside class="tw-mn">
 <p><strong><a href="../../../glossary/#aperture">Aperture</a>.</strong> The pixels chosen to add up for a star's brightness. Too few, and some of the star's light is left out; too many, and more sky and more neighbouring stars come in.</p>
 </aside>
-<p>TESS's pipeline (<a href="../../../glossary/#spoc">SPOC</a>) chose 20 of the 121 pixels as the aperture and 29 others, away from the star, to measure the sky's own glow, the <strong>background</strong>. Each 2 minutes: add up the 20 aperture pixels, subtract the background, and you have the <strong>simple aperture photometry</strong>, <a href="../../../glossary/#pdcsap-and-sap">SAP</a>, the plot above. For our star the background subtracted is 2,480 electrons per second, 11.7% as much as the star's own 21,210.</p>
+<p>TESS's pipeline (<a href="../../../glossary/#spoc">SPOC</a>) chose 20 of the 121 pixels as the aperture and 29 others to measure the sky's own glow, the <strong>background</strong>. Each 2 minutes: add up the 20 aperture pixels, subtract the background, and you have the <strong>simple aperture photometry</strong>, <a href="../../../glossary/#pdcsap-and-sap">SAP</a>, the plot above. For our star the background subtracted is 2,480 electrons per second, 11.7% as much as the star's own 21,210.</p>
 <h2 id="two-corrections-for-the-level">Two corrections for the level<a class="headerlink" href="#two-corrections-for-the-level" title="Permanent link">&para;</a></h2>
 <p>The pipeline then corrects two things it knows from its model of the sky around the star, both stored in the file:</p>
 <ul>
@@ -1771,7 +1801,8 @@
 <h2 id="sources">Sources<a class="headerlink" href="#sources" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Our file (<code>book/tools/lesson_plots_u5c.py</code>, 24 Nov 2026): TESS sector 46 SPOC 2-minute light curve of TIC 172900988 from MAST. Header and columns read directly: 11 by 11 stamp, 20 aperture and 29 background pixels, CROWDSAP 0.99878 ("Ratio of target flux to total flux in op. ap."), FLFRCSAP 0.93508 ("Frac. of target flux w/in the op. aperture"), PDCMETHD MAP, median SAP 21,209.7 and PDCSAP 22,654.8 electrons per second, background 2,479.7. The script stops unless the PDCSAP to SAP ratio equals CROWDSAP / FLFRCSAP within 0.5% (they agree to 0.001%).</li>
-<li>The corrections and their purpose: Stumpe et al. 2012, "Kepler Presearch Data Conditioning I" (<a href="https://arxiv.org/abs/1203.1382">arXiv 1203.1382</a>, read 24 Nov 2026): corrections "for incompletely captured target flux (the flux fraction ...), and for excess light from neighboring stars into the aperture (crowding metric)", while "preserving planet-transits". The MAP method: Smith et al. 2012, "Kepler Presearch Data Conditioning II" (<a href="https://arxiv.org/abs/1203.1383">arXiv 1203.1383</a>). Our TESS file names the same MAP method.</li>
+<li>The corrections and their purpose: Stumpe et al. 2012, "Kepler Presearch Data Conditioning I" (<a href="https://arxiv.org/abs/1203.1382">arXiv 1203.1382</a>, read 24 Nov 2026): corrections "for incompletely captured target flux (the flux fraction ...), and for excess light from neighboring stars into the aperture (crowding metric)", while "preserving planet-transits". The MAP method: Smith et al. 2012, "Kepler Presearch Data Conditioning II" (<a href="https://arxiv.org/abs/1203.1383">arXiv 1203.1383</a>, abstract read 30 Nov 2026): it builds the shared trends from a set of "highly correlated and quiet stars". Our TESS file names the same MAP method.</li>
+<li>Which pixels are which: MAST's <a href="https://outerspace.stsci.edu/display/TESS/2.0+-+Data+Product+Overview">TESS data product overview</a> (read 30 Nov 2026). In the aperture image, value 2 marks pixels summed for SAP and value 4 marks background pixels, the two values our script counts.</li>
 <li>Pixel size: NASA HEASARC TESS Telescope Information (lesson 5.2).</li>
 </ul>
 <nav aria-label="Lessons" class="tw-pn">
@@ -1818,7 +1849,7 @@
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Book 3.14.0 · Text CC BY 4.0, code MIT. Work in progress, not announced.
+      Book 3.14.1 · Text CC BY 4.0, code MIT. Work in progress, not announced.
     </div>
   
   
