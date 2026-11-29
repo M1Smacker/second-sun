@@ -14,8 +14,8 @@ def raw(t, f):
 
 def main():
     checks = []
-    assert len(P.NAMES) == 7
-    checks.append('seven inherited function AST identities against 032b')
+    assert len(P.NAMES) == 9
+    checks.append('nine inherited function AST identities against 032b')
     t = np.arange(0, 27, 1/720)
     rng = np.random.default_rng(35)
     f = 1 + rng.normal(0, .0002, len(t))
@@ -34,13 +34,16 @@ def main():
     y[abs(phase-2) < .12] -= .01
     normal = P.find_period(raw(t, y))
     broken = P.find_period(raw(t, y), mutate_alias=True)
+    (P.OUT/'synthetic-trace.json').write_text(
+        json.dumps(dict(normal=normal, broken=broken), indent=2), encoding='utf-8')
     measured = dict(normal_period=normal['period'], mutation_period=broken['period'])
     # Record evidence even when the requested mutation does not distinguish.
     correct = normal['period'] is not None and abs(normal['period']/4-1) <= .001
     half = broken['period'] is not None and abs(broken['period']/2-1) <= .001
     evidence = dict(checks=checks, synthetic_correct=correct,
                     alias_mutation_increases_half_errors=bool(correct and half),
-                    synthetic=measured, alias_source_sha256=P.ALIAS_SOURCE_SHA256)
+                    synthetic=measured, alias_source_sha256=P.ALIAS_SOURCE_SHA256,
+                    timing_source_sha256=P.TIMING_SOURCE_SHA256)
     (P.OUT/'synthetic-tests.json').write_text(json.dumps(evidence, indent=2), encoding='utf-8')
     print(json.dumps(evidence))
     assert correct, 'Synthetic binary not recovered'
