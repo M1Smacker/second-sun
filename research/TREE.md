@@ -44,6 +44,7 @@ Dropped 12 (T37b, T36, T50, T101, T117, T118, T121, T122, T123, T124, T140, T148
 ---
 
 ## Research and Codex log (every stint and brief, with its node; newest first; tree_check enforces it from 13 Nov 2026)
+- **RS-047 ChatGPT methods report checked** (30 Nov, node 1.6; Claude, DONE 2:05 am): mostly right, no plan change; NEMESIS II was already in our 18 Nov notes, RAVEN was not in our notes; two of our own wrong figures corrected (RS-046). T167 filed (node 1.6): pixel test on held dips. `research/stage3/rs047/`.
 - **W0 witness meter test slice** (Claude, 18 Nov, node 1; DONE 12:30 pm: the cross-star meter catches only 2% of the dip-only excess, which is per star; full 200 GB pull NOT justified; second meter must be per star (binary phase, event concentration); notch shows no dip excess near dumps; STARTED 11:54 am, Phase 0 of the P restart): 1,000 bystander 2-minute stars (10 sectors x 2 CCDs x 50, 2.18 GB, kept in data/witness/w0), searched both arms with the frozen and notch scores; pile-up rule fixed before results (`data/witness/w0_meter.py`). Plan: `research/stage3/rs039/DRAFT-BENCH-BRIEFS.md` brief W.
 - **030 recount** (18 Nov, node 1; Claude, 4:24 pm): notch N1 at 6.5 FAILS rule (f) (T156 R 34.21 to 31.65); fresh gain +2.09 passes barely; alarms, control, rule 4 pass; (g) waits on Codex 030d. `research/stage3/rs039/RECOUNT-030-2026-11-18.md`
 - **Idea: duration-aware notch** (18 Nov, node 1; RUNNING as Codex 031 since 22 Nov 9:34 pm, brief research/astra/inbox/031-duration-notch.md): notch gains on 3 to 9 h dips, loses on 9 h+; use the notch for short dips and the frozen box for long ones under one alarm budget. New design, needs its own preregistered bench before any run.
@@ -134,6 +135,7 @@ Dropped 12 (T37b, T36, T50, T101, T117, T118, T121, T122, T123, T124, T140, T148
 **1.5 Blind spot: binaries of 5 to 10 days.** *Weight 3.* R 0.13 (6 of 48). *Status: NEXT after 1.1.* Codex 003: the loss is BEFORE detection (19 of 48 give no event, 40%, against 13% in other bins); flags are not the cause (6 of 48). Binary variability or residual structure upsetting the detrending is LIKELY, not shown. T161 diagnosis (build queue).
 
 **1.6 False alarms (keep the upside-down count low).** *Weight 4.* The other side of every fix. *Status: PARKED; each item is priced on the bench when its node is active.* FIX 95 known spacecraft events (sector 4 pointing shift) not flagged (RS-029: the hold PASSES as a safety fix, 4 upside-down and 2 real alarms removed for 2 planets; with DS it reaches P 49.98% at equal upside-down count); RS-028 built the known-events list (removes 2 real, 4 upside-down tier-1 events for 33 of 5,308 crossings). FIX 96 events deeper than any planet reach tier 1 (51 of 176 real background over 3%); deep bench done 15 Nov (Codex 014 part 3): the cap costs 0 planted dips, removes 50 real / 26 upside-down; radius check PASS (1:39 am: all 76 held events stay held with Gaia radii); ready for Fable.
+- **T167** (node 1.6; WAITS for D1 and D2): pixel test on held dips, rules first (RS-047). NOT TESTED.
 - T31 depth guard and T33 flare shape (accepted in the 0.9 study, check whether Petrova 1.0 carries them); T32 near-zero noise guard; T35 the 3 h box; FIX 19, 21, 22 (SAP and QLP flux halves).
 
 **1.7 The scoreboard and its tools.** *Weight 2.* *Status: DONE for now (T156 is the bench).*
@@ -150,7 +152,7 @@ Dropped 12 (T37b, T36, T50, T101, T117, T118, T121, T122, T123, T124, T140, T148
 esearch/stage3/census_union/T139-UNION-RESULT-2026-11-24.md.
 - **Codex 035 Census period finder** (24 Nov, T139; PARTIAL 11:37 pm, merged): 150-star sample fixed, 0 fence overlaps; 36 stars have local light, 114 need downloads; draft finder's synthetic period 0.146% off (gate 0.1%), real validation not run; Codex stopped at its 77% meter.
 - **Codex 035b period finder continue** (24 Nov, T139; launches 1:58 am after Codex's 1:55 am reset): Stage 2 period from 032 eclipse times; truth-side eclipse counts before validation; download the 114 stars' 2-minute light (2 GB cap); then the unchanged 035 validation.
-- **RS-046 Census size for the fork** (24 Nov, T139; DONE 11:25 pm): about 600 bright slow binaries searchable today; 3,000 to 5,000 plausible after 035 and T152; by RS-039 A5, 3,000 stars at today's P beats P 75 on 1,400. Feeds the post-D1 fork; decides nothing alone. `research/stage3/rs046/`.
+- **RS-046 Census size for the fork** (24 Nov, T139; DONE 11:25 pm): CORRECTED 30 Nov: at most 495 bright slow binaries could be searchable now, before gates (was "about 600"); 3,000 to 5,000 plausible after 035 and T152; by RS-039 A5, 3,000 stars at today's P beats P 75 on 1,400. Feeds the post-D1 fork; decides nothing alone. `research/stage3/rs046/`.
 
 **2.2 G1: the last unseen list (552 rows, one shot).** *Weight 5.* *Status: WAITS: FIX FIRST verdict, then Amendment 4 and a frozen Petrova version that passes the bar.* T37b (a fresh-set test) folds into this.
 

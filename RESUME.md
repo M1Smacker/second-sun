@@ -1,3 +1,21 @@
+# LATEST (30 Nov 2026, 2:05 am Kuwait): Ahmed back; D1 and Codex 035b RUNNING; ChatGPT report checked
+
+- Ahmed 1:53 am: asked for a recap and an opinion on his ChatGPT report. Weekly cap today 80%. Meter 62% weekly and 9% 5-hour at 1:56 am (it was 11% on 25 Nov; this session did no work between). Weekly reset Tue 1 Dec 1 am.
+- **D1 resumed 2:02 am** (supervisor pid 13120, watcher task b19cywzze). Both hash locks match, pipeline hashes included. CORRECTIONS: 98 were MARKERS, not phases. 90 of 101 planned tasks were done and 11 are left: D1 on T156_new (6 generate, 2 score), then summary, verify, report. The generator REUSES existing group files; it does not restart from zero. All 2,362 partial files opened; the 2 cut mid-step are finished by the normal code on rerun. Its progress files show no count until the first star-sector finishes.
+- **Codex 035b started 2:03 am** in astra2 (task bg8keg6ip), then 036. Codex meter: the last reading was 25 Nov (81% 5-hour, 44% weekly); both reset times have passed; no new reading yet.
+- D:\second-sun-astra shows 14 modified 031 scripts (line endings only, git content diff empty). They are the LOCKED bytes. Leave them until D1 ends, then clean them before launching 033, because codex_run refuses a dirty worktree.
+- RS-047: ChatGPT's report is mostly right, no plan change; T167 filed (pixel test on held dips, not started). RS-046, jobs, downloads and Tree corrected: TIC 5,150 unique (232 unmatched), and "about 600 ready" is at most 495 before gates.
+- **Lesson corrections NOT done yet (live in 3.14.0; fix, then publish):**
+  - 4.3: eclipse lengths come out about 12% short, so equal size limits are weak evidence for edge-on; limb darkening is untested.
+  - 4.4: the star-speed examples still use point-planet values.
+  - 4.5: Armstrong's 10% is an overall, conditional rate, not one for slower binaries. "About as common as single stars" must be "higher than but consistent with". Holman and Wiegert coefficients are unchecked, and "orbits turn fastest near the edge" has no source. Fix versions.md too.
+  - 5.1: the noise ratio is not 1.4 everywhere (1.13 at 236 minutes; cause untested); 159 ppm at 60 min came from the old grid (now 161 at 62 min).
+  - 5.3 and 5.4: check aperture-bit and flag meanings in the documents; Smith 2012 was cited but not opened.
+  - 6.1: our median keeps 100% of a 13 h eclipse but FIX 11 says Petrova keeps 68% at 15 h; the lesson does not explain why.
+  - 3.13.0 note in versions.md is not live yet. The FIX 80 note claims no flaky failures, but the failure log was not read.
+  - The seven new lessons have had no outside fact-check, and no "pending" label says so (036 covers them).
+- Still open: Claude for Open Source advice stands (not eligible), but his age, the OpenSSF score and the full terms were not checked. He has not answered the LICENSE offer. v3 Part B: ask only when he says to ask. Gaia DR4 planned 2 Dec.
+- Next: fix the lessons and publish. When D1 ends, run recount_031.py (first key), give the plain verdict, then 033 D2.
 # LATEST (25 Nov 2026, 1:29 am Kuwait): SAFE STOP for the night (Ahmed: sleep, PC off). RESTART ORDER BELOW.
 
 Nothing is running. All work committed and pushed. Live book: 3.14.0 (confirmed 12:43 am).
