@@ -86,3 +86,4 @@ abtsevich_zenodo | zenodo.org | RS-007 research; each logged in research/downloa
 | 2026-11-30 02:03 | Codex | 035b period finder, stage 2 (worktree astra2; the brief allows up to 2 GB of light curves for 114 stars, not yet downloaded at this time); 036 lesson fact-check starts after it | running |
 | 2026-11-30 02:05 | Claude | CORRECTION to the 25 Nov 1:11 am row: 5,150 unique stars matched (not 5,192); 96 with 2-minute light S27+ (1.9%); transfer size not measured | done |
 | 2026-11-30 02:18 | Claude | Book 3.14.1 publish (publish_book.ps1 -Test): FIX 105 lesson corrections | running |
+| 2026-11-30 02:16 | Codex 035b | Period-finder validation (detached, pid 15496, one worker, code runs from D:\second-sun-astra2, so do NOT switch that branch): downloads 294 SPOC light-curve files from MAST (planned 576,380,160 bytes, 38 stars) to data\astra\035b\lc, then freezes truth counts, validates and recounts; its 5:16 am finish is an unmeasured guess | running |
