@@ -17,9 +17,10 @@ Written 29 Oct 2026 after the Vesper study, at Ahmed's request. The first resear
 ## 3. Search wide, then go to the source
 1. **Wide:** several searches in one go, different wordings; include the current year (new papers matter: the closest model for our work was 3 weeks old). Restrict to arxiv.org or official sites when the topic is technical.
 2. **Primary:** open the paper itself. On arXiv use the abstract page (`arxiv.org/abs/ID`) and the HTML full text (`arxiv.org/html/IDvN`). **Never open a PDF, FITS, CSV or ZIP link in the browser pane** (it pops a save dialog on Ahmed's PC).
-3. **Pull the exact sentence:** in the HTML page, search the text for the key words (a small JavaScript search for terms like "window", "threshold", "inject", "vett") and read the paragraph around each hit. A search-engine summary is a lead, never a source.
-4. **Read the method, not only the result:** how they detrend, the threshold, how they vet, how they measured completeness. The method is where our design ideas come from.
-5. **Follow one link deeper** when a paper cites the thing we need (the Oddo paper pointed to Martin and Fabrycky's variable-window detrend and to LEO-vetter).
+3. **Read the full paper (Ahmed, 30 Nov 2026):** read every paper a conclusion rests on from start to end, with its appendices and table notes, before judging it. Never judge from the abstract, a summary or keyword hits. If there is no HTML page, fetch a text copy with Python. Write "read in full" in the notes, or exactly what was read; if the full text cannot be opened, the point stays UNCERTAIN. Helpers and Codex follow the same rule.
+4. **Then pull the exact sentence:** in the HTML page, search the text for the key words (a small JavaScript search for terms like "window", "threshold", "inject", "vett") and read the paragraph around each hit. A search-engine summary is a lead, never a source.
+5. **Read the method, not only the result:** how they detrend, the threshold, how they vet, how they measured completeness. The method is where our design ideas come from.
+6. **Follow one link deeper** when a paper cites the thing we need (the Oddo paper pointed to Martin and Fabrycky's variable-window detrend and to LEO-vetter).
 
 ## 4. Judge what is true
 - Label every finding: **CONFIRMED** (I read it in the primary text or our own data shows it), **LIKELY** (a secondary page, or reasoned and partly checked), **UNCERTAIN** (not opened, or sources disagree), **NOT TESTED** (an idea).

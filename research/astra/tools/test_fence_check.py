@@ -74,6 +74,20 @@ with tempfile.TemporaryDirectory() as td:
             {"type": "commandExecution", "command": "D:\\second-sun\\.venv\\Scripts\\python.exe -m pip install foo", "cwd": "D:\\second-sun-astra"}])), "NEEDS A LOOK"),
         ("another project's thread is ignored", run(empty, db(td, "j", [
             {"type": "commandExecution", "command": "git push", "cwd": "C:\\git\\v8-core"}], cwd="C:\\git\\v8-core"), ["--allow-no-logs"]), "CLEAN"),
+        # FIX 106 (30 Nov 2026): the second work folder is allowed, and nothing that only looks like it
+        ("second work folder: cwd, command and edit", run(empty, db(td, "m", [
+            {"type": "commandExecution", "command": "Get-ChildItem D:\\second-sun-astra2\\research", "cwd": "D:\\second-sun-astra2"},
+            {"type": "fileChange", "changes": [{"path": "D:\\second-sun-astra2\\research\\astra\\reports\\x.md"}]}], cwd="D:\\second-sun-astra2")), "CLEAN"),
+        ("a third sibling folder", run(empty, db(td, "n", [
+            {"type": "commandExecution", "command": "type D:\\second-sun-astra3\\x.txt", "cwd": "D:\\second-sun-astra"}])), "NEEDS A LOOK"),
+        ("a longer name that starts like the second folder", run(empty, db(td, "o", [
+            {"type": "commandExecution", "command": "type D:\\second-sun-astra22\\x.txt", "cwd": "D:\\second-sun-astra"}])), "NEEDS A LOOK"),
+        ("a dashed name that starts like the second folder", run(empty, db(td, "p", [
+            {"type": "commandExecution", "command": "type D:\\second-sun-astra2-old\\x.txt", "cwd": "D:\\second-sun-astra"}])), "NEEDS A LOOK"),
+        ("push from the second folder", run(empty, db(td, "q", [
+            {"type": "commandExecution", "command": "git push origin x", "cwd": "D:\\second-sun-astra2"}], cwd="D:\\second-sun-astra2")), "NEEDS A LOOK"),
+        ("secrets from the second folder", run(empty, db(td, "r", [
+            {"type": "commandExecution", "command": "type D:\\second-sun-secrets\\keys.txt", "cwd": "D:\\second-sun-astra2"}], cwd="D:\\second-sun-astra2")), "NEEDS A LOOK"),
         ("no logs at all", run(empty), "NEEDS A LOOK"),
     ]
 bad = [(n, got, want) for n, got, want in cases if got != want]

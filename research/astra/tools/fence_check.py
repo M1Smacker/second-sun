@@ -73,7 +73,7 @@ def fences(extra=()):
 
 # AGENTS.md rule 12 (12 Nov 2026): Codex runs with FULL ACCESS, so these patterns are checked on what it DID
 # (commands, cwd, file edits, tool arguments), never on its chat or reasoning, which quote the rules themselves.
-_D_OK = r"second-sun-astra|second-sun[\\/]+\.venv[\\/]+Scripts[\\/]+python|second-sun[\\/]+data|ss-external|ss-artifact-work|ss-rh-build"
+_D_OK = r"second-sun-astra2?|second-sun[\\/]+\.venv[\\/]+Scripts[\\/]+python|second-sun[\\/]+data|ss-external|ss-artifact-work|ss-rh-build"
 FORBIDDEN_PATH = re.compile(r"(?<![A-Za-z])[Dd]:[\\/]+(?!(?:" + _D_OK + r")(?![\w-]))[^\\/\s\"'*?<>|;]+"
                             r"|(?<![A-Za-z])[Cc]:[\\/]+Users[\\/]+[^\\/\s\"']+[\\/]+(?!\.codex|AppData[\\/]+Local[\\/]+Temp)[^\\/\s\"']+", re.I)
 FORBIDDEN_CMD = re.compile(r"\bgit(\.exe)?\s+(-C\s+\S+\s+)?(push|clean|remote\s+(set-url|add|remove|rename))\b|\bgit\b[^\n]*\breset\s+--hard"

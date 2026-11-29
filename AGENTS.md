@@ -46,6 +46,7 @@ Keep this file under 32 KB (Codex reads only the first 32 KB of project instruct
     | Place | You may |
     |---|---|
     | `D:\second-sun-astra\` (your folder) | read everything; write only as rule 8 says |
+    | `D:\second-sun-astra2\` (your second folder, only when a brief names it; Ahmed, 30 Nov 2026) | the same rules as your first folder, `data\` link included |
     | `D:\second-sun-astra\data\` (a link to the real data) | read (fences apply); write only under `data\astra\` |
     | `D:\second-sun\.venv\Scripts\python.exe` | RUN it (rule 10). Never `pip install`, never change the venv; if a package is missing, STOP and ask |
     | `D:\ss-external\` (outside tools: mono-cbp, TOI-1338 test runs) | read only |

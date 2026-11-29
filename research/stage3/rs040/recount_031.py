@@ -68,8 +68,8 @@ bg = {}
 for v in ("B", "N1", "D1"):
     ev = []
     for c in ("g2", "g3"):
-        s = load(A / "scored" / f"choosing-{c}-{v}-background.json")
-        if s is None: ev = None; break
+        s = load(A / "scored" / f"choosing-{c}-{v}.json")   # 30 Nov 2026, before any score was opened: the scorer keeps background events in this file
+        if s is None or "background" not in s: ev = None; break
         ev += [e for e in s["background"] if e["options"][0]]
     bg[v] = ev
 if bg["B"] is not None and bg["D1"] is not None:
