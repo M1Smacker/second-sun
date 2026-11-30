@@ -1,3 +1,11 @@
+# LATEST (30 Nov 2026, 4:56 am Kuwait): Book 3.14.2 is LIVE; everything else waits on a job or a reset
+
+- **Book 3.14.2:** published from main fcbfd34b (gh-pages 9168d44), with every check, browser, release-gate and WebKit test passed. Checked live at 4:56 am: the versions page, D1 and the 123 planted planets in the field note, and 2,400 in lesson 6.1.
+- **NEXT BOOK UPDATE (3.14.3), with the D2 and T167 results:** add T169 (stopped, NOT TESTED), RS-049, the confirmed D2 crash cause, the Gaia DR4 epoch (J2017.5) and T167's rounding to the 30 Nov field note. Refresh the old text in `book/progress/mission.yml` too (readers don't see it).
+- **D2 at 4:51 am:** 2,699 of 7,253 G2 star-sectors at threshold 7. At 4:55 am its status was still running. The recount does not read `attempt-1-failed-0324`, and its self-test passed at 4:52 am.
+- **Wake-ups:** 6:47 am timer, 6:51 am alarm (task bmhwh0rzi), the 45-minute watchdog and the D2 watcher (b8uegi0fs). The steps after 6:42 am are in the blocks below.
+- **Usage:** 72% weekly and 87% of 5 hours at 4:51 am (reset 6:50 am; stop at 80% weekly).
+
 # LATEST (30 Nov 2026, 4:34 am Kuwait): T167 items rounded (amendment 3), ready for Codex
 
 - **T167:** the planting left a faint mark in the last bits of the stored numbers (weak, it could not pass the trial). All 431 items are now rounded to 1/64 e/s and the mark is 0.0 in every group. The old copies are in `data/t167/items-before-rounding`. **Codex must never open that folder** (brief 037 now says so). Check its logs for that path as well as the key, plan, cutouts and prf.
