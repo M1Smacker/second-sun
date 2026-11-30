@@ -2,12 +2,12 @@
 
 GO: Ahmed, 30 Nov 2026, 2:46 am (the overnight plan, P 75 is the only target). Model: gpt-6-astra, medium. **Node 1.6.** Cap: 6 weekly points; stop at 90% of the 5-hour bar. Work in **`D:\second-sun-astra2`** (your second folder, rule 12). Your D2 bench is running from `D:\second-sun-astra`: never touch that folder, its processes or `data/astra/033/`.
 
-**Read all of `research/stage3/t167/T167-PREREG-2026-11-30.md` first, with both amendments. Amendment 2 (a small leak in the details that travel with the items) adds two rules.** It is the preregistration, and nothing here changes it. Background: `research/stage3/rs048/PAPERS-READ-IN-FULL-2026-11-30.md` (why a "none" model is needed).
+**Read all of `research/stage3/t167/T167-PREREG-2026-11-30.md` first, with all three amendments. Amendment 2 (a small leak in the details that travel with the items) adds two rules.** It is the preregistration, and nothing here changes it. Background: `research/stage3/rs048/PAPERS-READ-IN-FULL-2026-11-30.md` (why a "none" model is needed).
 
 ## What you get
-- `data/t167/items/g2/<id>.npz` and `data/t167/items/g3/<id>.npz`. Each has `time` (days), `flux` (frames x 11 rows x 11 columns, electrons per second, background NOT removed), `quality`, `xy` (the star's column and row, counted from 0), `tmag`, `centre` (days, shifted at random by up to 15 minutes), `length_d` (nearest box length, in days) and `median_image` (whole sector, good frames).
+- `data/t167/items/g2/<id>.npz` and `data/t167/items/g3/<id>.npz`. Each has `time` (days), `flux` (frames x 11 rows x 11 columns, electrons per second in steps of 1/64, background NOT removed), `quality`, `xy` (the star's column and row, counted from 0), `tmag`, `centre` (days, shifted at random by up to 15 minutes), `length_d` (nearest box length, in days) and `median_image` (whole sector, good frames).
 - `data/t167/items/labels-g2.json`: the G2 groups. P = planted planet, K = known fake dip, O = other held dip, B = other held bump.
-- **There are no G3 labels for you.** Never open `data/t167/key-g3.json`, `plan.json`, `cutouts/` or `prf/`. Never open light curves, events, candidates or the planet bench for these items, and never identify the star or match items by time to other data. **If you open one by accident, stop and say so at the top of the report.** Claude's fence check reads your logs.
+- **There are no G3 labels for you.** Never open `data/t167/key-g3.json`, `plan.json`, `cutouts/`, `prf/` or `items-before-rounding/`. Never open light curves, events, candidates or the planet bench for these items, and never identify the star or match items by time to other data. **If you open one by accident, stop and say so at the top of the report.** Claude's fence check reads your logs.
 
 ## Task
 0. **Details are never score inputs** (amendment 2): magnitude, length, time, position, frame spacing, frame count and flags may only choose frames and pixels and set the expected noise. No cut may depend on them. Report G2 results for each frame spacing (30, 10 and 3.3 minutes) and the correlation of the final score with spacing and frame count.

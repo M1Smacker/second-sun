@@ -1,4 +1,9 @@
-# LATEST (30 Nov 2026, 4:30 am Kuwait): T169 STOPPED before real data; D2 fix CONFIRMED on all 3 groups; DR4 epoch checked
+# LATEST (30 Nov 2026, 4:35 am Kuwait): T167 items rounded (amendment 3), ready for Codex
+
+- **T167:** the planting left a faint mark in the last bits of the stored numbers (weak, it could not pass the trial). All 431 items are now rounded to 1/64 e/s and the mark is 0.0 in every group. The old copies are in `data/t167/items-before-rounding`. **Codex must never open that folder** (brief 037 now says so). Check its logs for that path as well as the key, plan, cutouts and prf.
+- Watchdog at 4:31 am: D2 was running (734 of 7,253 G2 star-sectors at threshold 7, supervisor 20488 and 3 workers alive); 72% weekly, 83% of the 5-hour limit.
+
+# Earlier (30 Nov 2026, 4:30 am): T169 STOPPED before real data; D2 fix CONFIRMED on all 3 groups; DR4 epoch checked
 
 - **T169: STOPPED, pixel light NOT TESTED.** After two real fixes, the made-up check kept 101.6% of the dip and 101.6% of the upside-down dip. The rule I added before that run needed both within 1% of 100%, so I stopped as written: no third fix, no changed limit. Nothing was chosen or downloaded. **Do not run --plan, --fetch, --tune or --measure.** T170 (Codex, after 037 and 033b) looks for the 1.6% on made-up pixels; real pixels need new rules first. The block below still lists T169's next steps: they are cancelled.
 - **D2 update, 4:29 am:** all 3 groups are now identical to the old run, so the cause is CONFIRMED. The full stage, the scores (still unread) and the 033b review are still open.
