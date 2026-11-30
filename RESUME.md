@@ -2,7 +2,8 @@
 
 - **Jobs:** D2 on 6.5 (supervisor 20488, watcher b8uegi0fs; no counts read). Codex 037 (T167) running since 6:47 am (task b6eknx2le). Its order of checks is in the 6:48 am block below. Briefs 038 and 039 are on main, to run after it, one at a time.
 - **Claude:** 1% of 5 hours (resets 11:50 am) and 73% weekly at 6:51 am; stop at 80%. Context 87%, so it will compact soon.
-- **Now:** checking whether T157's veto question has been answered already. If not, write its rules first, count on design stars only, and keep D2 and T167 sealed. Otherwise mark it done and look at T145 (report only, 8 stars of FIX 30).
+- **T157 veto price RUNNING since 6:55 am** (task b2gutsxii; logs and scripts in `data/t157-veto/`, output in `data/astra/claude-t157/`). F4 did not price `p1_veto` or `orbit_lock`. When both logs say `exit 0`, run `research/stage3/t157/veto_summary.py`. It stops unless 124/53, 968 planets and F4's dump and step rows come out exactly. Then apply the rule as written (under +1.0 point, or over 50 real or 26 upside-down added alarms = closed).
+- **Older:** checking whether T157's veto question has been answered already. If not, write its rules first, count on design stars only, and keep D2 and T167 sealed. Otherwise mark it done and look at T145 (report only, 8 stars of FIX 30).
 
 # LATEST (30 Nov 2026, 6:48 am Kuwait): Codex 037 (T167) RUNNING; D2 still running
 
