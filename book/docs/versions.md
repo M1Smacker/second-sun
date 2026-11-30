@@ -6,7 +6,7 @@ A version number says which exact rules or pages a result, a score or a progress
 |---|---|---|---|
 | Petrova, the search (called Vesper until 11 Nov 2026) | 1.0.0 | Vesper 0.8.1 stays as the old reference; 0.7.1 for the study; 0.8.0 on the sealed G2 stars (scored 30 Oct) | every result depends on its exact rules |
 | The G2 test (lists, rules, scorecard) | rules 1.1, scorecard 1.0 | the lock of 29 Oct | the rules were written before the results |
-| The book | 3.14.4 | 2.12.0, kept whole at /v2/ | it changes often and you read it daily |
+| The book | 3.14.5 | 2.12.0, kept whole at /v2/ | it changes often and you read it daily |
 | Learning (Twinlight) | 1.2 (lessons 1.1 to 2.2) | the old track 1.11, kept at /v2/ | a lesson marked read means what the lesson contained that day |
 | Eyes mode | 1.3 | 1.3 | scores are compared over time |
 
@@ -113,6 +113,7 @@ The rehearsal (step three of the ladder, 2 Nov 2026) is a separate page with its
 | 2.11.5 | 14 Nov | Home recap: the planet-level test (0.48 of planets reach the top list, just under the 0.50 bar) and the two real known planets |
 | 2.11.7 | 14 Nov | Evening recap: the eclipse-mask result and the next step (own eclipse times, Fable on Monday) |
 | 2.11.8 | 14 Nov | Night recap: known spacecraft events plus the dump-shape rule bring the planet score to 0.4998 with no extra upside-down alarms |
+| 3.14.5 | 30 Nov | The 30 November field note has the new plan (to 28 December) and its first clue: on brighter stars, Petrova most often sees a missed planet but does not trust it; on fainter stars, most missed planets do not reach our limit. The Tree recap is up to date. |
 | 3.14.4 | 30 Nov | The 30 November field note now has D2's result: it caught more planets but failed one of its seven rules by 0.01 points, so Petrova has not changed. It also says why the stopped light-from-pixels test measured dips too deep, that Codex reviewed D2's fix, and that all 495 possible Census stars are 5 to 7 day pairs. The Tree recap is up to date. |
 | 3.14.3 | 30 Nov | Updates to the 30 November field note: the pixel test could judge too few items, so it counts as a fail; turning off two checks that hold repeating dips is not worth its price; the cause of D2's first stop is confirmed; the light-from-pixels idea stopped before any real star; and the near-miss with the pixel test's answer key. The Tree recap and the book's old status lines are up to date. |
 | 3.14.2 | 30 Nov | More corrections to lessons 4.3, 5.1 and 6.1: the two sector 46 eclipses are both the shallower kind, 19.66 days apart, and the old mask also removed 864 good measurements. 5.1's noise numbers, plot and the 14% smoothing effect, 6.1's table (now 16 places) and its practice answer (2,400 ppm) follow the corrected run. In 6.1, a 13-hour dip of 1,000 ppm keeps 73% of its depth with a 2-day window (the 3.14.1 row says 72%). The 30 November field note now has the night's results: D1 failed, better linear filters stopped, D2 restarted, and the pixel test prepared. |

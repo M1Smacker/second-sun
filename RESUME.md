@@ -2,7 +2,10 @@
 
 - **Ahmed, 5:06 pm:** feels a lot better and agrees "100%". Follow the plan. The cap is 95% today and need not be hit. Claude may stop safely and wait for Ahmed's reply. When Ahmed should read something, say so in the chat and give the exact link or PDF. Ahmed wants to take part and give thoughts, not just read Claude's reports. Model: Opus 5.5 medium.
 - **Rules:** `research/stage3/FOUR-WEEK-PLAN-2026-11-30.md`. The last day is 28 Dec. The mark is +10 points of P on today's star mix. At most two routes get one fresh test each. No small fixes. T171 and T172 stay on hold. No Codex without a new cap.
-- **NEXT:** (1) T175: split the missed-planet table by brightness. (2) RS-052: read Kostov et al. 2020 in full and save dated notes before Ahmed answers. (3) Give Ahmed the link and questions, then wait for the answers.
+- **T175 part 1 DONE (5:09 pm):** under magnitude 12, found 60.9, **held back 17.2**, too faint 11.7. From 12 to 14, found 24.2, held back 14.9, **too faint 46.6**. Both checks passed. The cause is not shown (`t175/T175-PART1-2026-11-30.md`).
+- **RS-052 DONE (5:09 pm):** Kostov et al. 2020, whole body and tables read (not the reference list or figure images). Claude's answers are saved in `rs052/CLAUDE-ANSWERS-BEFORE-AHMED-2026-11-30.md`. **Do not give Ahmed those answers before Ahmed replies.**
+- **BOOK 3.14.5:** prepared with the plan and T175 part 1, but nothing from the paper. Publish it and confirm it.
+- **NEXT: wait for Ahmed's answers to the TOI-1338 b reading** (https://arxiv.org/pdf/2004.07783, the parts "Detection of the Circumbinary planet" and "TESS Lightcurve"). Then compare both sets of answers, write the rule for picking T175 examples, and study one missed planet, with Ahmed answering first. Claude may idle until then (Ahmed, 5:06 pm).
 
 # EARLIER (30 Nov 2026, 4:51 pm Kuwait): Ahmed is sleeping on whether to continue; start NOTHING until Ahmed says so
 

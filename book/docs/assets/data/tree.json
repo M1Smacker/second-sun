@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-30T15:02",
+ "generated": "2026-11-30T17:09",
  "goal": {
   "title": "Find a planet around two suns",
   "plain": "The whole project in one line. We search NASA's TESS light for a planet that circles two stars at once. Finding one is a win, and so is proving, with measured numbers, that none was there to find.",
@@ -22,7 +22,7 @@
    "title": "repeater flag (Codex 003 reference-band price: on 17 of the 53, clearing it alone frees 13; it counts every same-kind event in the sector, not repeats of one source, stage3_core.py 21, 272, 284); FIX 91 opposite-sign flag on the real arm only (frees 0 in the reference band, a correctness fix); T34 step check (on 18 of the 53 but clearing it alone frees 1: it overlaps other flags)"
   }
  },
- "now": "30 Nov 2026, 3:02 pm: D2 failed by a hair. It caught 2.8 more test planets per 100, but failed one of seven rules by 0.01. Petrova has not changed. We have no route to 75. Next: your choice on the target.",
+ "now": "30 Nov 2026, 5:07 pm: four weeks (to 28 Dec), one question: is it the light, or is it Petrova? First, we study our missed planets and read the TOI-1338 b paper. Then a fair test against a professional tool, and a blind eye test. No more small fixes. If nothing adds 10 points, we stop chasing P.",
  "nodes": [
   {
    "id": "1",
@@ -113,17 +113,17 @@
    "detail": "Loss: 53 of 222 Saturn-like; 158 of 439 strong (6,000 ppm or more). The biggest and most fixable.",
    "history": [
     "l:4",
-    "l:54",
-    "l:62",
-    "l:53",
-    "l:63",
+    "l:57",
+    "l:65",
+    "l:56",
+    "l:66",
     "d:2026-11-14-2125-fix91-92-bench",
     "d:2026-11-14-1933-twin-transit-rejected",
     "d:2026-11-14-1637-known-planets-oae",
-    "l:89",
-    "l:90",
-    "l:91",
-    "l:92"
+    "l:92",
+    "l:93",
+    "l:94",
+    "l:95"
    ]
   },
   {
@@ -143,13 +143,13 @@
    "status_text": "NEXT (second).",
    "detail": "Loss: 45 + 7 of 222.",
    "history": [
-    "l:32",
-    "l:38",
-    "l:39",
-    "l:57",
-    "l:51",
-    "l:58",
-    "l:93"
+    "l:35",
+    "l:41",
+    "l:42",
+    "l:60",
+    "l:54",
+    "l:61",
+    "l:96"
    ]
   },
   {
@@ -169,9 +169,9 @@
    "status_text": "ACTIVE. c1a (shorter detrending) TESTED at tier level on 17 Nov 2026 and FAILED (Codex 027): the detector finds more injected single dips (863 to 986 of 2,000) but fewer pass tier 1 (499 to 437), on both arms alike, and untouched upside-down alarms rise 79 to 111. Which flag holds the extra dips is NOT attributed; the too-faint pool is still open.",
    "detail": "Loss: 41 of 222 (570 of 2,000 over all depths, mostly shallow); Fable X4: the too-faint pool (22 points of P) is mostly slow wiggles left by the 2-day detrending.",
    "history": [
-    "l:22",
-    "l:41",
-    "l:56"
+    "l:25",
+    "l:44",
+    "l:59"
    ]
   },
   {
@@ -191,16 +191,16 @@
    "status_text": "ACTIVE (FIX 94, Codex 010).",
    "detail": "Loss: 15 of 222 on T156; planet bench: up to about 64 of 408 never-found planets (RS-025). FIX 24 G2 ephemeris for the eclipse flags; FIX 94 timing padding blanks light curves.",
    "history": [
-    "l:35",
+    "l:38",
     "d:2026-11-15-0002-codex-014-part2",
-    "l:53",
+    "l:56",
     "d:2026-11-14-2127-codex-012-and-rs030",
     "d:2026-11-14-1904-codex-011-and-rs027",
     "d:2026-11-14-1635-codex-011-brief",
     "d:2026-11-14-1635-fix94-decision-rule",
     "d:2026-11-14-1530-codex-010-mask-timing",
-    "l:71",
-    "l:93"
+    "l:74",
+    "l:96"
    ]
   },
   {
@@ -220,11 +220,11 @@
     "l:8",
     "l:9",
     "l:13",
-    "l:20",
-    "l:62",
-    "l:52",
-    "l:63",
-    "l:93",
+    "l:23",
+    "l:65",
+    "l:55",
+    "l:66",
+    "l:96",
     "l:3",
     "l:10"
    ]
@@ -243,12 +243,12 @@
    "status_text": "PARKED; each item is priced on the bench when its node is active.",
    "detail": "The other side of every fix. FIX 95 known spacecraft events (sector 4 pointing shift) not flagged (RS-029: the hold PASSES as a safety fix, 4 upside-down and 2 real alarms removed for 2 planets; with DS it reaches P 49.98% at equal upside-down count); RS-028 built the known-events list (removes 2 real, 4 upside-down tier-1 events for 33 of 5,308 crossings). FIX 96 events deeper than any planet reach tier 1 (51 of 176 real background over 3%); deep bench done 15 Nov (Codex 014 part 3): the cap costs 0 planted dips, removes 50 real / 26 upside-down; radius check PASS (1:39 am: all 76 held events stay held with Gaia radii); ready for Fable.",
    "history": [
-    "l:18",
     "l:21",
-    "l:25",
+    "l:24",
+    "l:28",
     "d:2026-11-15-0139-fix96-radius-check",
     "d:2026-11-15-0137-codex014-part3-key",
-    "l:53",
+    "l:56",
     "d:2026-11-14-2347-codex-014-part1",
     "d:2026-11-14-2333-rs033-pointing",
     "d:2026-11-14-2329-t35-box",
@@ -263,10 +263,10 @@
     "d:2026-11-14-1939-moment-flag-rejected",
     "d:2026-11-14-1922-too-deep-guard",
     "d:2026-11-14-1920-sector4-pointing-shift",
-    "l:76",
-    "l:77",
-    "l:89",
-    "l:90"
+    "l:79",
+    "l:80",
+    "l:92",
+    "l:93"
    ]
   },
   {
@@ -299,7 +299,7 @@
    "detail": "(about 1,400 good targets, about 1 to 2 planets expected at Kepler's rate).",
    "history": [
     "l:0",
-    "l:19"
+    "l:22"
    ]
   },
   {
@@ -316,7 +316,7 @@
    "status_text": "WAITS: FIX FIRST verdict, then Amendment 4 and a frozen Petrova version that passes the bar.",
    "detail": "T37b (a fresh-set test) folds into this.",
    "history": [
-    "l:93"
+    "l:96"
    ]
   },
   {
@@ -384,10 +384,10 @@
    "history": [
     "l:6",
     "d:2026-11-15-0008-fix83-test-runner",
-    "l:67",
+    "l:70",
     "d:2026-11-14-2309-t130-map",
     "d:2026-11-14-2308-t52-run-inputs",
-    "l:91"
+    "l:94"
    ]
   },
   {
@@ -404,7 +404,7 @@
    "status_text": "PARKED until a lead exists.",
    "detail": "FIX 27 eclipse-timing second key; T46 to T49 lead cards; T106 and T141 linkers; T125 to T127 follow-up, second implementation, novelty; T60 Rabtsevich follow-up (date-driven: after 26 Nov 2026 Claude checks the Sector 110 result and tells Ahmed plainly either way; note his candidate is a single-star planet, not circumbinary). T162 exploratory lane for sub-bar events (IDEA, RS-023; PARKED until after G1, then decided with a rule written first, Ahmed agreed 14 Nov).",
    "history": [
-    "l:94"
+    "l:97"
    ]
   },
   {
@@ -421,8 +421,8 @@
    "status_text": "PARKED.",
    "detail": "T108 playbook; T149 is our upside-down result new.",
    "history": [
-    "l:47",
-    "l:48"
+    "l:50",
+    "l:51"
    ]
   },
   {
@@ -442,19 +442,19 @@
     "d:2026-11-15-0635-twinlight-factcheck",
     "d:2026-11-15-0429-twinlight-app",
     "d:2026-11-15-0415-rs035-how-to-teach",
-    "l:46",
-    "l:47",
-    "l:48",
     "l:49",
     "l:50",
-    "l:67",
-    "l:69",
+    "l:51",
+    "l:52",
+    "l:53",
+    "l:70",
+    "l:72",
     "d:2026-11-14-1935-book-2117",
     "d:2026-11-14-1634-fable-brief",
     "d:2026-11-14-1615-star-data-not-private",
     "d:2026-11-14-1605-drop-box-idea",
-    "l:64",
-    "l:65"
+    "l:67",
+    "l:68"
    ]
   },
   {
@@ -487,7 +487,7 @@
    "detail": "FIX 82 hard-coded paths; FIX 69 preview loop; FIX 78 stale task records; FIX 80 flaky browser test; T55 preview recipe; T143 slim RESUME.",
    "history": [
     "l:7",
-    "l:24"
+    "l:27"
    ]
   },
   {
@@ -504,7 +504,7 @@
    "status_text": "PARKED.",
    "detail": "T59d, T59e, T59g, T110.",
    "history": [
-    "l:70"
+    "l:73"
    ]
   }
  ],
@@ -657,7 +657,7 @@
    "label": null
   },
   {
-   "id": "l:18",
+   "id": "l:21",
    "kind": "log",
    "type": "codex job",
    "node": "1.6",
@@ -678,7 +678,7 @@
    "label": null
   },
   {
-   "id": "l:19",
+   "id": "l:22",
    "kind": "log",
    "type": "codex job",
    "node": "2.1",
@@ -699,7 +699,7 @@
    "label": null
   },
   {
-   "id": "l:20",
+   "id": "l:23",
    "kind": "log",
    "type": "note",
    "node": "1.5",
@@ -720,7 +720,7 @@
    "label": null
   },
   {
-   "id": "l:21",
+   "id": "l:24",
    "kind": "log",
    "type": "note",
    "node": "1.6",
@@ -741,7 +741,7 @@
    "label": null
   },
   {
-   "id": "l:22",
+   "id": "l:25",
    "kind": "log",
    "type": "codex job",
    "node": "1.3",
@@ -762,7 +762,7 @@
    "label": null
   },
   {
-   "id": "l:24",
+   "id": "l:27",
    "kind": "log",
    "type": "fix",
    "node": "4.3",
@@ -783,7 +783,7 @@
    "label": null
   },
   {
-   "id": "l:25",
+   "id": "l:28",
    "kind": "log",
    "type": "research",
    "node": "1.6",
@@ -804,7 +804,7 @@
    "label": null
   },
   {
-   "id": "l:35",
+   "id": "l:38",
    "kind": "log",
    "type": "codex job",
    "node": "1.4",
@@ -825,7 +825,7 @@
    "label": null
   },
   {
-   "id": "l:32",
+   "id": "l:35",
    "kind": "log",
    "type": "research",
    "node": "1.2",
@@ -846,7 +846,7 @@
    "label": null
   },
   {
-   "id": "l:38",
+   "id": "l:41",
    "kind": "log",
    "type": "research",
    "node": "1.2",
@@ -867,7 +867,7 @@
    "label": null
   },
   {
-   "id": "l:39",
+   "id": "l:42",
    "kind": "log",
    "type": "note",
    "node": "1.2",
@@ -888,7 +888,7 @@
    "label": null
   },
   {
-   "id": "l:41",
+   "id": "l:44",
    "kind": "log",
    "type": "research",
    "node": "1.3",
@@ -909,7 +909,7 @@
    "label": null
   },
   {
-   "id": "l:54",
+   "id": "l:57",
    "kind": "log",
    "type": "codex job",
    "node": "1.1",
@@ -930,7 +930,7 @@
    "label": null
   },
   {
-   "id": "l:56",
+   "id": "l:59",
    "kind": "log",
    "type": "codex job",
    "node": "1.3",
@@ -951,7 +951,7 @@
    "label": null
   },
   {
-   "id": "l:57",
+   "id": "l:60",
    "kind": "log",
    "type": "codex job",
    "node": "1.2",
@@ -972,7 +972,7 @@
    "label": null
   },
   {
-   "id": "l:62",
+   "id": "l:65",
    "kind": "log",
    "type": "note",
    "node": "1.1",
@@ -1276,7 +1276,7 @@
    "superseded": false
   },
   {
-   "id": "l:46",
+   "id": "l:49",
    "kind": "log",
    "type": "codex job",
    "node": "4.1",
@@ -1297,7 +1297,7 @@
    "label": null
   },
   {
-   "id": "l:47",
+   "id": "l:50",
    "kind": "log",
    "type": "build",
    "node": "4.1",
@@ -1320,7 +1320,7 @@
    "label": null
   },
   {
-   "id": "l:48",
+   "id": "l:51",
    "kind": "log",
    "type": "build",
    "node": "4.1",
@@ -1343,7 +1343,7 @@
    "label": null
   },
   {
-   "id": "l:49",
+   "id": "l:52",
    "kind": "log",
    "type": "codex job",
    "node": "4.1",
@@ -1364,7 +1364,7 @@
    "label": null
   },
   {
-   "id": "l:50",
+   "id": "l:53",
    "kind": "log",
    "type": "research",
    "node": "4.1",
@@ -1385,7 +1385,7 @@
    "label": null
   },
   {
-   "id": "l:51",
+   "id": "l:54",
    "kind": "log",
    "type": "codex job",
    "node": "1.2",
@@ -1406,7 +1406,7 @@
    "label": null
   },
   {
-   "id": "l:52",
+   "id": "l:55",
    "kind": "log",
    "type": "codex job",
    "node": "1.5",
@@ -1427,7 +1427,7 @@
    "label": null
   },
   {
-   "id": "l:53",
+   "id": "l:56",
    "kind": "log",
    "type": "codex job",
    "node": "1.1",
@@ -1451,7 +1451,7 @@
    "label": null
   },
   {
-   "id": "l:58",
+   "id": "l:61",
    "kind": "log",
    "type": "fix",
    "node": "1.2",
@@ -1472,7 +1472,7 @@
    "label": null
   },
   {
-   "id": "l:63",
+   "id": "l:66",
    "kind": "log",
    "type": "note",
    "node": "1.1",
@@ -1495,7 +1495,7 @@
    "label": null
   },
   {
-   "id": "l:67",
+   "id": "l:70",
    "kind": "log",
    "type": "codex job",
    "node": "4.1",
@@ -1518,7 +1518,7 @@
    "label": null
   },
   {
-   "id": "l:69",
+   "id": "l:72",
    "kind": "log",
    "type": "codex job",
    "node": "4.1",
@@ -1539,7 +1539,7 @@
    "label": null
   },
   {
-   "id": "l:70",
+   "id": "l:73",
    "kind": "log",
    "type": "codex job",
    "node": "4.4",
@@ -2562,7 +2562,7 @@
    "superseded": true
   },
   {
-   "id": "l:71",
+   "id": "l:74",
    "kind": "log",
    "type": "research",
    "node": "1.4",
@@ -2583,7 +2583,7 @@
    "label": null
   },
   {
-   "id": "l:76",
+   "id": "l:79",
    "kind": "log",
    "type": "build",
    "node": "1.6",
@@ -2604,7 +2604,7 @@
    "label": null
   },
   {
-   "id": "l:77",
+   "id": "l:80",
    "kind": "log",
    "type": "build",
    "node": "1.6",
@@ -2625,7 +2625,7 @@
    "label": null
   },
   {
-   "id": "l:89",
+   "id": "l:92",
    "kind": "log",
    "type": "codex job",
    "node": "1.1",
@@ -2648,7 +2648,7 @@
    "label": null
   },
   {
-   "id": "l:90",
+   "id": "l:93",
    "kind": "log",
    "type": "research",
    "node": "1.1",
@@ -2671,7 +2671,7 @@
    "label": null
   },
   {
-   "id": "l:91",
+   "id": "l:94",
    "kind": "log",
    "type": "codex job",
    "node": "1.1",
@@ -2694,7 +2694,7 @@
    "label": null
   },
   {
-   "id": "l:92",
+   "id": "l:95",
    "kind": "log",
    "type": "codex job",
    "node": "1.1",
@@ -2715,7 +2715,7 @@
    "label": null
   },
   {
-   "id": "l:93",
+   "id": "l:96",
    "kind": "log",
    "type": "codex job",
    "node": "1.2",
@@ -2740,7 +2740,7 @@
    "label": null
   },
   {
-   "id": "l:94",
+   "id": "l:97",
    "kind": "log",
    "type": "research",
    "node": "3.3",
@@ -2803,7 +2803,7 @@
    "label": null
   },
   {
-   "id": "l:64",
+   "id": "l:67",
    "kind": "log",
    "type": "codex job",
    "node": "4.1",
@@ -2824,7 +2824,7 @@
    "label": null
   },
   {
-   "id": "l:65",
+   "id": "l:68",
    "kind": "log",
    "type": "build",
    "node": "4.1",
@@ -2925,21 +2925,21 @@
    "date": "2026-11-13",
    "diary": null,
    "leaves": [
-    "l:94"
+    "l:97"
    ]
   },
   {
    "date": "2026-11-14",
    "diary": "field-notes/2026-11-14/",
    "leaves": [
-    "l:71",
-    "l:76",
-    "l:77",
-    "l:89",
-    "l:90",
-    "l:91",
+    "l:74",
+    "l:79",
+    "l:80",
     "l:92",
     "l:93",
+    "l:94",
+    "l:95",
+    "l:96",
     "d:2026-11-14-1530-codex-010-mask-timing",
     "d:2026-11-14-1605-drop-box-idea",
     "d:2026-11-14-1615-star-data-not-private",
@@ -2975,19 +2975,19 @@
    "date": "2026-11-15",
    "diary": null,
    "leaves": [
-    "l:46",
-    "l:47",
-    "l:48",
     "l:49",
     "l:50",
     "l:51",
     "l:52",
     "l:53",
-    "l:58",
-    "l:63",
-    "l:67",
-    "l:69",
+    "l:54",
+    "l:55",
+    "l:56",
+    "l:61",
+    "l:66",
     "l:70",
+    "l:72",
+    "l:73",
     "d:2026-11-15-0002-codex-014-part2",
     "d:2026-11-15-0008-fix83-test-runner",
     "d:2026-11-15-0013-fix84-closed",
@@ -3002,16 +3002,16 @@
    "date": "2026-11-16",
    "diary": null,
    "leaves": [
-    "l:57",
-    "l:62"
+    "l:60",
+    "l:65"
    ]
   },
   {
    "date": "2026-11-17",
    "diary": null,
    "leaves": [
-    "l:54",
-    "l:56"
+    "l:57",
+    "l:59"
    ]
   },
   {
@@ -3023,17 +3023,17 @@
    "date": "2026-11-22",
    "diary": "field-notes/2026-11-22/",
    "leaves": [
-    "l:32",
-    "l:38",
-    "l:39",
-    "l:41"
+    "l:35",
+    "l:41",
+    "l:42",
+    "l:44"
    ]
   },
   {
    "date": "2026-11-23",
    "diary": "field-notes/2026-11-23/",
    "leaves": [
-    "l:35"
+    "l:38"
    ]
   },
   {
@@ -3052,13 +3052,13 @@
     "l:8",
     "l:9",
     "l:13",
-    "l:18",
-    "l:19",
-    "l:20",
     "l:21",
     "l:22",
+    "l:23",
     "l:24",
-    "l:25"
+    "l:25",
+    "l:27",
+    "l:28"
    ]
   }
  ],
