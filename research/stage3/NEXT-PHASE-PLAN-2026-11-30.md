@@ -42,3 +42,7 @@ RS-039: *"if after Phases 0 and 1 the fresh-bench P is under 52, the cheap lever
 - The plan's "Fail or UNCLEAR" branch applies: the pixel route for these hold checks is closed, no tested separator is left for the held pool, and T34 stays closed. T157's veto price (7:10 am) also closed all three of its options.
 - D2 has not been read. If it fails too, step 3 of the plan applies: the known ideas are used up, and the decision in the last section is Ahmed's.
 - T170 (Codex 039) can only explain T169's made-up bias. It does not test real pixels.
+
+## Update, 30 Nov 2026, 8:07 am: T170 found T169's error
+- The cause is the measurement's reference days (CONFIRMED on made-up pixels; Claude's arithmetic agrees on the main part). It has a fix on made-up pixels. **T169 stays stopped, and pixel light is still NOT TESTED on real stars.**
+- **There is no sound pixel-light test yet.** Codex lists 10 issues that must be settled first. T171 is the new task, and only its rules come next. So T170 has not led to the sound test that the last section asks for. Work on T171 waits for Ahmed's decision.

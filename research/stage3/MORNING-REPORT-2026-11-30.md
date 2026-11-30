@@ -1,4 +1,4 @@
-# Morning report, 30 Nov 2026 (DRAFT started 8:00 am; D2 and Codex 039 are not in yet)
+# Morning report, 30 Nov 2026 (DRAFT started 8:00 am; D2 is not in yet)
 
 **Plain verdict so far: we found no route to P 75. D2 is still running, so the verdict is not final.** P is the share of planted planets that reach the top list. The adopted filter B scores 48.4 on the planets used to choose it, and 47.2 on D1's newer set. Petrova has not changed. No star search ran, so there are no new leads.
 
@@ -14,7 +14,7 @@
 | T169 (light from pixels) | Can we make quieter light? | STOPPED before any real pixel: 101.6% kept on made-up dips, outside its 1% limit | NOT TESTED |
 | RS-048, 049, 050 | Do seven papers, read in full, show a way? | No gain shown for our 6 to 20 hour dips | None |
 | **D2 (Codex 033)** | Does a lower limit plus a depth cap help? | **WAITING: the bench is running** | WAITING |
-| **T170 (Codex 039)** | Why was T169 1.6% off? | **WAITING: running on made-up pixels** | It can only allow a new, preregistered test |
+| **T170 (Codex 039)** | Why was T169 1.6% off? | **CAUSE FOUND:** nearby reference days trained on the planted dip. With protected days, all 30 made-up seeds were within 0.03% of 100%. Claude's arithmetic agrees on the main part. | None. T169 stays stopped, and 10 other issues must be settled first (T171, not started) |
 
 The papers: five in RS-048, one in RS-049 and one in RS-050 (Davies et al.). Reference lists were not read for RS-048's Hansen paper, RS-049 or RS-050, and the figure images were not seen for RS-050. The other RS-048 papers' notes say what was read.
 
