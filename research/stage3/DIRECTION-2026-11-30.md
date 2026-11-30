@@ -1,3 +1,5 @@
+> **GO from Ahmed, 30 Nov 2026, 5:06 pm.** The rules now in force are in `FOUR-WEEK-PLAN-2026-11-30.md`. The "nothing started" lines below are the record from before the go.
+
 # Where now? Notes behind Claude's take (30 Nov 2026, 4:51 pm). NOTHING STARTED; Ahmed is sleeping on it
 
 Ahmed, 4:48 pm: tired of small fixes with no clear direction, and seriously thinking about stopping. No decision yet. Left to choose, the target would be P of at least 85, with both of us studying.

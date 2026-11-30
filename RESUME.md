@@ -1,4 +1,10 @@
-# LATEST (30 Nov 2026, 4:51 pm Kuwait): Ahmed is sleeping on whether to continue; start NOTHING until Ahmed says so
+# LATEST (30 Nov 2026, 5:07 pm Kuwait): GO on the four-week plan (to 28 Dec); T175 and the TOI-1338 b reading come first
+
+- **Ahmed, 5:06 pm:** feels a lot better and agrees "100%". Follow the plan. The cap is 95% today and need not be hit. Claude may stop safely and wait for Ahmed's reply. When Ahmed should read something, say so in the chat and give the exact link or PDF. Ahmed wants to take part and give thoughts, not just read Claude's reports. Model: Opus 5.5 medium.
+- **Rules:** `research/stage3/FOUR-WEEK-PLAN-2026-11-30.md`. The last day is 28 Dec. The mark is +10 points of P on today's star mix. At most two routes get one fresh test each. No small fixes. T171 and T172 stay on hold. No Codex without a new cap.
+- **NEXT:** (1) T175: split the missed-planet table by brightness. (2) RS-052: read Kostov et al. 2020 in full and save dated notes before Ahmed answers. (3) Give Ahmed the link and questions, then wait for the answers.
+
+# EARLIER (30 Nov 2026, 4:51 pm Kuwait): Ahmed is sleeping on whether to continue; start NOTHING until Ahmed says so
 
 - **Ahmed, 4:48 pm:** worn out by small fixes with no clear direction, and seriously thinking about stopping. There is no decision yet. Ahmed thinks P matters more than more stars and would choose a target of at least 85. Ahmed wants to study too, and wants plain, honest answers with no technical talk.
 - **Claude's take is in the chat; its facts are in `research/stage3/DIRECTION-2026-11-30.md`.** P is about 57 to 70 under magnitude 12 and 23 to 30 from 12 to 14 (exploratory; the cause is not known). 85 is about the ideal limit on our choosing planets. New ideas T173 to T175 are filed, NOT STARTED. **The 3:40 pm advice changed:** hold the D2 retest (T172) and do not lower the target yet.
