@@ -33,3 +33,19 @@ Decision it feeds: does this pixel method say whether a held dip is real?
 
 ## Sources
 [T16, full text](https://arxiv.org/html/2502.13792) | [Cassese et al. 2026, full text](https://arxiv.org/html/2601.02637) | [Transit-APP record, NASA NTRS](https://ntrs.nasa.gov/citations/20250003461)
+
+# RS-048, part 2: other detectors (from 3:43 am)
+
+Searched arXiv for single-transit detection on TESS and for 2026 circumbinary searches. mono-cbp (2604.09435) and the M-dwarf binary survey (2610.22625) were already in our notes. ExoVeil was new to us, and it is non-linear, so test A (A15) does not cover it.
+
+## 4. ExoVeil: Priyanshu 2026, arXiv 2606.02778 (read in full, with Appendix A)
+Decision it feeds: is a learned "predict the normal light" model worth testing on our too-faint planets?
+- CONFIRMED (Table 2, 200 **quiet** Kepler stars, noise 29 to 84 ppm, 6-hour single dips): ExoVeil minus TLS in one-transit mode is **+12.7 points at 500 ppm, +1.7 at 1,000, +0.6 at 2,000, -1.1 at 5,000 and -1.7 at 10,000**. Our bench planets are 3,231 to 5,563 ppm deep (10th to 90th percentile, RS-039).
+- CONFIRMED: the abstract's 32% at 1,000 ppm (Table 1, at 3 sigma, after a false-positive correction) used an earlier version of the model. Table 2 gives 98.4% at the same depth with the released model on its 200 quiet stars. The tables are not the same test, so neither number is a general recovery rate.
+- CONFIRMED: the comparison counts a recovery within 0.5 d. It does not match the two methods' false alarm rates.
+- CONFIRMED: the author's own look at its strongest new events found four kinds of fakes (after flares, rotation errors, data edges, stitching), and says the list is not a list of planet candidates. For TESS, all 47 known planets were found, but false alarms on stars without planets were not measured.
+- CONFIRMED: it reads segments of about 500 points. Its package would need an install, which we have not decided on.
+- LIKELY: no gain for our depths. Our light has much more noise and more edges than its quiet test stars. NOT TESTED on our planets.
+- **Plan change: none. No build.** Its lesson matches ours: single-dip vetting needs more than the light curve (T167). It cites Hansen and Dittmann 2024 (AJ 168, 291), which uses spacecraft and pixel measurements beside the light. That is the next paper to read in full.
+
+Source: [ExoVeil, full text](https://arxiv.org/html/2606.02778)
