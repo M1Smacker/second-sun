@@ -1,3 +1,8 @@
+# LATEST (30 Nov 2026, 5:51 am Kuwait): D2 passed threshold 7 with both exact checks; now on 6.75
+
+- **D2:** all 7,253 G2 and 2,476 G3 star-sectors at threshold 7 match the old run exactly, and its alarm identity check passed. **So fix 033b is proven for the whole first stage.** At 5:51 am it was on 6.75 (about 1,490 of 7,253 G2 star-sectors). The first stage took 88 minutes with its slow start. Four thresholds were left at 5:39 am, so the ladder may end late morning, and the planet benches come after it (a rough estimate). Supervisor 20488, watcher b8uegi0fs. **Do not read ladder counts or scores.** The 033b Codex review is still needed before any verdict.
+- **Everything else is unchanged:** see the 4:56 am block. 73% weekly and 91% of 5 hours at 5:51 am (reset 6:50 am; stop at 80% weekly).
+
 # LATEST (30 Nov 2026, 4:56 am Kuwait): Book 3.14.2 is LIVE; everything else waits on a job or a reset
 
 - **Book 3.14.2:** published from main fcbfd34b (gh-pages 9168d44), with every check, browser, release-gate and WebKit test passed. Checked live at 4:56 am: the versions page, D1 and the 123 planted planets in the field note, and 2,400 in lesson 6.1.

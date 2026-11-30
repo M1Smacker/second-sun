@@ -26,3 +26,6 @@
 
 ## Update, 4:29 am
 All 3 groups that did not match in attempt 1 (sectors 63 and 38, and sector 1 SAP) are now identical to the old run, and all three workers are past their crash points. **The cause is CONFIRMED.** The whole threshold-7 stage still has to pass your check, and the review above is still needed before any D2 verdict. Claude compared threshold-7 events only and opened no ladder output.
+
+## Update, 5:51 am: the whole threshold-7 stage passed
+All 7,253 G2 and 2,476 G3 star-sectors finished at threshold 7, so every replayed group matched the old run exactly. The bench then ran its own cap-off alarm identity check, which stops it on any difference. It moved on to 6.75 at 5:39 am, so that passed too. Claude read only status and progress, never a ladder count. Your review is still needed before any D2 verdict.
