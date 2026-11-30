@@ -69,6 +69,18 @@ def pixel_light(t, flux, cx, cy, lam, leak=False):
     return out, plain        # sums in electrons per second: planted and unplanted light must share ONE baseline (amendment 2)
 
 
+def kept_share(t, a0, a1, p0, p1, c, h):
+    """Share of the planted depth our pixel step keeps. Each change is measured inside the dip MINUS just outside it (0.5 to 2 d from its
+    edges), because a planted dip also moves each pixel's median and so shifts the whole light by a small constant (amendment 3)."""
+    far = np.abs(t - c) - h / 48
+    inside, near = far <= 0, (far > 0.5) & (far <= 2.0)
+    if inside.sum() < 5 or near.sum() < 20:
+        return None
+    d = lambda x0, x1: float((x0 - x1)[inside].mean() - (x0 - x1)[near].mean())
+    plain = d(p0, p1)
+    return d(a0, a1) / plain if plain != 0 else None
+
+
 def trap(t, c, d):
     return np.clip((d / 2 - np.abs(t - c)) / (0.1 * d), 0, 1)
 
@@ -151,25 +163,25 @@ def run_test(S2):
         return 1.4826 * float(np.median(np.abs(m[g] - np.median(m[g]))))
 
     removed, worse, kept, kept_leak, kept_up = [], [], [], [], []
-    inside = None
     for s in seeds:
         t, (on0, pl0) = light(s, True, 0.0)
         _, (off0, offp) = light(s, False, 0.0)
         raw, mod, floor = (box_noise(t, v / np.median(v)) for v in (pl0, on0, offp))
         removed.append(1 - (mod ** 2 - floor ** 2) / (raw ** 2 - floor ** 2))
         worse.append(box_noise(t, off0 / np.median(off0)) / floor)
-        inside = np.abs(t - c) <= h / 48
-        # kept depth: planted minus unplanted, compared with the same difference in the plain 3 x 3 light
+        # kept depth: planted minus unplanted (inside minus just outside the dip), compared with the same in the plain 3 x 3 light
         for leak, sign, store in ((False, 1, kept), (True, 1, kept_leak), (False, -1, kept_up)):
             _, (on1, pl1) = light(s, True, sign * DEPTH, leak)
             b0, p0 = light(s, True, 0.0, leak)[1]
-            store.append(float((b0 - on1)[inside].mean() / (p0 - pl1)[inside].mean()))
+            store.append(kept_share(t, b0, on1, p0, pl1, c, h))
     a, b, k, kl, ku = (float(np.median(x)) for x in (removed, worse, kept, kept_leak, kept_up))
     print(f"check 1: shared slow noise removed {100 * a:.0f}% (needs 70), 13 h dip kept {100 * k:.0f}% (needs 90)")
     print(f"check 2: box noise with no shared noise, model over plain {b:.3f} (needs at most 1.10)")
     print(f"check 3: dip kept by the leaky version {100 * kl:.0f}% (must be below the real one's {100 * k:.0f}%)")
     print(f"check 4: dip against upside-down dip {100 * k:.1f}% and {100 * ku:.1f}% (must agree within 2%)")
-    ok = a >= 0.70 and k >= 0.90 and b <= 1.10 and kl < k and abs(k - ku) <= 0.02
+    near100 = abs(k - 1) <= 0.01 and abs(ku - 1) <= 0.01
+    print(f"amendment 3: dip and upside-down dip both within 1% of 100%: {near100} (otherwise T169 stops)")
+    ok = a >= 0.70 and k >= 0.90 and b <= 1.10 and kl < k and abs(k - ku) <= 0.02 and near100
     print("CHECKS PASSED" if ok else "CHECKS FAILED: no real pixel may be read")
     return ok
 
@@ -421,10 +433,9 @@ def one(args):
                 r = noise_and_depth(S2, t[k], base[k] / level, r1[0][k] / level, c, b)
                 if r:
                     got.append(r)
-                inside = np.abs(t - c) <= b / 48
-                d0 = float((plain - r1[1])[inside].mean())
-                if d0 > 0:
-                    share.append(float((base - r1[0])[inside].mean() / d0))
+                k_ = kept_share(t, base, r1[0], plain, r1[1], c, b)
+                if k_ is not None:
+                    share.append(k_)
             if len(got) >= 3:
                 res[b] = float(np.median([r[1] for r in got]) / got[0][0])
             if share:
