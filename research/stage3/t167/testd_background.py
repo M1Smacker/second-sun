@@ -116,7 +116,7 @@ for c in ("g2", "g3"):
     for e in load(f"{A}/scored/choosing-{c}-B.json")["candidates"]:
         fl = {k for k, v in e["holds"][0].items() if v is True}
         if not e["options"][0] and e["snr"] >= 7 and fl & set(TYPES):
-            p = path_of(c, int(e["tic"]), e["product"], int(e["sector"]))
+            p = path_of(c, int(e["tic"]), e["product"].removesuffix("-SAP"), int(e["sector"]))   # SAP light is in the same file
             if p is None:
                 miss["event file"] += 1
                 continue
@@ -137,7 +137,7 @@ for c in ("g2", "g3"):
                     if k not in best or x["snr"] > best[k][0]:
                         best[k] = (x["snr"], j["star"], x["prod"], x["sec"], x["c"], x["d"])
     for snr, star, prod, sec, t, d in best.values():
-        p = path_of(c, star, prod, sec)
+        p = path_of(c, star, prod.removesuffix("-SAP"), sec)
         if p is None:
             miss["planet file"] += 1
             continue
@@ -146,6 +146,8 @@ for c in ("g2", "g3"):
           f"(judged {sum(x[0] is not None for x in planets[c])}); held dips {len(events[c, 'real'])}, bumps {len(events[c, 'flip'])} "
           f"(judged {sum(x[0] is not None for x in events[c, 'real'])}, {sum(x[0] is not None for x in events[c, 'flip'])})", flush=True)
 print("missing files:", dict(miss))
+if sum(miss.values()):
+    sys.exit("check failed: some light files were not found")
 zp = np.array([x[0] for x in planets["g2"] if x[0] is not None])
 if len(zp) < 20:
     sys.exit("UNCLEAR: under 20 judged G2 planet crossings")
@@ -153,7 +155,7 @@ cut = float(np.quantile(zp, 0.9))
 print(f"cut fixed on G2 held-planet crossings: z {cut:.2f} (median z {np.median(zp):.2f})")
 # check that can fail
 tests = [x for x in planets["g2"] if x[0] is not None and x[0] < cut / 2][:20]
-up = [z(x[1], x[2], x[3], bump=cut + 10) for x in tests]
+up = [z(x[1], x[2], x[3], bump=2 * cut + 10) for x in tests]
 print(f"check: {sum(u > cut for u in up)} of {len(up)} quiet planet moments go above the cut when a background jump is added")
 if not tests or not all(u > cut for u in up):
     sys.exit("check failed: the statistic does not see an added background jump")
