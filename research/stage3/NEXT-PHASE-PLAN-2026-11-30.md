@@ -8,7 +8,7 @@ P is the share of possible planted planets that reach tier 1. The comparison is 
 | Pool | Points | What we know now |
 |---|---|---|
 | Too faint (no scored crossing at 7 or more) | 23.4 | D1's notch mix failed on new planets (+1.1). Test A stopped linear filters. Short-binary light subtraction failed (024, 0 of 2). Stacking crossings adds under 1. D2 lowers the threshold: NO RESULT YET |
-| Detected, but held below tier 1 | 16.7 | At most 15.9 on new planets if every blocking check is released (test C), and 64 of 149 held planets need two or more released. One learned score gave about nothing (S0). Releasing holds adds more alarms than the limits allow. Wobble, pointing and sky background failed or gave nothing to use. T167's pixels: NO RESULT YET |
+| Detected, but held below tier 1 | 16.7 | At most 15.9 on new planets if every blocking check is released (test C), and 64 of 149 held planets need two or more released. One learned score gave about nothing (S0). Releasing holds adds more alarms than the limits allow. Wobble, pointing and sky background failed or gave nothing to use. T167's pixels: UNCLEAR, counted as a FAIL (7:22 am) |
 | Never scored: the eclipse mask | 5.3 | FIX 101's M4 design lost 5.6 points. M2 is one of the hold releases blocked by alarms |
 | Never scored: no safe windows | 4.1 | Majority rule: NO (A14). One-neighbour rule: about 0.1 to 0.6, and the QLP alarm rule LIKELY blocks it |
 | Never scored: other (usable but not scored 1.4, too little data 0.8) | 2.2 | about 10.2 of the 11.6 never-scored points have no usable data in any crossing (RS-039 A1) |
@@ -37,3 +37,8 @@ A perfect detector on this light reached about 84 at most, and only with white n
 RS-039: *"if after Phases 0 and 1 the fresh-bench P is under 52, the cheap levers are spent; stop building and decide with Ahmed whether to run Census with the tool as it is."* D1's new planets gave about 48.3 (B 47.2 plus 1.1), so **the rule's condition is met**. Ahmed has since set P 75 as the only target, and D2 and T167 were already in tonight's plan he approved, so both finish under their fixed rules. I will not change the target or restart Census on my own.
 
 **The decision for Ahmed, after D2 and T167:** (a) keep P 75 as the only target, with new ideas tested small first, or (b) set a lower written bar, freeze the best filter that passes, and use the time on more stars. **My view today is (b) if both D2 and T167 fail, unless T170 gives a sound pixel-light test first**, because the evidence says P 75 needs something we have not found. A pass in either could change that.
+
+## Update, 30 Nov 2026, 7:22 am: T167 is UNCLEAR, which counts as a FAIL
+- The plan's "Fail or UNCLEAR" branch applies: the pixel route for these hold checks is closed, no tested separator is left for the held pool, and T34 stays closed. T157's veto price (7:10 am) also closed all three of its options.
+- D2 has not been read. If it fails too, step 3 of the plan applies: the known ideas are used up, and the decision in the last section is Ahmed's.
+- T170 (Codex 039) can only explain T169's made-up bias. It does not test real pixels.
