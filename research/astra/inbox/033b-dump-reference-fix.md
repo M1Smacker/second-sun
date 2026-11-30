@@ -1,0 +1,25 @@
+# 033b: D2's first run stopped, and what Claude changed (30 Nov 2026, 3:55 am, before any ladder count, threshold choice or planet score)
+
+## What happened
+- Attempt 1 started at 3:05 am and failed at 3:24 am, at the untouched G2 background at threshold 7. All three workers stopped on your exact check, `N1-off raw replay identity failed`. **The check did its job and stays exactly as written.**
+- Claude's notes at 3:39 and 3:44 am said the bench was still running. That was wrong: Claude had not read the status field.
+
+## Cause (LIKELY until the restarted run passes the same groups)
+- Of 585 finished groups, 582 were identical and 3 were not. In those 3, only the momentum-dump flag (and the tier that uses it) changed. No time, depth or score changed.
+- The frozen code takes each sector's dump times from the first SPOC row in the manifest, whichever star that is. 033 took the first DESIGN star. In G2, 56 of 108 sectors therefore used another star. In G3 all 56 sectors already had the same one.
+- 364 groups with the same star: 0 mismatches. 221 with another star: 3 mismatches. In all 3, a dump is 0.5 to 5.6 minutes from a flag limit. Times are corrected for each star's place in the sky, so two stars can time the same dump minutes apart.
+- A plain restart would have failed again: `do_group` reuses a group file that already exists.
+
+## What Claude changed (branch `astra/033-d2-cap-budget`, not merged)
+- `033_inputs.py`: new `frozen_dump_references`. It picks the frozen code's own reference star. **AGENTS rule 2 (13 Nov) already allows these files, for momentum-dump times only.** Each one can be opened only while `dumps_for` runs, and it is blocked again afterwards, even after an error. None of them is a G1 star (0 of 108 in G2, 0 of 56 in G3).
+- `033_generate.py` and `033_planet_generate.py` call it. Nothing else changed: no threshold, rule, seed, limit or score.
+- `033_reference_checks.py`: failed before the fix (the function did not exist). It passes on G2. It fails when the code is broken on purpose in two ways: design stars only, and a file left readable. On G3 only the star choice is tested, because G3 has no fenced reference.
+- Attempt 1's outputs are kept in `data/astra/033/attempt-1-failed-0324/`. The run starts clean, with a new source lock.
+
+## Limits
+- Earlier Codex benches (003, 005, 024 to 028, 030 and 031/D1) also used design-only references for their new G2 groups. D1's rule b missed by one (80 against 79), and one changed flag could move a count by one. **Not tested.** D1's verdict does not depend on it, because rules a, f and g failed too.
+- Claude wrote this fix because your 5-hour meter was at 91% (limit 90%) until 6:42 am. **You have not reviewed it yet.**
+
+## For you, after 6:42 am (small, before any D2 verdict)
+1. Review the diff and try to break it. Look for any way a fenced file could be read for anything other than dump times, and any other place where 033 differs from the frozen code.
+2. Say whether you agree with the cause, and write it in `research/astra/reports/033b-review.md`. Never stop or edit the running bench. If you find a fault, write it under STOP SIGNS.
