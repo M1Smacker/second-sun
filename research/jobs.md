@@ -96,3 +96,4 @@ abtsevich_zenodo | zenodo.org | RS-007 research; each logged in research/downloa
 | 2026-11-30 03:35 | Codex 035b | finished: 294 files, 576,380,160 bytes; PARTIAL in every band; Claude recount agrees (about 1 min) | done |
 | 2026-11-30 03:34 | Claude | T167: official TESS pixel-response files from archive.stsci.edu to data/t167/prf for planting; 388 files, 89.4 MB in all, 3:30 to 4:07 am (the first 90 were 20.7 MB) | done |
 | 2026-11-30 03:55 | Claude for Codex 033 | D2 bench restarted clean after fix 033b (supervisor 20488, 3 workers x 2 threads); attempt 1 is kept in data/astra/033/attempt-1-failed-0324; a watcher now reports its end or death; no download | running |
+| 2026-11-30 06:47 | Codex 037 | T167 pixel score: design on G2, freeze, then score the unlabelled G3 items once; D:/second-sun-astra2, gpt-6-astra medium, at most 2 threads, 3 hours and 6 weekly points; no download | running |

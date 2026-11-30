@@ -1,3 +1,10 @@
+# LATEST (30 Nov 2026, 6:48 am Kuwait): Codex 037 (T167) RUNNING; D2 still running
+
+- **Codex 037 (T167):** started 6:47 am in D:\second-sun-astra2 from main a62ab6b6, branch astra/037-pixel-trial-score (pid 1848, task b6eknx2le, log `data/astra/037/exec-1.log`). Its meter was 3% of 5 hours and 15% weekly at 6:48 am (brief cap 6 weekly points and 90% of 5 hours). **Never run another Codex job beside it.**
+- **When it ends, in order:** read its report, check that `frozen.json` is older than `g3-scores.csv`, and run the fence check. Also search its logs for `key-g3`, `plan.json`, `cutouts`, `prf` and `items-before-rounding`, and explain every hit. Only then open the key once and apply the pass rules. Next come the small 033b review (it needs a run brief: the inbox note has the task) and T170 (no brief yet).
+- **D2:** still on 6.75, supervisor 20488, watcher b8uegi0fs. Do not read ladder counts or scores.
+- **Claude:** the 5-hour limit resets at 6:50 am; the 6:51 alarm is task bmhwh0rzi. Then T145 or T157, under the 80% weekly cap (73% at 6:20 am).
+
 # LATEST (30 Nov 2026, 5:51 am Kuwait): D2 passed threshold 7 with both exact checks; now on 6.75
 
 - **D2:** all 7,253 G2 and 2,476 G3 star-sectors at threshold 7 match the old run exactly, and its alarm identity check passed. **So fix 033b is proven for the whole first stage.** At 5:51 am it was on 6.75 (about 1,490 of 7,253 G2 star-sectors). The first stage took 88 minutes with its slow start. Four thresholds were left at 5:39 am, so the ladder may end late morning, and the planet benches come after it (a rough estimate). Supervisor 20488, watcher b8uegi0fs. **Do not read ladder counts or scores.** The 033b Codex review is still needed before any verdict.
