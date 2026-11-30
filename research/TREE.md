@@ -19,7 +19,7 @@ Where the 222 Saturn-like test planets stop: found but held below tier 1 **53**,
 Planet level (Codex 006, two keys, 14 Nov): **P = 0.48 (0.44 to 0.52), FIX FIRST** under `research/stage3/G1-PLANET-BAR.md` (GO needs 0.50); no bin under 0.20. Check: `research/stage3/006-check/P-CHECK-2026-11-14.md`.
 
 ## ACTIVE path now
-1. **30 Nov 2026, 2:54 am: D1 failed on new planets (+1.1 points, needed 2, and 80 upside-down alarms against 79). Two programs agree, so the filter stays as it is. Codex is building D2, a depth cap with a lower threshold. Claude is looking for a route to P 75.**
+1. **30 Nov 2026, 4:12 am: D1 failed, and even an ideal linear filter adds only 0.6 points over our notch, so that route stops. D2, a lower limit with a depth cap, is running again after a safety check stopped it. A pixel test of held dips is next. No route to P 75 yet.**
 2. **Active: Book 3.0 and the learning rebuild (node 4.1).** The Tree page, the learning app and the first lessons; plan `research/stage3/BOOK3-BUILD-PLAN-2026-11-15.md`, decisions `research/stage3/REDESIGN-DECISIONS-2026-11-15.md`.
 
 **Bench so far:** Petrova 1.0.0 R 27.5% [20.7, 33.7]. **Baseline now (repeater rule b plus FIX 91, adopted, not frozen): R 33.3% [25.9, 40.1]**, background real 176, upside-down 83 (Codex 005 part 0, all three gates PASS). **Update 14 Nov 2026, 10:18 pm: adopted set (not frozen) = repeater rule b + FIX 91 + OAE (Codex 009) + known spacecraft events flag FIX 95 (Ahmed's yes, two keys: RS-029, Codex 013). On it: P 48.11%, T156 reference R 34.21%, background 174 real / 79 upside-down. DS held for Fable (frees mostly pre-dump real events the upside-down meter cannot see).**
