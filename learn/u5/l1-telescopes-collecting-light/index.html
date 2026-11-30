@@ -1761,7 +1761,7 @@
 <p><strong>Your turn.</strong> Measured spread / photon limit:</p>
 <details class="tw-sol">
 <summary>Worked solution</summary>
-<p><span class="arithmatex">\(159 / 114 = 1.39\)</span>. The extra comes from other noise sources; the usual suspects are the sky background's own photons (lesson 5.3 subtracted its level, not its wobble), the detector and the spacecraft's small pointing jitter. We have not split them. From 2 minutes to 2 hours the ratio stays near 1.4 (1.37 to 1.43): the spread shrinks almost as photon noise does, just larger. After that it falls, to 1.13 at 236 minutes. Part of that drop comes from our own smoothing. We put pure random noise through the same 12-hour running median: it lost 5% of its spread at 2 hours and 13% at 236 minutes, but nothing without the median. So smoothing can make long averages look quieter than they are. We have not explained the rest. With only 112 blocks at 236 minutes, chance matters more there too.</p>
+<p><span class="arithmatex">\(159 / 114 = 1.39\)</span>. The extra comes from other noise sources; the usual suspects are the sky background's own photons (lesson 5.3 subtracted its level, not its wobble), the detector and the spacecraft's small pointing jitter. We have not split them. From 2 minutes to 2 hours the ratio stays near 1.4 (1.37 to 1.43): the spread shrinks almost as photon noise does, just larger. After that it falls, to 1.11 at 236 minutes. Part of that drop comes from our own smoothing. We put pure random noise through the same 12-hour running median: it lost 5% of its spread at 2 hours and 14% at 236 minutes, but nothing without the median. So smoothing can make long averages look quieter than they are. We have not explained the rest. With only 112 blocks at 236 minutes, chance matters more there too.</p>
 <p>The rule: <strong>noise shrinks as the square root of the light collected; average 4 times longer, and it halves</strong>.</p>
 </details>
 </div>
@@ -1781,7 +1781,7 @@
 <p><strong>2.</strong> Averaging 4 times as long, by what factor does the photon noise shrink?</p>
 <details class="tw-sol">
 <summary>Worked solution</summary>
-<p>By <span class="arithmatex">\(\sqrt{4} = 2\)</span>: it halves. The plot shows it: 858 ppm at 2 minutes, 432 at 8, 223 at 32.</p>
+<p>By <span class="arithmatex">\(\sqrt{4} = 2\)</span>: it halves. The plot shows it: 861 ppm at 2 minutes, 434 at 8, 223 at 32.</p>
 </details>
 </div>
 <div class="tw-prob" data-answer="76.4|76" data-hints="{&quot;21213&quot;:&quot;That is per second. An hour has 3,600 seconds.&quot;}" data-tol="0.02" data-unit="million" data-why="21,213 x 3,600 = 76.4 million electrons in an hour.">
@@ -1794,7 +1794,7 @@
 <h2 id="sources">Sources<a class="headerlink" href="#sources" title="Permanent link">&para;</a></h2>
 <ul>
 <li>TESS's cameras: NASA HEASARC, TESS Telescope Information (<a href="https://heasarc.gsfc.nasa.gov/docs/tess/telescope_information.html">page</a>, read 24 Nov 2026): "a 10.5 cm diameter entrance pupil and a focal ratio f/1.4", seven lenses, four 2048 x 2048 CCDs per camera operated at -75 degrees C.</li>
-<li>Our measurements (<code>book/tools/lesson_plots_u5a.py</code>, 24 Nov 2026): TESS sector 46 SPOC 2-minute light of TIC 172900988 (MAST), outside the eclipses, quality flags removed, a 12-hour running median divided out: 21,213 electrons per second, photon limit 627 ppm per 2 minutes, measured 858 ppm (2 minutes) to 113 ppm (2 hours), 1.37 to 1.43 times the limit (159 ppm at exactly 1 hour, 1.39 times); the file's own 1-hour noise figure (CDPP) is 195 ppm. Past 2 hours the ratio falls (1.13 at 236 minutes). The effect of the smoothing was measured on random noise by <code>book/tools/lesson_checks_2026_11_30.py</code> part B (30 Nov 2026, 20 draws), which replaces our first, untested explanation ("too few blocks"). The script stops if the scatter is below the photon limit or far from the file's own figure.</li>
+<li>Our measurements (<code>book/tools/lesson_plots_u5a.py</code>, 24 Nov 2026): TESS sector 46 SPOC 2-minute light of TIC 172900988 (MAST), outside the eclipses (both eclipses in this sector are the secondary, one orbit apart; corrected 30 Nov 2026, <code>book/tools/lesson_mask_check_2026_11_30.py</code>), quality flags removed, a 12-hour running median divided out: 21,213 electrons per second, photon limit 627 ppm per 2 minutes, measured 861 ppm (2 minutes) to 112 ppm (2 hours), 1.37 to 1.43 times the limit (159 ppm at exactly 1 hour, 1.39 times); the file's own 1-hour noise figure (CDPP) is 195 ppm. Past 2 hours the ratio falls (1.11 at 236 minutes). The effect of the smoothing was measured on random noise by <code>book/tools/lesson_checks_2026_11_30.py</code> part B (30 Nov 2026, 20 draws), which replaces our first, untested explanation ("too few blocks"). The script stops if the scatter is below the photon limit or far from the file's own figure.</li>
 <li>Our noise against the photon floor across our stars: <code>research/stage3/rs041/P75-REESTIMATE-2026-11-22.md</code> (1.6 to 1.9 times at Tmag 9 to 11, 2 to 3 times at 12 to 13). An Earth-size planet dims a Sun-like star by about 84 ppm: <span class="arithmatex">\((6{,}371 / 695{,}700)^2\)</span>.</li>
 </ul>
 <nav aria-label="Lessons" class="tw-pn">
@@ -1841,7 +1841,7 @@
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Book 3.14.1 · Text CC BY 4.0, code MIT. Work in progress, not announced.
+      Book 3.14.2 · Text CC BY 4.0, code MIT. Work in progress, not announced.
     </div>
   
   

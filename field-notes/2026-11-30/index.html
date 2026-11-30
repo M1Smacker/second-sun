@@ -1849,10 +1849,10 @@
 
 <div class="admonition plain">
 <p class="admonition-title">In plain words</p>
-<p>Last week's lesson on smoothing said a 2-day window keeps 100% of a 13-hour dip. That was true for the dip we measured, an eclipse that removes 36% of the light. A planet's dip is a hundred times smaller. Today we planted planet-sized dips in the same star's real light, and they lost about a fifth to almost half of their depth. Two other lessons gave reasons we had never tested, and both were wrong.</p>
+<p>Last week's lesson on smoothing said a 2-day window keeps 100% of a 13-hour dip. That was true for the dip we measured, an eclipse that removes 36% of the light. A planet's dip is a hundred times smaller. Today we planted planet-sized dips in the same star's real light, and they lost between 16% and 44% of their depth. Two other lessons gave reasons we had never tested, and both were wrong.</p>
 </div>
 <h2 id="what-small-dips-lose">What small dips lose<a class="headerlink" href="#what-small-dips-lose" title="Permanent link">&para;</a></h2>
-<p>We planted dips at 13 places in our two-sun star's light and smoothed them with a 2-day running median. This is the average share of the dip's depth that survived:</p>
+<p>We planted dips at 16 places in our two-sun star's light and smoothed them with a 2-day running median. This is the average share of the dip's depth that survived:</p>
 <table>
 <thead>
 <tr>
@@ -1866,28 +1866,28 @@
 <tr>
 <td>13 hours</td>
 <td>100%</td>
-<td>83%</td>
-<td>72%</td>
+<td>84%</td>
+<td>73%</td>
 </tr>
 <tr>
 <td>15 hours</td>
 <td>100%</td>
-<td>79%</td>
+<td>80%</td>
 <td>68%</td>
 </tr>
 <tr>
 <td>20 hours</td>
 <td>100%</td>
-<td>65%</td>
+<td>66%</td>
 <td>56%</td>
 </tr>
 </tbody>
 </table>
-<p>A dip pushes the middle value of the window down into the star's ordinary scatter. For a deep dip on this star, that costs about 400 ppm. You can't see that beside an eclipse, but it's a big share of a planet's dip. Petrova's own smoothing does about the same: for a 1,000 ppm dip it keeps 68% at 15 hours and 56% at 20. An older test on made-up light gave almost the same numbers, 68% and 57%. The new test is one bright star in one sector, so other stars can differ. Petrova's settings have not changed.</p>
+<p>A dip pushes the middle value of the window down into the star's ordinary scatter. For a deep dip on this star, that costs about 400 ppm. You can't see that beside an eclipse, but it's a big share of a planet's dip. Petrova's own smoothing does about the same: for a 1,000 ppm dip it keeps 68% at 15 hours and 57% at 20. An older test on made-up light gave almost the same numbers, 68% and 57%. The new test is one bright star in one sector, so other stars can differ. Petrova's settings have not changed.</p>
 <h2 id="two-wrong-reasons">Two wrong reasons<a class="headerlink" href="#two-wrong-reasons" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>Lesson 4.3</strong> blamed dark edges on the stars (limb darkening) for our eclipse lengths coming out about 12% short. When we drew two evenly bright discs and fitted them the same way, they still came out 9% to 12% short. The main cause is the thin sliver covered at the start and end. Darker edges add only about 2 points. How closely our two eclipses agree puts the orbit within about 1 degree of edge-on, if the paper's star sizes are right.</li>
-<li><strong>Lesson 5.1</strong> blamed too few blocks for the noise dropping faster after 2 hours. When we put pure random noise through the same 12-hour smoothing, it lost 13% of its spread at about 4 hours; without smoothing it lost none. So the smoothing explains part of the drop. We haven't explained the rest.</li>
+<li><strong>Lesson 5.1</strong> blamed too few blocks for the noise dropping faster after 2 hours. When we put pure random noise through the same 12-hour smoothing, it lost 14% of its spread at about 4 hours; without smoothing it lost none. So the smoothing explains part of the drop. We haven't explained the rest.</li>
 </ul>
 <p><strong>The lesson:</strong> a reason that sounds right is still a guess until a test could have proved it wrong. And a test on a big signal does not tell you what happens to a small one.</p>
 <h2 id="also-corrected">Also corrected<a class="headerlink" href="#also-corrected" title="Permanent link">&para;</a></h2>
@@ -1895,13 +1895,22 @@
 <li><strong>Lesson 4.5:</strong> 10% of binaries having a large planet is an overall rate, and only if the planets' orbits lie flat with the stars'. It is not a rate for slower pairs. The stability rule's numbers match the original paper, but its stated range stops at a stretch of 0.7, so our plot now stops there too.</li>
 <li><strong>Lesson 4.4</strong> now also gives the star speeds when the planet's own size is counted.</li>
 <li><strong>Lessons 5.3 and 5.4:</strong> we checked what the pixel and flag codes mean in the TESS archive's guide. Some flags only note a correction, so not every flagged measurement is bad.</li>
-<li><strong>The Census:</strong> last week's count of 582 stars was too high for "ready to search". 87 of them fail our rule for well-separated pairs. At most 495 could be ready, and those still need our usual checks.</li>
+<li><strong>The Census:</strong> last week's count of 582 stars was too high for "ready to search". 87 of them fail our rule for well-separated pairs. At most 495 could be ready, and those still need our usual checks. Only 15 of them have ever had 2-minute light, but 493 are listed with QLP full-frame light. We have not opened that light yet.</li>
 </ul>
 <h2 id="also-today">Also today<a class="headerlink" href="#also-today" title="Permanent link">&para;</a></h2>
+<p>We tested several ways to raise P, the share of planted planets that reach the top list. Two separate programs agreed on D1's main numbers and on the period finder's result. <strong>None of the finished tests gives us a route to our target of 75.</strong></p>
 <ul>
-<li><strong>The D1 test is running again</strong> from its saved work, on its last set of planted planets. There is no result yet.</li>
-<li><strong>The period finder</strong> for the Census is back with Codex. After that, Codex will check last week's new lessons.</li>
+<li><strong>D1 failed.</strong> This mix of two dip detectors caught only 1.1 points more new planets (2 were needed). It also gave 80 upside-down alarms, one over the limit of 79. That alarm count is close enough to be uncertain, but D1 also failed three other rules. Petrova has not changed.</li>
+<li><strong>Better linear filters: stopped.</strong> A linear filter adds up the light with fixed weights. We tested an ideal one that knows each star's noise, which a real search can't. It found only 0.6 points more planted dips than our notch test (uncertainty: -3.2 to +4.1). We had set 5 as the least worth building for, so we won't build more filters of this kind. This does not rule out other kinds of search.</li>
+<li><strong>What our checks hold back:</strong> removing every check that blocks a planet would gain at most 15.9 points, with no allowance for the extra alarms. Many planets are held by two or more checks at once.</li>
+<li><strong>The sky background</strong> can't tell fake dips from real ones. It caught 7% to 29% of the held dips we tested, and we needed 70%.</li>
+<li><strong>The slow noise</strong> in our stars' light may be a little higher than in ordinary stars, but the difference is not clear enough to act on.</li>
+<li><strong>The period finder</strong> for the Census got only 23 of 73 real stars right, and 85% was needed. In 20 misses, its period was about twice the listed one. We don't know why yet.</li>
+<li><strong>D2 is running.</strong> It lowers the detection limit and drops dips too deep to be planets. Its first run stopped after 19 minutes. A safety check found that the spacecraft-event flag had changed in 3 of 585 groups. It's likely that we had timed those events using a different star from the original search. Claude did not notice the stop for 23 minutes. The fix leaves the check as strict as before, and Codex still has to review it.</li>
+<li><strong>Next: a pixel test.</strong> We planted planets in 123 real sets of star pictures. They are mixed with real dips and bumps that Petrova held back. Codex will try to separate them without knowing the answers for the final set. We expect it to fail.</li>
 </ul>
+<p>We also read five research papers in full. None shows a gain for dips as deep as the ones we look for.</p>
+<p><strong>The lesson:</strong> "it is running" is also a claim that needs checking. Read whether the job is alive, not only which step it was on.</p>
 
 
 
@@ -1937,7 +1946,7 @@
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Book 3.14.1 · Text CC BY 4.0, code MIT. Work in progress, not announced.
+      Book 3.14.2 · Text CC BY 4.0, code MIT. Work in progress, not announced.
     </div>
   
   
