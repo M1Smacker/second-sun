@@ -1,8 +1,14 @@
-"""T167 verdict (Claude, 30 Nov 2026). Written while Codex 037 was running, before any G3 score existed. Rules: T167-PREREG (pass rule + amendments).
+"""T167 verdict (Claude, 30 Nov 2026). Rules: T167-PREREG (pass rule + amendments).
+
+TIMING, as the file times show: Codex froze its method at 6:56:32 am and started scoring G3 at 6:56:40. This script was first saved at 6:56:41,
+and the final scores were saved at 6:56:55. Claude had read no score when writing it. Claude then ran --judge as a "must refuse" test without
+checking whether scores existed. It stopped on the score file's columns, several steps before the line that opens the key, so the key
+stayed closed (first version: commit 705b3e12). Since then (no score read): --judge needs logs-checked.json, and the hash check
+reads only the script hashes. verdict() and the limits are unchanged.
 
 --selftest  made-up keys and scores only
 --check     every check that needs NO key (frozen before scored, script hashes, ids, values). Never opens the key
---judge     the same checks, then opens data/t167/key-g3.json ONCE, applies the rule, and writes data/t167/verdict.json (it refuses a second run)
+--judge     needs data/t167/logs-checked.json (written by hand after the fence check and the log search). It runs the same checks, then opens data/t167/key-g3.json ONCE, applies the rule, and writes data/t167/verdict.json (it refuses a second run)
 Run the fence check and read Codex's logs for barred paths BEFORE --judge: this script cannot see those."""
 import collections, csv, glob, hashlib, json, os, sys, time
 import numpy as np
@@ -80,24 +86,14 @@ def checks():
         bad.append("frozen.json is not older than the G3 scores")
     frozen = json.load(open(fz, encoding="utf-8"))
     print("frozen keys:", sorted(frozen))
-    hashes = {}
-
-    def walk(o):
-        if isinstance(o, dict):
-            for k, v in o.items():
-                if isinstance(v, str) and len(v) == 64 and all(c in "0123456789abcdefABCDEF" for c in v):
-                    hashes[str(k)] = v.lower()
-                else:
-                    walk(v)
-        elif isinstance(o, list):
-            for x in o:
-                if isinstance(x, dict) and any(isinstance(v, str) and len(v) == 64 for v in x.values()):
-                    name = next((v for k, v in x.items() if isinstance(v, str) and len(v) != 64), None)
-                    h = next(v for v in x.values() if isinstance(v, str) and len(v) == 64)
-                    hashes[str(name)] = h.lower()
-                else:
-                    walk(x)
-    walk(frozen)
+    part = frozen.get("script_sha256")
+    hashes = {str(k): str(v).lower() for k, v in part.items()} if isinstance(part, dict) else {}
+    for name, f in (("tests_sha256", "tests.json"), ("g2_summary_sha256", "g2-summary.json")):
+        h, q = str(frozen.get(name, "")).lower(), f"{A}/{f}"
+        same = os.path.exists(q) and h in (hashlib.sha256(open(q, "rb").read()).hexdigest(),
+                                           hashlib.sha256(open(q, "rb").read().replace(b"\r\n", b"\n")).hexdigest())
+        print(f"{name} against {f}:", "matches" if same else "does not match (look at it by hand; it does not stop the check)")
+    print("g2_input_digest: not checked here")
     if not hashes:
         bad.append("no script hash found in frozen.json")
     for name, h in hashes.items():
@@ -138,6 +134,14 @@ def checks():
 def judge():
     if os.path.exists(T + "/verdict.json"):
         sys.exit("STOP: the key was already opened and the verdict is filed in verdict.json")
+    done = T + "/logs-checked.json"
+    if not os.path.exists(done):
+        sys.exit("STOP, the key stays closed: do the fence check and the log search first, then write " + done)
+    note = json.load(open(done, encoding="utf-8"))
+    if note.get("fence_check_explained") is not True or note.get("barred_paths_explained") is not True or note.get("codex_finished") is not True:
+        sys.exit("STOP, the key stays closed: logs-checked.json does not say all three checks are done")
+    if os.path.getmtime(done) < os.path.getmtime(A + "/g3-scores.csv"):
+        sys.exit("STOP, the key stays closed: the logs were checked before the final scores were written")
     scores = checks()
     key = {str(k): v for k, v in json.load(open(T + "/key-g3.json")).items()}          # opened once, here
     if set(key) != set(scores):
