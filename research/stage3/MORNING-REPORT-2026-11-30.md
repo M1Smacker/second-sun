@@ -33,11 +33,11 @@ The papers: five in RS-048, one in RS-049 and one in RS-050 (Davies et al.). Ref
 - T169 downloaded no pixels. Research pages and small lists are in the log.
 
 ## Usage
-- **Claude:** 73% weekly at 6:51 am, 77% at 7:59 am, 79% at 10:40 am and 80% at 2:49 pm. Ahmed raised the cap from 80% to 95% at 2:48 pm and said there is no need to hit it. The week resets on Tuesday 1 Dec at 1 am.
+- **Claude:** 73% weekly at 6:51 am, 77% at 7:59 am, 79% at 10:40 am, 80% at 2:49 pm and 81% at 3:03 pm. Ahmed raised the cap from 80% to 95% at 2:48 pm and said there is no need to hit it. The week resets on Tuesday 1 Dec at 1 am.
 - **Codex:** 98% of its 5-hour limit (over your 90%) and 30% weekly at 8:05 am. 037 and 038 used about 4 weekly points each, and 039 about 7. Its 5-hour limit resets at about 11:48 am, and its week on Monday 7 Dec at 1:42 am.
 
 ## Book
-- 3.14.3 is live (confirmed at 8:10 am: the home page, its field note and the Tree data). 3.14.4 comes after D2, and it adds T170.
+- 3.14.3 is live (confirmed at 8:10 am: the home page, its field note and the Tree data). 3.14.4 adds D2's verdict, T170 and the Census correction. Its publish started at 3:03 pm, and its live check is still to come.
 
 ## The decision for Ahmed
 (a) Keep P 75 as the only target, with each new idea passing a small written test first. (b) Set a lower written bar, freeze the best filter that passes, and use the time on more stars.
