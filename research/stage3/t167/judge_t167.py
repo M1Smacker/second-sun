@@ -1,16 +1,24 @@
 """T167 verdict (Claude, 30 Nov 2026). Rules: T167-PREREG (pass rule + amendments).
 
-TIMING, as the file times show: Codex froze its method at 6:56:32 am and started scoring G3 at 6:56:40. This script was first saved at 6:56:41,
-and the final scores were saved at 6:56:55. Claude had read no score when writing it. Claude then ran --judge as a "must refuse" test without
-checking whether scores existed. It stopped on the score file's columns, several steps before the line that opens the key, so the key
-stayed closed (first version: commit 705b3e12). Since then (no score read): --judge needs logs-checked.json, and the hash check
-reads only the script hashes. verdict() and the limits are unchanged.
+TIMING. Codex froze its method at 6:56:32 am and started scoring G3 at 6:56:40. This script was first saved at 6:56:41 and committed at 6:56:59.
+The finished score file is dated 6:56:55. So this script was NOT shown to be older than the scores. The pass rules were committed
+before Codex got any item, and Claude had read no score value when writing the script.
+NEAR-MISS. At about 6:56 am Claude ran --judge as a "must refuse" test, before the fence and log checks. It stopped several steps before the
+line that opens the key. It printed "does not have the columns", but the finished file has them. LIKELY the file was still empty:
+Codex's CSV writer keeps these few rows in memory until the end. Nobody saw the empty file, so this is not confirmed. The message of
+commit 705b3e12 ("stopped on the score columns") is therefore unproven.
+CHANGES SINCE 705b3e12. All were made after the G3 scores existed and before Claude read the key or any score value. They cover the lock,
+the one-time marker, the digest checks, the order in which results are saved, and this header. verdict(), interval(), selftest() and NEED are unchanged
+(compared with 705b3e12 as parsed code).
+Lesson: never use a one-time mode as a test. The lock is tested only on made-up files (test_judge_gate.py).
 
 --selftest  made-up keys and scores only
 --check     every check that needs NO key (frozen before scored, script hashes, ids, values). Never opens the key
---judge     needs data/t167/logs-checked.json (written by hand after the fence check and the log search). It runs the same checks, then opens data/t167/key-g3.json ONCE, applies the rule, and writes data/t167/verdict.json (it refuses a second run)
+--judge     needs data/t167/logs-checked.json (written by hand after the fence check and the log search, with the SHA-256 of the frozen file,
+            the scores and the finish record). It runs the same checks, writes key-opened.json, opens data/t167/key-g3.json ONCE, applies the rule,
+            and writes data/t167/verdict.json. If key-opened.json or verdict.json exists, it refuses
 Run the fence check and read Codex's logs for barred paths BEFORE --judge: this script cannot see those."""
-import collections, csv, glob, hashlib, json, os, sys, time
+import collections, csv, glob, hashlib, json, os, pathlib, sys, time
 import numpy as np
 from scipy.stats import beta
 
@@ -18,6 +26,20 @@ T = "D:/second-sun/data/t167"
 A = "D:/second-sun/data/astra/037"
 WT = "D:/second-sun-astra2"
 NEED = {"P": 20, "O": 30, "B": 30, "K": 20}
+
+
+def sha(path):
+    with open(path, "rb") as f:
+        return hashlib.sha256(f.read()).hexdigest()
+
+
+def input_digest(folder):
+    """The same recipe as Codex's 037_trial.py: file name, then the file's SHA-256 bytes, in sorted order."""
+    d = hashlib.sha256()
+    for q in sorted(pathlib.Path(folder).glob("*.npz")):
+        d.update(q.name.encode())
+        d.update(bytes.fromhex(sha(q)))
+    return d.hexdigest()
 
 
 def interval(k, n):
@@ -89,11 +111,23 @@ def checks():
     part = frozen.get("script_sha256")
     hashes = {str(k): str(v).lower() for k, v in part.items()} if isinstance(part, dict) else {}
     for name, f in (("tests_sha256", "tests.json"), ("g2_summary_sha256", "g2-summary.json")):
-        h, q = str(frozen.get(name, "")).lower(), f"{A}/{f}"
-        same = os.path.exists(q) and h in (hashlib.sha256(open(q, "rb").read()).hexdigest(),
-                                           hashlib.sha256(open(q, "rb").read().replace(b"\r\n", b"\n")).hexdigest())
-        print(f"{name} against {f}:", "matches" if same else "does not match (look at it by hand; it does not stop the check)")
-    print("g2_input_digest: not checked here")
+        q = f"{A}/{f}"
+        same = os.path.exists(q) and frozen.get(name) == sha(q)
+        print(f"{name} against {f}:", "matches" if same else "DOES NOT MATCH")
+        if not same:
+            bad.append(name)
+    done = A + "/g3-complete.json"
+    if not os.path.exists(done):
+        sys.exit("STOP: missing " + done)
+    with open(done, encoding="utf-8") as f:
+        complete = json.load(f)
+    for name, got, want in (("g2_input_digest", input_digest(T + "/items/g2"), frozen.get("g2_input_digest")),
+                            ("G3 input_digest", input_digest(T + "/items/g3"), complete.get("input_digest")),
+                            ("output_sha256", sha(sc), complete.get("output_sha256")),
+                            ("frozen_sha256", sha(fz), complete.get("frozen_sha256"))):
+        print(name, "matches" if got == want else "DOES NOT MATCH")
+        if got != want:
+            bad.append(name)
     if not hashes:
         bad.append("no script hash found in frozen.json")
     for name, h in hashes.items():
@@ -134,19 +168,36 @@ def checks():
 def judge():
     if os.path.exists(T + "/verdict.json"):
         sys.exit("STOP: the key was already opened and the verdict is filed in verdict.json")
+    if os.path.exists(T + "/key-opened.json"):
+        sys.exit("STOP: key-opened.json exists, so a run already reached the key. Find out what happened before anything else")
     done = T + "/logs-checked.json"
     if not os.path.exists(done):
         sys.exit("STOP, the key stays closed: do the fence check and the log search first, then write " + done)
-    note = json.load(open(done, encoding="utf-8"))
-    if note.get("fence_check_explained") is not True or note.get("barred_paths_explained") is not True or note.get("codex_finished") is not True:
+    with open(done, encoding="utf-8") as f:
+        note = json.load(f)
+    if any(note.get(k) is not True for k in ("codex_finished", "fence_check_explained", "barred_paths_explained")):
         sys.exit("STOP, the key stays closed: logs-checked.json does not say all three checks are done")
-    if os.path.getmtime(done) < os.path.getmtime(A + "/g3-scores.csv"):
-        sys.exit("STOP, the key stays closed: the logs were checked before the final scores were written")
+    files = {"frozen_sha256": A + "/frozen.json", "scores_sha256": A + "/g3-scores.csv", "complete_sha256": A + "/g3-complete.json"}
+    for name, path in files.items():
+        if not os.path.exists(path) or note.get(name) != sha(path):
+            sys.exit(f"STOP, the key stays closed: {name} in logs-checked.json does not match the file now, so it changed after the checks")
+    for name in ("key-g3.json", "plan.json"):
+        if not os.path.exists(f"{T}/{name}"):
+            sys.exit("STOP, the key stays closed: missing " + name)
     scores = checks()
+    for name, path in files.items():
+        if note[name] != sha(path):
+            sys.exit(f"STOP, the key stays closed: {name} changed during the checks")
+    with open(T + "/key-opened.json", "x") as f:          # saved BEFORE the key is opened, so a crash cannot allow a second try
+        json.dump(dict(time=time.strftime("%Y-%m-%d %I:%M:%S %p"), **{k: note[k] for k in files}), f, indent=1)
     key = {str(k): v for k, v in json.load(open(T + "/key-g3.json")).items()}          # opened once, here
     if set(key) != set(scores):
         sys.exit("STOP: the key and the scores hold different ids")
     word, tab, rules = verdict(key, scores)
+    core = dict(verdict=word, rules={k: bool(v) for k, v in rules.items()}, groups=tab, judged_at=time.strftime("%Y-%m-%d %I:%M %p"),
+                note="core result, saved before the intervals and the split by frame spacing")
+    with open(T + "/verdict.json", "x") as f:
+        json.dump(core, f, indent=1)
     star = {str(x["id"]): (x["c"], x["star"]) for x in json.load(open(T + "/plan.json"))["items"]}
     rng = np.random.default_rng(2026113011)
     report = dict(verdict=word, rules={k: bool(v) for k, v in rules.items()}, groups={}, judged_at=time.strftime("%Y-%m-%d %I:%M %p"))
