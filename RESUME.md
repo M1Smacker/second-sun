@@ -1,4 +1,4 @@
-# LATEST (30 Nov 2026, 4:35 am Kuwait): T167 items rounded (amendment 3), ready for Codex
+# LATEST (30 Nov 2026, 4:34 am Kuwait): T167 items rounded (amendment 3), ready for Codex
 
 - **T167:** the planting left a faint mark in the last bits of the stored numbers (weak, it could not pass the trial). All 431 items are now rounded to 1/64 e/s and the mark is 0.0 in every group. The old copies are in `data/t167/items-before-rounding`. **Codex must never open that folder** (brief 037 now says so). Check its logs for that path as well as the key, plan, cutouts and prf.
 - Watchdog at 4:31 am: D2 was running (734 of 7,253 G2 star-sectors at threshold 7, supervisor 20488 and 3 workers alive); 72% weekly, 83% of the 5-hour limit.
