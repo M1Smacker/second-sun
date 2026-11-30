@@ -4,13 +4,13 @@
 # To move the number: edit a credit, add the evidence, and add a line to `changes` saying why. It can go down.
 # Weights are Claude's first draft (2026-10-21), approved as the starting point by Ahmed; change them here any time.
 
-status:                                   # the six cells of the home-page status panel; edit them in the same commit as the credits (refreshed 2 Nov 2026, T59h)
-  - {label: "Phase", value: "Re-search 1 running", note: "slow binaries searched again with Petrova 1.0.0; blind until the preregistered counts"}
-  - {label: "Campaign", value: "Re-search 1: 803 binaries", note: "G2 and G3 stars not seen while the filter was designed; G1 follows later"}
+status:                                   # the six cells of the home-page status panel; edit them in the same commit as the credits (refreshed 30 Nov 2026)
+  - {label: "Phase", value: "Raising P", note: "the target is 75; Petrova's adopted set scores 48.4 on the planets used to choose it"}
+  - {label: "Campaign", value: "No star search running", note: "Re-search 1 (803 binaries) ran on 11 Nov; G1 stays blind"}
   - {label: "Detector", value: "Petrova 1.0.0 (frozen)", note: "called Vesper until 11 Nov; new eclipse mask; Vesper 0.8.1 is the old reference"}
   - {label: "Known-planet test", value: "TOI-1338 b: 7 of 10 passes", note: "seen near its 2024 dates; 4 of 10 kept as strong"}
   - {label: "Your eye test", value: "Standard line close", note: "27 of 30 on 1 Nov; rehearsal is next"}
-  - {label: "Next milestone", value: "G3 search (your word)", note: "windows table fixed, audit done; then the one-shot search"}
+  - {label: "Next milestone", value: "Your decision on P 75", note: "after the D2 and pixel test (T167) results"}
 
 stages:
   - id: sky
