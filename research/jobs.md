@@ -90,3 +90,5 @@ abtsevich_zenodo | zenodo.org | RS-007 research; each logged in research/downloa
 | 2026-11-30 02:26 | Claude | MAST listing query (no light curves): full-frame light for the 495 TTC table 3 stars; 12 batches, control 40 of 40; 493 have QLP and 144 have TESS-SPOC; saved data\census_ttc_ffi (166,489 bytes on disk; transfer size not measured) | done |
 | 2026-11-30 02:53 | Claude | D1 (031) finished: summary by `rs040/d1_summary_1998.py` (20 s), locked verification and report, recount (15 s). FAILS a, b, f, g | done |
 | 2026-11-30 02:54 | Codex 033 | D2 build in D:\second-sun-astra (branch astra/033-d2-cap-budget); then a detached bench with 3 workers x 2 threads, no download planned | running |
+| 2026-11-30 02:59 | Claude | A15 oracle linear filter (Test A): g2 90 stars then g3 70 stars, 6 workers x 1 thread, expected about 30 min, results in datas04015-*.jsonl | running |
+| 2026-11-30 03:05 | Codex 033 | D2 bench running detached from D:\second-sun-astra (supervisor pid 23968, 3 workers x 2 threads): identity, threshold ladder, choice saved, then new planets (2026112401) and T156 (2026112402); no download; 36-hour allowance is not measured | running |

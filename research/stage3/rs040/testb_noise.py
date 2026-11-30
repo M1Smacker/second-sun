@@ -112,7 +112,7 @@ _slow = np.convolve(_rng.standard_normal(len(_t)), np.ones(30) / np.sqrt(30), "s
 
 def _red(f):
     pr = S2.Prod(_t, f)
-    d = np.diff(pr.bf); white = 1.4826 * np.median(np.abs(d - np.median(d))) / np.sqrt(2)
+    d = np.diff(pr.bf); d = d[np.isfinite(d)]; white = 1.4826 * np.median(np.abs(d - np.median(d))) / np.sqrt(2)
     m = pr.scores(5)[2]; g = np.isfinite(m)
     return 1.4826 * np.median(np.abs(m[g] - np.median(m[g]))) / (white / np.sqrt(round(5 * 60 / (pr.bd * 1440))))
 
