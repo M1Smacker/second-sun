@@ -1,6 +1,6 @@
 # Next phase after the 30 Nov night: what P can reach, and what each result leads to (Claude, 30 Nov 2026, 4:14 am; D2 and T167 not read)
 
-**Plain verdict: we have no believable route to P 75. Without T167, I estimate that P reaches about 48 to 52 (UNCERTAIN). Only T167's pixels could open a big pool, and I predict it fails. The next big choice is Ahmed's (last section).**
+**Plain verdict: we have no believable route to P 75. Without T167 and T169, I estimate that P reaches about 48 to 52 (UNCERTAIN). Only T167 (pixels, held planets) and T169 (pixel light, too-faint planets) could open a big pool, and I predict both fail. The next big choice is Ahmed's (last section).**
 
 P is the share of possible planted planets that reach tier 1. The comparison is B, today's adopted filter. It scores **48.4** on the choosing planets and **47.2** on D1's new planets. Those are different draws, so 48.4 to 47.2 is not a real drop.
 
@@ -24,10 +24,11 @@ A perfect detector on this light reached about 84 at most, and only with white n
 2. **T167.** A pass needs all four pass rules on G3, in one scoring.
    - Pass: write a full bench first. It needs fresh planets, pixel files for every held event (priced first; the trial's 410 cutouts were 7.75 GB), the normal limits (174 real, 79 upside-down), and fixed rules. The pass alone changes nothing.
    - Fail or UNCLEAR: close the pixel route for these hold checks. Then no tested separator is left for the held pool. T34 (the step check) stays closed, because F4 already has its price and T167 was its better separator.
-3. **If both fail:** the known ideas are used up. Do not build another version of a failed idea. Continue only with a new idea that passes a small written test first.
+3. **If all three fail (D2, T167 and T169):** the known ideas are used up. Do not build another version of a failed idea. Continue only with a new idea that passes a small written test first.
 
 ## What could still be new (not started; each needs a small test first)
 - **Non-linear search.** Test A does not cover it. ExoVeil (learned, quiet Kepler stars) shows no gain at our depths. A fair small test on our stars would match false alarms and use planted planets. Nothing we read supports a gain, so this is UNCERTAIN and not the first choice.
+- **Our own pixel light (T169, added 4:18 am, rules written before its download).** Better light could add at most about 3 to 8 points of P (upper bound; ignores alarms). It is a small test on 30 and 10 minute light, and I expect it to fail. **This adds a third result to wait for, so "if both fail" now means "if all three fail".** A pass allows only a full preregistered bench, and changes nothing by itself.
 - **Other light, not other filters.** Sector 94 on of QLP looks quieter (T1, LIKELY). Older sectors have no better light in the versions we tested (TGLC, T16). Wake up when QLP reprocesses them.
 - **A second meter for dip-only alarms.** The cross-star version did not work (W0). It would need a new idea first.
 - **More stars** (the Census): not a gain in P. P and the number of stars multiply, so a better star list can matter as much as P. It is paused, because P 75 is the target (Ahmed, 23 and 30 Nov).
@@ -35,4 +36,4 @@ A perfect detector on this light reached about 84 at most, and only with white n
 ## The rule we wrote on 18 Nov
 RS-039: *"if after Phases 0 and 1 the fresh-bench P is under 52, the cheap levers are spent; stop building and decide with Ahmed whether to run Census with the tool as it is."* D1's new planets gave about 48.3 (B 47.2 plus 1.1), so **the rule's condition is met**. Ahmed has since set P 75 as the only target, and D2 and T167 were already in tonight's plan he approved, so both finish under their fixed rules. I will not change the target or restart Census on my own.
 
-**The decision for Ahmed, after D2 and T167:** (a) keep P 75 as the only target, with new ideas tested small first, or (b) set a lower written bar, freeze the best filter that passes, and use the time on more stars. **My view today is (b) if both fail**, because the evidence says P 75 needs something we have not found. A pass in either test could change that.
+**The decision for Ahmed, after D2, T167 and T169:** (a) keep P 75 as the only target, with new ideas tested small first, or (b) set a lower written bar, freeze the best filter that passes, and use the time on more stars. **My view today is (b) if all three fail**, because the evidence says P 75 needs something we have not found. A pass in any of them could change that.
