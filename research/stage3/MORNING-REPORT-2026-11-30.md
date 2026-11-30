@@ -44,6 +44,8 @@ The papers: five in RS-048, one in RS-049 and one in RS-050 (Davies et al.). Ref
 
 **Correction before D2 was read (2:53 pm): "more stars" is not ready to start.** All 495 stars in the "could be ready" list are 5 to 7 day pairs. Kepler found no transiting circumbinary planets around pairs faster than 7 days (abstract only, checked earlier), so their chance is LIKELY low. The bigger estimate of 3,000 to 5,000 stars needs our period finder, which failed (23 of 73 right). Option (b) now means: write a lower bar, freeze the best filter that passes, prepare the G1 re-search (549 stars that were searched before, and only on Ahmed's go), and find good periods for slow pairs. Gaia DR4 might help with periods, but this is NOT TESTED.
 
+**Changed at 4:51 pm, after Ahmed's 4:48 pm message:** hold the D2 retest and do not lower the target yet. First find out whether the light or the filter is the limit. See `DIRECTION-2026-11-30.md`. The advice below is kept as a record.
+
 **My recommendation:** stop using 75 as the only target.
 1. Set a lower bar that counts realistic planets only, and write it before any new result.
 2. Let the unchanged D2 have one repeat on new planets (T172). Write its rules first, and allow no third try. The alarm stars would not be new. It needs Ahmed's yes, because changing a rule after a result can favour D2.

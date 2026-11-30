@@ -1,4 +1,10 @@
-# LATEST (30 Nov 2026, 3:03 pm Kuwait): D2 FAILED rule f only (by 0.01); 033 merged; report finished; FIX 107 done; Book 3.14.4 LIVE; Ahmed's choice is next
+# LATEST (30 Nov 2026, 4:51 pm Kuwait): Ahmed is sleeping on whether to continue; start NOTHING until Ahmed says so
+
+- **Ahmed, 4:48 pm:** worn out by small fixes with no clear direction, and seriously thinking about stopping. There is no decision yet. Ahmed thinks P matters more than more stars and would choose a target of at least 85. Ahmed wants to study too, and wants plain, honest answers with no technical talk.
+- **Claude's take is in the chat; its facts are in `research/stage3/DIRECTION-2026-11-30.md`.** P is about 57 to 70 under magnitude 12 and 23 to 30 from 12 to 14 (exploratory; the cause is not known). 85 is about the ideal limit on our choosing planets. New ideas T173 to T175 are filed, NOT STARTED. **The 3:40 pm advice changed:** hold the D2 retest (T172) and do not lower the target yet.
+- **NEXT:** wait for Ahmed. Nothing is running.
+
+# EARLIER (30 Nov 2026, 3:03 pm Kuwait): D2 FAILED rule f only (by 0.01); 033 merged; report finished; FIX 107 done; Book 3.14.4 LIVE; Ahmed's choice is next
 
 - **D2 VERDICT: FAIL** (`research/stage3/d2/D2-RESULT-2026-11-30.md`). It ended `core_complete` at 2:58:52 pm and chose threshold 6. It passed a, b, c, d, e and g, and failed f: R 36.314 to 36.302 (86 of 239 caught by both; the gap comes from the bin weights). Rule a: 50.755 to 53.532 (+2.78) on 971 new possible planets. Alarms 140 / 76. Both programs agree on a, b, c, e and f; g is Codex only. **B stays, and Petrova has not changed.**
 - **The recount's one failed check is explained:** 117 / 53 instead of 124 / 53 at 7. FIX 96's 124 used header radii only. D2 uses four sources, as its brief says, and the 7 extra held alarms are on stars with no header radius. The script's expected number was wrong. The choice of 6 does not depend on it. Limit: the extra radii cover only 112 of 521 fresh hosts and 46 of 166 Saturn-like hosts (`cap_check.py`).
