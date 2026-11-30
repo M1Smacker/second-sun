@@ -66,7 +66,7 @@ def pixel_light(t, flux, cx, cy, lam, leak=False):
                 res[te] = y[te] - my - (X[te] - mx) @ w
             out += m0 * (1 + res)
             plain += f[:, py, px]
-    return out / np.median(out), plain / np.median(plain)
+    return out, plain        # sums in electrons per second: planted and unplanted light must share ONE baseline (amendment 2)
 
 
 def trap(t, c, d):
@@ -155,9 +155,9 @@ def run_test(S2):
     for s in seeds:
         t, (on0, pl0) = light(s, True, 0.0)
         _, (off0, offp) = light(s, False, 0.0)
-        raw, mod, floor = box_noise(t, pl0), box_noise(t, on0), box_noise(t, offp)
+        raw, mod, floor = (box_noise(t, v / np.median(v)) for v in (pl0, on0, offp))
         removed.append(1 - (mod ** 2 - floor ** 2) / (raw ** 2 - floor ** 2))
-        worse.append(box_noise(t, off0) / floor)
+        worse.append(box_noise(t, off0 / np.median(off0)) / floor)
         inside = np.abs(t - c) <= h / 48
         # kept depth: planted minus unplanted, compared with the same difference in the plain 3 x 3 light
         for leak, sign, store in ((False, 1, kept), (True, 1, kept_leak), (False, -1, kept_up)):
@@ -410,6 +410,7 @@ def one(args):
             out["by_lam"][str(lam)] = dict(reason="pixel light not judged")
             continue
         base, plain = r0
+        level = float(np.median(base[k]))
         res, kept = {}, {}
         for b in best["snr"]:
             got, share = [], []
@@ -417,7 +418,7 @@ def one(args):
                 r1 = pixel_light(t, f - (DEPTH * star * trap(t, c, b / 24))[:, None, None] * img[None], cx, cy, lam)
                 if r1 is None:
                     continue
-                r = noise_and_depth(S2, t[k], base[k], r1[0][k], c, b)
+                r = noise_and_depth(S2, t[k], base[k] / level, r1[0][k] / level, c, b)
                 if r:
                     got.append(r)
                 inside = np.abs(t - c) <= b / 48
