@@ -1,3 +1,12 @@
+# LATEST (30 Nov 2026, 4:22 am Kuwait): D2 moving, T169 (pixel light) in its made-up checks, book 3.14.2 publishing
+
+- **D2:** running (supervisor 20488). The first groups finished about 4:21 am. It started slowly because D: is a USB hard drive and was almost fully busy (so avoid heavy disk work beside it). **The fix is proven only after the three earlier mismatching groups pass and the stage completes.** Watcher b8uegi0fs. Do not read ladder counts or scores.
+- **T169 (node 1.5), new tonight:** does light we build from pixels (causal pixel model) beat our best light for planted dips? RS-049 read Hattori 2022 (`unpopular`) in full. Rules and amendment 1 were committed before any download: `research/stage3/t169/T169-PREREG-2026-11-30.md`. Code: `pixel_light.py`. Order: `--test` (made-up checks must pass on the FINAL file), then `--plan`, `--fetch` (at most 3 GB, about 1.8 GB expected; tell Ahmed, jobs.md and downloads.csv), `--tune` (8 star-sectors, writes chosen.json once) and `--measure` (28 star-sectors, once). Pass = median SNR ratio at least 1.20 plus three other rules; it only allows a full bench. The first made-up run is task bgibgcxvi, log `data/t169/test1.log`. If a check fails, do not change the limits: fix a real bug or stop.
+- **Next-phase plan:** `research/stage3/NEXT-PHASE-PLAN-2026-11-30.md`, with what each result leads to written before D2, T167 and T169 were read. No believable route to 75; about 48 to 52 without T167 and T169 (UNCERTAIN). RS-039's stop-or-rethink rule is met: that choice is Ahmed's after the three results. Dead ends confirmed again: short-binary subtraction (024), window majority rule (A14), FIX 101's M4 design. T155 closed; T34 waits for T167.
+- **Book:** 3.14.2 publish is running (task b932ozr7m). When it ends, check the live versions page, then tell Ahmed in one line.
+- **Codex:** after 6:42 am, check its meter and that astra2 is clean, then run 037 (T167) with CODEX_WORKTREE=D:second-sun-astra2. Run the small 033b review after it; never both at once.
+- **Usage:** 71% weekly and 79% of 5 hours at 4:21 am (reset 6:50 am; stop at 80% weekly). Keep about 8% of the 5 hours for 6:42 am. Context was at 68%.
+
 # LATEST (30 Nov 2026, 4:10 am Kuwait): D2 restarted after a real failure; test A says stop; T167 items ready
 
 - **CORRECTION:** the 3:39 and 3:44 am notes said D2 was running. **It had failed at 3:24 am.** I read the stage, not the `status` field. All of its attempt 1 output is kept in `data/astra/033/attempt-1-failed-0324/`.
