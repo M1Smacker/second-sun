@@ -23,3 +23,6 @@
 ## For you, after 6:42 am (small, before any D2 verdict)
 1. Review the diff and try to break it. Look for any way a fenced file could be read for anything other than dump times, and any other place where 033 differs from the frozen code.
 2. Say whether you agree with the cause, and write it in `research/astra/reports/033b-review.md`. Never stop or edit the running bench. If you find a fault, write it under STOP SIGNS.
+
+## Update, 4:29 am
+All 3 groups that did not match in attempt 1 (sectors 63 and 38, and sector 1 SAP) are now identical to the old run, and all three workers are past their crash points. **The cause is CONFIRMED.** The whole threshold-7 stage still has to pass your check, and the review above is still needed before any D2 verdict. Claude compared threshold-7 events only and opened no ladder output.
