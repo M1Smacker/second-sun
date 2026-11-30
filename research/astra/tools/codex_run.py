@@ -8,7 +8,11 @@ The runner NEVER hangs unseen. It exits (so the background task wakes Claude) on
   TIMEOUT  --hours passed: same stop.
   LIMIT    Codex says its usage limit is reached: waits for the reset time if given (else 30 min steps, up to 3 h), restarts the job at most
            --retries times with "continue from the branch" added, then gives up and exits.
-  REFUSED  a check before the start failed (lock held, dirty worktree, brief missing, codex.exe not found).
+  METER    Codex's own meter (its session files) reached --max5h percent of the 5-hour limit (85 by default, never over Ahmed's 90), or this
+           job used --week-points weekly points (5 by default), or the job wrote no meter reading for 10 minutes: same stop. It is checked
+           before every run, restarts included, and every 30 seconds while a run is alive. It cannot see usage inside one Codex step, so it stops early.
+           (FIX 108, 30 Nov 2026: job 039 ended at 98% of 5 hours, and a time limit could not see it.)
+  REFUSED  a check before the start failed (lock held, dirty worktree, brief missing, codex.exe not found, meter too high or unreadable).
 A heartbeat line is printed every 10 minutes. Everything Codex prints goes to data\\astra\\<NNN>\\exec-<n>.log.
 Usage:
   python codex_run.py 015 research/astra/inbox/015-drop-tests.md astra/015-drop-tests [--hours 2] [--idle 25] [--model gpt-6-astra] [--effort medium]
@@ -24,6 +28,60 @@ DATA = MAIN / "data" / "astra"
 LOCK = ASTRA / ".codex_run.lock"
 LIMIT_RE = re.compile(r"usage limit|rate limit|limit reached|hit your .*limit|quota", re.I)
 NOISE = ("rmcp::transport", "Transport channel closed", "error decoding response body")
+
+
+SESSIONS = pathlib.Path.home() / ".codex" / "sessions"
+METER_WAIT = 600          # seconds a new run may go without its own first meter reading
+
+
+def read_meter(sdir=None, files=4, span=600_000):
+    """The newest Codex usage reading: {at, five: (percent, reset), week: (percent, reset)}, or None. File times are not used,
+    because Windows does not update them while Codex keeps its session file open: names and record times are."""
+    best = None
+    for p in sorted(pathlib.Path(sdir or SESSIONS).rglob("rollout-*.jsonl"), key=lambda q: q.name)[-files:]:
+        try:
+            with open(p, "rb") as fh:
+                fh.seek(0, 2)
+                fh.seek(max(0, fh.tell() - span))
+                lines = fh.read().decode("utf-8", "replace").splitlines()
+        except OSError:
+            continue
+        for line in lines:
+            if '"rate_limits"' not in line:
+                continue
+            try:
+                d = json.loads(line)
+                at = dt.datetime.fromisoformat(d["timestamp"].replace("Z", "+00:00")).timestamp()
+                w = {v["window_minutes"]: (float(v["used_percent"]), v.get("resets_at")) for v in d["payload"]["rate_limits"].values()
+                     if isinstance(v, dict) and v.get("window_minutes") in (300, 10080) and v.get("used_percent") is not None}
+            except (ValueError, KeyError, TypeError, AttributeError):
+                continue
+            if 300 in w and 10080 in w and (best is None or at > best["at"]):
+                best = {"at": at, "five": w[300], "week": w[10080]}
+    return best
+
+
+def used(window, t):
+    """Percent used at time t: 0 once that window's reset time has passed."""
+    pct, reset = window
+    return 0.0 if reset and t >= reset else pct
+
+
+def meter_block(o, start, m, t, run_start=None):
+    """Why the job must not start or must stop, or None. start = the reading before run 1."""
+    if m is None:
+        return "no Codex meter reading could be found"
+    if run_start is not None and m["at"] < run_start and t - run_start > METER_WAIT:
+        return f"this run wrote no meter reading in {METER_WAIT // 60} minutes"
+    five = used(m["five"], t)
+    if five >= o.max5h:
+        return f"the 5-hour limit is at {five:.0f}%, and the stop line is {o.max5h:.0f}%"
+    if start is not None:
+        w0, w1 = used(start["week"], start["read"]), used(m["week"], t)
+        grew = w1 - w0 if w1 >= w0 else w1               # lower than at the start: the week reset during the job
+        if grew >= o.week_points:
+            return f"this job has used {grew:.0f} weekly points, and its cap is {o.week_points:.0f}"
+    return None
 
 
 def now():
@@ -112,7 +170,7 @@ def tail(path, n=25):
     return "\n  ".join(lines[-n:])
 
 
-def run_once(exe, o, prompt, n, outdir):
+def run_once(exe, o, prompt, n, outdir, start=None):
     log = outdir / f"exec-{n}.log"
     last = outdir / f"last-message-{n}.txt"
     cmd = [str(exe), "exec", "-m", o.model, "-c", f'model_reasoning_effort="{o.effort}"', "-s", "workspace-write",
@@ -121,6 +179,7 @@ def run_once(exe, o, prompt, n, outdir):
         p = subprocess.Popen(cmd, stdout=fh, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL, cwd=str(ASTRA))
     say(f"started Codex run {n} (pid {p.pid}, model {o.model} {o.effort}); log {log}")
     t0 = last_change = last_beat = time.time()
+    last_meter = 0.0
     sig, size = worktree_signature() + "|" + data_signature(outdir), 0
     while True:
         rc = p.poll()
@@ -135,6 +194,13 @@ def run_once(exe, o, prompt, n, outdir):
         if time.time() - t0 > o.hours * 3600:
             kill_tree(p.pid)
             return "TIMEOUT", None, log, last
+        if time.time() - last_meter > 30:
+            last_meter = time.time()
+            why = meter_block(o, start, read_meter(), time.time(), t0)
+            if why:
+                kill_tree(p.pid)
+                say("METER:", why, "(stopped)")
+                return "METER", None, log, last
         if time.time() - last_beat > 600:
             last_beat = time.time()
             say(f"heartbeat: run {n} alive {int((time.time() - t0) / 60)} min, {size} real log lines, last change {int((time.time() - last_change) / 60)} min ago")
@@ -146,6 +212,7 @@ def main():
     a.add_argument("num", nargs="?"); a.add_argument("brief", nargs="?"); a.add_argument("branch", nargs="?")
     a.add_argument("--hours", type=float, default=2); a.add_argument("--idle", type=float, default=25)
     a.add_argument("--model", default="gpt-6-astra"); a.add_argument("--effort", default="medium")  # model: 15 Nov 2026, Astra for big jobs (023 to 025 ran on Sol by mistake)
+    a.add_argument("--max5h", type=float, default=85); a.add_argument("--week-points", type=float, default=5)
     a.add_argument("--retries", type=int, default=2); a.add_argument("--test", action="store_true"); a.add_argument("--stalltest", action="store_true")
     o = a.parse_args()
     if o.stalltest:
@@ -154,6 +221,16 @@ def main():
         o.num, o.brief, o.branch, o.hours, o.idle = "test", None, "astra/test-runner", 0.25, (1.5 if o.stalltest else 8)
     elif not (o.num and o.brief and o.branch):
         sys.exit("usage: codex_run.py NNN research/astra/inbox/NNN-x.md astra/NNN-x  (or --test)")
+
+    if not 0 < o.max5h <= 90 or not o.week_points > 0:
+        print("REFUSED: --max5h must be over 0 and at most 90 (Ahmed's limit), and --week-points must be over 0"); return
+    start = read_meter()
+    why = meter_block(o, None, start, time.time())
+    if why:
+        print("REFUSED: " + why); return
+    start["read"] = time.time()
+    say(f"Codex meter before the start: {used(start['five'], start['read']):.0f}% of 5 hours, {used(start['week'], start['read']):.0f}% weekly;"
+        f" stop at {o.max5h:.0f}% or {o.week_points:.0f} weekly points")
 
     exe = codex_exe()
     if not exe:
@@ -199,8 +276,12 @@ def main():
     status, rc, log, last, n, waited = None, None, None, None, 0, 0
     try:
         while True:
+            why = meter_block(o, start, read_meter(), time.time()) if n else None      # a restart after a limit wait is checked again
+            if why:
+                say("METER:", why, "(not restarted)")
+                status = "METER"; break
             n += 1
-            status, rc, log, last = run_once(exe, o, prompt, n, outdir)
+            status, rc, log, last = run_once(exe, o, prompt, n, outdir, start)
             text = (log.read_text(encoding="utf-8", errors="replace") if log.exists() else "")[-4000:]
             if status == "EXITED" and LIMIT_RE.search(text) and n <= o.retries:
                 wait = parse_reset(text)
