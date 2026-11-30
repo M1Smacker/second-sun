@@ -40,6 +40,8 @@ The papers: five in RS-048, one in RS-049 and one in RS-050 (Davies et al.). Ref
 ## The decision for Ahmed (after D2)
 (a) Keep P 75 as the only target, with each new idea passing a small written test first. (b) Set a lower written bar, freeze the best filter that passes, and use the time on more stars.
 
+**Correction before D2 was read (2:53 pm): "more stars" is not ready to start.** All 495 stars in the "could be ready" list are 5 to 7 day pairs. Kepler found no transiting circumbinary planets around pairs faster than 7 days (abstract only, checked earlier), so their chance is LIKELY low. The bigger estimate of 3,000 to 5,000 stars needs our period finder, which failed (23 of 73 right). Option (b) now means: write a lower bar, freeze the best filter that passes, prepare the G1 re-search (549 stars that were searched before, and only on Ahmed's go), and find good periods for slow pairs. Gaia DR4 might help with periods, but this is NOT TESTED.
+
 **My recommendation: WAITING.** What I wrote before D2 and T167 were read (`NEXT-PHASE-PLAN-2026-11-30.md`): (b) if both fail, unless T170 gives a sound pixel-light test first. T167 counts as a fail, so the recommendation now depends on D2 and T170.
 
 **Also:** Gaia's new list (DR4) is due on 2 Dec. Its positions are for mid-2017 (J2017.5), and three of our scripts assume 2016. Nothing uses it yet. Read its released data model and update the scripts first.
