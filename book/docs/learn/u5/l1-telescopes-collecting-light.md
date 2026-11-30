@@ -56,7 +56,7 @@ For 2.55 million electrons: \(1/\sqrt{2{,}550{,}000} = 0.000627\), or 627 ppm. T
 
 <details class="tw-sol" markdown><summary>Worked solution</summary>
 
-\(159 / 114 = 1.39\). The extra comes from other noise sources; the usual suspects are the sky background's own photons (lesson 5.3 subtracted its level, not its wobble), the detector and the spacecraft's small pointing jitter. We have not split them. From 2 minutes to 2 hours the ratio stays near 1.4 (1.37 to 1.43): the spread shrinks almost as photon noise does, just larger. After that it falls, to 1.13 at 236 minutes. Part of that drop comes from our own smoothing. We put pure random noise through the same 12-hour running median: it lost 5% of its spread at 2 hours and 13% at 236 minutes, but nothing without the median. So smoothing can make long averages look quieter than they are. We have not explained the rest. With only 112 blocks at 236 minutes, chance matters more there too.
+\(159 / 114 = 1.39\). The extra comes from other noise sources; the usual suspects are the sky background's own photons (lesson 5.3 subtracted its level, not its wobble), the detector and the spacecraft's small pointing jitter. We have not split them. From 2 minutes to 2 hours the ratio stays near 1.4 (1.37 to 1.43): the spread shrinks almost as photon noise does, just larger. After that it falls, to 1.11 at 236 minutes. Part of that drop comes from our own smoothing. We put pure random noise through the same 12-hour running median: it lost 5% of its spread at 2 hours and 14% at 236 minutes, but nothing without the median. So smoothing can make long averages look quieter than they are. We have not explained the rest. With only 112 blocks at 236 minutes, chance matters more there too.
 
 The rule: **noise shrinks as the square root of the light collected; average 4 times longer, and it halves**.
 
@@ -88,7 +88,7 @@ A telescope collects light in proportion to the area of its opening; TESS's came
 
 <details class="tw-sol" markdown><summary>Worked solution</summary>
 
-By \(\sqrt{4} = 2\): it halves. The plot shows it: 858 ppm at 2 minutes, 432 at 8, 223 at 32.
+By \(\sqrt{4} = 2\): it halves. The plot shows it: 861 ppm at 2 minutes, 434 at 8, 223 at 32.
 
 </details>
 </div>
@@ -106,5 +106,5 @@ By \(\sqrt{4} = 2\): it halves. The plot shows it: 858 ppm at 2 minutes, 432 at 
 ## Sources
 
 - TESS's cameras: NASA HEASARC, TESS Telescope Information ([page](https://heasarc.gsfc.nasa.gov/docs/tess/telescope_information.html), read 24 Nov 2026): "a 10.5 cm diameter entrance pupil and a focal ratio f/1.4", seven lenses, four 2048 x 2048 CCDs per camera operated at -75 degrees C.
-- Our measurements (`book/tools/lesson_plots_u5a.py`, 24 Nov 2026): TESS sector 46 SPOC 2-minute light of TIC 172900988 (MAST), outside the eclipses, quality flags removed, a 12-hour running median divided out: 21,213 electrons per second, photon limit 627 ppm per 2 minutes, measured 858 ppm (2 minutes) to 113 ppm (2 hours), 1.37 to 1.43 times the limit (159 ppm at exactly 1 hour, 1.39 times); the file's own 1-hour noise figure (CDPP) is 195 ppm. Past 2 hours the ratio falls (1.13 at 236 minutes). The effect of the smoothing was measured on random noise by `book/tools/lesson_checks_2026_11_30.py` part B (30 Nov 2026, 20 draws), which replaces our first, untested explanation ("too few blocks"). The script stops if the scatter is below the photon limit or far from the file's own figure.
+- Our measurements (`book/tools/lesson_plots_u5a.py`, 24 Nov 2026): TESS sector 46 SPOC 2-minute light of TIC 172900988 (MAST), outside the eclipses (both eclipses in this sector are the secondary, one orbit apart; corrected 30 Nov 2026, `book/tools/lesson_mask_check_2026_11_30.py`), quality flags removed, a 12-hour running median divided out: 21,213 electrons per second, photon limit 627 ppm per 2 minutes, measured 861 ppm (2 minutes) to 112 ppm (2 hours), 1.37 to 1.43 times the limit (159 ppm at exactly 1 hour, 1.39 times); the file's own 1-hour noise figure (CDPP) is 195 ppm. Past 2 hours the ratio falls (1.11 at 236 minutes). The effect of the smoothing was measured on random noise by `book/tools/lesson_checks_2026_11_30.py` part B (30 Nov 2026, 20 draws), which replaces our first, untested explanation ("too few blocks"). The script stops if the scatter is below the photon limit or far from the file's own figure.
 - Our noise against the photon floor across our stars: `research/stage3/rs041/P75-REESTIMATE-2026-11-22.md` (1.6 to 1.9 times at Tmag 9 to 11, 2 to 3 times at 12 to 13). An Earth-size planet dims a Sun-like star by about 84 ppm: \((6{,}371 / 695{,}700)^2\).

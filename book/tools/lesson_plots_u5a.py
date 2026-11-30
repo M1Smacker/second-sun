@@ -20,10 +20,11 @@ d = fits.getdata(p, 1)
 q = (d["QUALITY"] == 0) & np.isfinite(d["PDCSAP_FLUX"]) & np.isfinite(d["SAP_FLUX"])
 t, f, sap = d["TIME"][q], d["PDCSAP_FLUX"][q], d["SAP_FLUX"][q]
 f = f / np.median(f)
-# out of eclipse: drop 0.6 d around both eclipses (primary at the folded minimum, secondary 11.879 d later)
+# out of eclipse: drop 0.6 d around the two dips. 30 Nov 2026: in this sector both dips are SECONDARIES, one period apart; the primary
+# (7.779 d after a secondary) falls where there is no data. The old cut at 11.879 d took away 864 clean points (lesson_mask_check_2026_11_30.py).
 tb, fb = LP.binned(t, f, 30); t1 = tb[np.argmin(fb)]
 ph = ((t - t1) / P) % 1.0 * P
-keep = (np.abs(ph) > 0.6) & (np.abs(ph - P) > 0.6) & (np.abs(ph - 11.879) > 0.6)
+keep = (np.abs(ph) > 0.6) & (np.abs(ph - P) > 0.6)
 t, f, sap = t[keep], f[keep], sap[keep]
 raw_std = float(np.std(f) * 1e6)
 # remove the star's own slow changes first, as every search does (lesson 6.1): divide by a 12-hour running median

@@ -94,7 +94,7 @@ tb = np.array([t[idx == i].mean() for i in u])
 fb = np.array([np.median(f[idx == i]) for i in u])
 t1 = tb[np.argmin(fb)]
 ph = ((t - t1) / P) % 1.0 * P
-keep = (np.abs(ph) > 0.6) & (np.abs(ph - P) > 0.6) & (np.abs(ph - 11.879) > 0.6)
+keep = (np.abs(ph) > 0.6) & (np.abs(ph - P) > 0.6)   # both dips are secondaries; no primary in this sector (30 Nov 2026)
 print("   dips below 0.8 left in the 'out of eclipse' light used by the lesson (must be 0):", int((f[keep] < 0.8).sum()),
       "| lowest point kept", round(float(f[keep].min()), 4))
 t, f = t[keep], f[keep]

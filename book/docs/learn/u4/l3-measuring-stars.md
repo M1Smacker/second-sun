@@ -69,7 +69,7 @@ For our pair, \(R_1 + R_2\) is 2.70 Sun radii in Kostov et al. 2021. At a tilt o
 
 ## Why our size comes out small
 
-Our 2.35 Sun radii is 87% of the paper's 2.70. With the paper's tilt, our script predicts full lengths of 6.15 and 14.86 hours; ours are 5.37 and 13.25, both about 12% short. We tested why, by drawing the eclipses from the paper's sizes and fitting them the same way. Even two evenly bright discs come out short: 88% and 91% of their true lengths. The main cause is the shape of two round discs. Near first and last contact the front star covers only a thin sliver, so the light barely dims and our straight-sided shape starts late and ends early. Making the edges darker (limb darkening, lesson 4.1) shortens the fits by only about 2 points more, to 86 to 87% and 88 to 89%. Ours are 87% and 89%. (This is a simple model: its deeper eclipse is 2 to 3 points deeper than the real one.)
+Our 2.35 Sun radii is 87% of the paper's 2.70. With the paper's tilt, our script predicts full lengths of 6.15 and 14.86 hours; ours are 5.37 and 13.25, both about 12% short. We tested why, by drawing the eclipses from the paper's sizes and fitting them the same way. Even two evenly bright discs come out short: 88% and 91% of their true lengths. The main cause is the shape of two round discs. Near first and last contact the front star covers only a thin sliver, so the light barely dims and our straight-sided shape starts late and ends early. Making the edges darker (limb darkening, lesson 4.1) shortens the fits by only about 2 points more, to 86 to 87% and 88 to 89%. Ours are 87% and 89%. (This is a simple model: its deeper eclipse is about 1.7 to 3.4 points deeper than the real one.)
 
 ## What professionals add
 
