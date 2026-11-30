@@ -1,4 +1,4 @@
-"""How does the 035b period finder miss on real stars? (Claude, 30 Nov 2026, 3:37 am; exploratory, after the verdict; counts only.)
+"""How does the 035b period finder miss on real stars? (Claude, 30 Nov 2026, committed 3:37 am; exploratory, after the verdict; counts only.)
 Reads the saved results and the sample; the 0.1% mark is 035b's own. Run: .venv/Scripts/python.exe -I -B research/stage3/census_union/misses_035b.py"""
 import collections, glob, json, math
 D = 'D:/second-sun/data/'

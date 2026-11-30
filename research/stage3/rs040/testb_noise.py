@@ -1,4 +1,4 @@
-r"""Test B (Claude, 30 Nov 2026, 3:05 am; the rules were written before any noise number was read): is the slow ('red') noise in our light
+r"""Test B (Claude, 30 Nov 2026, committed 3:04 am; the rules were written before any noise number was read): is the slow ('red') noise in our light
 made by TESS, or by the binary stars themselves? Node 1.5.
 
 Decision it feeds: if ordinary stars on the same detector in the same sector show the same red noise, it comes from TESS or its light
@@ -68,7 +68,7 @@ print("COUNT RULE:", "30 or more matched stars: the test may run" if ok else "fe
 if "--count" in sys.argv or not ok:
     sys.exit()
 
-# 30 Nov 2026, 3:05 am, before any noise number was read: our stars go through x4_faint.prep (Petrova's own loading, mask and windows, as
+# 30 Nov 2026, committed 3:04 am, before any noise number was read: our stars go through x4_faint.prep (Petrova's own loading, mask and windows, as
 # in A12 and A15). It is set up for one campaign at a time, so the 3 matched G3 stars are dropped and only G2 is measured.
 sys.path.insert(0, ROOT + "/data/fable/f2")
 import x4_faint as X

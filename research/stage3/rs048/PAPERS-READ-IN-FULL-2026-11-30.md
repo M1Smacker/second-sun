@@ -46,6 +46,21 @@ Decision it feeds: is a learned "predict the normal light" model worth testing o
 - CONFIRMED: the author's own look at its strongest new events found four kinds of fakes (after flares, rotation errors, data edges, stitching), and says the list is not a list of planet candidates. For TESS, all 47 known planets were found, but false alarms on stars without planets were not measured.
 - CONFIRMED: it reads segments of about 500 points. Its package would need an install, which we have not decided on.
 - LIKELY: no gain for our depths. Our light has much more noise and more edges than its quiet test stars. NOT TESTED on our planets.
-- **Plan change: none. No build.** Its lesson matches ours: single-dip vetting needs more than the light curve (T167). It cites Hansen and Dittmann 2024 (AJ 168, 291), which uses spacecraft and pixel measurements beside the light. That is the next paper to read in full.
+- **Plan change: none. No build.** Its lesson matches ours: single-dip vetting needs more than the light curve (T167). It cites Hansen and Dittmann 2024 (AJ 168, 291), read in full below. **Correction (4:09 am): I first wrote here, and told Ahmed, that it uses pixel measurements beside the light. I had repeated ExoVeil's description. The paper itself adds spacecraft engineering measurements (pointing errors, temperatures, wheel speeds), not pixels.**
 
 Source: [ExoVeil, full text](https://arxiv.org/html/2606.02778)
+
+## 5. Hansen and Dittmann 2024, arXiv 2403.03427 (AJ 168, 291; read in full to the end of the data statement, 3:44 to 3:47 am; reference list not read)
+Decision it feeds: would spacecraft measurements beside the light help us keep real single dips?
+- CONFIRMED: 25 image-style neural networks work together on **Kepler** 30-minute light in 500-point windows (about 10.5 days), for planets with periods above 12.5 days and dips under 350 ppm. Our bench dips are about ten times deeper.
+- CONFIRMED: on balanced test data, light alone was right **77.5%** of the time. Adding the best 5 engineering measurements made it **81.0%**, and the best 11 made it 81.1%. Those 5 are the mean pointing error in y and x, the spread of the pointing error in z and y, and reaction wheel 1. The gain is 3.5 points of accuracy, not a gain in planets at a matched alarm rate.
+- CONFIRMED (VI): its injection test uses **one star** (KOI 1271, 1.48 solar radii, about 2,923 injections). The engineering measurements stay as they were. The main test needs at least 2 recovered transits and the right period, so it is not a single-dip test. The second test counts single transits, and the paper reports sensitivity down to about 3 Earth radii (about 350 ppm for this star). Neither test compares the method with and without the engineering measurements, or gives a false alarm rate on that star.
+- CONFIRMED: it offers one new single-transit planet candidate, KOI 1271.02. Its favoured period (567 days) comes from matching another planet's timing changes, and the authors say the answer is not unique.
+- Our own data: the nearest TESS ideas were tried twice. RS-032 (light-centre wobble) failed. RS-033 (2-second pointing, one sector) found little before dumps and advised against a 46 GB download.
+- LIKELY: no build now. Its gain is small, at depths ten times shallower than ours, and for another spacecraft. NOT TESTED on our planets.
+- **Plan change: none.** T164 (pointing records) stays closed.
+
+Source: [Hansen and Dittmann, full text](https://arxiv.org/html/2403.03427)
+
+## RS-048 closed (4:09 am)
+Five papers were read in full: T16, Cassese, Transit APP, ExoVeil, and Hansen and Dittmann. **None shows a gain for our 3,000 to 6,000 ppm dips.** Two things changed: T167's "none" model and the asteroid check for leads (T168).

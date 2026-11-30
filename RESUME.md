@@ -1,4 +1,14 @@
-# LATEST (30 Nov 2026, 3:44 am Kuwait): everything running; next steps in order
+# LATEST (30 Nov 2026, 4:10 am Kuwait): D2 restarted after a real failure; test A says stop; T167 items ready
+
+- **CORRECTION:** the 3:39 and 3:44 am notes said D2 was running. **It had failed at 3:24 am.** I read the stage, not the `status` field. All of its attempt 1 output is kept in `data/astra/033/attempt-1-failed-0324/`.
+- **D2 now:** restarted clean at 3:55 am (supervisor 20488, D:\second-sun-astra, commit 1febfb09 on astra/033-d2-cap-budget, NOT merged). The cause is LIKELY until the 3 groups pass in the new run. 033's strict check is unchanged; details and Claude's changes are in `research/astra/inbox/033b-dump-reference-fix.md`. **Codex must review 033b before any D2 verdict.** Watcher task b8uegi0fs reports the status and the end or death of the run. It reads `progress.json` only, never scores. A plain restart of the old outputs would have reused the bad files (`do_group` skips existing files).
+- **Test A: STOP linear detectors.** Ideal filter minus notch is +0.6 points (95% -3.2 to +4.1), and +5.0 was needed. Tests A to D: `research/stage3/rs040/TESTS-A-TO-D-2026-11-30.md`.
+- **T167:** 410 of 410 cutouts (7.75 GB) and 388 pixel-response files (89.4 MB). Items are in `data/t167/items` (281 G2, 150 G3); the G3 key is `data/t167/key-g3.json`, outside items and never opened. Amendment 2 is committed: item details alone cannot pass (18 to 27% removed, 70% needed), but scores may not use them. Output in `data/t167/leak_check.txt`.
+- **RS-048 closed:** Hansen and Dittmann uses spacecraft measurements, NOT pixels (I had said pixels; corrected in the notes, tell Ahmed). D1's rule b is now marked borderline (verdict unchanged).
+- **NEXT, in order:** (1) book 3.14.2 with tonight's results, strict build, publish, live check; (2) after 6:42 am: check the Codex meter (91% of 5 hours at launch time, over its 90% limit; do not launch before the reset), then run 037 in astra2 and the small 033b review, one at a time; (3) next-phase plan and more P research (non-linear only, with a new RS number and its cap first); (4) D2's verdict after `core_complete`, the recount and the 033b review; (5) T34, T155, mission.yml text, Gaia DR4 epoch check before 2 Dec.
+- **Usage:** 69% weekly and 64% of 5 hours at 3:50 am (reset 6:50 am; stop at 80% weekly).
+
+# Earlier (30 Nov 2026, 3:44 am; WRONG about D2: attempt 1 had already failed at 3:24 am; see the block above)
 
 - **RUNNING:** (1) D2 bench: supervisor 23968, D:\second-sun-astra, still at the threshold-7 identity step, no ladder choice yet. `recount_033.py` was committed before any score (e01a2da8; rule c was then changed to the rule as written in bed13d59, with the scored folder still empty). In the planet files, D2's value 0 INCLUDES the cap. In the alarm files, the cap is value 1. (2) Test A (A15): task bvvycbjhs, 64 of 70 G3 stars at 3:44 am; the summary prints itself to data\rs040\a15_summary.txt. (3) T167 download: task buxc2ux9f, about 245 of 410 cutouts at 3:43 am, 4.9 GB. Watchdog cron e751a2e4; timer d49b4a06 at 6:47 am.
 - **NEXT, in order:**

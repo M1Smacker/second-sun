@@ -1,4 +1,4 @@
-r"""Test D (Claude, 30 Nov 2026, about 3:20 am; rules fixed before any background number was read): can the sky background in our own files
+r"""Test D (Claude, 30 Nov 2026, committed 3:19 am; rules fixed before any background number was read): can the sky background in our own files
 tell held fake dips from held planets? Node 1.6, the free step before any pixel download (T167). No download; counts only.
 
 Idea: scattered light or a passing asteroid changes the background near the star. A planet does not. If held fakes sit at moments when

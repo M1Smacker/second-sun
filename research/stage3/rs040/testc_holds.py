@@ -1,4 +1,4 @@
-r"""Test C (Claude, 30 Nov 2026, about 3:05 am): which checks hold detected planets below tier 1, alone and together. COUNTS ONLY.
+r"""Test C (Claude, 30 Nov 2026, committed 3:04 am): which checks hold detected planets below tier 1, alone and together. COUNTS ONLY.
 No check is loosened and nothing here is a recipe. The table only shows where held planets are. Any use needs its own preregistered test on new planets.
 Data: frozen B's saved rows from D1's bench (data/astra/031/scored). Planets: choosing (968 possible, the old set) and fresh_new (956
 possible, new draws; compare the two). The choosing files' untouched candidates are used only to find which flags block.
@@ -68,8 +68,8 @@ def release(S):
     return row
 
 
-# 30 Nov 2026, 3:03 am: the first version checked its ALARM counts against F4 (step alone +155 real and +113 upside-down) and FAILED
-# (+323 and +193). Cause: F4's counts include the depth cap, and these saved rows do not hold the second-product check (c8) that sends an
+# 30 Nov 2026, committed 3:04 am: the first version checked its ALARM counts against F4 (step alone +155 real and +113 upside-down) and FAILED
+# (+323 and +193). LIKELY cause (not tested): F4's counts include the depth cap, and these saved rows do not hold the second-product check (c8) that sends an
 # event to tier 3, so a flag release here also counts events that would still not be tier 1. Alarm prices therefore come ONLY from F4
 # (research/fable-method/F4-VETTING-VOUCHING.md, exact re-tiering). This script now reports planets only. Its check: the six single-flag
 # planet counts that F4 also lists must match F4 within 3 planets each on the choosing bench (F4 used the cap, so small differences stay).
