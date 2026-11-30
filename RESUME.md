@@ -1,3 +1,10 @@
+# LATEST (30 Nov 2026, 4:29 am Kuwait): T169 STOPPED before real data; D2 fix matches 2 of the 3 groups so far
+
+- **T169: STOPPED, pixel light NOT TESTED.** After two real fixes, the made-up check kept 101.6% of the dip and 101.6% of the upside-down dip. The rule I added before that run needed both within 1% of 100%, so I stopped as written: no third fix, no changed limit. Nothing was chosen or downloaded. **Do not run --plan, --fetch, --tune or --measure.** T170 (Codex, after 037 and 033b) looks for the 1.6% on made-up pixels; real pixels need new rules first. The block below still lists T169's next steps: they are cancelled.
+- **D2:** at 4:28 am, 2 of the 3 earlier mismatching groups (sectors 63 and 38) were identical to the old run. The third (sector 1, SAP) comes next for worker 0. Its workers had done 182, 182 and 176 of about 2,418. The cause becomes CONFIRMED when the third also matches and the stage completes. Check with the scratch script `d2proof.py` (threshold 7 only).
+- **Book 3.14.2:** the publish checks were still running at 4:28 am, and the live page still showed 3.14.1.
+- **Decision, after D2 and T167:** see the next-phase plan (updated). It is Ahmed's.
+
 # LATEST (30 Nov 2026, 4:22 am Kuwait): D2 moving, T169 (pixel light) in its made-up checks, book 3.14.2 publishing
 
 - **D2:** running (supervisor 20488). The first groups finished about 4:21 am. It started slowly because D: is a USB hard drive and was almost fully busy (so avoid heavy disk work beside it). **The fix is proven only after the three earlier mismatching groups pass and the stage completes.** Watcher b8uegi0fs. Do not read ladder counts or scores.
