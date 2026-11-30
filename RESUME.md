@@ -1,4 +1,12 @@
-# LATEST (30 Nov 2026, 10:41 am Kuwait): Claude 79% weekly, 1 point left before the 80% stop; D2 on its last threshold (6); watchdog OFF
+# LATEST (30 Nov 2026, 2:50 pm Kuwait): NEW CAP 95% (need not be hit); D2 healthy on its last planet test; no verdict yet
+
+- **Ahmed, 2:48 pm:** today's Claude cap is now **95%**, "don't gotta hit it. Go at your own pace." New rule (memory `feedback_cap_flexible_for_crucial_work.md`): crucial unfinished work may take about 3 extra Claude weekly points past a cap, without asking. It is for wrapping up, not new work, and it does not change Codex's limits. He wants D2's status and the verdict **in plain language, with no technical talk**.
+- **Meter, 2:49 pm:** Claude 80% weekly, 9% of 5 hours. The week resets on Tuesday 1 Dec at 1 am.
+- **D2:** `running`, no error, supervisor 20488 alive, watcher `b8uegi0fs` on. Steps: threshold 6 ended at 10:51 am; new planet draws to 11:39 am; `fresh_new` to 1:54 pm; **`T156_new` since 1:54 pm (the last planet test)**. A short summary step comes after it. Rough finish: 5 to 6 pm, UNCERTAIN (scaled from 2 h 15 min for 1,250 planets to 2,000). **No results have been read.**
+- **Book 3.14.4 is started, not published:** the field note now has the 038 review and T170. It still needs D2's verdict, the version, footer, versions row, Tree recap and `tree.json`. Publish it after D2 ends, so the publish does not slow D2.
+- **NEXT, when the watcher says ENDED core_complete:** `recount_033.py` (`.venv/Scripts/python.exe -I -B research/stage3/rs040/recount_033.py`), compare it with Codex's summary, and give the verdict by the fixed rules. Then the fence check and the 033 merge, book 3.14.4, the morning report and Ahmed's P 75 choice. If it failed, read only its errors.
+
+# EARLIER (30 Nov 2026, 10:40 am Kuwait): Claude 79% weekly, 1 point left before the 80% stop; D2 on its last threshold (6); watchdog OFF
 
 - **Meter:** 79% weekly at 10:40 am (78% at 8:40 am). One short check after a 2-hour gap LIKELY used most of that point, because the long chat is read again. So the watchdog (cron `49167cac`) is deleted. Only D2's watcher (`b8uegi0fs`) stays on: it wakes Claude when D2 ends or fails. **On any wake, run get_usage first. At 80%, stop: do no more work, and tell Ahmed that D2 waits for a new cap.**
 - **D2:** running normally at 10:40 am on threshold 6 (supervisor 20488; status only, NO results read). The planet tests come after the thresholds. It keeps running without Claude while the PC is on.
