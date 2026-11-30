@@ -19,7 +19,7 @@
 The papers: five in RS-048, one in RS-049 and one in RS-050 (Davies et al.). Reference lists were not read for RS-048's Hansen paper, RS-049 or RS-050, and the figure images were not seen for RS-050. The other RS-048 papers' notes say what was read.
 
 ## Mistakes and fixes
-1. **D2 crashed at 3:24 am, and I did not notice for 23 minutes.** I read which step it was on instead of its status. The cause is confirmed: it took event times from different reference stars than the original search. After the fix, all 9,729 star-sectors matched the original at threshold 7, so the replay is right. That does not say whether D2 is better. Codex 038 agreed with the fix. It found a guard gap on made-up files. My check of the real inputs found it does not apply to D2 (108 of 108 and 56 of 56 sectors match). The gap is FIX 107. D2 finished at 2:59 pm.
+1. **D2 crashed at 3:24 am, and I did not notice for 23 minutes.** I read which step it was on instead of its status. The cause is confirmed: it took event times from different reference stars than the original search. After the fix, all 9,729 star-sectors matched the original at threshold 7, so the replay is right. That does not say whether D2 is better. Codex 038 agreed with the fix. It found a guard gap on made-up files. My check of the real inputs found it does not apply to D2 (108 of 108 and 56 of 56 sectors match). The gap is FIX 107, which is now fixed (3:05 pm). D2 finished at 2:59 pm.
 2. **The T167 near-miss, about 6:56 am.** I ran its one-time command to see if it would refuse, before the safety checks, while Codex was writing scores. The key stayed closed. My first reason (wrong columns) is unproven: the score file was LIKELY still empty. I also said the script was older than the scores, and the file times do not show that. The command now has a lock tied to the exact files (20 of 20 made-up tests). I opened the key once, at 7:22 am, after every check. The lesson is saved.
 3. **Extra load on the USB drive while D2 ran:** a search of all of `data\`, the first lock tests, and one walk through D2's folder. I stopped all three. D2 kept running.
 4. **Codex went over your 90% limit. This is my mistake.** Job 039 ended at 98% of its 5-hour limit. It also used about 7 weekly points against a cap of 5, and 038 used about 4 against 2. I guessed about 75% from two earlier jobs and relied on a time limit, which cannot see the meter. Codex was not started again. The launcher now reads the meter before and during every job and stops at 85% (FIX 108). Its tests pass, but it has not been used on a real Codex job. One very large step could still pass 90%.
@@ -33,11 +33,11 @@ The papers: five in RS-048, one in RS-049 and one in RS-050 (Davies et al.). Ref
 - T169 downloaded no pixels. Research pages and small lists are in the log.
 
 ## Usage
-- **Claude:** 73% weekly at 6:51 am, 77% at 7:59 am, 79% at 10:40 am, 80% at 2:49 pm and 81% at 3:03 pm. Ahmed raised the cap from 80% to 95% at 2:48 pm and said there is no need to hit it. The week resets on Tuesday 1 Dec at 1 am.
+- **Claude:** 73% weekly at 6:51 am, 77% at 7:59 am, 79% at 10:40 am, 80% at 2:49 pm and 81% at 3:37 pm. Ahmed raised the cap from 80% to 95% at 2:48 pm and said there is no need to hit it. The week resets on Tuesday 1 Dec at 1 am.
 - **Codex:** 98% of its 5-hour limit (over your 90%) and 30% weekly at 8:05 am. 037 and 038 used about 4 weekly points each, and 039 about 7. Its 5-hour limit resets at about 11:48 am, and its week on Monday 7 Dec at 1:42 am.
 
 ## Book
-- 3.14.3 is live (confirmed at 8:10 am: the home page, its field note and the Tree data). 3.14.4 adds D2's verdict, T170 and the Census correction. Its publish started at 3:03 pm, and its live check is still to come.
+- 3.14.3 is live (confirmed at 8:10 am: the home page, its field note and the Tree data). 3.14.4 adds D2's verdict, T170 and the Census correction. It is live (confirmed at 3:38 pm: the home page, field note, versions page and Tree data).
 
 ## The decision for Ahmed
 (a) Keep P 75 as the only target, with each new idea passing a small written test first. (b) Set a lower written bar, freeze the best filter that passes, and use the time on more stars.

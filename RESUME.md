@@ -1,4 +1,4 @@
-# LATEST (30 Nov 2026, 3:03 pm Kuwait): D2 FAILED rule f only (by 0.01); 033 merged; report finished; Book 3.14.4 publishing; Ahmed's choice is next
+# LATEST (30 Nov 2026, 3:03 pm Kuwait): D2 FAILED rule f only (by 0.01); 033 merged; report finished; FIX 107 done; Book 3.14.4 LIVE; Ahmed's choice is next
 
 - **D2 VERDICT: FAIL** (`research/stage3/d2/D2-RESULT-2026-11-30.md`). It ended `core_complete` at 2:58:52 pm and chose threshold 6. It passed a, b, c, d, e and g, and failed f: R 36.314 to 36.302 (86 of 239 caught by both; the gap comes from the bin weights). Rule a: 50.755 to 53.532 (+2.78) on 971 new possible planets. Alarms 140 / 76. Both programs agree on a, b, c, e and f; g is Codex only. **B stays, and Petrova has not changed.**
 - **The recount's one failed check is explained:** 117 / 53 instead of 124 / 53 at 7. FIX 96's 124 used header radii only. D2 uses four sources, as its brief says, and the 7 extra held alarms are on stars with no header radius. The script's expected number was wrong. The choice of 6 does not depend on it. Limit: the extra radii cover only 112 of 521 fresh hosts and 46 of 166 Saturn-like hosts (`cap_check.py`).
@@ -6,8 +6,8 @@
 - **"More stars" is not ready:** all 495 ready-pool stars are 5 to 7 day binaries, and the period finder failed.
 - **WAITS for Ahmed's choice:** (1) keep P 75 or set a lower written bar. Claude recommends the lower bar, for realistic planets only. (2) **T172:** one repeat of the unchanged D2 on new planet seeds, with rule f on possible planets only. Rules first, one run, no third try, and the missing radii settled first. NOT STARTED. The alarm stars would not be fresh. The recommendation is in `MORNING-REPORT-2026-11-30.md`. T171 also waits. **Never score D2 variants on these planets again.** Both draw seeds are spent.
 - **Merged:** 033 in `033f71a7`. The only conflict was rows added to `USAGE.md`; all were kept. The fence check (since 29 Nov) had no fenced ids, forbidden folders or forbidden commands. Its 3 search-code hits are the known 033 edit, and the data changes are in folders Claude's jobs used. **FIX 107 was FIXED at 3:05 pm** (guard only; it picks the same 164 reference files; limits are in FIX-QUEUE). Start any reuse, including T172, from main, because `D:/second-sun-astra` still has the old code.
-- **RUNNING:** the Book 3.14.4 publish, from `50c95ec8` (task `bzxppyxfl`, started 3:03 pm). After `publish exit: 0`, confirm 3.14.4 on the live home page, field note and Tree data (never the Eyes page). No bench and no Codex job are running.
-- **Meter:** Claude 81% weekly and 16% of 5 hours at 3:03 pm. Cap 95%, which need not be hit. It ends when the week resets on Tuesday 1 Dec at 1 am.
+- **Book 3.14.4 is LIVE**, confirmed at 3:38 pm: the home page, field note, versions page and Tree data (from `50c95ec8`; gh-pages `f1ad4d3`). It took about 34 minutes, and every check passed. **Nothing is running:** no bench, Codex job or publish.
+- **Meter:** Claude 81% weekly and 18% of 5 hours at 3:37 pm. Cap 95%, which need not be hit. It ends when the week resets on Tuesday 1 Dec at 1 am.
 
 # EARLIER (30 Nov 2026, 2:50 pm Kuwait): NEW CAP 95% (need not be hit); D2 healthy on its last planet test; no verdict yet
 
