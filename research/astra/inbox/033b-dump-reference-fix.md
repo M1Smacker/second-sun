@@ -29,3 +29,19 @@ All 3 groups that did not match in attempt 1 (sectors 63 and 38, and sector 1 SA
 
 ## Update, 5:51 am: the whole threshold-7 stage passed
 All 7,253 G2 and 2,476 G3 star-sectors finished at threshold 7, so every replayed group matched the old run exactly. The bench then ran its own cap-off alarm identity check, which stops it on any difference. It moved on to 6.75 at 5:39 am, so that passed too. Claude read only status and progress, never a ladder count. Your review is still needed before any D2 verdict.
+
+## Codex 038's review and Claude's answer (30 Nov 2026, 7:39 am)
+Codex's report (`reports/038-report.md`, branch commit `e1ca523c`) starts with FAULT FOUND. It agrees with the reference choice and with how the code caused the crash. It asks Claude to settle two input conditions before D2 is cleared.
+- **Finding 1 (made-up test only):** a full path in the manifest's file column can get past the guard and reach another campaign. **Does it apply to D2's real inputs? No. CONFIRMED by our script (one key).** `research/stage3/d2/reference_manifest_check.py` reads both manifests. It opens no light file and prints counts only. It caught all 8 bad made-up rows, including Codex's, and passed a normal row and the first-row choice. On the real manifests:
+
+| Set | Different SPOC files | Odd names or paths | Same chosen file in the fix and the frozen code | Missing, wrong size, linked or hard-linked | G1 stars | Manifest last changed |
+|---|---|---|---|---|---|---|
+| G2 | 8,043 | 0 | 108 of 108 sectors | 0 | 0 | 30 Oct, 6:41 pm |
+| G3 | 126 | 0 | 56 of 56 sectors | 0 | 0 | 3 Nov, 2:40 am |
+
+- **Finding 2 (does the rebuilt path name the frozen path's file?):** yes. CONFIRMED (one key). Over all 8,169 SPOC rows, the fix's path and the manifest's own path are the same (ignoring letter case and slashes), and so is the choice in every sector. This compares paths and file sizes, not bytes. It also assumes that `data` in the Codex folder is the link to `D:\second-sun\data`, which the harness checks when it resolves its data folder.
+- **Finding 4 (clean restart):** a restart does not recheck the identity of finished groups. CONFIRMED by folder creation times: all generated folders and `scored` were created after the restart at 3:55:07 am. Attempt 1's `generated-7-g2`, `scored`, baseline and progress files are in its archive. The only older folders hold source copies, the compiled-code cache, `tmp` and the summary fixture. No count of results was read. The contents of those older folders were not checked. The harness checks its source copies when a worker starts.
+- **Finding 3 (the grant covers the whole file and the whole process):** agreed. It is a limit on reuse. The inspected workers run one at a time, and nothing Codex inspected reads a reference's flux. Claude's earlier words "only while dump times are read" still hold, but the grant is not limited to the time and quality columns.
+- **Finding 6:** D1's rule b could change in principle. That is already marked UNCERTAIN, and D1 still fails a, f and g.
+- **Not settled (Codex's own list, plus this answer):** Lightkurve's internals, hard links made later, a change to the manifest while D2 runs, and the real running copies beyond the harness's own check. FIX 107 covers the guard.
+- **Result: the review's two input conditions are met on the data D2 uses, and the review is complete.** The D2 verdict still needs the end of the bench, the recount and its agreement with Codex's summary. Nothing was changed in the running bench.
