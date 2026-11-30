@@ -7,8 +7,8 @@ planet score existed (the bench was still in its threshold-7 identity step). No 
 Checks (each can fail): the threshold-7 row without the cap is 174 / 79, and with it 124 / 53 (FIX 96's filed result); the choice is the
 lowest ladder value with at most 174 real and 79 upside-down, recomputed here, else 7; the choice was saved before any planet score;
 the fixed planet sets have 1,098 and 968 planets and 2,000 old T156 draws; B and D2 have the same trials in each file.
-Rules recounted: (a) fresh_new D2 - B >= +2.0 with the 95% whole-star interval above 0; (b) alarms; (c) each bin's dip gain minus bump
-gain, 99% whole-star interval holds 0; (e) new real - 2.3 x new upside-down <= 5 (same star, sector and arm, centres within 0.25 d;
+Rules recounted: (a) fresh_new D2 - B >= +2.0 with the 95% whole-star interval above 0; (b) alarms; (c) D2's own dip rate minus its bump rate in
+each bin, 99% whole-star interval holds 0 (as in brief 031 and Codex's code; fixed at 3:39 am, before any score existed); (e) new real - 2.3 x new upside-down <= 5 (same star, sector and arm, centres within 0.25 d;
 Codex uses a slightly different window, so a difference is reported); (f) T156_new reference R(D2) >= R(B). (d) and (g) are Codex's.
 Bootstrap seed 2026113005, 4,000 draws. Run: .venv\Scripts\python.exe -I -B research\stage3\rs040\recount_033.py   (--selftest: no data)"""
 import collections, csv, json, math, os, pathlib, sys
@@ -122,7 +122,7 @@ for phase in ("choosing", "fresh_old", "fresh_new", "T156_old", "T156_new"):
         ww = w[who].astype(float)
         if all(ww[bins == b].sum() > 0 for b in range(5)):
             gain.append(P(hit["Dd"], bins, ww) - P(hit["Bd"], bins, ww))
-            ctrl.append([100 * ((hit["Dd"] - hit["Bd"]) - (hit["Du"] - hit["Bu"]))[bins == b] @ ww[bins == b] / ww[bins == b].sum() for b in range(5)])
+            ctrl.append([100 * (hit["Dd"] - hit["Du"])[bins == b] @ ww[bins == b] / ww[bins == b].sum() for b in range(5)])
     g = P(hit["Dd"], bins) - P(hit["Bd"], bins)
     lo, hi = np.quantile(gain, [.025, .975])
     cl, cu = np.quantile(np.array(ctrl), [.005, .995], axis=0)
