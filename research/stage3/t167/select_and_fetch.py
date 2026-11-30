@@ -10,7 +10,7 @@ D = "D:/second-sun/data"
 A = D + "/astra/031"
 OUT = D + "/t167"
 TYPES = {"step", "dump", "gap_edge", "ramp", "dominated"}
-LIMIT = {"g2": dict(P=100, K=80, O=80, B=60), "g3": dict(P=10 ** 6, K=40, O=40, B=40)}
+LIMIT = {"g2": dict(P=100, K=70, O=70, B=50), "g3": dict(P=10 ** 6, K=40, O=40, B=40)}
 CAP = 10e9
 load = lambda p: json.load(open(p, encoding="utf-8"))
 
@@ -55,10 +55,7 @@ def plan():
         groups = collections.defaultdict(list)
         ev = load(f"{A}/scored/choosing-{c}-B.json")["candidates"]
         mom = {}
-        kc = sorted([e for e in ev if e["kind"] == "real"], key=lambda e: (e["sector"], e["camera"], e["center"]))
         last = {}
-        for e in kc:                                           # moments as in known_fakes_count.py, over every K candidate below
-            pass
         for e in ev:
             fl = {k for k, v in e["holds"][0].items() if v is True}
             if e["options"][0] or e["snr"] < 7 or not fl & TYPES:
