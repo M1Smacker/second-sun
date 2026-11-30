@@ -22,3 +22,35 @@ def t156_rows(guard,campaign):
             if row['campaign']!=campaign or str(row['star']) not in guard.seen[campaign]:
                 raise PermissionError('T156 draw outside design')
             yield row,path.parent
+
+
+def frozen_dump_references(guard, campaign, S2, manifest):
+    """Use the frozen code's own reference star in each sector (its first SPOC manifest row).
+
+    Claude, 30 Nov 2026. AGENTS rule 2 allows these files for momentum-dump times only, so a
+    reference can be opened only while S2.dumps_for runs. A design-only reference gives dump
+    times on another star's clock, which changed the dump flag of 3 of 585 replayed groups.
+    """
+    if campaign not in guard.seen:
+        raise PermissionError('Unsupported campaign')
+    refs = {}
+    for r in manifest.drop_duplicates('file').itertuples():
+        if r.author == 'SPOC':
+            refs.setdefault(int(r.file.split('-s')[1][:4]), H.DATA / campaign / str(r.tic) / r.file)
+    for path in refs.values():
+        if path.resolve() != guard.data / path.relative_to(H.DATA):
+            raise PermissionError('Reference path escape')
+    S2.S['spoc_by_sector'] = {sec: str(path) for sec, path in refs.items()}
+    read_dumps = S2.dumps_for
+
+    def dumps_for(sector):
+        path = refs[sector].resolve() if sector in refs else None
+        opened = path is not None and path not in guard.reads
+        if opened:
+            guard.reads.add(path)
+        try:
+            return read_dumps(sector)
+        finally:
+            if opened:
+                guard.reads.discard(path)
+    S2.dumps_for = dumps_for

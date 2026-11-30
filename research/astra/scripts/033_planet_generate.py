@@ -42,15 +42,12 @@ def main(campaign, slot, slots, phase, version, identity=False):
         pending.replace(progress_file)
     save()
     S3._init3(out, campaign, C.GRID_V5)
-    # Choose only permitted reference hosts. Never open a fenced reference file.
-    refs = {}
-    for r in pd.read_csv(C.MANIFEST).drop_duplicates('file').itertuples():
+    # Design files only, as before. The dump reference is the frozen code's own star (see 033_inputs).
+    manifest = pd.read_csv(C.MANIFEST)
+    for r in manifest.drop_duplicates('file').itertuples():
         if r.author == 'SPOC' and str(r.tic) in guard.seen[campaign]:
-            sec = int(r.file.split('-s')[1][:4])
-            p = H.DATA / campaign / str(r.tic) / r.file
-            guard.allow_design_file(p)
-            refs.setdefault(sec, p)
-    S2.S['spoc_by_sector'] = {sec: str(p) for sec, p in refs.items()}
+            guard.allow_design_file(H.DATA / campaign / str(r.tic) / r.file)
+    D.frozen_dump_references(guard, campaign, S2, manifest)
     best = {(r.tic, r.sector): r.product for r in pd.read_csv(C.BEST).itertuples()}
     draws = defaultdict(list)
     if phase != 'background':
