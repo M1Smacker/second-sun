@@ -1,3 +1,9 @@
+# LATEST (30 Nov 2026, 6:53 am Kuwait): 5-hour limit reset; D2 on 6.5; Codex 037 running; choosing T157
+
+- **Jobs:** D2 on 6.5 (supervisor 20488, watcher b8uegi0fs; no counts read). Codex 037 (T167) running since 6:47 am (task b6eknx2le). Its order of checks is in the 6:48 am block below. Briefs 038 and 039 are on main, to run after it, one at a time.
+- **Claude:** 1% of 5 hours (resets 11:50 am) and 73% weekly at 6:51 am; stop at 80%. Context 87%, so it will compact soon.
+- **Now:** checking whether T157's veto question has been answered already. If not, write its rules first, count on design stars only, and keep D2 and T167 sealed. Otherwise mark it done and look at T145 (report only, 8 stars of FIX 30).
+
 # LATEST (30 Nov 2026, 6:48 am Kuwait): Codex 037 (T167) RUNNING; D2 still running
 
 - **Codex 037 (T167):** started 6:47 am in D:\second-sun-astra2 from main a62ab6b6, branch astra/037-pixel-trial-score (pid 1848, task b6eknx2le, log `data/astra/037/exec-1.log`). Its meter was 3% of 5 hours and 15% weekly at 6:48 am (brief cap 6 weekly points and 90% of 5 hours). **Never run another Codex job beside it.**
