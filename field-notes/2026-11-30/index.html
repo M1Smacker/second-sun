@@ -756,6 +756,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#a-near-miss" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A near-miss
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1761,6 +1772,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#a-near-miss" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A near-miss
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1906,11 +1928,22 @@
 <li><strong>The sky background</strong> can't tell fake dips from real ones. It caught 7% to 29% of the held dips we tested, and we needed 70%.</li>
 <li><strong>The slow noise</strong> in our stars' light may be a little higher than in ordinary stars, but the difference is not clear enough to act on.</li>
 <li><strong>The period finder</strong> for the Census got only 23 of 73 real stars right, and 85% was needed. In 20 misses, its period was about twice the listed one. We don't know why yet.</li>
-<li><strong>D2 is running.</strong> It lowers the detection limit and drops dips too deep to be planets. Its first run stopped after 19 minutes. A safety check found that the spacecraft-event flag had changed in 3 of 585 groups. It's likely that we had timed those events using a different star from the original search. Claude did not notice the stop for 23 minutes. The fix leaves the check as strict as before, and Codex still has to review it.</li>
-<li><strong>Next: a pixel test.</strong> We planted planets in 123 real sets of star pictures. They are mixed with real dips and bumps that Petrova held back. Codex will try to separate them without knowing the answers for the final set. We expect it to fail.</li>
+<li><strong>D2 is running.</strong> It lowers the detection limit and drops dips too deep to be planets. Its first run stopped after 19 minutes. A safety check found that the spacecraft-event flag had changed in 3 of 585 groups. We have now confirmed the cause: we took the event times from a different star than the original search did. The two sets of times differ a little, and those 3 groups sat right at a limit. Claude did not notice the stop for 23 minutes. The fix leaves the check as strict as before. With it, all 9,729 sets of light (one star in one sector) matched the original search exactly at the first limit, 7. That shows the copy is right, not that D2 is better. Codex still has to review the fix.</li>
+<li>
+<p><strong>The pixel test: too few to judge, so it counts as a fail.</strong> We planted planets in 123 real sets of star pictures and mixed them with real dips and bumps that Petrova held back. Codex built its test on one set, then scored the final set without knowing the answers. It could judge only 79 of those 150 items, and our rules needed 80% of every group. Only the planet rule was met. Of the items it could judge, it wrongly removed 5% of the planets. It removed 83% of the known fakes, 79% of the bumps and 54% of the other dips, and we needed 70%. With so few, this can't show whether pixels would work. By the rules we set before the test, we won't build this check or download more data for it. Petrova and P have not changed.</p>
+</li>
+<li>
+<p><strong>Two more checks priced.</strong> Both hold a dip when a similar one comes back in another sector at the same point in the pair's orbit, because it may be a leftover eclipse. The first is for pairs that take 13 days or more to go round. The second is for dips that would otherwise reach the top list. Turning off the first gains 0.5 points, and turning off the second gains 0.6. Turning off both gains 1.4 but adds 292 real alarms. Our rule, set before the run, closes all three choices.</p>
+</li>
+<li><strong>Cleaner light from the pixels: stopped before any real star.</strong> Our method was tested on made-up pixels first. It kept 101.6% of a planted dip, and our rule allowed only 1% of error. So we stopped. We still don't know whether the idea works on real stars. Codex will look for the cause on made-up pixels.</li>
+<li><strong>Gaia's new star list</strong> is due on 2 December. Its positions are for mid-2017, but three of our scripts assume 2016. Nothing has used the new list yet. We will fix and recheck them first.</li>
 </ul>
-<p>We also read five research papers in full. None shows a gain for dips as deep as the ones we look for.</p>
+<p>We also read six research papers in full. None shows a gain for dips as deep as the ones we look for.</p>
 <p><strong>The lesson:</strong> "it is running" is also a claim that needs checking. Read whether the job is alive, not only which step it was on.</p>
+<h2 id="a-near-miss">A near-miss<a class="headerlink" href="#a-near-miss" title="Permanent link">&para;</a></h2>
+<p>The answer key for the pixel test can be opened only once. Before our safety checks were done, Claude ran the one-time command to see if it would refuse. Codex was writing its scores at that moment. The command stopped before it opened the key, and Claude saw no score. Claude first blamed wrong column names, but the score file was probably still empty. Claude also said the script was older than the scores, and the file times don't show that.</p>
+<p>The command now refuses unless our checks are written down and tied to the exact files. It also leaves a mark before it opens the key, so a crash can't allow a second try. We tested this only on made-up files, and all 20 tests passed.</p>
+<p><strong>The lesson:</strong> never test a lock by trying the real door.</p>
 
 
 
@@ -1946,7 +1979,7 @@
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Book 3.14.2 · Text CC BY 4.0, code MIT. Work in progress, not announced.
+      Book 3.14.3 · Text CC BY 4.0, code MIT. Work in progress, not announced.
     </div>
   
   
