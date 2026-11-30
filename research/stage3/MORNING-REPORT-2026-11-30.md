@@ -47,6 +47,7 @@ The papers: five in RS-048, one in RS-049 and one in RS-050 (Davies et al.). Ref
 **My recommendation:** stop using 75 as the only target.
 1. Set a lower bar that counts realistic planets only, and write it before any new result.
 2. Let the unchanged D2 have one repeat on new planets (T172). Write its rules first, and allow no third try. The alarm stars would not be new. It needs Ahmed's yes, because changing a rule after a result can favour D2.
+   The rules are drafted, not started (`d2/T172-DRAFT-RULES-2026-11-30.md`). The chance of passing both planet rules is roughly 1 in 5 (if half of D2's gain is real) to 2 in 3 (if the forecast is centred on all of it). This is UNCERTAIN, and it leaves out the other rules. The draft keeps D2's star sizes, so it stays a repeat.
 3. If it passes, propose D2 as the next version (two keys and Ahmed's yes). If it fails, freeze B if B meets the bar. Then prepare the G1 re-search, which needs its own go, and look for good periods for slow pairs.
 
 **This is not a way to reach 75.** If D2's gain holds up, P is about 51 to 54 (a rough judgement, UNCERTAIN). D2 is not adopted.
