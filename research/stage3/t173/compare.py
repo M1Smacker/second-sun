@@ -293,12 +293,14 @@ def report():
     mono_rows = {}
     j = json.loads((OUT / "mono.json").read_text(encoding="utf-8"))
     why += collections.Counter(j["why"])
+    prep_errors = 0
     for s in j["stars"]:
         for r in s["rows"]:
             mono_rows[s["camp"], s["tic"], r["i"]] = r["mono"]
     for c in ("g2", "g3"):
         p = json.loads((OUT / f"petrova-{c}.json").read_text(encoding="utf-8"))
         why += collections.Counter(p["why"])
+        prep_errors += sum(v for k, v in p["why"].items() if k.startswith("error"))
         for s in p["stars"]:
             for r in s["rows"]:
                 rows.append({**r, "camp": c, "star": s["tic"], "mono": mono_rows.get((c, s["tic"], r["i"]), {"1": None, "-1": None})})
@@ -308,7 +310,10 @@ def report():
     planets = {(k[0], int(k[1])): v for k, v in planets.items()}
     mag = {(k[0], int(k[1])): m[k] for ks in keep.values() for k in ks}
     stars = sorted({v[2] for v in planets.values()})
-    print("problems:", dict(why) or "none", f"| light curves mono-cbp could not finish: {100 * missing:.2f}%")
+    prep_missing = prep_errors / (sum(r["trial"] is None for r in rows) + prep_errors)
+    no_light = len(set(planets) - {(r["camp"], r["trial"]) for r in rows if r["trial"] is not None})
+    print("problems:", dict(why) or "none", f"| light curves mono-cbp could not finish: {100 * missing:.2f}%; files Petrova's preparation could not read: {100 * prep_missing:.2f}%")
+    print(f"planets with no usable planted light (kept in the total, missed by both): {no_light}")
     print(f"planets {len(planets)}, stars {len(stars)}, light curves {len(rows)} ({sum(r['trial'] is None for r in rows)} untouched), each run both ways")
 
     def score(hit, ks=None):
@@ -370,7 +375,7 @@ def report():
             lim = limit_for(A0, A1, int((Q0 >= LIMIT).sum()), int((Q1 >= LIMIT).sum()))
             print(f"  only {lab} light (its own equal alarms): {len(ks)} | {100 * len(found(sub, 'petrova', '1', cut_none, LIMIT)) / len(ks):.1f} | {100 * len(found(sub, 'mono', '1', cut_main, lim)) / len(ks):.1f}")
     _, diff, lo, hi, bump = results["MAIN: the code's own length and dependence cuts"]
-    print("\nVERDICT:", verdict(diff, lo, hi, len(planets), len(stars), len(bp) / len(planets), bump, missing))
+    print("\nVERDICT:", verdict(diff, lo, hi, len(planets), len(stars), len(bp) / len(planets), bump, max(missing, prep_missing)))
 
 
 def selftest():

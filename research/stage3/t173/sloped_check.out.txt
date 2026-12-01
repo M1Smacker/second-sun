@@ -1,0 +1,30 @@
+done 20 of 160
+done 40 of 160
+done 60 of 160
+done 80 of 160
+done 100 of 160
+done 120 of 160
+done 140 of 160
+done 160 of 160
+pass | 30 min | 1 sloped bumps, cuts | 0 and 0 of 40
+pass | 30 min | 2 clear dip, no cuts then cuts | 40 and 40 of 40
+pass | 30 min | 3 noise events, cuts, strength 5+ | 0
+pass | 30 min | 4 error rule / true noise | 1.011
+     | 30 min | reported: sloped bumps with no cuts 0 and 0; sharp bump, cuts then no cuts 0 and 9; chance 0; strongest sloped-bump event that passes the cuts None
+pass | 10 min | 1 sloped bumps, cuts | 0 and 0 of 40
+pass | 10 min | 2 clear dip, no cuts then cuts | 40 and 40 of 40
+pass | 10 min | 3 noise events, cuts, strength 5+ | 0
+pass | 10 min | 4 error rule / true noise | 0.996
+     | 10 min | reported: sloped bumps with no cuts 1 and 0; sharp bump, cuts then no cuts 0 and 16; chance 0; strongest sloped-bump event that passes the cuts None
+pass | 200 s | 1 sloped bumps, cuts | 0 and 0 of 40
+pass | 200 s | 2 clear dip, no cuts then cuts | 40 and 40 of 40
+pass | 200 s | 3 noise events, cuts, strength 5+ | 0
+pass | 200 s | 4 error rule / true noise | 1.002
+     | 200 s | reported: sloped bumps with no cuts 3 and 1; sharp bump, cuts then no cuts 0 and 15; chance 0; strongest sloped-bump event that passes the cuts None
+pass | 2 min | 1 sloped bumps, cuts | 0 and 0 of 40
+pass | 2 min | 2 clear dip, no cuts then cuts | 40 and 40 of 40
+pass | 2 min | 3 noise events, cuts, strength 5+ | 0
+pass | 2 min | 4 error rule / true noise | 1.002
+     | 2 min | reported: sloped bumps with no cuts 2 and 0; sharp bump, cuts then no cuts 0 and 16; chance 0; strongest sloped-bump event that passes the cuts None
+pass | 5 problems: none | events without a time or strength: 0
+VERDICT: PASS

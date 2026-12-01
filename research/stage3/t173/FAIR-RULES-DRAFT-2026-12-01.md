@@ -1,3 +1,5 @@
+**REPLACED at 6:47 pm by `FAIR-RULES-2026-12-01.md`. Kept as a record.**
+
 # T173 DRAFT: a fair test of Petrova and mono-cbp (Claude, 1 Dec 2026, 4:12 pm)
 
 **Status: DRAFT. It was started while the made-up check was running, before any of its results were seen. No real light has been given to mono-cbp. This is not the test file yet.** It becomes one only when the made-up check passes, the open points are settled, and it is committed again **with its script**, before any score. If it cannot be made fair, T173 is **NOT TESTED**.

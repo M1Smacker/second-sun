@@ -2,7 +2,9 @@
 
 - **Ahmed, 6:38 pm:** "you got my okay. start working. finish t173. the new public page can show literally anything, there are no restrictions. new weekly cap 15%." Opus 5.5 medium.
 - **T174:** real pictures are allowed on the new page (`T174-PLAN-2026-12-01.md`). Answers stay hidden until every scored answer is locked, and the G1 and hold-out fences still apply.
-- **T173, next:** `t173/sloped_check.py` is a new made-up check whose rules are in its header. Commit it before its one run (output: `sloped_check.out.txt`). The 4:38 pm smoke check stays FAILED. If the new check passes: final rules, recount script and commit, then one real run.
+- **T173: sloped-bump check PASS at 6:46 pm** (`t173/SLOPED-RESULT-2026-12-01.md`; rules `ae8243c6`). The old smoke check stays FAILED. **Final rules:** `t173/FAIR-RULES-2026-12-01.md`, with `compare.py` and `recount.py` (dry run PASS).
+- **T173 real run, started about 6:48 pm, once:** `t173/run_real.sh` runs prep g2, prep g3, mono, report, then the recount. Log: `data/t173-2026-12-01-run.log`. Report: `t173/report.out.txt`. Never start a step twice for a better answer. If it stopped, follow the rules file's run order.
+- **T174 step 1 counted, no pictures** (`t174/COUNT-2026-12-01.md`): 5,218 real and 2,828 upside-down held events; 850 and 303 have one reason only. 160 planted planets are held. Even perfect eyes reach at most 65.1 (filter plus eyes, not P). A planet-reason count is running.
 - **Still waiting on Ahmed:** bright example 1 (keep its truth closed) and PH1b's two questions (do not give the answers first).
 
 # EARLIER (1 Dec 2026, 5:08 pm Kuwait): RESUMED; backbone and P 85 target saved; T174 proposal written; T173 bump check running

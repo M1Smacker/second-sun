@@ -122,3 +122,6 @@ abtsevich_zenodo | zenodo.org | RS-007 research; each logged in research/downloa
 - 1 Dec 2026, 5:18 pm: T173 bump check finished. Nothing is running.
 
 - 1 Dec 2026, 6:40 pm: T173 sloped-bump check (`t173/sloped_check.py`, made-up light only, no download). Its rules are committed first; maybe 10 to 20 minutes.
+
+- 1 Dec 2026, 6:46 pm: T173 sloped-bump check finished: PASS.
+- 1 Dec 2026, 6:48 pm: T173 real comparison (`t173/run_real.sh`), once, on files we already have (160 design stars; no download). 18,878 runs for each tool. The estimate of 2 to 3 hours is a guess.
