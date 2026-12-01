@@ -80,6 +80,7 @@ nav:
           - training.md
           - "Eyes mode": eyes.md
           - "Rehearsal": rehearsal.md
+          - "Blind review": blind-review.md
       - "Search window": watch.md
       - Candidates: candidates.md
       - Glossary: glossary.md

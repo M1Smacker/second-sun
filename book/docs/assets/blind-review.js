@@ -121,6 +121,13 @@
     };
   }
 
+  // Rehearsal's close-up, with room on the left for large numbers (heights reach 6 digits here) and a true description. If Rehearsal's code ever changes, this stops instead of drawing it wrong
+  function closeUp(R, item) {
+    const svg = R.svgP2(item), box = 'viewBox="0 0 358 220"', same = ", the same scale for every item";
+    if (!svg.includes(box) || !svg.includes(same)) throw new Error("the close-up panel changed");
+    return svg.replace(box, 'viewBox="-22 0 380 220"').replace(same, ", and the scale changes to fit each item");
+  }
+
   // ---------- the page ----------
   function mk(tag, attrs, ...kids) {
     const e = root.document.createElement(tag);
@@ -170,8 +177,8 @@
             if (!rows) { out.replaceChildren(mk("p", {}, "The practice answers do not match these items, so they stay hidden. Please tell Claude.")); return; }
             btn.remove();
             out.replaceChildren(...rows.map((x) => {
-              const d = mk("details", { class: "ss-blind__row" }, mk("summary", { style: "min-height:44px;padding:12px 0;box-sizing:border-box;cursor:pointer" }, `${x.n}. You said: ${x.said}. It was: ${x.is}.`));
-              d.addEventListener("toggle", () => { if (d.open && !d.dataset.drawn) { d.dataset.drawn = "1"; for (const f of [R.svgP1, R.svgP2, R.svgP3]) d.append(mk("div", { class: "ss-rh__panel", html: f(x.item) })); } });
+              const d = mk("details", { class: "ss-blind__row" }, mk("summary", { style: "min-height:44px;padding-top:12px;padding-bottom:12px;box-sizing:border-box;cursor:pointer" }, `${x.n}. You said: ${x.said}. It was: ${x.is}.`));
+              d.addEventListener("toggle", () => { if (d.open && !d.dataset.drawn) { d.dataset.drawn = "1"; for (const f of [R.svgP1, (x) => closeUp(R, x), R.svgP3]) d.append(mk("div", { class: "ss-rh__panel", html: f(x.item) })); } });
               return d;
             }));
             flow.move(out.querySelector("summary"));
@@ -200,7 +207,7 @@
         box.replaceChildren(
           mk("p", { class: "ss-rh__prog" }, `Sitting ${r.session + 1} of ${sittings(deck)} · item ${i + 1} of ${items.length}`),
           mk("div", { class: "ss-rh__panel", html: R.svgP1(it) }), mk("p", { class: "ss-rh__cap" }, "Panel 1: the whole sector. The highlighted column marks the dip. Grey bands mark the pair's own eclipses."),
-          mk("div", { class: "ss-rh__panel", html: R.svgP2(it) }), mk("p", { class: "ss-rh__cap" }, "Panel 2: the dip up close. The bottom shows hours from its middle, and the side shows parts per million. The height changes to fit each item, so check the numbers on the side. The grey band only shows the scale, not the noise. The bracket marks the dip."),
+          mk("div", { class: "ss-rh__panel", html: closeUp(R, it) }), mk("p", { class: "ss-rh__cap" }, "Panel 2: the dip up close. The bottom shows hours from its middle, and the side shows parts per million. The height changes to fit each item, so check the numbers on the side. The grey band only shows the scale, not the noise. The bracket marks the dip."),
           mk("div", { class: "ss-rh__panel", html: R.svgP3(it) }), mk("p", { class: "ss-rh__cap" }, "Panel 3: where the dip falls in the pair's orbit. The shaded parts are its eclipse times."),
           grid, row, lock, out);
         flow.reveal(); flow.move(box.firstElementChild);
@@ -213,5 +220,5 @@
     if (root.document$ && typeof root.document$.subscribe === "function") root.document$.subscribe(run);
     else if (root.document.readyState === "loading") root.document.addEventListener("DOMContentLoaded", run); else run();
   }
-  return { KEY, SOURCE, LABEL, TRUTH, BUTTONS, MODES, ITEM_KEYS, checkDeck, mayReveal, practiceRows, sittings, sourceOf, summaryOf, createStore, boot, mount };
+  return { KEY, SOURCE, LABEL, TRUTH, BUTTONS, MODES, ITEM_KEYS, checkDeck, mayReveal, practiceRows, closeUp, sittings, sourceOf, summaryOf, createStore, boot, mount };
 });

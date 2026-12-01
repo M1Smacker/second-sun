@@ -5,7 +5,7 @@
 <div class="ss3-shelf" markdown>
 
 <a class="ss3-shelf__item" href="../field-notes/" data-reveal><span>Diary</span><small>What we did, day by day</small></a>
-<a class="ss3-shelf__item" href="../training/" data-reveal><span>Training deck</span><small>Eyes mode, rehearsal and the labs</small></a>
+<a class="ss3-shelf__item" href="../training/" data-reveal><span>Training deck</span><small>Eyes mode, rehearsal, blind review and the labs</small></a>
 <a class="ss3-shelf__item" href="../watch/" data-reveal><span>Search window</span><small>The live page during a star hunt</small></a>
 <a class="ss3-shelf__item" href="../candidates/" data-reveal><span>Candidates</span><small>Signals that passed the first checks</small></a>
 <a class="ss3-shelf__item" href="../glossary/" data-reveal><span>Glossary</span><small>Every word, plainly</small></a>

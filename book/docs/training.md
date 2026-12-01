@@ -8,6 +8,7 @@ Practice is where the reading turns into skill. Each exercise here links back to
 
 <a class="ss3-deck__card" href="../eyes/" data-reveal><span class="ss3-deck__k">Eyes mode</span><span class="ss3-deck__t">Spot real dips among fakes in real TESS light. Easy and hard tests.</span></a>
 <a class="ss3-deck__card" href="../rehearsal/" data-reveal><span class="ss3-deck__k">Rehearsal</span><span class="ss3-deck__t">Judge sealed-run style pictures before a real hunt.</span></a>
+<a class="ss3-deck__card" href="../blind-review/" data-reveal><span class="ss3-deck__k">Blind review</span><span class="ss3-deck__t">Can your eyes tell a planet from a fake?</span></a>
 
 </div>
 

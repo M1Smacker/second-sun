@@ -89,6 +89,9 @@ ok(!/\breveal\(item|\.cls\b|\.meta\b|\.tier\b|passLine|dprime/.test(src), "the c
 ok(Object.keys(B.summaryOf([{ ans: "planet" }])).join() === "n,planet,not,unclear", "its summary only counts answers");
 const it = item(1);
 ok(/^<svg/.test(R.svgP1(it)) && /^<svg/.test(R.svgP2(it)) && /^<svg/.test(R.svgP3(it)), "Rehearsal's three panels draw a blind item");
+const cu = B.closeUp(R, { ...it, sigma: 53469.5 });
+ok(/viewBox="-22 0 380 220"/.test(cu) && cu.includes(">+427756<") && cu.includes(">-427756<") && !/same scale for every item/.test(cu) && /scale changes to fit each item/.test(cu) && 30 + 22 >= 7 * 6.7, "the close-up leaves room for the largest height (+427756) and does not claim one scale for all items");
+assert.throws(() => B.closeUp({ svgP2: () => "<svg></svg>" }, it)); ok(true, "if Rehearsal's close-up changes, the page stops instead of drawing it wrong");
 // mutations: a check or store with each mistake must behave differently from the real one
 const lax = (d) => d.items.some((x) => B.ITEM_KEYS.some((k) => !(k in x)));                  // only looks for missing fields
 ok(!lax(mkDeck({ items: [{ ...item(1), cls: "planet" }, ...deck.items.slice(1)] })), "mutation: a check that only looks for missing fields would let a truth field through; the real check does not");

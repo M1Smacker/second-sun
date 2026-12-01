@@ -483,6 +483,8 @@ def precache_list(site_dir):
             continue
         if rel.lower().endswith(IMAGE_EXT) and not rel.startswith("assets/"):
             continue
+        if rel.endswith("practice-answers.json"):                  # T174: loaded only after every practice answer is locked
+            continue
         files.append(rel)
         if p.name == "index.html":
             files.append(rel[: -len("index.html")] or "./")
