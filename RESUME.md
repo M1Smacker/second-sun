@@ -1,4 +1,16 @@
-# LATEST (1 Dec 2026, 2:39 pm Kuwait): FIX 109 verdict: no important difference; new FIX 110 (QLP from Sector 94 on) is exploratory
+# LATEST (1 Dec 2026, 3:22 pm Kuwait): better light can't fix most of it (RS-056, RS-057); T176 step B ON HOLD; RS-058 is running
+
+- **Ahmed, 2:46 pm:** "Continue. And man, are you sure that we aren't going off the track here? Going off our plan with Eleanor. And man, let me just remind you that our version of Eleanor would be massively improved and better than the current one, and it would help us a long way. I need you to use all of your power to make it as best and as useful to us as we can. Our biggest problem is faint starts, and we need to fix it." Answer it straight in the final message: the faint-star goal stays, but the tests say the light is not the main problem.
+- **RS-056: NARROW** (`rs056/`). Perfect light gives 22.1 points (16.3 after checks). Removing what QLP and SPOC do not share gives 5.0 (3.7). At T 12 to 14, the noise is 4.8 to 7.0 times the limit, and 95% of the better product's noise is shared.
+- **RS-057: NOT MAINLY A CHIP-WIDE CAMERA PROBLEM** (`rs057/`). Same chip minus other cameras is -0.0035 (-0.0098 to 0.0036). A made-up 1.5 times camera problem gives 0.082. 0.67 (0.46 to 0.78) of the noise variation stays with the star. **So T176 step B (our own extraction) is ON HOLD. No pixel was opened.** Blends and single-star camera problems are NOT TESTED.
+- **RS-058 (RUNNING, committed first in `e389210e`):** predict a star's orbit-repeating wiggle only from its OTHER sectors. Old test 024 used the same sector and needed 3 cycles. Its decision is fixed (10 or more points after checks = full design; 5 to under 10 = only as part of one committed design; under 5 = stop). Output: `rs058/orbit_wiggles.out.txt`; log: `data/orbit-wiggles-2026-12-01.log`. One run only.
+- **FIX 110:** at most 0.39 points depend only on QLP from Sector 94 on (detection only), so its light check waits until after the faint-star work.
+- **RS-055 (PH1b) DONE:** answers saved in `rs055/` before Ahmed's. Give Ahmed https://arxiv.org/pdf/1210.3612 (sections II, III and IX.4) and the two questions in that file. Never give the answers first.
+- **T175 bright example 1:** Ahmed's answer is still awaited. Keep the truth closed.
+- **Book:** `book/docs/field-notes/2026-12-01.md` is a draft with a gap for RS-058. It still needs the index, menu, version, Tree recap, publish and live check.
+- **NEXT:** read RS-058, save its fixed verdict, finish and publish the book, then report.
+
+# EARLIER (1 Dec 2026, 2:39 pm Kuwait): FIX 109 verdict: no important difference; new FIX 110 (QLP from Sector 94 on) is exploratory
 
 - **FIX 109: NO IMPORTANT DIFFERENCE** at T 11.5 to 14 in Sectors 1 to 93, 0.999 (0.972 to 1.023). Limit: only 17 stars, because the cap counted star-sectors. One run only; do not run it again. `rs054/FIX-109-RESULT-2026-12-01.md`.
 - **FIX 110 (new, exploratory):** from Sector 94 on, eclipses are 0.884 (T 8.5 to 11.5) and 0.926 (T 11.5 to 14) as deep in QLP as in SPOC. The cause and the effect on P are NOT KNOWN. Write its rules first, with few sectors for each star. Nothing is re-scored.
