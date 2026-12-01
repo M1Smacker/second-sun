@@ -5,6 +5,7 @@ Written before the first run. What each answer needs:
   1. The same made-up trend goes into the pixels AND into the shared-trend file. 'As shipped' should leave most of the trend (more than half).
      'Path filled in' (one setting added to our test object; Eleanor's code is unchanged) must remove at least 90%. If it does not, the test is wrong.
   2. Depth kept = (the cleaned light with the dip) - (the cleaned light without it), divided by the planted depth. Any dip that keeps less than 90% is a warning.
+Stand-ins: the lookups, the image download and Greenwich's location (used only for the light travel time).
 Safety: internet connections, os.system and subprocess are blocked; '~' points into data/; all the pixels and labels are made up.
 Run: data\eleanor-venv\Scripts\python.exe -B research\stage3\t176\made_up_check.py"""
 import os, pathlib, shutil, socket, subprocess, sys, warnings
@@ -27,13 +28,38 @@ def no(*a, **k):
     raise RuntimeError("blocked by the test")
 
 
-socket.socket.connect = socket.socket.connect_ex = socket.create_connection = socket.getaddrinfo = no
-os.system = subprocess.Popen = subprocess.run = subprocess.call = subprocess.check_output = no
+def offline(*a, **k):                            # an OSError, like a PC with no internet, so code that can work offline still works
+    raise OSError("internet blocked by the test")
+
+
+socket.socket.connect = socket.socket.connect_ex = socket.create_connection = socket.getaddrinfo = offline
+
+
+class NoPopen(subprocess.Popen):                 # must stay a class, because Python's own asyncio subclasses it on import
+    def __init__(self, *a, **k):
+        no()
+
+    def __del__(self, *a, **k):
+        pass
+
+
+subprocess.Popen = NoPopen
+os.system = subprocess.run = subprocess.call = subprocess.check_output = no
+for trial in (lambda: os.system("echo x"), lambda: subprocess.Popen("echo x"), lambda: subprocess.run("echo x"), lambda: socket.create_connection(("127.0.0.1", 9))):
+    try:
+        trial()
+    except (RuntimeError, OSError) as e:
+        if "blocked by the test" in str(e):
+            continue
+    sys.exit("STOP: a safety block does not work")
 sys.path.insert(0, str(PKG))
 import numpy as np
 from astropy.io import fits
 from astropy.utils import iers
 iers.conf.auto_download = False
+from astropy.coordinates import EarthLocation
+GREENWICH = EarthLocation.from_geodetic(-0.0015, 51.4778, 46)
+EarthLocation.of_site = classmethod(lambda cls, name, **k: GREENWICH if name == "greenwich" else no())   # astropy would download its site list here
 import eleanor, eleanor.source as ES
 from eleanor.targetdata import TargetData
 
@@ -72,7 +98,7 @@ def source(t, trend, flux, fill):
     np.savetxt(meta / f"cadences_s{SEC:04d}.txt", np.arange(n), fmt="%i")
     cb = np.zeros((n, 16))
     cb[:, 0] = trend
-    np.savetxt(meta / f"cbv_components_s{SEC:04d}_{CAM:04d}_{CCD:04d}.txt", cb.ravel())
+    np.savetxt(meta / f"cbv_components_s{SEC:04d}_{CAM:04d}_{CCD:04d}.txt", cb)                # one row per image, 16 columns, as Update.get_cbvs saves it
     cols = [fits.Column("TIME", "D", array=t), fits.Column("TIMECORR", "E", array=np.zeros(n)),
             fits.Column("FLUX", f"{N_PIX ** 2}E", dim=f"({N_PIX},{N_PIX})", array=flux),
             fits.Column("FLUX_ERR", f"{N_PIX ** 2}E", dim=f"({N_PIX},{N_PIX})", array=np.full_like(flux, 1.5)),

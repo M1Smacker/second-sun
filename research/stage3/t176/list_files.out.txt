@@ -1,0 +1,21 @@
+controls: known file 200 109440 bytes | Sector 14 file from MAST's script 200 106560 bytes | made-up star: [404, 404]
+100 of 1452 14:08:06
+200 of 1452 14:08:48
+300 of 1452 14:09:30
+400 of 1452 14:10:16
+500 of 1452 14:10:59
+600 of 1452 14:11:42
+700 of 1452 14:12:23
+800 of 1452 14:13:06
+900 of 1452 14:13:48
+1000 of 1452 14:14:29
+1100 of 1452 14:15:10
+1200 of 1452 14:15:51
+1300 of 1452 14:16:32
+1400 of 1452 14:17:12
+star-sectors checked: 1452 | answers: {'200': 1452}
+  magnitude under 12, Sectors 1 to 13: files for 559 of 559 star-sectors (176 of 176 stars)
+  magnitude under 12, Sectors 14 to 26: files for 528 of 528 star-sectors (161 of 161 stars)
+  magnitude 12 to 14, Sectors 1 to 13: files for 154 of 154 star-sectors (85 of 85 stars)
+  magnitude 12 to 14, Sectors 14 to 26: files for 211 of 211 star-sectors (85 of 85 stars)
+total size if all were downloaded: 149 MB

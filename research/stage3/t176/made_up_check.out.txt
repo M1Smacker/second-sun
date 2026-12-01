@@ -1,0 +1,22 @@
+Eleanor 2.1.0rc1 | python 3.12.10
+
+1. The same made-up trend, 5 parts per thousand, is in the pixels and in the shared-trend file (30 minute light, no dip)
+  as shipped    : trend left after cleaning  85.8% | source has eleanorpath, pointing: (False, False) | shared trends all zero: True | star positions all zero: True
+     Eleanor's warning: Unexpected error in loading CBV for sector 3, camera 1, CCD 1. Use zeros for CBV. AttributeError: 'Source' object has no attribute 'eleanorpath'
+  path filled in: trend left after cleaning   0.1% | source has eleanorpath, pointing: (False, False) | shared trends all zero: False | star positions all zero: True
+     Eleanor's warning: none
+
+2. Depth kept after cleaning (planted 4 parts per thousand). 'Before' = the aperture light before cleaning; the same noise in both runs
+   light | dip hours | aperture before | as shipped | path filled in
+    30.0 min |  6 |   99.8% |   99.6% |   99.8%
+    30.0 min | 10 |   99.8% |   99.7% |   99.9%
+    30.0 min | 14 |   99.8% |   99.3% |  100.0%
+    30.0 min | 20 |   99.8% |   98.9% |   99.4%
+    10.0 min |  6 |   99.8% |   99.6% |   99.7%
+    10.0 min | 10 |   99.8% |   99.6% |   99.7%
+    10.0 min | 14 |   99.8% |   99.6% |   99.7%
+    10.0 min | 20 |   99.8% |   99.7% |  100.0%
+     3.3 min |  6 |   99.8% |   99.7% |   99.8%
+     3.3 min | 10 |   99.8% |   99.7% |   99.8%
+     3.3 min | 14 |   99.8% |   99.7% |   99.7%
+     3.3 min | 20 |   99.8% |   99.7% |   99.9%   (the dip changed the chosen aperture or background, so the light differs)
