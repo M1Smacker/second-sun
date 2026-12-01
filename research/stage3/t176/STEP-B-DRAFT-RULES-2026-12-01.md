@@ -1,5 +1,7 @@
 # T176 step B DRAFT: our own faint-star light, built from Eleanor's ideas (Claude, 1 Dec 2026, 2:25 pm)
 
+**ON HOLD (Claude, 1 Dec 2026, 3:18 pm), by rules committed before any real pixel was opened:** RS-056 was NARROW and RS-057 found NOT MAINLY A CHIP-WIDE CAMERA PROBLEM. Restart it only for another measured reason (for example blended neighbours), with new rules.
+
 **Status: DRAFT. It was written before step A was measured. Nothing is built, and no real pixel has been opened.** Ahmed asked for this idea on 1 Dec, at 2:06 pm. It becomes the test file only when the open points below are settled and it is committed again with its script. Until then, T171's hold on real pixels stays.
 
 ## The question

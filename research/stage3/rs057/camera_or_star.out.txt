@@ -1,0 +1,10 @@
+sectors 40; star-sectors with a series 3465; wanted target star-sectors 162; left out: {'too little light': 478, 'too few boxes': 12}
+TEST 1: 60 target stars; similarity squared, same chip 0.0407, other cameras 0.0442; E = -0.0035 (-0.0098 to 0.0036)
+positive control (camera trends = 55.6% of the variance, worth 1.5 times): E_pc = 0.0820, low 0.0652; 20 draws 0.0698 to 0.0941
+  for scale, made-up camera trends of 10% of the variance (1.05 times): E = 0.0014 (5 draws, on top of the real light)
+  for scale, made-up camera trends of 20% of the variance (1.12 times): E = 0.0082 (5 draws, on top of the real light)
+  for scale, made-up camera trends of 36% of the variance (1.25 times): E = 0.0339 (5 draws, on top of the real light)
+TEST 2: 70 stars with 2 or more sectors (369 star-sectors); share of the variation that stays with the star: 0.67 (0.46 to 0.78)
+DECISION: NOT MAINLY A CHIP-WIDE CAMERA PROBLEM
+exploratory: noise ratio against target's share of the light (CROWDSAP), one value per star: Spearman -0.06 (25 stars; negative = more crowding, more noise)
+exploratory: targets whose best product is QLP: E = -0.0043 (-0.0094 to 0.0012); 51 stars
