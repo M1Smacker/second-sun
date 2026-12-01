@@ -1,6 +1,8 @@
 # LATEST (1 Dec 2026, 7:22 pm Kuwait): T174 size agreed (120 scored items); T173's one real run is still working
 
 - **Ahmed, 7:22 pm:** "120 is fine. let scripts run." So T174 has **120 scored + 20 practice items**. Ahmed also asked for a reply to Jordan75's private message and a plain comparison of both setups. The reply is in chat, and **only Ahmed sends it**. The private notes stay under `data/community-help-2026-12-01/` and are never committed. General ideas are in `PETROVA-BACKBONE.md`; none is started.
+- **Ahmed, 7:27 pm:** outside messages drafted for Ahmed always say "I" and "my", never "we" or "our". When they describe how the project is built, they also say Ahmed plans it and uses Claude Code for the Python scripts. Ahmed leads the project; Claude stays the first key and technical lead. Saved in memory.
+- **T174:** the private item list is being made (`t174/export_items.py`). Then run `t174/reproduce_items.py 2` once; its match rule was committed before any result (`011ad446`). **Do not edit `t173/compare.py` while T173 runs.**
 - **T173:** mono-cbp had finished 1,052 of 9,033 light curves at 7:22 pm. It should finish around 9 pm, then the report and the recount run by themselves. **Do not start any step again.** Then: verdict, lesson, Tree recap, book version and publish. The log is `data/t173-2026-12-01-run.log`. Today's lesson is partly written, but not committed (`book/docs/field-notes/2026-12-01.md`).
 
 # EARLIER (1 Dec 2026, 6:38 pm Kuwait): Ahmed's go to finish T173; T174's page may show real light; new cap 15%
