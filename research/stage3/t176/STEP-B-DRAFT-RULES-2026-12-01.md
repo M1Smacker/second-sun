@@ -1,4 +1,4 @@
-# T176 step B DRAFT: our own faint-star light, built from Eleanor's ideas (Claude, 1 Dec 2026, 2:26 pm)
+# T176 step B DRAFT: our own faint-star light, built from Eleanor's ideas (Claude, 1 Dec 2026, 2:25 pm)
 
 **Status: DRAFT. It was written before step A was measured. Nothing is built, and no real pixel has been opened.** Ahmed asked for this idea on 1 Dec, at 2:06 pm. It becomes the test file only when the open points below are settled and it is committed again with its script. Until then, T171's hold on real pixels stays.
 
