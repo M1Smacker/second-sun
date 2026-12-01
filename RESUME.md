@@ -1,4 +1,11 @@
-# LATEST (1 Dec 2026, 7:22 pm Kuwait): T174 size agreed (120 scored items); T173's one real run is still working
+# LATEST (1 Dec 2026, 7:46 pm Kuwait): T173 still running; the T174 build is paused to save usage for the verdict; T179 (Petrova name) filed
+
+- **Ahmed, 7:45 pm:** "let the scripts run and give me the verdict after." Ahmed also asked about T174's light script, the 18,066 runs, when the new page comes, and showing Petrova's name in Task Manager (filed as **T179**, after T173).
+- **Usage at 7:46 pm:** weekly **13% of the 15% cap**, 5-hour 29% (resets 11:10 pm), chat 73% full. **Keep the rest for T173's verdict, the book and the recap. Do no more T174 build work today.** Finish it when there is cap left or a new one.
+- **T173:** 5,723 of 18,066 mono-cbp runs at 7:46 pm, about 116 a minute, so about 9:30 pm. The report and recount then run by themselves.
+- **T174:** 1,400 of 1,403 items can be made again (`t174/REPRODUCE-2026-12-01.md`). `light.py` (the picture numbers) is running on one worker (`data/t174/light.out.txt`). `draw.py`, `score.py` and `score_recount.py` are tested on made-up data only. **Nothing is drawn.** Next after T173: read the light totals, commit the final rules, draw once, add the page with its practice items, run the release checks and publish.
+
+# EARLIER (1 Dec 2026, 7:22 pm Kuwait): T174 size agreed (120 scored items); T173's one real run is still working
 
 - **Ahmed, 7:22 pm:** "120 is fine. let scripts run." So T174 has **120 scored + 20 practice items**. Ahmed also asked for a reply to Jordan75's private message and a plain comparison of both setups. The reply is in chat, and **only Ahmed sends it**. The private notes stay under `data/community-help-2026-12-01/` and are never committed. General ideas are in `PETROVA-BACKBONE.md`; none is started.
 - **Ahmed, 7:27 pm:** outside messages drafted for Ahmed always say "I" and "my", never "we" or "our". When they describe how the project is built, they also say Ahmed plans it and uses Claude Code for the Python scripts. Ahmed leads the project; Claude stays the first key and technical lead. Saved in memory.
