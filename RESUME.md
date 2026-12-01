@@ -1,4 +1,16 @@
-# LATEST (1 Dec 2026, 3:22 pm Kuwait): better light can't fix most of it (RS-056, RS-057); T176 step B ON HOLD; RS-058 is running
+# LATEST (1 Dec 2026, 3:37 pm Kuwait): four checks show why faint stars are hard; T176 step B ON HOLD; T173 is next
+
+- **Ahmed, 2:46 pm** (exact words in the 3:22 pm block): worried that Eleanor is off the plan. Expects our version to be much better, and wants all my power on faint stars.
+- **RS-056 NARROW, RS-057 NOT MAINLY A CHIP-WIDE CAMERA PROBLEM, RS-058 STOP, RS-059 BLENDS UNLIKELY TO BE THE MAIN CAUSE.** Each ran once, with its rules committed first. The numbers and limits are in each result file. RS-059's result says that one crowding summary (RS-057: Spearman -0.06, 25 stars) had been seen first. The summary table is in `rs059/RS-059-RESULT-2026-12-01.md`. **Never rerun them with other settings for a better answer.**
+- **So T176 step B (our own Eleanor) is ON HOLD, not cancelled. No pixel was opened.** The star itself is the LIKELY cause, by ruling out others. It is NOT SHOWN directly. Single-camera effects on one star, period errors, and blends on QLP-only stars are still possible. Restart only for a new measured reason, with new rules.
+- **FIX 110:** at most 0.39 points depend only on QLP from Sector 94 on (detection only). The light check waits until after the faint-star work. T173 must still report that era separately.
+- **PH1b (RS-055):** read in full; answers committed before Ahmed's. Send https://arxiv.org/pdf/1210.3612 with the two questions, and never give the answers first.
+- **T175 bright example 1:** Ahmed has not answered. Keep the truth closed, and do not hint at it.
+- **Book 3.14.6:** committed (`1e64e7d7`). The publish started at 3:27 pm. Check its output and the live page before calling it published.
+- **Usage:** weekly 5% (2:47 pm) to 7% (3:27 pm) of the 12% cap. Codex has no cap, so do not start it.
+- **NEXT:** T173, the fair test against a professional tool. mono-cbp (Davies et al. 2026) is the closest published search. Check its code, licence and install safety in its own folder first. Then commit the fair rules, with QLP from Sector 94 on reported separately, before any score. If it cannot run fairly, record NOT TESTED. After that: T174. Ahmed's answers (bright 1 and PH1b) can come at any time.
+
+# EARLIER (1 Dec 2026, 3:22 pm Kuwait): better light can't fix most of it (RS-056, RS-057); T176 step B ON HOLD; RS-058 is running
 
 - **Ahmed, 2:46 pm:** "Continue. And man, are you sure that we aren't going off the track here? Going off our plan with Eleanor. And man, let me just remind you that our version of Eleanor would be massively improved and better than the current one, and it would help us a long way. I need you to use all of your power to make it as best and as useful to us as we can. Our biggest problem is faint starts, and we need to fix it." Answer it straight in the final message: the faint-star goal stays, but the tests say the light is not the main problem.
 - **RS-056: NARROW** (`rs056/`). Perfect light gives 22.1 points (16.3 after checks). Removing what QLP and SPOC do not share gives 5.0 (3.7). At T 12 to 14, the noise is 4.8 to 7.0 times the limit, and 95% of the better product's noise is shared.
