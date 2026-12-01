@@ -1,0 +1,5 @@
+target stars 38 (145 star-sectors; 257 left out); middle 10 h noise 712 ppm; middle share of the light that is the target's 0.965
+yardstick: 291 stars of T under 11; middle 155 ppm, 90% point 1085 ppm
+all the neighbours' light together would need to change by: middle 2.13% (half between 0.57% and 5.09%)
+target stars where the yardstick is enough: 5 of 38 = 13%
+DECISION: BLENDS ARE UNLIKELY TO BE THE MAIN CAUSE

@@ -106,3 +106,5 @@ abtsevich_zenodo | zenodo.org | RS-007 research; each logged in research/downloa
 - 1 Dec 2026, 2:59 pm: RS-057 camera-or-star test. Reads our existing light only (no download), 3 workers, output in `data/camera-or-star-2026-12-01`. Started. (RS-056 finished at 2:56 pm.)
 
 - 1 Dec 2026, 3:21 pm: RS-058 orbit-wiggle test. Reads our existing light only (no download), 4 workers, output in `data/orbit-wiggles-2026-12-01`. Started. (RS-057 finished by 3:17 pm.)
+
+- 1 Dec 2026, 3:27 pm: RS-058 (finished by 3:25 pm) and RS-059 (3:26 pm; file headers and saved numbers only) are done. No download.
