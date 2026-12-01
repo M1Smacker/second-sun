@@ -1,4 +1,15 @@
-# LATEST (1 Dec 2026, 8:07 pm Kuwait): T180 step 1 done (old G2 leads); T173 still running
+# LATEST (1 Dec 2026, 8:48 pm Kuwait): all four open leads checked, no planet candidate; sealed clues listed; T173 still running
+
+- **Ahmed, 8:22 pm: the weekly cap is now 20%.** Check every lead that's safe to open, "fully, A to Z", and present them. Save a list of the sealed ones.
+- **Sealed clues:** `research/stage3/t180/SEALED-CLUES.md` (G1's two groups, and G2 leads L1 and L3). Each opens after its blind test's verdict, or before the project closes. Reaching the P target doesn't open them by itself.
+- **T180 step 2 ran once for each lead** (rules `dbc2896f`, Gaia source `14fb66e9`, 15 of 15 made-up checks): **L2 EXPLAINED** (off target), **L4 EXPLAINED** (the pair's own eclipse), **L5 OPEN**, **L6 WEAKENED**. **No planet candidate.** Extra checks, kept separate: L5 repeats every 15.141 d (8 of 8 measurable times; 3 weren't used to find the period), likely from a star 31 arcsec away. L6 is the second eclipse of one pair in a published candidate for a system of four stars (Kostov et al. 2022; only its table row was looked up). `t180/RESULT-STEP2-2026-12-01.md`. **Never rerun it or change its words.**
+- **Don't quote** `explore.py`'s L5 "0 of 100". Never say the neighbours are proved to be eclipsing pairs, or that Petrova's other accepted events are like these four.
+- **Filed, neither started:** T181 (known stars with two sets of eclipses and uncertain periods, catalogues only) and T182 (automatic checks on the 174 accepted events on design stars). Both wait for T173 and T174. L2's lost light is LIKELY FIX 101.
+- **Downloads:** 4 SPOC pixel files (about 186 MB), 4 Gaia DR3 neighbour lists (Heidelberg; ESA's archive was down for DR4), Kostov et al.'s PDF and one catalogue page. All are in `data/t180/`.
+- **Archive search:** normal `novelty_check.py` runs failed with SSL errors, but calling its sources one by one worked with the security check on. The cause is unknown. The results are in `data/t180/novelty-final.json`.
+- **T173:** 7,155 of 9,033 light curves at 8:46 pm. No score or verdict. **Then:** the recount, the verdict, the book (add a short lesson on these four leads) and the recap. T174 can resume after that within the 20% cap.
+
+# EARLIER (1 Dec 2026, 8:07 pm Kuwait): T180 step 1 done (old G2 leads); T173 still running
 
 - **Ahmed, about 8:04 pm:** wants the old leads checked now with latest Petrova, on the lead stars only, so nothing is left hanging. **Claude has the final say.** Decision: check 4 of the 6 G2 leads now. Keep L1 and L3 (fence B) and all G1 clues (fence A) closed, each with a set time to be checked (`research/stage3/t180/RULES-2026-12-01.md`, committed in `5828e737` before any result).
 - **Step 1 (saved results only, no light, run once):** L5 and L6 **STILL PASS** set B. L2 and L4 are **NOT SEEN**, cause NOT TESTED. **None is confirmed or cleared**, because Petrova misses over half of planted planets (`t180/RESULT-2026-12-01.md`). Never rerun it.

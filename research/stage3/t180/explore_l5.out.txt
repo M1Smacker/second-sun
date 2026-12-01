@@ -1,0 +1,14 @@
+predicted times every 15.1412 d from the lead:
+  sector 7, t=1497.57: at that time 7837 ppm, strength 10.3; best within 0.12 d: 8236 ppm, strength 10.8
+  sector 7, t=1512.71: at that time 7800 ppm, strength 10.2; best within 0.12 d: 9096 ppm, strength 11.9
+  sector 8, t=1527.85: at that time 5041 ppm, strength 6.3; best within 0.12 d: 5849 ppm, strength 7.4
+  sector 34, t=2239.49: at that time 9925 ppm, strength 11.2; best within 0.12 d: 9925 ppm, strength 11.2
+  sector 35, t=2269.77: no measurement
+  sector 61, t=2966.27: at that time 9643 ppm, strength 8.3; best within 0.12 d: 9643 ppm, strength 8.3
+  sector 61, t=2981.41: at that time 5952 ppm, strength 5.2; best within 0.12 d: 5952 ppm, strength 5.2
+  sector 88, t=3693.04: at that time 4331 ppm, strength 3.3; best within 0.12 d: 4981 ppm, strength 3.8
+  sector 88, t=3708.18: at that time 8092 ppm, strength 6.0; best within 0.12 d: 8092 ppm, strength 6.0
+fitted place of the lost light: 1.0 arcsec from Gaia 5545411844161226240 (RP 14.56, 31.4 arcsec from the target's catalogue place, 20% as bright as L5)
+if that star dims, its own dip is about 4.5% deep (assuming the catalogue brightnesses)
+that star's place (2016): 118.61229 -35.8665 | L5: 5545411844161218944
+offset 1.3 pixels; planted errors: middle 0.11 95% 0.94 largest 4.16

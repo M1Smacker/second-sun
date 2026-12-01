@@ -1,0 +1,12 @@
+SAVED L2 real accepted: 2 [(7, 'QLP', 1498.63, 18.5), (29, 'TESS-SPOC', 2093.25, 10.1)]
+SAVED L2 flip accepted: 0 []
+SAVED L4 real accepted: 0 []
+SAVED L4 flip accepted: 0 []
+SAVED L5 real accepted: 3 [(7, 'SPOC', 1512.68, 12.1), (8, 'TESS-SPOC', 1527.84, 8.2), (61, 'SPOC', 2966.27, 8.4)]
+SAVED L5 flip accepted: 0 []
+SAVED L6 real accepted: 4 [(16, 'QLP', 1753.83, 16.3), (22, 'QLP', 1919.23, 7.4), (49, 'SPOC', 2661.55, 7.2), (73, 'SPOC', 3310.5, 7.0)]
+SAVED L6 flip accepted: 0 []
+CUTS L2 tess2025154050500-s0093-0000000300446210 points in the dip: loaded 90 | after the cuts 0 | whole file 14843 to 1955
+CUTS L4 hlsp_tess-spoc_tess_phot_000000026754272 points in the dip: loaded 270 | after the cuts 0 | whole file 11268 to 7967
+CUTS L5 tess2023018032328-s0061-0000000151267228 points in the dip: loaded 90 | after the cuts 90 | whole file 15761 to 15761
+CUTS L6 tess2022057073128-s0049-0000000441794509 points in the dip: loaded 90 | after the cuts 90 | whole file 11050 to 11050
