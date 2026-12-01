@@ -1,4 +1,12 @@
-# LATEST (1 Dec 2026, 1:54 pm Kuwait): Ahmed's TOI-1338 b answers are in and compared; Eleanor (T176) joined the plan; no light tested
+# LATEST (1 Dec 2026, 2:24 pm Kuwait): Eleanor's code checked; step A (its ready-made light against ours) is downloading, then measures itself
+
+- **Ahmed, 2:06 pm** (after stopping the 1:58 pm file check): finish the Eleanor work, and keep in mind that **we can use Eleanor as a base and improve it for faint stars** if it is not helpful enough. Also asked for a review of `D:\Project Hail Mary\Second-Sun-Discovery-Options-for-Claude (1).md`. The earlier P 75 file was sent by mistake. Ahmed also asked, as a question only: could Claude search TESS data itself, without Petrova, and which would be better?
+- **Eleanor:** `t176/ELEANOR-CODE-2026-12-01.md`. Its requirements install in their own folder (`data/eleanor-venv`, 845 MB), but Eleanor itself is not installed as a package. **Never run its `Update`.** All 1,452 ready-made files exist.
+- **Step A:** rules and script committed (`6aaf7a2c`) before any light was downloaded. The job fetches 365 files. If none fail, it measures g2 and g3 once and prints `step_a.out.txt` once. **Never run `measure` again for a better answer.** Step B, our own version, needs its own rules, and T171's safeguards stay.
+- **T175 part 2:** bright example 1 is on Ahmed's phone. Claude's answer is committed (`749c853e`), and **the truth is closed until Ahmed answers**. After both answers are saved, check why the grey cut near day 18.9 covers no visible dip while the deep V at day 16.55 was not cut. Do not mention this to Ahmed first, because it is part of Claude's answer.
+- **NEXT:** read step A's result, save the verdict and tell Ahmed. Then write the rules for step B. Compare the example only after Ahmed answers. Read PH1b in full before giving it to Ahmed.
+
+# EARLIER (1 Dec 2026, 1:54 pm Kuwait): Ahmed's TOI-1338 b answers are in and compared; Eleanor (T176) joined the plan; no light tested
 
 - **Ahmed, 1:48 pm:** today's cap is **12%** (weekly 2% at the start). Model: Opus 5.5 medium. Ahmed has read 9 pages of the paper and will finish it, and liked the questions. After a Stop hook, **do not repeat earlier text; just point to the reply above.** Codex has no new cap, so do not start it.
 - **Answers:** saved word for word, then compared (`rs052/COMPARED-2026-12-01.md`). We agree that later dips with changing gaps and lengths made the case. Odd timing does not separate the planet from the Sector 3 fakes; the star's changing shape did. Ask what Ahmed meant by "up and down light curves".
