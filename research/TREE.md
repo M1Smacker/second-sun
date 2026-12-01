@@ -185,6 +185,7 @@ esearch/stage3/census_union/T139-UNION-RESULT-2026-11-24.md.
 - **RS-046 Census size for the fork** (24 Nov, T139; DONE 11:25 pm): CORRECTED 30 Nov: at most 495 bright slow binaries could be searchable now, before gates (was "about 600"); only 15 of them have ever been 2-minute targets, but 493 of 495 have QLP full-frame light listed (30 Nov, control 40 of 40); 3,000 to 5,000 plausible after 035 and T152; by RS-039 A5, 3,000 stars at today's P beats P 75 on 1,400. Feeds the post-D1 fork; decides nothing alone. `research/stage3/rs046/`. **CORRECTED AGAIN 30 Nov, 2:53 pm: all 495 are 5 to 7 day binaries, none over 7 days, and the period finder failed (035b), so 3,000 to 5,000 is not a working route now.**
 - **RS-051 Rabtsevich outcome check** (30 Nov, node 3.3, T60; Claude, DONE 2:53 pm): no Sector 110 result found yet. T60 stays open; check again after the data are released.
 - **RS-052 TOI-1338 b discovery paper, full read** (30 Nov, node 1; Claude): Kostov et al. 2020 (arXiv 2004.07783), for the four-week plan. Ahmed reads it too. DONE 5:09 pm. Waiting for Ahmed's answers.
+- **RS-053 Eleanor, exomoons and volunteer projects** (1 Dec, node 1; Claude): Ahmed's three questions from 1:48 pm. STARTED. `research/stage3/rs053/`.
 
 **2.2 G1: the last unseen list (552 rows, one shot).** *Weight 5.* *Status: WAITS: FIX FIRST verdict, then Amendment 4 and a frozen Petrova version that passes the bar.* T37b (a fresh-set test) folds into this.
 
