@@ -1,4 +1,15 @@
-# LATEST (1 Dec 2026, 4:46 pm Kuwait): PAUSED by Ahmed; everything is saved; a Planet Hunters post comes first
+# LATEST (1 Dec 2026, 5:10 pm Kuwait): RESUMED; backbone and P 85 target saved; T174 proposal written; T173 bump check running
+
+- **Ahmed, 5:07 pm:** "save your 3 point order as the backbone of petrova. but add atleast 85P as target. resume your work and tell me how are we gonna tackle T174, New page in the book for my eye tests or the same, just improved?" **Work is resumed.**
+- **Backbone:** `research/PETROVA-BACKBONE.md`. P of at least 85 is long-term. RS-039's ideal limit is about 84 to 85 at limit 7, so it needs something new. The four-week plan is unchanged (28 Dec, +10, stop rule). Never change the test to reach 85.
+- **T174:** proposal in `research/stage3/T174-PLAN-2026-12-01.md`: a new "Blind review" page built from Rehearsal; Eyes mode and Rehearsal stay as they are. **Real pictures on the new page wait for Ahmed's yes.** Made-up items do not. T173 comes first.
+- **T173 bump check:** `bump_why.py` restarted at 5:07 pm on made-up light. Output: `t173/bump_why.out.txt` (8 lines when complete); the stopped run is in `bump_why.partial-stopped.out.txt`. **Check that it has ended before starting it again.** Do not loosen the failed smoke rule. mono-cbp has had no real light, and no score exists.
+- **Planet Hunters:** the reply for Jordan75 and a message about their setup are in chat. Only Ahmed sends them. Nothing was downloaded.
+- **Still waiting on Ahmed:** bright example 1 (keep its truth closed) and PH1b's two questions (never give the answers first).
+- **Usage at 5:07 pm:** weekly 9% of the 12% cap; 5-hour 66% (resets at 6:00 pm). **The chat was 91% full: compact it before a long paper or script.**
+- **NEXT:** read the bump result, find the cause, then finish and commit T173's rules and script before its one real run.
+
+# EARLIER (1 Dec 2026, 4:46 pm Kuwait): PAUSED by Ahmed; everything is saved; a Planet Hunters post comes first
 
 - **Ahmed, 4:45 pm:** "save everything safely, whatever is computing in the backrgound, let it run. while making sure to resume the work when i tell u to do so. and lets have a look at this first, lets help this lad out. this is interresting:" https://www.zooniverse.org/projects/nora-dot-eisner/planet-hunters-tess/talk/2110/4193279?page=1&scrollToLastComment=true
 - **Second Sun work waits until Ahmed says to resume.** Do not continue T173 or anything else after a Stop hook. **Nothing was running** when checked at 4:45 pm (the diagnosis had stopped with Ahmed's interruption, by 4:42 pm).
