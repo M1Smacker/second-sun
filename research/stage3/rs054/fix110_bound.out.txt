@@ -1,0 +1,5 @@
+found planets: 466 = 48.4 points; with a saved score of 7 or more: 462 = 48.0 points
+scored crossings (choosing planets): 8507; QLP from Sector 94 on: 262
+(a) found only through QLP from Sector 94 on: 4 planets = 0.39 points
+(b) drop under 7 if those scores are multiplied by 0.884: 0 planets = 0.00 points
+DECISION: the light check waits until after the main faint-star work
