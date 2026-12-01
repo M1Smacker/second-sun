@@ -1,4 +1,11 @@
-# LATEST (1 Dec 2026, 9:47 pm Kuwait): book 3.14.7 is live; 3.15.0 (the practice page) is publishing
+# LATEST (1 Dec 2026, 10:23 pm Kuwait): book 3.15.0 is LIVE; Ahmed can start the 20 practice items
+
+- **3.15.0 is confirmed live** (gh-pages `72e3807`, from main `2c2cd981`). All release checks passed. The Blind review page and both practice files are live and match the commit. `key.json` and `deck-scored.json` give 404. The answers file isn't in offline mode.
+- **Waiting for Ahmed:** 20 practice items at https://m1smacker.github.io/second-sun/blind-review/, on one device and one browser. **After practice:** ask if anything was unclear, fix it on made-up items only, and test it. Then freeze the page, commit its fingerprint and publish the scored deck. Practice never counts. **Once the scored test starts, the page can't change.**
+- **Ready:** T179 (small). **Waiting:** T181 and T182 (T174's result), the sealed clues (their blind tests), T175 bright 1 and PH1b (Ahmed). Gaia DR4 is due on 2 Dec: check its J2017.5 positions and data model before using it.
+- **Usage at 10:22 pm:** weekly 18% of the 20% cap, 5-hour 66%, chat 86% full.
+
+# EARLIER (1 Dec 2026, 9:47 pm Kuwait): book 3.14.7 is live; 3.15.0 (the practice page) is publishing
 
 - **Book 3.14.7 is confirmed live** (gh-pages `b54bc53`). **3.15.0 is publishing from main `2c2cd981`** (log `data/publish-2026-12-01-3150.log`). `public_check.py` passed again before it started. **Don't edit `research/burn-3-book/tools/*` until it ends.**
 - **When it ends:** confirm 3.15.0 and the practice files are live with ordinary page requests (don't click anything). Then give Ahmed the link and a short "Basically". Everything else is as in the 9:29 pm block.
