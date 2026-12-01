@@ -19,3 +19,16 @@ The trial output was printed on the screen, not saved to a file. These numbers a
 
 **When resumed:** finish that diagnosis. Do not loosen the written smoke limit to make it pass. Decide from its cause whether a new check, written before its run, should use the same cuts and strength limit as the real comparison. Then finish the rules and commit them with the script before any real score. The stopped run left its temporary folder, `data/t173-why-3536`.
 Sample counts (no scores): 160 stars (32 in each of the five period bins), 415 planets (136 on T 12 to 14 stars), 6,135 files, 3,304 planted light curves, and 18,878 runs for each tool. The time estimate of 2 to 3 hours is a guess.
+
+## Update at 5:19 pm: the diagnosis finished (`bump_why.out.txt`; made-up light only, 20 seeds each)
+| Bump | 30 min: event near it | 10 min: event near it |
+|---|---|---|
+| **Sharp edges, 10,000 ppm (the same shape and depth as in the failed trial)** | **12 of 20** | **8 of 20** |
+| Sloped edges (as planted planets have), 10,000 ppm | 0 of 20 | 2 of 20 |
+| Sharp or sloped, 3,000 ppm | 0 of 20 | 0 of 20 |
+
+With no bump, it was 0 of 20 in every case. **None of the bump events passed the length and dependence cuts.** The largest strength was 3.37.
+
+- **CONFIRMED on this made-up light:** the events come mainly from a deep bump with sharp edges. The smoke bump had sharp edges, but our planted planets have sloped ones, so the trial did not match the real test. 200-second light was not checked here.
+- **LIKELY, not shown directly:** the smoothing makes a small dip beside a deep, sharp bump.
+- **The 4:38 pm smoke check stays FAILED.** A new check with a new name gets its own rules, committed before its run. It uses sloped 10,000 and 3,000 ppm bumps in all four kinds of light, the real run's cuts and a fixed strength limit, with and without a bump. It also reports the results with no cuts. The real test keeps its 10% limit on planted bumps.

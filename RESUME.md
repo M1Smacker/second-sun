@@ -1,13 +1,13 @@
-# LATEST (1 Dec 2026, 5:10 pm Kuwait): RESUMED; backbone and P 85 target saved; T174 proposal written; T173 bump check running
+# LATEST (1 Dec 2026, 5:08 pm Kuwait): RESUMED; backbone and P 85 target saved; T174 proposal written; T173 bump check running
 
 - **Ahmed, 5:07 pm:** "save your 3 point order as the backbone of petrova. but add atleast 85P as target. resume your work and tell me how are we gonna tackle T174, New page in the book for my eye tests or the same, just improved?" **Work is resumed.**
 - **Backbone:** `research/PETROVA-BACKBONE.md`. P of at least 85 is long-term. RS-039's ideal limit is about 84 to 85 at limit 7, so it needs something new. The four-week plan is unchanged (28 Dec, +10, stop rule). Never change the test to reach 85.
 - **T174:** proposal in `research/stage3/T174-PLAN-2026-12-01.md`: a new "Blind review" page built from Rehearsal; Eyes mode and Rehearsal stay as they are. **Real pictures on the new page wait for Ahmed's yes.** Made-up items do not. T173 comes first.
-- **T173 bump check:** `bump_why.py` restarted at 5:07 pm on made-up light. Output: `t173/bump_why.out.txt` (8 lines when complete); the stopped run is in `bump_why.partial-stopped.out.txt`. **Check that it has ended before starting it again.** Do not loosen the failed smoke rule. mono-cbp has had no real light, and no score exists.
+- **T173 bump check DONE 5:18 pm, nothing is running** (`t173/SMOKE-RESULT-2026-12-01.md`, update at the end). The events come mainly from deep bumps with **sharp** edges, which our planted planets do not have. Sloped bumps gave 0 of 20 (30 min) and 2 of 20 (10 min) at 10,000 ppm, and 0 at 3,000 ppm. None passed the cuts. **The old smoke check stays FAILED.** mono-cbp has had no real light, and no score exists.
 - **Planet Hunters:** the reply for Jordan75 and a message about their setup are in chat. Only Ahmed sends them. Nothing was downloaded.
 - **Still waiting on Ahmed:** bright example 1 (keep its truth closed) and PH1b's two questions (never give the answers first).
 - **Usage at 5:07 pm:** weekly 9% of the 12% cap; 5-hour 66% (resets at 6:00 pm). **The chat was 91% full: compact it before a long paper or script.**
-- **NEXT:** read the bump result, find the cause, then finish and commit T173's rules and script before its one real run.
+- **NEXT (after the chat is compacted):** write a new smoke check with sloped bumps and the real cuts, commit its rules, then run it. If it passes, finish and commit the T173 rules and script, then run the real test once (about 2 to 3 hours is a guess).
 
 # EARLIER (1 Dec 2026, 4:46 pm Kuwait): PAUSED by Ahmed; everything is saved; a Planet Hunters post comes first
 
