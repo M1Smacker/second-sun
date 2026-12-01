@@ -27,3 +27,6 @@
 
 ## Fences and usage
 Fences A and B, blind runs, frozen code and the two-key rule do not change. Design stars, planted light and known published planets only. Today's Claude cap is 95% until 1 am on Tuesday. It does not have to be hit, and it does not carry into the new week. The model is Opus 5.5 medium. Codex starts only with a new cap from Ahmed.
+
+## Addition: Eleanor (T176), 1 Dec 2026, 1:54 pm
+Ahmed, 1:48 pm: "i think we should definately give Eleanor a more deserved try". It answers the same question, so it joins the plan before any Eleanor light of our planted planets has been tested. It was chosen after T175 and an optimistic reach estimate. **It is not a fresh confirmation or a new way to pass.** The last day, the +10 mark, the alarm limits and the limit of two confirmation tests do not change. T176's first comparison is only a diagnosis. Its rules must be committed before any light is downloaded or compared. T171 (our own pixel method) stays on hold. If T176 needs real pixels, its rules must first answer Codex 039's 10 issues and pass every made-up check.

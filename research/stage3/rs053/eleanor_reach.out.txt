@@ -1,0 +1,13 @@
+CHECK ok: 968 planets and 23.4 (RS-039); 315 faint-star planets and 46.6 (T175)
+too faint: 232 planets; with a scored crossing in sectors 1 to 26: 135 = 13.4 points of the whole mix
+on magnitude 12 to 14: 156 too faint; in sectors 1 to 26: 86 = 23.5 points inside this group, 8.5 of the whole mix
+  faint-star too-faint planets with a scored crossing in sectors 1 to 13: 43 (a planet can be in more than one row)
+  faint-star too-faint planets with a scored crossing in sectors 14 to 26: 43 (a planet can be in more than one row)
+  faint-star too-faint planets with a scored crossing in sectors 27 or later: 139 (a planet can be in more than one row)
+'What if' factor: too-faint planets lifted to 7 or more (detected, NOT tier 1). Last column: any sector, as own extraction might reach
+factor | whole mix, sectors 1 to 26 | magnitude 12 to 14 alone, sectors 1 to 26 | whole mix, every sector
+x1.1 | 1.0 | 1.7 | 2.4
+x1.2 | 2.1 | 3.6 | 4.4
+x1.3 | 3.6 | 6.1 | 7.0
+x1.5 | 5.2 | 9.8 | 10.6
+x2.0 | 7.5 | 13.1 | 16.1

@@ -265,7 +265,7 @@ Suggested score (my idea, to be tuned on injections): expected number of detecta
 | **RNAAS note** on one result (e.g. the TOI-1338 b sector 98 transit time) | One clean measurement with honest errors | weeks | RNAAS: free, up to 1,500 words, one figure or table, editor-moderated not peer-reviewed, DOI and ADS-indexed `[READ: AAS guidelines]` | many | Check first whether the BEBOP or Kostov teams have already reported S98 |
 | **Updated Kepler EB ephemerides / ETVs** | eclipse timing | months | | Borkovits et al. 2025 already did the Kepler EB sample with TESS to sectors 80 to 83 `[READ: arXiv:2502.09480]` | **Low novelty now.** Use their results as an input instead |
 | **AAVSO VSX submissions** | new variables in your apertures | ongoing | AAVSO | not researched here | Possible but low impact; TESS EB catalogues cover many neighbours `[INFERRED]` |
-| **Planet Hunters TESS** | | | | Project finished `[READ]` | Not available |
+| **Planet Hunters TESS** | | | | Project finished `[READ]` (**CORRECTED 1 Dec 2026: live again, 21 of 10,798 subjects done in the current set; see RS-053**) | Available again (1 Dec 2026) |
 | **Visual Survey Group / EB Patrol** | Track record of good finds | open-ended | VSG papers are usually led by its professionals; 72 papers, 69 refereed; they "welcome other experienced surveyors" `[READ: arXiv:2205.07832]` | 7 citizen scientists | Realistic later, once you have vetted finds to show. You may not contact them now (your rule 6) |
 | **Candidate with a 2027 prediction** | One strong single or pair event plus Kepler constraint | 2 to 3 months | RNAAS or a short paper | TIC 172900988 b was confirmed from one sector `[READ]` | Highest value if it happens; see 1.10 |
 

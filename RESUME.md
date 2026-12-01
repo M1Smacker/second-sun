@@ -1,4 +1,12 @@
-# LATEST (30 Nov 2026, 5:07 pm Kuwait): GO on the four-week plan (to 28 Dec); T175 and the TOI-1338 b reading come first
+# LATEST (1 Dec 2026, 1:54 pm Kuwait): Ahmed's TOI-1338 b answers are in and compared; Eleanor (T176) joined the plan; no light tested
+
+- **Ahmed, 1:48 pm:** today's cap is **12%** (weekly 2% at the start). Model: Opus 5.5 medium. Ahmed has read 9 pages of the paper and will finish it, and liked the questions. After a Stop hook, **do not repeat earlier text; just point to the reply above.** Codex has no new cap, so do not start it.
+- **Answers:** saved word for word, then compared (`rs052/COMPARED-2026-12-01.md`). We agree that later dips with changing gaps and lengths made the case. Odd timing does not separate the planet from the Sector 3 fakes; the star's changing shape did. Ask what Ahmed meant by "up and down light curves".
+- **RS-053 DONE** (`research/stage3/rs053/RS-053-NOTES-2026-12-01.md`): Eleanor-Lite covers Sectors 1 to 26 only. Even at twice the signal, at most 7.5 more points would reach 7, before checks (optimistic). No fair comparison with our light for faint stars and long dips was found. Planet Hunters TESS is LIVE (the October line is corrected). No exomoon is confirmed. Ahmed wants exomoons as the next target after a planet (T177, parked) and may join Planet Hunters TESS. Only Ahmed makes accounts or posts. No Second Sun leads or lists go on Talk without two keys and Ahmed's yes.
+- **ChatGPT's P 75 file** is the unchanged 2:39 am file from 30 Nov (same time stamp), which was already checked. Since then, T16 was dropped, D1 and D2 failed, and the T167 pixel test came out UNCLEAR, which counts as a fail.
+- **NEXT:** (1) T175 part 2: write and commit the rule for picking examples, then show Ahmed the first one, with Ahmed answering first. (2) T176: list the Eleanor files for design stars, then commit the rules **before any light is downloaded or compared**. (3) Read PH1b in full and save Claude's answers before giving it to Ahmed. Nothing is running.
+
+# EARLIER (30 Nov 2026, 5:07 pm Kuwait): GO on the four-week plan (to 28 Dec); T175 and the TOI-1338 b reading come first
 
 - **Ahmed, 5:06 pm:** feels a lot better and agrees "100%". Follow the plan. The cap is 95% today and need not be hit. Claude may stop safely and wait for Ahmed's reply. When Ahmed should read something, say so in the chat and give the exact link or PDF. Ahmed wants to take part and give thoughts, not just read Claude's reports. Model: Opus 5.5 medium.
 - **Rules:** `research/stage3/FOUR-WEEK-PLAN-2026-11-30.md`. The last day is 28 Dec. The mark is +10 points of P on today's star mix. At most two routes get one fresh test each. No small fixes. T171 and T172 stay on hold. No Codex without a new cap.
