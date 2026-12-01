@@ -47,7 +47,7 @@ Design stars only. No G1, hold-out or T175 example stars (left out without being
 - Never click the live page. All tests use made-up items in a copy on this computer.
 
 ## Still open before these rules are final
-1. The size: 120 scored items is Claude's suggestion (about an hour at 30 seconds each, which is a guess).
+1. **Settled: 120 scored items plus 20 for practice.** Ahmed, 7:22 pm: "120 is fine."
 2. Can each planted item be drawn again exactly as it was in the test, and is its saved event found again? If not, leave it out by rule.
 3. The script that draws the items, its tests on made-up items, and the script that tries to guess each item's type.
 4. A separate recount script.
