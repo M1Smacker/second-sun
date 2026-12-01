@@ -1,4 +1,12 @@
-# LATEST (1 Dec 2026, 9:16 pm Kuwait): T174's page is in the book's source, NOT published; 3.14.7 is still publishing
+# LATEST (1 Dec 2026, 9:29 pm Kuwait): T174 drawn once; book 3.15.0 with the 20 practice items waits for 3.14.7's publish to end
+
+- **Ahmed, 9:23 pm:** too much to read. **When all the work is really done, end with a short, simple "Basically" section that covers everything** (saved in memory as `basically-section`). Keep updates short. Ahmed asked what happened to the leads, which tool was better, where we're stuck and what's next. All of it was answered.
+- **T174 final rules: `332ba1e3`. Drawn ONCE at 9:27 pm. The key's fingerprint and clue report are in `00be9142`** (`t174/DRAW-2026-12-01.md`). **Never draw again.** No accidental clue. Two natural clues: fakes usually have more missing light near the dip and more marked eclipses. **Any result must say this, and must say that the upside-down hint reached the chat.** C and D may be affected, and the hint rule was changed afterwards (see the final rules).
+- **Only the two practice files are in the book** (`book/docs/assets/t174/`). Run `t174/public_check.py` before every publish during practice. It passed, and it caught the scored deck when that was added on purpose and removed. **Never publish `key.json`. Keep `deck-scored.json` private until practice is done and the page is frozen.** Claude must not open any item, picture, answer or key.
+- **Release checks now include** `test_blind_review.mjs`, and the `blind` (43) and `blindcloud` (13) browser tests, always with made-up items. Four deliberate mistakes were caught.
+- **Next:** when 3.14.7 ends (task `bq2ozesmg`), confirm it's live. Then publish 3.15.0 with `-Test` (its log goes to `data/publish-2026-12-01-3150.log`), confirm it with ordinary page requests (don't click anything), give Ahmed the link, and end with "Basically". After Ahmed's practice: freeze the page, then publish the scored test. T179 is ready after T174's publish. T181 and T182 wait for T174's result. T175 and PH1b wait for Ahmed.
+
+# EARLIER (1 Dec 2026, 9:16 pm Kuwait): T174's page is in the book's source, NOT published; 3.14.7 is still publishing
 
 - **Book 3.14.7** is publishing (background task `bq2ozesmg`, log `data/publish-2026-12-01-3147.log`). It copied main at `bde9f4fd`, before T174's page was added. **Until it ends, don't edit `research/burn-3-book/tools/*`: its browser tests run from the live folder.** Then confirm the live page.
 - **T174's page is in `93549168`, with no items.** It has `blind-review.md`, a menu entry, a training card and its scripts, and the answers file stays out of offline mode. **Don't publish main again until the practice files are in `book/docs/assets/t174/`, or the page will have no items.**
