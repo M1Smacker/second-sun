@@ -1,4 +1,4 @@
-# RS-055: PH1b, my answers BEFORE Ahmed's (Claude, 1 Dec 2026, 2:55 pm)
+# RS-055: PH1b, my answers BEFORE Ahmed's (Claude, 1 Dec 2026, 2:53 pm)
 
 **Read:** all the text of [Schwamb et al. 2013, arXiv 1210.3612](https://arxiv.org/html/1210.3612): every section, table and figure caption. The reference list was scrolled through, not studied. The images inside the figures were not seen. Do not give Ahmed these answers before Ahmed replies.
 
@@ -11,7 +11,7 @@
 2. **A star's wiggle should stay when the light is made in a different way, and it should keep its period after the camera changes.** In PH1b it is in every quarter, but smaller in Quarters 10 and 11. It fits the star's measured spin (33.2 km/s predicted, 32.6 measured). The authors favour starspots, but cannot rule out a pulsating star. A camera wiggle should also show in nearby stars at the same time. **One more test for us:** do neighbours on the same chip share the wiggle? That is the camera-or-star test in RS-056. A wiggle seen in two products from the same images does not settle it, because they share a camera.
 
 ## Would Petrova have believed it? NOT TESTED
-- The dip is about 0.1% deep (about 1,000 ppm) on a magnitude 13.7 star (Kepler's own scale). RS-056's simple limit for TESS at T 13.7 is about 1,250 ppm for one hour, so about 400 ppm over 10 hours. **Even perfect TESS light would give about 2.5, far below 7.** This estimate uses T = 13.7, but the real TESS magnitude was not looked up. Kepler's mirror is far bigger than TESS's small lenses.
+- The dip is about 0.1% deep (about 1,000 ppm) on a magnitude 13.7 star (Kepler's own scale). RS-056's simple limit for TESS at T 13.7 is about 1,294 ppm for one hour (sky 100 e-/s per pixel), so about 409 ppm over 10 hours. **Even perfect TESS light would give about 2.4, far below 7.** This estimate uses T = 13.7, but the real TESS magnitude was not looked up. Kepler's mirror is far bigger than TESS's small lenses.
 - Seven dips over many quarters are something one TESS sector cannot show. Adding up many dips is a different test, and repeats have to be allowed to come early or late.
 
 ## Lessons for T173 and T174 (nothing is built from one case)
