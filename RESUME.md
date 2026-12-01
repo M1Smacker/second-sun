@@ -1,4 +1,17 @@
-# LATEST (1 Dec 2026, 9:12 pm Kuwait): T173 is done: NOT TESTED; book 3.14.7 is being published
+# LATEST (1 Dec 2026, 9:16 pm Kuwait): T174's page is in the book's source, NOT published; 3.14.7 is still publishing
+
+- **Book 3.14.7** is publishing (background task `bq2ozesmg`, log `data/publish-2026-12-01-3147.log`). It copied main at `bde9f4fd`, before T174's page was added. **Until it ends, don't edit `research/burn-3-book/tools/*`: its browser tests run from the live folder.** Then confirm the live page.
+- **T174's page is in `93549168`, with no items.** It has `blind-review.md`, a menu entry, a training card and its scripts, and the answers file stays out of offline mode. **Don't publish main again until the practice files are in `book/docs/assets/t174/`, or the page will have no items.**
+- **Checked in a local copy with 20 made-up items, at phone size in both themes:** it worked. The close-up has room for +427756. The page must never say that all the fakes are upside-down. 45 of 45 tests. Dip heights are fine (`t174/visible.py`), and no pictures were changed.
+- **Next, in order:**
+  1. After the publish ends, add a `blind` and a `blindcloud` test to `site_check.mjs` (copy Rehearsal's mock-cloud test, and serve made-up items in place of the real files). Add both to `publish_book.ps1`, along with `test_blind_review.mjs`. Run them on the local copy `data/t174/site-test` (rebuild it, then run `data/t174/make_madeup20.py`), and show that each can fail. Each release check must use made-up items, never the real practice answers.
+  2. Turn `RULES-DRAFT-2026-12-01.md` into `RULES-FINAL-2026-12-01.md` (status and settled items updated). Commit it with `draw.py`, `panels.py`, `light.py`, `score.py` and `score_recount.py`.
+  3. Run `draw.py real` ONCE. Look only at its totals, and never at items, truths or pictures. A clear accidental clue stops it. Commit the key's fingerprint and the clue report.
+  4. Copy `deck-practice.json` to `book/docs/assets/t174/practice-deck.json`, and `practice-answers.json` to `book/docs/assets/t174/practice-answers.json`. Check by script that no scored id is in either file. **Keep the scored deck private until after practice, when the page is frozen. Never publish `key.json`.**
+  5. Book 3.15.0 (new page), a versions row and the recap. Publish with tests, confirm it's live, then tell Ahmed. Don't click the live page.
+- **Usage at 9:15 pm:** weekly 17% of the 20% cap, 5-hour 59%, chat 79% full.
+
+# EARLIER (1 Dec 2026, 9:12 pm Kuwait): T173 is done: NOT TESTED; book 3.14.7 is being published
 
 - **T173 finished at 9:10 pm. Verdict: NOT TESTED. The recount AGREES.** mono-cbp counted 14.0% of planted bumps as dips, over the 10% limit set before the run; Petrova counted 3.6%. For the record only: planets found 66.7% against 61.8%, +5.0 points (-0.9 to +10.9), standard light only and before Petrova's checks. **Never use that difference as a win, loss or tie. Don't rerun it or change the limit. Don't use the splits.** The cause of the bumps is NOT TESTED. It gives no route and uses no confirmation try. `research/stage3/t173/RESULT-2026-12-01.md`.
 - **Book 3.14.7:** today's field note (with T173, held dips and the four leads), an example and problem 5 in u2/l4, the recap and the version. The publish starts after this commit: check that it passed and that the page is live.
