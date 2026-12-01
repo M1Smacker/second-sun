@@ -1,4 +1,4 @@
-# Davies et al. 2026: the figures and reference list (Claude, 1 Dec 2026, 6:50 pm)
+# Davies et al. 2026: the figures and reference list (Claude, 1 Dec 2026, 6:49 pm)
 
 Source: <https://arxiv.org/html/2604.09435>. I read the paper's text for RS-050 (30 Nov) and parts of it again at 4:34 pm today. **Today I also looked at all 15 figures and the start of all 98 reference entries (names and the first part of each title), not the papers themselves.** Figures 6 to 9 and 11 to 15 were viewed as small pictures, so the grid numbers below are rounded. Figures 1 to 3, 5 and 10 were viewed smaller still, for shape only. **This was written while T173 was still preparing its light, before any T173 score.**
 

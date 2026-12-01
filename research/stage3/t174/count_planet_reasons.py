@@ -2,7 +2,7 @@ r"""T174 step 1c: which checks hold the planted planets back? Totals only. Same 
 and its own identity checks stay on (every planet's result must equal the saved one, or the run stops). Its output file is not written. No light, no pictures.
 Counted: the 968 choosing planets of RS-056 that were not found. An event counts if it is the best product's, strength 7 or more, at a planted crossing (the scorer's own match).
 A planet is 'near' if at least one of its events was held for ONE reason only. Reasons are counted once per planet.
-Run in two processes: .venv\Scripts\python.exe -I -B research\stage3\t174\count_planet_reasons.py g2 (then g3)"""
+Run in two processes (g2, then g3); keep only the RESULT line in data/t174/reasons-CAMPAIGN.txt, then run join_planet_reasons.py. It prints the totals."""
 import collections, pathlib, sys
 
 camp = sys.argv[1]
@@ -37,17 +37,7 @@ def outer(row, index, *a):
 
 g["decision"] = outer
 out = g["main"](camp, "planets", "V0")
-# the planet list is read after the guarded part has finished; if the guard is still on and refuses it, the script stops with an error
+# The guarded part opens no planet list: the guard refused that at 6:56 pm, and it stays on. Its results go to standard output, and join_planet_reasons.py reads the list in its own process.
 import json
-pc = json.load(open("D:/second-sun/data/fable/f2/planet-census.json"))
-cls = {(r["campaign"], int(r["trial"])): r["cat"] for r in json.load(open("D:/second-sun/data/fable/f1/f1_trial_classes.json"))}
-keys = {int(p["trial"]): p["found"] for p in pc if p["camp"] == camp and p["inP"] and cls[camp, int(p["trial"])] != "above"}
-res = {r["trial"]: r["real"][0] for r in out["rows"]}
-print("COUNT", camp, "planets", len(keys), "found", sum(keys.values()), "| the scorer agrees on", sum(res.get(t, False) == f for t, f in keys.items()))
-for arm, lab in (("real", "planets"), ("flip", "planted bumps")):
-    ok = {r["trial"]: r[arm][0] for r in out["rows"]}
-    ev = {t: [w for w in got.get((t, arm), []) if w[0] not in ("1A", "1L", "1B")] for t in keys if not ok.get(t)}
-    ev = {t: w for t, w in ev.items() if w}
-    near = {t: {x[1][0] for x in w if len(x[1]) == 1} for t, w in ev.items()}
-    n = collections.Counter(r for v in near.values() for r in v)
-    print("COUNT", camp, lab, "not found, with a held event:", len(ev), "| with an event held for ONE reason only:", sum(bool(v) for v in near.values()), dict(n.most_common()))
+print("RESULT " + json.dumps(dict(camp=camp, rows=[[r["trial"], bool(r["real"][0]), bool(r["flip"][0])] for r in out["rows"]],
+                                  events=[[t, arm, [[w[0], w[1]] for w in ws]] for (t, arm), ws in got.items()])))

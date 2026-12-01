@@ -41,7 +41,7 @@ def watch(row, index, rivals, intervals, cap, tier_of):
 g["decision"] = watch
 ranked, flags, periods = g["main"](camp, "planets", "V0")
 acc, held, single, one, odd = collections.Counter(), collections.Counter(), collections.Counter(), collections.Counter(), 0
-total = collections.Counter()
+total, size = collections.Counter(), collections.Counter()
 for i, a in flags.items():
     k = ranked.loc[i]["kind"]
     if a[0]:
@@ -52,9 +52,11 @@ for i, a in flags.items():
     odd += not r
     for x in r:
         held[k, x] += 1
+    size[k, min(len(r), 5)] += 1
     if len(r) == 1:
         one[k] += 1
         single[k, r[0]] += 1
 print("COUNT", camp, "accepted", dict(acc), "| held", dict(total), "| held for one reason only", dict(one), "| cannot be explained", odd)
 for x in sorted({x for _, x in held}, key=lambda x: -held["real", x]):
     print(f"COUNT {camp} | {x} | real {held['real', x]} (only {single['real', x]}) | upside-down {held['flip', x]} (only {single['flip', x]})")
+print("SIZE", camp, {f"{k} {n}": v for (k, n), v in sorted(size.items())}, "(5 = 5 or more reasons)")
