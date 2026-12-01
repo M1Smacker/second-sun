@@ -1,4 +1,13 @@
-# LATEST (1 Dec 2026, 4:02 pm Kuwait): book 3.14.6 is still publishing; T173 code check saved
+# LATEST (1 Dec 2026, 4:32 pm Kuwait): book 3.14.6 is live; T173 made-up check PASS; fair rules are a draft
+
+- **Book 3.14.6:** every check passed, published at 4:01 pm (`2ced0054`) and confirmed live (home page and 1 Dec note).
+- **T173:** mono-cbp's packages are in `data/mono-cbp-venv` (D:, Python 3.12). The unchanged code at commit `8d373b48` is in `data/mono-cbp-pkg-2026-12-01`. **Made-up check: PASS, 6 of 6** (`t173/MADE-UP-RESULT-2026-12-01.md`). Without a Petrova comparison, it does not say which tool is better. In made-up light, its suggested cuts lose most 15 and 20 hour dips (cause NOT TESTED). **No real light has been given to it.**
+- **Draft fair rules:** `t173/FAIR-RULES-DRAFT-2026-12-01.md` (`3c8d6a3d`), started before any made-up result was seen. 7 open points; point 1 (the made-up check) is now met. It becomes the test file only when committed again with its script, before any score.
+- **Usage:** weekly 8% of the 12% cap at 4:31 pm. Codex has no cap, so do not start it.
+- **Nothing is running.** T176 step B is ON HOLD. Ahmed's answers on bright example 1 (keep its truth closed) and PH1b (link and questions sent at 4:02 pm; never give the answers first) can come at any time.
+- **NEXT:** settle the draft's open points (reread the cuts in 2604.09435 first), then write and test the T173 script on made-up cases, then commit both, and only then run it once on real light.
+
+# EARLIER (1 Dec 2026, 4:02 pm Kuwait): book 3.14.6 is still publishing; T173 code check saved
 
 - **Ahmed, 4:00 pm:** "whats up? whats taking so long? its been quite a while since you're stuck in book's release checks." Checked at 4:01 pm: not stuck. Browser tests ran from 3:28 to 3:37, and `release_gates.mjs` from 3:37 to 3:56 (the script goes on only if it passes). `webkit_gates.mjs` (Safari's engine) started at 3:56 and was still opening pages at 3:59. **Lesson:** when a wait is long, check which step is running and tell Ahmed early. Do not just keep waiting.
 - **Book:** the script pushes gh-pages only after every check passes. At 4:01 pm the live version was still 3.14.5 (`839b6f0c`). When it ends, read its result, then check the live page. If a check fails, fix it and publish again.

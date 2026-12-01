@@ -1,0 +1,23 @@
+mono-cbp runs from: D:\second-sun/data/mono-cbp-pkg-2026-12-01\mono_cbp\__init__.py
+seed 10 of 40
+seed 20 of 40
+seed 30 of 40
+seed 40 of 40
+pass | 1 clear dip found | 40 of 40 (kept: 40)
+pass | 2 a bump gives no dip event | 2 of 40
+pass | 3 pure noise, kept events per light curve | 0.00, upside-down 0.00
+pass | 4 the same light gives the same events | 40 of 40
+pass | 5 eclipse left in, then cut | 40 and 0 of 40
+pass | 6 2-minute light | 40 of 40; NaN times 0
+smallest distance used between the dip's edge and a gap (days): 0.6
+REPORTED, NO RULE: 3,000 ppm dips found (all / kept, of 40)
+  quiet, 6 h: 37 / 30  (distance to a gap at least 0.6 days)
+  quiet, 10 h: 39 / 28  (distance to a gap at least 0.6 days)
+  quiet, 15 h: 37 / 1  (distance to a gap at least 0.6 days)
+  quiet, 20 h: 19 / 2  (distance to a gap at least 0.6 days)
+  wave of 2,000 ppm, 3.1 days, 6 h: 35 / 28  (distance to a gap at least 0.6 days)
+  wave of 2,000 ppm, 3.1 days, 10 h: 34 / 24  (distance to a gap at least 0.6 days)
+  wave of 2,000 ppm, 3.1 days, 15 h: 20 / 2  (distance to a gap at least 0.6 days)
+  wave of 2,000 ppm, 3.1 days, 20 h: 3 / 1  (distance to a gap at least 0.6 days)
+  wave without dips: kept events per light curve 0.00, upside-down 0.00
+VERDICT: PASS
