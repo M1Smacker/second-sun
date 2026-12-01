@@ -1,6 +1,8 @@
 # LATEST (1 Dec 2026, 7:46 pm Kuwait): T173 still running; the T174 build is paused to save usage for the verdict; T179 (Petrova name) filed
 
 - **Ahmed, 7:45 pm:** "let the scripts run and give me the verdict after." Ahmed also asked about T174's light script, the 18,066 runs, when the new page comes, and showing Petrova's name in Task Manager (filed as **T179**, after T173).
+- **Ahmed, 7:54 pm:** asked whether any real hunt ever left a weak clue. I searched saved records only. Never a candidate. Three old groups were never finished: 3 trial leads and 7 raw-light dips (G1, fence A), and 6 noise-like sealed G2 leads. They are filed as **T180**, and no light was opened.
+- **T174 light script, done at 7:47 pm:** usable items A 109, B 273, C 112 and D 714. No picture could be made for 192 G2 items; the cause is not checked yet. Check that 140 different stars still work before drawing.
 - **Usage at 7:46 pm:** weekly **13% of the 15% cap**, 5-hour 29% (resets 11:10 pm), chat 73% full. **Keep the rest for T173's verdict, the book and the recap. Do no more T174 build work today.** Finish it when there is cap left or a new one.
 - **T173:** 5,723 of 18,066 mono-cbp runs at 7:46 pm, about 116 a minute, so about 9:30 pm. The report and recount then run by themselves.
 - **T174:** 1,400 of 1,403 items can be made again (`t174/REPRODUCE-2026-12-01.md`). `light.py` (the picture numbers) is running on one worker (`data/t174/light.out.txt`). `draw.py`, `score.py` and `score_recount.py` are tested on made-up data only. **Nothing is drawn.** Next after T173: read the light totals, commit the final rules, draw once, add the page with its practice items, run the release checks and publish.
