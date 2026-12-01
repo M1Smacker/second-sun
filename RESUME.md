@@ -1,4 +1,11 @@
-# LATEST (1 Dec 2026, 5:08 pm Kuwait): RESUMED; backbone and P 85 target saved; T174 proposal written; T173 bump check running
+# LATEST (1 Dec 2026, 6:38 pm Kuwait): Ahmed's go to finish T173; T174's page may show real light; new cap 15%
+
+- **Ahmed, 6:38 pm:** "you got my okay. start working. finish t173. the new public page can show literally anything, there are no restrictions. new weekly cap 15%." Opus 5.5 medium.
+- **T174:** real pictures are allowed on the new page (`T174-PLAN-2026-12-01.md`). Answers stay hidden until every scored answer is locked, and the G1 and hold-out fences still apply.
+- **T173, next:** `t173/sloped_check.py` is a new made-up check whose rules are in its header. Commit it before its one run (output: `sloped_check.out.txt`). The 4:38 pm smoke check stays FAILED. If the new check passes: final rules, recount script and commit, then one real run.
+- **Still waiting on Ahmed:** bright example 1 (keep its truth closed) and PH1b's two questions (do not give the answers first).
+
+# EARLIER (1 Dec 2026, 5:08 pm Kuwait): RESUMED; backbone and P 85 target saved; T174 proposal written; T173 bump check running
 
 - **Ahmed, 5:07 pm:** "save your 3 point order as the backbone of petrova. but add atleast 85P as target. resume your work and tell me how are we gonna tackle T174, New page in the book for my eye tests or the same, just improved?" **Work is resumed.**
 - **Backbone:** `research/PETROVA-BACKBONE.md`. P of at least 85 is long-term. RS-039's ideal limit is about 84 to 85 at limit 7, so it needs something new. The four-week plan is unchanged (28 Dec, +10, stop rule). Never change the test to reach 85.

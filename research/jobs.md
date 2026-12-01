@@ -120,3 +120,5 @@ abtsevich_zenodo | zenodo.org | RS-007 research; each logged in research/downloa
 - 1 Dec 2026, 5:07 pm: T173 bump check (`bump_why.py`) restarted on made-up light. Started.
 
 - 1 Dec 2026, 5:18 pm: T173 bump check finished. Nothing is running.
+
+- 1 Dec 2026, 6:40 pm: T173 sloped-bump check (`t173/sloped_check.py`, made-up light only, no download). Its rules are committed first; maybe 10 to 20 minutes.
