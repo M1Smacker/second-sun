@@ -1,0 +1,11 @@
+star-sectors without a comparison: {'no product of ours with 200 matched points': 15}
+CORR_FLUX, 6.5 h, against our best: middle gain 1.00 (0.96 to 1.06); 150 stars, 274 star-sectors; 135 of 556 product pairs had no usable eclipse depth
+CORR_FLUX, 10 h, against our best: middle gain 1.03 (0.96 to 1.08); 150 stars, 274 star-sectors; 135 of 556 product pairs had no usable eclipse depth  <== MAIN: DOES NOT HELP
+CORR_FLUX, 15 h, against our best: middle gain 1.01 (0.94 to 1.07); 150 stars, 274 star-sectors; 135 of 556 product pairs had no usable eclipse depth
+PCA_FLUX, 6.5 h, against our best: middle gain 1.00 (0.95 to 1.03); 150 stars, 276 star-sectors; 133 of 556 product pairs had no usable eclipse depth
+PCA_FLUX, 10 h, against our best: middle gain 0.98 (0.93 to 1.03); 150 stars, 276 star-sectors; 133 of 556 product pairs had no usable eclipse depth
+PCA_FLUX, 15 h, against our best: middle gain 0.98 (0.91 to 1.05); 150 stars, 276 star-sectors; 133 of 556 product pairs had no usable eclipse depth
+CORR_FLUX, 10 h, against QLP only: 1.11 (1.05 to 1.16); 142 stars
+CORR_FLUX, 10 h, against TESS-SPOC only: 0.97 (0.89 to 1.03); 70 stars
+CORR_FLUX, 10 h, against SPOC only: 0.87 (0.75 to 1.08); 24 stars
+all product pairs, CORR_FLUX: middle relative depth 0.98; middle (our noise / Eleanor's noise, 10 h) 1.12; middle share of our light with an Eleanor match 0.89

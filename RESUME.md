@@ -1,4 +1,11 @@
-# LATEST (1 Dec 2026, 2:24 pm Kuwait): Eleanor's code checked; step A (its ready-made light against ours) is downloading, then measures itself
+# LATEST (1 Dec 2026, 2:36 pm Kuwait): Eleanor step A verdict: DOES NOT HELP; the FIX 109 check is still running
+
+- **Step A, run once: DOES NOT HELP** (`t176/STEP-A-RESULT-2026-12-01.md`). Against our best light at 10 hours, the gain is 1.03 (0.96 to 1.08; 150 faint stars, 274 of 365 star-sectors). Against QLP alone it is 1.11 (1.05 to 1.16), which does not decide anything. Never run it again for a better answer.
+- **FIX 109:** the code is confirmed to plant the same full-depth dip in every product (D1, B and D2). The size of any QLP loss is NOT MEASURED until `rs054/qlp_depth.out.txt` is printed. Use only its committed decision.
+- **Still open:** step B's 7 draft points; Ahmed's answer on bright example 1 (keep the truth closed); PH1b, T173 and T174 after that.
+- **NEXT:** read the FIX 109 result, save it and tell Ahmed.
+
+# EARLIER (1 Dec 2026, 2:24 pm Kuwait): Eleanor's code checked; step A (its ready-made light against ours) is downloading, then measures itself
 
 - **Ahmed, 2:06 pm** (after stopping the 1:58 pm file check): finish the Eleanor work, and keep in mind that **we can use Eleanor as a base and improve it for faint stars** if it is not helpful enough. Also asked for a review of `D:\Project Hail Mary\Second-Sun-Discovery-Options-for-Claude (1).md`. The earlier P 75 file was sent by mistake. Ahmed also asked, as a question only: could Claude search TESS data itself, without Petrova, and which would be better?
 - **Eleanor:** `t176/ELEANOR-CODE-2026-12-01.md`. Its requirements install in their own folder (`data/eleanor-venv`, 845 MB), but Eleanor itself is not installed as a package. **Never run its `Update`.** All 1,452 ready-made files exist.
