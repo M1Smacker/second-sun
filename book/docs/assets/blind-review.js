@@ -165,7 +165,7 @@
         box.replaceChildren(
           mk("p", { class: "ss-rh__prog" }, `Sitting ${r.session + 1} of ${sittings(deck)} · item ${i + 1} of ${items.length}`),
           mk("div", { class: "ss-rh__panel", html: R.svgP1(it) }), mk("p", { class: "ss-rh__cap" }, "Panel 1: the whole sector. The highlighted column marks the dip. Grey bands mark the pair's own eclipses."),
-          mk("div", { class: "ss-rh__panel", html: R.svgP2(it) }), mk("p", { class: "ss-rh__cap" }, "Panel 2: the dip up close. The bottom shows hours from its middle, and the side shows parts per million. The bracket marks the dip."),
+          mk("div", { class: "ss-rh__panel", html: R.svgP2(it) }), mk("p", { class: "ss-rh__cap" }, "Panel 2: the dip up close. The bottom shows hours from its middle, and the side shows parts per million. The height changes to fit each item, so check the numbers on the side. The grey band only shows the scale, not the noise. The bracket marks the dip."),
           mk("div", { class: "ss-rh__panel", html: R.svgP3(it) }), mk("p", { class: "ss-rh__cap" }, "Panel 3: where the dip falls in the pair's orbit. The shaded parts are its eclipse times."),
           grid, row, lock, out);
         flow.reveal(); flow.move(box.firstElementChild);
