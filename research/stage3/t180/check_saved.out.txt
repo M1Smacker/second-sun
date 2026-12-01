@@ -1,0 +1,18 @@
+READ D:\second-sun\research\astra\scripts\harness\sprint023
+READ D:\second-sun-astra\targets\r1_targets.csv
+READ D:\second-sun-astra\data\xmatch\ebs.csv
+READ D:\second-sun-astra\data\g3\catalog_ttc\table3_new_ebs.txt
+WRITE D:\second-sun-astra\data\astra\023
+MACHINE READ D:\second-sun-astra\data\g2\manifest.csv
+MACHINE READ D:\second-sun-astra\data\g2\audit\audit_all.csv
+MACHINE READ D:\second-sun-astra\data\g2\audit\spoc_windows.pkl
+MACHINE READ D:\second-sun-astra\data\g2\audit\best_per_star_sector.csv
+G2 totals {'flip accepted': 54, 'flip held': 2266, 'real accepted': 111, 'real held': 4405}
+L2 | TIC 300446210 | sector 93 | old strength 12.5 | NOT SEEN | saved real events in that sector: 0
+L4 | TIC 267542728 | sector 74 | old strength 9.0 | NOT SEEN | saved real events in that sector: 2
+L5 | TIC 151267228 | sector 61 | old strength 8.4 | STILL PASSES | saved real events in that sector: 7
+   SPOC | strength 8.4 | length 3 h | depth 8872 ppm | off by +0.0 h | accepted
+   SPOC-SAP | strength 7.2 | length 3 h | depth 8066 ppm | off by +0.0 h | not judged
+   TESS-SPOC-SAP | strength 7.2 | length 3 h | depth 8124 ppm | off by +0.1 h | not judged
+L6 | TIC 441794509 | sector 49 | old strength 7.8 | STILL PASSES | saved real events in that sector: 22
+   SPOC | strength 7.2 | length 3 h | depth 3205 ppm | off by -0.0 h | accepted

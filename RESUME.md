@@ -1,4 +1,13 @@
-# LATEST (1 Dec 2026, 7:46 pm Kuwait): T173 still running; the T174 build is paused to save usage for the verdict; T179 (Petrova name) filed
+# LATEST (1 Dec 2026, 8:07 pm Kuwait): T180 step 1 done (old G2 leads); T173 still running
+
+- **Ahmed, about 8:04 pm:** wants the old leads checked now with latest Petrova, on the lead stars only, so nothing is left hanging. **Claude has the final say.** Decision: check 4 of the 6 G2 leads now. Keep L1 and L3 (fence B) and all G1 clues (fence A) closed, each with a set time to be checked (`research/stage3/t180/RULES-2026-12-01.md`, committed in `5828e737` before any result).
+- **Step 1 (saved results only, no light, run once):** L5 and L6 **STILL PASS** set B. L2 and L4 are **NOT SEEN**, cause NOT TESTED. **None is confirmed or cleared**, because Petrova misses over half of planted planets (`t180/RESULT-2026-12-01.md`). Never rerun it.
+- **Step 2 is not started:** write and commit its rules before opening any light or pixels, then check L5 and L6 first, then L2 and L4. It needs more weekly cap (estimate: 1.5 to 2 points), so ask Ahmed.
+- **T174:** `light.py` now leaves these 4 stars out of the pool (compiled only). Recheck the 140-star match without them.
+- **T173:** 3,903 of 9,033 light curves at 8:07 pm. Still expected around 9:30 pm. No score or verdict.
+- **Usage at 8:04 pm:** weekly 14% of the 15% cap, 5-hour 37%. Keep the rest for T173's verdict, the book and the recap.
+
+# EARLIER (1 Dec 2026, 7:46 pm Kuwait): T173 still running; the T174 build is paused to save usage for the verdict; T179 (Petrova name) filed
 
 - **Ahmed, 7:45 pm:** "let the scripts run and give me the verdict after." Ahmed also asked about T174's light script, the 18,066 runs, when the new page comes, and showing Petrova's name in Task Manager (filed as **T179**, after T173).
 - **Ahmed, 7:54 pm:** asked whether any real hunt ever left a weak clue. I searched saved records only. Never a candidate. Three old groups were never finished: 3 trial leads and 7 raw-light dips (G1, fence A), and 6 noise-like sealed G2 leads. They are filed as **T180**, and no light was opened.
