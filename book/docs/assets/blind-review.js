@@ -1,6 +1,6 @@
 /* Blind review (T174; research/stage3/t174/RULES-DRAFT-2026-12-01.md; 1 Dec 2026). Pure logic first (tested by book/tools/test_blind_review.mjs), then the page.
    The three panels are Rehearsal's own (window.SSRehearsal, unchanged). The rest differs from Rehearsal on purpose:
-   - the deck holds no truth, so this code cannot show or score one;
+   - the deck holds no truth. Only a PRACTICE deck can have a separate answers file. It is loaded only after every practice answer is locked and Ahmed asks for it. A scored deck never loads one;
    - a locked answer never changes, and a half-done sitting continues after a reload or on another day (it is never dropped or started again);
    - the order is fixed by the deck. Every item is answered once.
    Finished sittings go to the private cloud like the other Eyes rounds (source "blind-review-v1:<deck>"). Browser: window.SSBlind. */
@@ -28,6 +28,19 @@
       if (items.some((x) => !/^[0-9a-f]{16}$/.test(x.id)) || new Set(items.map((x) => x.id)).size !== items.length) bad.push("item ids");
     }
     return bad;
+  }
+  // practice only: {v, deck, answers: {item id: planet | fake | unknown}}. Returns one row per item, or null if anything does not match exactly
+  const TRUTH = { planet: "Planted planet", fake: "Known fake", unknown: "Not known" };
+  const mayReveal = (deck, place) => !!deck && (deck.kind === "practice" || deck.kind === "madeup") && place.finished && place.answered === deck.items.length;
+  function practiceRows(deck, place, file, rounds) {
+    if (!mayReveal(deck, place) || !file || file.v !== 1 || file.deck !== deck.id || !file.answers) return null;
+    if (Object.keys(file).some((k) => !["v", "deck", "answers"].includes(k))) return null;
+    const ids = deck.items.map((x) => x.id), keys = Object.keys(file.answers);
+    if (keys.length !== ids.length || ids.some((id) => !Object.hasOwn(file.answers, id) || !Object.hasOwn(TRUTH, file.answers[id]))) return null;
+    const said = {};
+    for (const r of rounds) if (r.source === sourceOf(deck) && r.status === "done") for (const e of r.a) said[e.id] = e;
+    if (ids.some((id) => !said[id])) return null;
+    return deck.items.map((item, i) => ({ n: i + 1, item, said: LABEL[said[item.id].ans], is: TRUTH[file.answers[item.id]] }));
   }
   const sittings = (deck) => deck.items.length / deck.size;
   const sourceOf = (deck) => `${SOURCE}:${deck.id}`;
@@ -135,14 +148,36 @@
         const p = store.place(deck), cloud = mk("p", { class: "ss-rh__cloud" }, root.SSEyesCloud ? root.SSEyesCloud.status() : "Cloud backup: not available on this page.");
         if (root.SSEyesCloud) root.SSEyesCloud.onStatus(() => { cloud.textContent = root.SSEyesCloud.status(); });
         if (p.finished) {
-          box.replaceChildren(mk("h3", {}, "All done"), mk("p", {}, `All ${p.answered} answers are locked. There is no score here, because this page does not know the truth. Claude checks them once, after they reach the cloud.`), cloud);
+          const practice = mayReveal(deck, p) && el.dataset.answers;
+          box.replaceChildren(mk("h3", {}, "All done"), mk("p", {}, practice ? `All ${p.answered} practice answers are locked. Practice never counts. You can now see what each item was.`
+            : deck.kind === "scored" ? `All ${p.answered} answers are locked. There is no score here, because this page does not know the truth. Claude checks them once, after they reach the cloud.`
+              : `All ${p.answered} answers are locked. This practice has no answers to show here.`), practice ? revealButton() : "", cloud);
         } else {
           const label = p.open ? `Continue sitting ${p.open.session + 1} of ${p.total} (${p.open.a.length} of ${deck.size} done)` : `Start sitting ${p.done + 1} of ${p.total} (${deck.size} items)`;
           const btn = mk("button", { type: "button", class: "ss-rh__go" }, label);
           btn.addEventListener("click", () => { const r = store.begin(deck); if (r) play(r.id); else home(); });
-          box.replaceChildren(mk("p", { class: "ss-rh__lead" }, "Look at each dip and say what it looks like. You get no answers along the way. You can stop at any time and carry on from the same item later."), btn, warn(), cloud);
+          box.replaceChildren(mk("p", { class: "ss-rh__lead" }, "Look at each dip and say what it looks like. You get no answers along the way. You can stop at any time and carry on from the same item later."), mk("p", { class: "ss-rh__lead" }, mk("strong", {}, "Use the same device and the same browser for everything."), " Your half-done answers are kept only there. ", deck.kind === "scored" ? "Answers from two devices can't be scored together." : ""), btn, warn(), cloud);
         }
         flow.reveal();
+      }
+      function revealButton() {
+        const btn = mk("button", { type: "button", class: "ss-rh__go" }, "Show the practice answers"), out = mk("div", { "aria-live": "polite" });
+        btn.addEventListener("click", () => {
+          if (btn.disabled || !mayReveal(deck, store.place(deck))) return;
+          btn.disabled = true;
+          fetch(el.dataset.answers).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((file) => {
+            const rows = practiceRows(deck, store.place(deck), file, store.rounds());
+            if (!rows) { out.replaceChildren(mk("p", {}, "The practice answers do not match these items, so they stay hidden. Please tell Claude.")); return; }
+            btn.remove();
+            out.replaceChildren(...rows.map((x) => {
+              const d = mk("details", { class: "ss-blind__row" }, mk("summary", { style: "min-height:44px;padding:12px 0;box-sizing:border-box;cursor:pointer" }, `${x.n}. You said: ${x.said}. It was: ${x.is}.`));
+              d.addEventListener("toggle", () => { if (d.open && !d.dataset.drawn) { d.dataset.drawn = "1"; for (const f of [R.svgP1, R.svgP2, R.svgP3]) d.append(mk("div", { class: "ss-rh__panel", html: f(x.item) })); } });
+              return d;
+            }));
+            flow.move(out.querySelector("summary"));
+          }).catch(() => { btn.disabled = false; out.replaceChildren(mk("p", {}, "The practice answers could not be loaded. Try again while you are online.")); });
+        });
+        return mk("div", {}, btn, out);
       }
       function play(id) {
         const r = store.round(id), items = r ? store.itemsOf(deck, r) : [];
@@ -178,5 +213,5 @@
     if (root.document$ && typeof root.document$.subscribe === "function") root.document$.subscribe(run);
     else if (root.document.readyState === "loading") root.document.addEventListener("DOMContentLoaded", run); else run();
   }
-  return { KEY, SOURCE, LABEL, BUTTONS, MODES, ITEM_KEYS, checkDeck, sittings, sourceOf, summaryOf, createStore, boot, mount };
+  return { KEY, SOURCE, LABEL, TRUTH, BUTTONS, MODES, ITEM_KEYS, checkDeck, mayReveal, practiceRows, sittings, sourceOf, summaryOf, createStore, boot, mount };
 });

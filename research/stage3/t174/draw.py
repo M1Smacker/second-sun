@@ -119,6 +119,11 @@ def build(cands, light, salt):
     return decks, dict(salt=salt, **key), skipped
 
 
+def practice_answers(key):
+    """for the page, after all 20 practice answers are locked: practice items only. It does not say which way up the light was"""
+    return dict(v=1, deck="t174-practice-1", answers={c["id"]: dict(A="planet", B="fake", C="planet", D="unknown")[c["kind"]] for c in key["practice"]})
+
+
 def selftest():
     sys.path.insert(0, f"{ROOT}/research/stage3/t174")
     import panels as P
@@ -157,6 +162,10 @@ def selftest():
     chk.append(("the same inputs give the same files; another salt changes every id and the order, but not the stars",
                 build(pool, light, "made-up-salt")[0] == decks and (lambda k2: not {c["id"] for c in k2["scored"]} & {c["id"] for c in S} and [c["star"] for c in k2["scored"]] != [c["star"] for c in S]
                                                                    and {c["star"] for c in k2["scored"]} == {c["star"] for c in S})(build(pool, light, "other")[1])))
+    pa = practice_answers(key)
+    chk.append(("the practice answers cover the 20 practice items only, with no scored id, star or salt",
+                sorted(pa["answers"]) == sorted(c["id"] for c in Pr) and pa["deck"] == decks["practice"]["id"] and list(pa) == ["v", "deck", "answers"] and not {c["id"] for c in S} & set(pa["answers"])
+                and collections.Counter(pa["answers"].values()) == dict(planet=10, fake=6, unknown=4) and "made-up-salt" not in json.dumps(pa)))
     bad_star = S[0]["star"]
     decks2, key2, sk2 = build(pool, lambda c, i: None if c["star"] == bad_star else light(c, i), "made-up-salt")
     chk.append(("an item that cannot be drawn is replaced and counted", bad_star not in {c["star"] for c in key2["scored"] + key2["practice"]} and sum(sk2.values()) >= 1 and len(key2["scored"]) == 120))
@@ -207,6 +216,7 @@ def real():
     (D / "key.json").write_text(txt, encoding="utf-8")
     for part, d in decks.items():
         (D / f"deck-{part}.json").write_text(json.dumps(d, separators=(",", ":")), encoding="utf-8")
+    (D / "practice-answers.json").write_text(json.dumps(practice_answers(key), sort_keys=True), encoding="utf-8")
     print("saved. Fingerprint of the key file (sha256):", hashlib.sha256(txt.encode()).hexdigest())
 
 

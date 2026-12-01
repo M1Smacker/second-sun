@@ -65,8 +65,26 @@ const ids = s2.rounds().flatMap((r) => r.a.map((e) => e.id));
 ok(ids.length === 6 && new Set(ids).size === 6, "every item has exactly one answer");
 ok(!s2.place(mkDeck({ id: "practice-1", kind: "practice" })).finished && B.MODES.scored === "test", "a different deck is kept apart, and scored sittings use the test mode");
 
+// ---- 5b. the practice answers: only for practice, only when all are locked, and only if they match exactly ----
+const pd = mkDeck({ id: "practice-9", kind: "practice" }), ps = B.createStore(new Storage(), opts);
+const file9 = { v: 1, deck: "practice-9", answers: Object.fromEntries(pd.items.map((x, i) => [x.id, ["planet", "fake", "unknown"][i % 3]])) };
+const rows9 = (f = file9, d = pd) => B.practiceRows(d, ps.place(d), f, ps.rounds());
+ok(rows9() === null && !B.mayReveal(pd, ps.place(pd)), "no practice answers before the start");
+for (let k = 0; k < 6; k++) {
+  if (k === 5) ok(rows9() === null && !B.mayReveal(pd, ps.place(pd)), "no practice answers with one item left");
+  const r = ps.begin(pd); ps.lock(pd, r.id, pd.items[k].id, k % 2 ? "not" : "planet", null, 5);
+}
+const got = rows9();
+ok(got.length === 6 && got[0].said === "Planet-like" && got[0].is === "Planted planet" && got[1].said === "Not planet-like" && got[1].is === "Known fake" && got[2].is === "Not known", "after the last answer, each row shows Ahmed's answer and what the item was");
+const miss = { ...file9.answers }; delete miss[pd.items[0].id];
+ok([{ ...file9, deck: "t174-scored-1" }, { ...file9, answers: miss }, { ...file9, answers: { ...file9.answers, ["f".repeat(16)]: "planet" } }, { ...file9, answers: { ...miss, ["f".repeat(16)]: "planet" } }, { ...file9, answers: { ...file9.answers, [pd.items[0].id]: "toString" } }, { ...file9, star: 1 }, null].every((f) => rows9(f) === null),
+  "a file for another deck, with a missing, extra or swapped item, an unknown value or an extra field is refused");
+const sd = { ...pd, kind: "scored" };
+ok(ps.place(sd).finished && !B.mayReveal(sd, ps.place(sd)) && B.practiceRows(sd, ps.place(sd), file9, ps.rounds()) === null, "a scored deck never shows answers, even when it is finished and the file matches");
+
 // ---- 6. the page knows no truth ----
 const src = fs.readFileSync(file, "utf8");
+ok((src.match(/fetch\(/g) || []).length === 2 && /if \(btn\.disabled \|\| !mayReveal\(deck, store\.place\(deck\)\)\) return;\s+btn\.disabled = true;\s+fetch\(el\.dataset\.answers\)/.test(src), "the answers file is loaded in one place only, after the check that every practice answer is locked");
 ok(!/\breveal\(item|\.cls\b|\.meta\b|\.tier\b|passLine|dprime/.test(src), "the code never reads a truth field or scores an answer");
 ok(Object.keys(B.summaryOf([{ ans: "planet" }])).join() === "n,planet,not,unclear", "its summary only counts answers");
 const it = item(1);
