@@ -1,0 +1,20 @@
+Traceback (most recent call last):
+  File "D:\second-sun\research\stage3\t173\made_up_check.py", line 36, in <module>
+    from mono_cbp import TransitFinder
+  File "D:\second-sun/data/mono-cbp-pkg-2026-12-01\mono_cbp\__init__.py", line 11, in <module>
+    from .eclipse_masking import EclipseMasker
+  File "D:\second-sun/data/mono-cbp-pkg-2026-12-01\mono_cbp\eclipse_masking\__init__.py", line 3, in <module>
+    from .masker import EclipseMasker
+  File "D:\second-sun/data/mono-cbp-pkg-2026-12-01\mono_cbp\eclipse_masking\masker.py", line 7, in <module>
+    from ..utils.eclipses import get_eclipse_mask, time_to_phase
+  File "D:\second-sun/data/mono-cbp-pkg-2026-12-01\mono_cbp\utils\__init__.py", line 35, in <module>
+    from .transit_models import (
+  File "D:\second-sun/data/mono-cbp-pkg-2026-12-01\mono_cbp\utils\transit_models.py", line 4, in <module>
+    import batman
+  File "D:\second-sun\data\mono-cbp-venv\Lib\site-packages\batman\__init__.py", line 6, in <module>
+    from .transitmodel import *
+  File "D:\second-sun\data\mono-cbp-venv\Lib\site-packages\batman\transitmodel.py", line 29, in <module>
+    from . import openmp
+  File "D:\second-sun\data\mono-cbp-venv\Lib\site-packages\batman\openmp.py", line 2, in <module>
+    from distutils.ccompiler import new_compiler
+ModuleNotFoundError: No module named 'distutils'
