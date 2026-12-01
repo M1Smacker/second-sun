@@ -3,7 +3,9 @@
 - **Step A, run once: DOES NOT HELP** (`t176/STEP-A-RESULT-2026-12-01.md`). Against our best light at 10 hours, the gain is 1.03 (0.96 to 1.08; 150 faint stars, 274 of 365 star-sectors). Against QLP alone it is 1.11 (1.05 to 1.16), which does not decide anything. Never run it again for a better answer.
 - **FIX 109:** the code is confirmed to plant the same full-depth dip in every product (D1, B and D2). The size of any QLP loss is NOT MEASURED until `rs054/qlp_depth.out.txt` is printed. Use only its committed decision.
 - **Still open:** step B's 7 draft points; Ahmed's answer on bright example 1 (keep the truth closed); PH1b, T173 and T174 after that.
-- **NEXT:** read the FIX 109 result, save it and tell Ahmed.
+- **RS-055 (PH1b):** the cap is written (1.5 weekly points). The text is saved in `data/papers-rs055-2026-12-01/`, but **it has NOT been read**. Only the section headings were seen. Wait until after the chat is compacted, then read all of it and commit the answers in `rs055/` before giving Ahmed the link.
+- **Usage at 2:37 pm:** 5% of the 12% weekly cap. The chat was 92% full.
+- **NEXT:** read the FIX 109 result, save it and tell Ahmed. After the chat is compacted, read PH1b.
 
 # EARLIER (1 Dec 2026, 2:24 pm Kuwait): Eleanor's code checked; step A (its ready-made light against ours) is downloading, then measures itself
 
