@@ -100,3 +100,5 @@ abtsevich_zenodo | zenodo.org | RS-007 research; each logged in research/downloa
 | 2026-11-30 06:55 | Claude | T157 veto price: F4 scorer copy with p1_veto, orbit_lock and both switched off (G3 then G2, one process, choosing planets and design background); no download | DONE 7:10 am, exit 0 for both; all three options closed |
 | 2026-11-30 07:23 | Codex 038 | read-only review of the D2 fix 033b, needed before any D2 verdict; D:/second-sun-astra2, gpt-6-astra medium, at most 2 hours and 2 weekly points; no download | DONE 7:30 am, exit 0 |
 | 2026-11-30 07:48 | Codex 039 (T170) | finds the 1.6% bias on made-up pixels only; D:/second-sun-astra2, gpt-6-astra medium, at most 1.5 hours and about 5 weekly points; no download | DONE 8:05 am, exit 0: CAUSE FOUND |
+
+- 1 Dec 2026, 2:53 pm: RS-056 light ceiling check. Reads our existing light only (no download), 3 workers, output in `data/light-ceiling-2026-12-01`. Started.
