@@ -16,6 +16,7 @@ def key_of(c):
 
 def candidates():
     hidden = {int(json.load(open(p))["star"]) for p in glob.glob(f"{ROOT}/data/t175/truth-*.json")}          # never printed
+    hidden |= {300446210, 267542728, 151267228, 441794509}             # old G2 leads, checked openly in T180
     return [c for c in json.loads((D / "reproduced-2.json").read_text(encoding="utf-8")) if c["star"] not in hidden]
 
 
