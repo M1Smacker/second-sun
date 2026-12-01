@@ -42,6 +42,7 @@ g["decision"] = watch
 ranked, flags, periods = g["main"](camp, "planets", "V0")
 acc, held, single, one, odd = collections.Counter(), collections.Counter(), collections.Counter(), collections.Counter(), 0
 total, size = collections.Counter(), collections.Counter()
+onestars = collections.defaultdict(set)
 for i, a in flags.items():
     k = ranked.loc[i]["kind"]
     if a[0]:
@@ -54,9 +55,12 @@ for i, a in flags.items():
         held[k, x] += 1
     size[k, min(len(r), 5)] += 1
     if len(r) == 1:
+        onestars[k].add(int(ranked.loc[i]['tic']))
         one[k] += 1
         single[k, r[0]] += 1
 print("COUNT", camp, "accepted", dict(acc), "| held", dict(total), "| held for one reason only", dict(one), "| cannot be explained", odd)
 for x in sorted({x for _, x in held}, key=lambda x: -held["real", x]):
     print(f"COUNT {camp} | {x} | real {held['real', x]} (only {single['real', x]}) | upside-down {held['flip', x]} (only {single['flip', x]})")
 print("SIZE", camp, {f"{k} {n}": v for (k, n), v in sorted(size.items())}, "(5 = 5 or more reasons)")
+import json
+print("STARS " + json.dumps({k: sorted(v) for k, v in onestars.items()}))       # piped to data/t174, never shown

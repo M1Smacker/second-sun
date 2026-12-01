@@ -1,0 +1,54 @@
+# T174 DRAFT rules: can Ahmed's eyes tell a held planet from a held fake? (Claude, 1 Dec 2026, 7:08 pm)
+
+**Status: DRAFT, written while T173's real run was still working (no T173 score seen). No item has been drawn and no picture made.** These become final only when they are committed with the script that draws the items, after tests on made-up items. Ahmed can change the size before that. No change after the first scored answer.
+
+## What it can and cannot show
+- **Question:** in the 'one reason' pile (`COUNT-2026-12-01.md`), can Ahmed tell a planted planet from a known fake, without hints?
+- **Upper limit:** +9.0 points if Ahmed kept every planet and passed no fake. "Filter plus eyes" is **never P** and cannot pass the plan's +10 mark.
+- The fakes are upside-down events. They are not a perfect copy of the fakes in normal light, where some reasons are far more common. **Real held dips stay unknown and are never right or wrong.**
+
+## A trap, and the fix
+Upside-down light shows bright flares as dips, and it changes other shapes too. **Ahmed could learn "this looks upside-down, so it is a fake" without judging the dip.** If every planet were in normal light, that trick would score well.
+
+**Fix: the main comparison uses upside-down light only.** A bump planted in normal light becomes a planet-like dip when the light is turned over. So both the planted planets and the fakes are shown in upside-down light. The only known difference is the planted dip itself. The normal-light items stay in the mix, so the way up says nothing about the answer.
+
+| Kind of item | Number | Counts for |
+|---|---|---|
+| **A. Planted planet, in upside-down light** | 40 | **Main: planets kept** |
+| **B. Upside-down held event (known fake)** | 40 | **Main: fakes passed** |
+| C. Planted planet, in normal light | 20 | Reported: planets kept |
+| D. Real held dip, in normal light (unknown) | 20 | Reported: how many were passed, never right or wrong |
+
+Plus **20 practice items (6, 6, 4 and 4)**. The 140 items come from **140 different stars**; `count_stars.py` shows this is possible. One item per star means no star's light repeats.
+
+## Choosing the items
+Design stars only. No G1, hold-out or T175 example stars (left out without being named). Every item has one best-product event with strength 7 or more that set B holds for **exactly one reason**. For planted items, this is one such event at a planted time. Draw within each kind by a fixed hash and keep the pile's natural mix of reasons, strengths and lengths. **Never pick by how an item looks.** If an item has no usable picture, take the next one in the hash order and report the count.
+
+## What Ahmed sees
+- The new "Blind review" page. Same three panels as Rehearsal: the whole sector, the dip up close, and its place in the pair's orbit. Both the planted and the natural dips are drawn by the same code, from the light Petrova searched.
+- The public file has random ids. **It has no star, item type, reason, strength, real time, real/upside-down mark or answer.** The order is fixed and hidden, with the kinds mixed evenly across the sittings. Check that sizes, number formats, missing points and order do not give the type away, using a script that tries to guess it.
+- **Answers:** planet-like, not planet-like, or unclear, plus confidence. A locked answer cannot change. No truth, score or hint until all 120 are locked. Saving is automatic.
+- **Practice:** 20 items, with their truth shown only after all 20. Then the page is frozen. Practice never counts.
+- 6 sittings of 20, at Ahmed's own speed, with a break after each one. There is no deadline before the plan ends on 28 Dec.
+
+## The score
+- **Kept** = "planet-like". "Not planet-like" and "unclear" are both **not kept**.
+- **K** = share of A kept. **F** = share of B passed. Main number: **K minus F**, with a 95% bootstrap interval over the items (each from its own star).
+- **EYES CAN TELL THEM APART:** K minus F is at least **40 points**, and the interval is wholly above **20**. With 40 and 40 items, the interval is about +/- 20 points or wider, so a small difference cannot pass.
+- **EYES DO NOT HELP:** the upper end of the interval is below **20** points.
+- **NOT CLEAR:** anything else. **NOT TESTED:** fewer than 120 locked answers, or a hint or key leak is found before the score.
+- **Also report, deciding nothing:** K for C, the share of D passed, each reason, strength and dip length, confidence, and unclear answers.
+- **What a full review could mean (an estimate):** up to 9.0 x K points of planets, 303 x F extra upside-down alarms (today: 79) and 850 x the share of D passed extra real events. A ratio from a small sample is rough, so show its interval. **Even 0 of 40 fakes passed would only show that F is probably below about 9%, which could still mean 27 extra alarms.**
+
+## Fences and safety
+- The answer key is kept under `data/t174/` and its fingerprint is committed before the first scored answer. Claude opens the key only once, after all 120 answers are locked and saved.
+- **Claude draws the items with a script and never looks at their pictures or truth.** Only totals are printed.
+- Real held dips that Ahmed likes go through the normal lead checks. None is a claim. Two keys and Ahmed's yes are needed before any outward claim.
+- Never click the live page. All tests use made-up items in a copy on this computer.
+
+## Still open before these rules are final
+1. The size: 120 scored items is Claude's suggestion (about an hour at 30 seconds each, which is a guess).
+2. Can each planted item be drawn again exactly as it was in the test, and is its saved event found again? If not, leave it out by rule.
+3. The script that draws the items, its tests on made-up items, and the script that tries to guess each item's type.
+4. A separate recount script.
+5. The page: save and cloud checks, phone layout and the release checks, all on made-up items.
