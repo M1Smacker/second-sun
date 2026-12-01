@@ -2,7 +2,7 @@
 
 **Status: the code was read as text. Nothing is installed, and nothing has been run. No light has been opened for T173.** Version 0.1.9, commit `8d373b48` (31 Aug 2026), saved by `fetch_source.py` in `data/mono-cbp-src-2026-12-01` (336,969 bytes). This is the tool from Davies et al. 2026 (arXiv 2604.09435), the closest published search (RS-050).
 
-**Read in full:** `finder.py`, `monofind.py`, `detrending.py`, `common.py`, `eclipses.py`, `defaults.py` and `pyproject.toml`. In `transit_models.py`, I read only part of the model loader. The other code (masking, model comparison, injection, data, input and output, plots, command line) and the docs were **only searched** for risky calls. The shell scripts, notebooks and data files were not downloaded. The packages it needs have not been checked.
+**Read in full:** `finder.py`, `monofind.py`, `detrending.py`, `common.py`, `eclipses.py`, `defaults.py` and `pyproject.toml`. In `transit_models.py`, I read only part of the model loader. At 3:50 pm, I also read `io.py`, the binning code and the first 320 lines of `data.py`, and `masker.py` apart from the end of its plotting part. The other code (model comparison, injection, the rest of `data.py`, plots, command line) and the docs were **only searched** for risky calls. The shell scripts, notebooks and data files were not downloaded. The packages it needs have not been checked.
 
 ## Licence and safety
 - **GPL-3.0.** We may run it. If we shared a program that includes its code, the GPL would apply to that program. **So we run it on its own, and none of its code goes into Petrova.**
@@ -15,7 +15,7 @@
 | Slow changes | one 2-day biweight window | a cosine fit that gets shorter in steps, from 12 days down to 1, while a 2 to 27 day wave is still significant (used only if there is one); then **21 biweight windows, 1 to 3 days** |
 | What is a dip? | 4 to 20 h boxes, and a signal of 7 or more | 3 points in a row under 1 - 3 x the **local** MAD (a raw MAD, over about 200 points) |
 | Noise | one value per box length for the whole sector | scatter within half a day of the middle of the event, or within one dip length on each side if that span is 1 day or more; plus the flux errors |
-| Time step | 10 minutes, or the light's own step if it is slower | a 30-minute setting; faster light is binned by its own function, which has not been read in full |
+| Time step | 10 minutes, or the light's own step if it is slower | a 30-minute setting; faster light is binned by its own function, lightkurve bins of 30 minutes |
 | Later cuts | tier checks | suggested settings (SNR 5 or more, under 1 day, found in more than 18 of its groups' peaks, and not a moment when many stars have events). **The search itself saves every event; `filter_events` applies the cuts only when asked.** |
 
 **Why this matters after RS-056 to RS-059:** it handles changing star wiggles differently from Petrova. That makes it a good diagnosis, **not evidence that it will do better.** A 1-day window can remove part of a long planet dip, and RS-050 found that its short windows lose long dips.
@@ -30,5 +30,8 @@
 7. Before real light, check on made-up light that the unmodified code runs, finds a clear dip, finds nothing (or a small known number) in pure noise, and gives mirrored results for dips and bumps. If it cannot run fairly, the result is **NOT TESTED**.
 8. Fix the sample size, the gain that would count as useful, the uncertainty method and the stopping rule. Only then commit the script. **A win is a diagnosis, not a P gain,** so it cannot pass the +10 mark.
 
+9. **Eclipse cuts (read at 3:50 pm):** for light faster than 30 minutes, `process_file` drops the mask that came with the file and makes a new one from its catalogue (or none, if the star is not in it). So cut eclipses **before** it bins the light, with the same cut times Petrova uses, and check that no eclipse point is left. Use no catalogue mask in the main run. Its usual catalogue mask can be a labelled side run.
+10. Its own file writer (`lc_to_txt`) corrects for other stars' light using CROWDSAP and FLFRCSAP, which QLP files do not have. So give it the same normalised light Petrova gets. Its binning also turns an exact 0 into a missing value, which does not affect light normalised to 1. Missing bins must be checked on made-up light.
+
 ## Next
-Make the separate environment, log its size, then run the made-up checks offline. Read the binning, input and masking code in full first. Then commit the rules, and only after that use real light.
+Make the separate environment, log its size, then run the made-up checks offline. Then commit the rules, and only after that use real light.
