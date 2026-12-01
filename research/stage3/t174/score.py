@@ -2,7 +2,8 @@ r"""T174's one score (rules: RULES-FINAL-2026-12-01.md). Planet-like = kept. 'No
   selftest                        made-up answers only
   real <rounds.jsonl> <sha256>    ONCE, after all 120 scored answers are locked and in the private cloud copy. The sha256 is the key fingerprint committed before the first answer.
 It stops, with no score, unless the key's fingerprint matches, there are exactly 6 finished sittings from one device, and every scored item is answered once, in its planned place.
-The interval: 10,000 bootstraps over items within A and within B (each item is its own star), seed 1742."""
+The interval: two Wilson score intervals joined the way Newcombe does for two separate groups (each item is its own star). Changed on 1 Dec 2026, before any item was drawn:
+the bootstrap used first gives a group with all yes or all no answers no uncertainty, so its interval could look too certain. interval_check.py has the numbers."""
 import collections, hashlib, json, pathlib, sys
 import numpy as np
 
@@ -44,10 +45,16 @@ def shares(key, ans):
     return {k: np.array(v, bool) for k, v in kept.items()}
 
 
+def wilson(k, n, z=1.959963984540054):
+    m, h = (k + z * z / 2) / (n + z * z), z * np.sqrt(k * (n - k) / n + z * z / 4) / (n + z * z)
+    return m - h, m + h
+
+
 def interval(a, b):
-    r = np.random.default_rng(1742)
-    d = [a[r.integers(0, len(a), len(a))].mean() - b[r.integers(0, len(b), len(b))].mean() for _ in range(10000)]
-    return [100 * float(x) for x in np.quantile(d, [.025, .975])]
+    """95% for a's share minus b's share, in points"""
+    pa, pb, (la, ua), (lb, ub) = a.mean(), b.mean(), wilson(a.sum(), len(a)), wilson(b.sum(), len(b))
+    d = pa - pb
+    return [100 * float(d - np.hypot(pa - la, ub - pb)), 100 * float(d + np.hypot(ua - pa, pb - lb))]
 
 
 def verdict(diff, lo, hi):
@@ -120,9 +127,13 @@ def selftest():
     chk.append(("the counts are right", (int(s["A"].sum()), int(s["B"].sum()), int(s["C"].sum()), int(s["D"].sum())) == (32, 6, 10, 4)))
     chk.append(("unclear is not kept", not any(shares(key, {i: "unclear" for i in ans})[k].any() for k in "ABCD")))
     v = lambda a, b: report(*(lambda k, r, x: (k, x))(*made_up(a, b)))[-1]
-    chk.append(("clear difference, no difference and too little difference", (v(34, 4), v(10, 10), v(22, 10)) == ("VERDICT: EYES CAN TELL THEM APART", "VERDICT: NOT CLEAR", "VERDICT: NOT CLEAR")))
+    chk.append(("clear difference, no difference and too little difference", (v(34, 4), v(15, 10), v(22, 10)) == ("VERDICT: EYES CAN TELL THEM APART", "VERDICT: NOT CLEAR", "VERDICT: NOT CLEAR")))
     chk.append(("keeping the same share of both, with a small spread, does not help", v(1, 1) == "VERDICT: EYES DO NOT HELP" and v(40, 40) == "VERDICT: EYES DO NOT HELP"))
     chk.append(("calling everything planet-like scores 0", "K minus F: +0.0" in "\n".join(report(key, {i: "planet" for i in ans}))))
+    ex = interval(np.arange(70) < 56, np.arange(80) < 48)
+    chk.append(("a worked example (56 of 70 against 48 of 80: 5.24 to 33.39 points; not checked against the original paper)", abs(ex[0] - 5.24) < .01 and abs(ex[1] - 33.39) < .01))
+    w = [interval(np.arange(40) < i, np.arange(40) < j) for i, j in ((40, 0), (0, 0), (40, 40))]
+    chk.append(("all-yes and all-no groups still have uncertainty, and limits stay within -100 to 100", all(hi - lo > 10 and -100 <= lo and hi <= 100 + 1e-9 for lo, hi in w)))
     chk.append(("the verdict's edges", [verdict(40, 20.1, 60), verdict(39.9, 21, 60), verdict(45, 20, 70), verdict(5, -10, 19.9), verdict(5, -10, 20)] ==
                 ["EYES CAN TELL THEM APART", "NOT CLEAR", "NOT CLEAR", "EYES DO NOT HELP", "NOT CLEAR"]))
     for name, good in chk:

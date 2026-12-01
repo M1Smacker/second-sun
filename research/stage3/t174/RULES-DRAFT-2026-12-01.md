@@ -1,6 +1,6 @@
 # T174 DRAFT rules: can Ahmed's eyes tell a held planet from a held fake? (Claude, 1 Dec 2026, 7:08 pm)
 
-**Status: DRAFT, written while T173's real run was still working (no T173 score seen). No item has been drawn and no picture made.** These become final only when they are committed with the script that draws the items, after tests on made-up items. Ahmed can change the size before that. No change after the first scored answer.
+**Status: DRAFT, written while T173's real run was still working (no T173 score seen). No item has been drawn. On 1 Dec, picture numbers were made for every possible item, and nobody has looked at them. Updated at 8:51 pm, still before any T173 score: T180's four stars were left out, and the interval and the list at the end were changed.** These become final only when they are committed with the script that draws the items, after tests on made-up items. Ahmed can change the size before that. No change after the first scored answer.
 
 ## What it can and cannot show
 - **Question:** in the 'one reason' pile (`COUNT-2026-12-01.md`), can Ahmed tell a planted planet from a known fake, without hints?
@@ -22,7 +22,7 @@ Upside-down light shows bright flares as dips, and it changes other shapes too. 
 Plus **20 practice items (6, 6, 4 and 4)**. The 140 items come from **140 different stars**; `count_stars.py` shows this is possible. One item per star means no star's light repeats.
 
 ## Choosing the items
-Design stars only. No G1, hold-out or T175 example stars (left out without being named). Every item has one best-product event with strength 7 or more that set B holds for **exactly one reason**. For planted items, this is one such event at a planted time. Draw within each kind by a fixed hash and keep the pile's natural mix of reasons, strengths and lengths. **Never pick by how an item looks.** If an item has no usable picture, take the next one in the hash order and report the count.
+Design stars only. No G1, hold-out or T175 example stars (left out without being named), and none of the four old leads checked openly in T180. Every item has one best-product event with strength 7 or more that set B holds for **exactly one reason**. For planted items, this is one such event at a planted time. Draw within each kind by a fixed hash and keep the pile's natural mix of reasons, strengths and lengths. **Never pick by how an item looks.** If an item has no usable picture, take the next one in the hash order and report the count.
 
 ## What Ahmed sees
 - The new "Blind review" page. Same three panels as Rehearsal: the whole sector, the dip up close, and its place in the pair's orbit. Both the planted and the natural dips are drawn by the same code, from the light Petrova searched. **T174 uses its own panel maker** (`panels.py`, 30 of 30 checks on made-up light). Reading Rehearsal's maker showed it would leave the close-up blank for 30-minute light, and tall waves could run off the picture. T174 fills each empty 6-minute step from the nearest exposure and leaves real gaps empty. Its height fits 99% of the close-up, so **the height can differ between items.** Upside-down items are turned over before this code runs, so it never knows which way up they are. Rehearsal is unchanged.
@@ -33,7 +33,7 @@ Design stars only. No G1, hold-out or T175 example stars (left out without being
 
 ## The score
 - **Kept** = "planet-like". "Not planet-like" and "unclear" are both **not kept**.
-- **K** = share of A kept. **F** = share of B passed. Main number: **K minus F**, with a 95% bootstrap interval over the items (each from its own star).
+- **K** = share of A kept. **F** = share of B passed. Main number: **K minus F**, with a 95% interval made from the two groups' Wilson score intervals, joined the way Newcombe does for two separate groups (each item is from its own star). **Changed on 1 Dec at 8:50 pm, before any item was drawn.** The bootstrap used first gives a group with all yes or all no answers no uncertainty. For 40 against 40, an exact check of 2,401 pairs of true shares (`interval_check.py`) found that the old interval includes the true difference as little as 77.1% of the time (94.3% on average). The new one's lowest is 91.5% (95.1% on average). In the five cases checked (0, 4, 8, 12 and 16 fakes passed), the number of planets needed for EYES CAN TELL THEM APART didn't change. Source: [Newcombe's paired-data paper](https://www.site.uottawa.ca/~nat/Courses/csi5388/Newcombe.1998.pdf), whose text was read in full (its formulas and tables were only read as extracted text). It says this way of joining the intervals works well for separate groups, and cites Newcombe's other 1998 paper, **which wasn't opened**.
 - **EYES CAN TELL THEM APART:** K minus F is at least **40 points**, and the interval is wholly above **20**. With 40 and 40 items, the interval is about +/- 20 points or wider, so a small difference cannot pass.
 - **EYES DO NOT HELP:** the upper end of the interval is below **20** points.
 - **NOT CLEAR:** anything else. **NOT TESTED:** fewer than 120 locked answers, or a hint or key leak is found before the score.
@@ -48,7 +48,8 @@ Design stars only. No G1, hold-out or T175 example stars (left out without being
 
 ## Still open before these rules are final
 1. **Settled: 120 scored items plus 20 for practice.** Ahmed, 7:22 pm: "120 is fine."
-2. Can each planted item be drawn again exactly as it was in the test, and is its saved event found again? If not, leave it out by rule.
-3. The script that draws the items, its tests on made-up items, and the script that tries to guess each item's type.
-4. A separate recount script.
-5. The page: save and cloud checks, phone layout and the release checks, all on made-up items.
+2. **Settled: items can be made again.** 1,400 of 1,403 matched (`REPRODUCE-2026-12-01.md`). Items that didn't match are left out.
+3. **Settled: items with no picture.** After T180's four stars were left out, 146 G2 items had no picture. All 146 have no catalogue eclipse length, and one has no period and time either. None of the 950 G2 items with a picture is missing any of these, so the cause is CONFIRMED. Usable items: A 109, B 273, C 112 and D 714. The real chooser was tried on usable items, printing totals only, and nothing was saved. It can fill all 140 places with 140 different stars. It skips 46 items without a picture (A 7, B 7, C 5, D 27), as the rules say. **Items on stars with no catalogue eclipse length are never shown, so the result doesn't cover them.**
+4. **Settled on made-up data only:** `draw.py` (15 of 15 checks, with the script that tries to guess each type), `score.py` (21 of 21), and `score_recount.py` (it agrees on 8 made-up results, including all-yes and all-no groups, and notices 6 deliberate mistakes). One person wrote them all, so the recount isn't independent.
+5. **Still open: the page.** It needs a safe way to show the practice answers after all 20 without putting them in the public deck early, and a clear message to use one device. Its colours, light lines and cloud copy need checking in the book. Then come the menu, loading and release checks, all on made-up items.
+6. **Still open: the final rules,** committed with the scripts before the one draw. The key's fingerprint must be committed before the first scored answer.

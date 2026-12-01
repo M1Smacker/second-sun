@@ -1,4 +1,4 @@
-r"""T174: a second score, built another way (Claude; the same author, so a check on the code, not an independent person). It does not use score.py's reading, counting or bootstrap code.
+r"""T174: a second score, built another way (Claude; the same author, so a check on the code, not an independent person). It does not use score.py's reading, counting or interval code.
   dry                              made-up answers: both scripts must agree, and each deliberate change must be noticed
   real <rounds.jsonl> <report>     after score.py's one report was saved: do the numbers agree? Otherwise no result counts until the cause is found."""
 import json, pathlib, re, sys
@@ -8,16 +8,25 @@ D = pathlib.Path("D:/second-sun/data/t174")
 
 
 def numbers(rounds, key):
-    """counts straight from a flat list of answers, matched to the key by id; the interval uses multinomial counts, not resampled items"""
+    """counts straight from a flat list of answers, matched to the key by id; each Wilson limit is found by solving its equation, not from the formula"""
     flat = sorted((r["t0"], a["i"], a["id"], a["ans"]) for r in rounds if str(r.get("source")).endswith("t174-scored-1") for a in r["a"])
     kind = {c["id"]: c["kind"] for c in key["scored"]}
     if [x[2] for x in flat] != [c["id"] for c in key["scored"]] or len(set(x[2] for x in flat)) != 120:
         return None
     yes = {k: sum(1 for *_, i, a in flat if kind[i] == k and a == "planet") for k in "ABCD"}
     n = {k: sum(v == k for v in kind.values()) for k in "ABCD"}
-    r = np.random.default_rng(99)
-    d = 100 * (r.binomial(n["A"], yes["A"] / n["A"], 200000) / n["A"] - r.binomial(n["B"], yes["B"] / n["B"], 200000) / n["B"])      # the same as resampling yes/no answers
-    lo, hi = np.quantile(d, [.025, .975])
+    from scipy.optimize import brentq
+    from scipy.stats import norm
+    z = norm.ppf(.975)
+
+    def limits(k, m):
+        p = k / m
+        g = lambda q: (p - q) ** 2 - z * z * q * (1 - q) / m
+        e = 1e-9                                                                # start just beside k/m: at 0 or 1 it solves the equation itself
+        return (0. if k == 0 else brentq(g, 0, p - e)), (1. if k == m else brentq(g, p + e, 1))
+    (la, ua), (lb, ub) = limits(yes["A"], n["A"]), limits(yes["B"], n["B"])
+    pa, pb = yes["A"] / n["A"], yes["B"] / n["B"]
+    lo, hi = 100 * (pa - pb - ((pa - la) ** 2 + (ub - pb) ** 2) ** .5), 100 * (pa - pb + ((ua - pa) ** 2 + (pb - lb) ** 2) ** .5)
     diff = 100 * (yes["A"] / n["A"] - yes["B"] / n["B"])
     return yes, n, diff, float(lo), float(hi)
 
@@ -28,7 +37,7 @@ def agree(text, res):
     yes, n, diff, lo, hi = res
     ok = all(re.search(rf"^{k} .*: {yes[k]} of {n[k]} \(", text, re.M) for k in "ABCD")
     m = re.search(r"K minus F: ([+-][\d.]+) points \(([+-][\d.]+) to ([+-][\d.]+)\)", text)
-    ok &= bool(m) and abs(float(m[1]) - diff) < 0.06 and abs(float(m[2]) - lo) <= 2.6 and abs(float(m[3]) - hi) <= 2.6   # one answer is 2.5 points, and each bootstrap is random
+    ok &= bool(m) and abs(float(m[1]) - diff) < 0.06 and abs(float(m[2]) - lo) < 0.06 and abs(float(m[3]) - hi) < 0.06
     v = re.search(r"^VERDICT: (.*)$", text, re.M)
     lim = [float(m[2]), float(m[3])] if m else [0, 0]                                                      # the report's own interval decides; this checks its wording
     want = "EYES CAN TELL THEM APART" if round(diff, 9) >= 40 and lim[0] > 20 else "EYES DO NOT HELP" if lim[1] < 20 else "NOT CLEAR"
@@ -40,7 +49,7 @@ def dry():
     import copy
     import score as S
     good = True
-    for a, b in ((34, 4), (22, 10), (2, 1), (30, 12), (39, 38)):
+    for a, b in ((34, 4), (22, 10), (2, 1), (30, 12), (39, 38), (40, 0), (0, 0), (40, 40)):
         key, rounds, ans = S.made_up(a, b, seed=a)
         text = "\n".join(S.report(key, S.answers(rounds, key)))
         ok = agree(text, numbers(rounds, key))
@@ -62,6 +71,7 @@ def dry():
     lost[0]["a"].pop()
     for name, seen in (("one answer changed", not agree(text, numbers(one, key))), ("two types in the key swapped", not agree(text, numbers(rounds, nb))),
                        ("a lost answer", not agree(text, numbers(lost, key))), ("another verdict", not agree(text.replace("EYES CAN TELL THEM APART", "NOT CLEAR"), numbers(rounds, key))),
+                       ("a wrong interval", not agree(re.sub(r"\(([+-][\d.]+) to", "(+1.0 to", text), numbers(rounds, key))),
                        ("a wrong main number", not agree(re.sub(r"K minus F: \+\d+", "K minus F: +60", text), numbers(rounds, key)))):
         good &= seen
         print("pass" if seen else "FAIL", "| the check notices:", name)
