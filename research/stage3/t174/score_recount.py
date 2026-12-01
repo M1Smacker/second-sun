@@ -1,0 +1,83 @@
+r"""T174: a second score, built another way (Claude; the same author, so a check on the code, not an independent person). It does not use score.py's reading, counting or bootstrap code.
+  dry                              made-up answers: both scripts must agree, and each deliberate change must be noticed
+  real <rounds.jsonl> <report>     after score.py's one report was saved: do the numbers agree? Otherwise no result counts until the cause is found."""
+import json, pathlib, re, sys
+import numpy as np
+
+D = pathlib.Path("D:/second-sun/data/t174")
+
+
+def numbers(rounds, key):
+    """counts straight from a flat list of answers, matched to the key by id; the interval uses multinomial counts, not resampled items"""
+    flat = sorted((r["t0"], a["i"], a["id"], a["ans"]) for r in rounds if str(r.get("source")).endswith("t174-scored-1") for a in r["a"])
+    kind = {c["id"]: c["kind"] for c in key["scored"]}
+    if [x[2] for x in flat] != [c["id"] for c in key["scored"]] or len(set(x[2] for x in flat)) != 120:
+        return None
+    yes = {k: sum(1 for *_, i, a in flat if kind[i] == k and a == "planet") for k in "ABCD"}
+    n = {k: sum(v == k for v in kind.values()) for k in "ABCD"}
+    r = np.random.default_rng(99)
+    d = 100 * (r.binomial(n["A"], yes["A"] / n["A"], 200000) / n["A"] - r.binomial(n["B"], yes["B"] / n["B"], 200000) / n["B"])      # the same as resampling yes/no answers
+    lo, hi = np.quantile(d, [.025, .975])
+    diff = 100 * (yes["A"] / n["A"] - yes["B"] / n["B"])
+    return yes, n, diff, float(lo), float(hi)
+
+
+def agree(text, res):
+    if res is None:
+        return False
+    yes, n, diff, lo, hi = res
+    ok = all(re.search(rf"^{k} .*: {yes[k]} of {n[k]} \(", text, re.M) for k in "ABCD")
+    m = re.search(r"K minus F: ([+-][\d.]+) points \(([+-][\d.]+) to ([+-][\d.]+)\)", text)
+    ok &= bool(m) and abs(float(m[1]) - diff) < 0.06 and abs(float(m[2]) - lo) <= 2.6 and abs(float(m[3]) - hi) <= 2.6   # one answer is 2.5 points, and each bootstrap is random
+    v = re.search(r"^VERDICT: (.*)$", text, re.M)
+    lim = [float(m[2]), float(m[3])] if m else [0, 0]                                                      # the report's own interval decides; this checks its wording
+    want = "EYES CAN TELL THEM APART" if round(diff, 9) >= 40 and lim[0] > 20 else "EYES DO NOT HELP" if lim[1] < 20 else "NOT CLEAR"
+    return ok and bool(v) and v[1] == want
+
+
+def dry():
+    sys.path.insert(0, "D:/second-sun/research/stage3/t174")
+    import copy
+    import score as S
+    good = True
+    for a, b in ((34, 4), (22, 10), (2, 1), (30, 12), (39, 38)):
+        key, rounds, ans = S.made_up(a, b, seed=a)
+        text = "\n".join(S.report(key, S.answers(rounds, key)))
+        ok = agree(text, numbers(rounds, key))
+        good &= ok
+        print("pass" if ok else "FAIL", f"| {a} of 40 planets kept and {b} of 40 fakes passed: both scripts agree | {text.splitlines()[-1]}")
+    key, rounds, ans = S.made_up(34, 4)
+    text = "\n".join(S.report(key, S.answers(rounds, key)))
+    swap = copy.deepcopy(key)
+    ia, ib = (next(i for i, c in enumerate(key["scored"]) if c["kind"] == k and ans[c["id"]] == "planet") for k in "AD")
+    swap["scored"][ia]["kind"], swap["scored"][ib]["kind"] = "D", "A"
+    nb = copy.deepcopy(key)
+    i1 = next(i for i, c in enumerate(key["scored"]) if c["kind"] == "A" and ans[c["id"]] == "planet")
+    i2 = next(i for i, c in enumerate(key["scored"]) if c["kind"] == "B" and ans[c["id"]] != "planet")
+    nb["scored"][i1]["kind"], nb["scored"][i2]["kind"] = "B", "A"
+    one = copy.deepcopy(rounds)
+    x = next(x for r in one for x in r["a"] if x["ans"] == "planet")
+    x["ans"] = "unclear"
+    lost = copy.deepcopy(rounds)
+    lost[0]["a"].pop()
+    for name, seen in (("one answer changed", not agree(text, numbers(one, key))), ("two types in the key swapped", not agree(text, numbers(rounds, nb))),
+                       ("a lost answer", not agree(text, numbers(lost, key))), ("another verdict", not agree(text.replace("EYES CAN TELL THEM APART", "NOT CLEAR"), numbers(rounds, key))),
+                       ("a wrong main number", not agree(re.sub(r"K minus F: \+\d+", "K minus F: +60", text), numbers(rounds, key)))):
+        good &= seen
+        print("pass" if seen else "FAIL", "| the check notices:", name)
+    same = agree(text, numbers(rounds, swap))
+    good &= same
+    print("pass" if same else "FAIL", "| swapping the types of two items with the same answer changes no count, so both still agree")
+    print("DRY RUN:", "PASS" if good else "FAIL")
+    sys.exit(0 if good else 1)
+
+
+def real(path, report):
+    rounds = [json.loads(l) for l in open(path, encoding="utf-8") if l.strip()]
+    ok = agree(pathlib.Path(report).read_text(encoding="utf-8"), numbers(rounds, json.loads((D / "key.json").read_text(encoding="utf-8"))))
+    print("RECOUNT:", "AGREES" if ok else "DIFFERS, so no result counts until the cause is found")
+    sys.exit(0 if ok else 1)
+
+
+if __name__ == "__main__":
+    dry() if sys.argv[1] == "dry" else real(sys.argv[2], sys.argv[3])
