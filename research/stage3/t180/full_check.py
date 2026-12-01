@@ -1,8 +1,8 @@
 r"""T180 step 2 (rules: RULES-STEP2-2026-12-01.md). Only the four leads below can be opened.
   selftest       made-up light and pixels only
-  fetch          SPOC pixel files (MAST) and Gaia DR3 neighbours (VizieR), into data/t180/
+  fetch          SPOC pixel files (MAST) and Gaia DR3 neighbours (Heidelberg copy), into data/t180/
   real <lead>    ONCE per lead: every check except 11 and 12, then the word. Saves data/t180/<lead>.json and <lead>.npz (numbers for the pictures)"""
-import csv, datetime, glob, json, os, pathlib, sys, urllib.request
+import csv, datetime, glob, json, os, pathlib, sys, urllib.error, urllib.request
 import numpy as np
 
 ROOT = "D:/second-sun"
@@ -306,14 +306,27 @@ def fetch():
         print(name, fn, dest.stat().st_size, "bytes", flush=True)
         g = D / "gaia" / f"{name}.csv"
         if not g.exists():
-            from astroquery.vizier import Vizier
-            from astropy.coordinates import SkyCoord
-            import astropy.units as u
             _, h, _ = columns(lc)
-            tab = Vizier(columns=["Source", "RA_ICRS", "DE_ICRS", "pmRA", "pmDE", "Gmag", "RPmag", "RUWE", "NSS", "+_r"], row_limit=-1).query_region(
-                SkyCoord(h["RA_OBJ"], h["DEC_OBJ"], unit="deg"), radius=63 * u.arcsec, catalog="I/355/gaiadr3")[0]
-            tab.write(g, format="ascii.csv")
-            log(f"T180 {name}: Gaia DR3 stars within 63 arcseconds", "VizieR I/355/gaiadr3", g.stat().st_size, g, "neighbours (rules check 9)")
+            ra, dec = h["RA_OBJ"], h["DEC_OBJ"]
+            import urllib.parse
+            q = ("SELECT source_id, ra, dec, pmra, pmdec, phot_g_mean_mag, phot_rp_mean_mag, ruwe, non_single_star FROM gaiadr3.gaia_source "
+                 f"WHERE 1=CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', {ra}, {dec}, {63 / 3600}))")
+            url = "https://gaia.ari.uni-heidelberg.de/tap/sync"
+            body = urllib.parse.urlencode(dict(REQUEST="doQuery", LANG="ADQL", FORMAT="csv", QUERY=q)).encode()
+            try:
+                with urllib.request.urlopen(url, data=body, timeout=120) as r:
+                    rows = list(csv.reader(r.read().decode("utf-8").splitlines()))
+            except urllib.error.HTTPError as e:
+                sys.exit("Gaia query refused: " + e.read()[:400].decode("utf-8", "replace"))
+            if rows[0][:3] != ["source_id", "ra", "dec"] or len(rows) < 2:
+                sys.exit(f"unexpected Gaia answer: {rows[:2]}")
+            with open(g, "w", newline="", encoding="utf-8") as f:
+                w = csv.writer(f)
+                w.writerow(["Source", "RA_ICRS", "DE_ICRS", "pmRA", "pmDE", "Gmag", "RPmag", "RUWE", "NSS", "_r"])
+                for x in rows[1:]:
+                    sep = 3600 * np.hypot((float(x[1]) - ra) * np.cos(np.radians(dec)), float(x[2]) - dec)
+                    w.writerow(x + [f"{sep:.3f}"])
+            log(f"T180 {name}: Gaia DR3 stars within 63 arcseconds", url, g.stat().st_size, g, "neighbours (rules check 9); VizieR gave 404 and the ESA archive was down for DR4")
         print(name, "Gaia rows", sum(1 for _ in open(g, encoding="utf-8")) - 1, flush=True)
 
 
