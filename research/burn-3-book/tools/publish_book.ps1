@@ -87,6 +87,9 @@ Run node "$src\book\tools\test_rehearsal.mjs"
 Step "2j. Twinlight answer grader: fractions, units, thousands commas, words; nothing evaluated as code (FIX 104)"
 Run node "$src\book\tools\test_learn_grader.mjs"
 
+Step "2k. Blind review (T174): locked answers, resume, practice answers only after all are locked, never for a scored deck"
+Run node "$src\book\tools\test_blind_review.mjs"
+
 Step "3. Strict build into $build"
 Push-Location "$src\book"
 Run $mkdocs build --strict -d $build
@@ -125,7 +128,7 @@ if ($Test) {
     $srv = Start-Process node -ArgumentList "$tools\serve.mjs", "--dir=$build", "--port=8490" -PassThru -WindowStyle Hidden
     Start-Sleep -Seconds 2
     try {
-        foreach ($m in "layout", "tree", "learn", "chapter", "eyeslayout", "offline", "jsoff", "eyes", "eyescloud", "rehearsal", "rehearsalcloud", "watchtimers", "headertitle", "textfloor") {
+        foreach ($m in "layout", "tree", "learn", "chapter", "eyeslayout", "offline", "jsoff", "eyes", "eyescloud", "rehearsal", "rehearsalcloud", "blind", "blindcloud", "watchtimers", "headertitle", "textfloor") {
             # Headless Chrome occasionally fails to start or to clean up its profile (seen twice, never a real defect). One retry is allowed, and the
             # first failure is PRINTED, never hidden; a second failure stops the publish.
             $ok = $false

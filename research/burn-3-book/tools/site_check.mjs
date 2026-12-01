@@ -926,6 +926,111 @@ async function rehearsalCloudTest() {
   return out;
 }
 
+// T174's Blind review. MADE-UP items always replace the real deck and answers in the browser, so this test never opens, plays or sends a real item.
+// "blind" = the page (phone to PC); "blindcloud" = the private copy, against a mock of Firestore. No real cloud call is possible: the base address is the mock's.
+async function blindTest(cloudOnly) {
+  const http = await import("node:http"), mode = cloudOnly ? "blindcloud" : "blind";
+  const docs = new Map(), calls = [];
+  const server = http.createServer((req, res) => {
+    res.setHeader("Access-Control-Allow-Origin", "*"); res.setHeader("Access-Control-Allow-Headers", "content-type"); res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
+    if (req.method === "OPTIONS") { res.statusCode = 204; return res.end(); }
+    let raw = ""; req.on("data", (c) => (raw += c)); req.on("end", () => {
+      const id = new URL(req.url, "http://x").searchParams.get("documentId"); let code = 200;
+      try {
+        const f = JSON.parse(raw).fields;
+        const good = JSON.stringify(Object.keys(f).sort()) === JSON.stringify(["a", "device", "id", "mode", "n", "s", "source", "status", "t0", "t1", "v"])
+          && f.id.stringValue === id && ["practice", "test", "real"].includes(f.mode.stringValue) && f.a.arrayValue.values.length <= 200;
+        calls.push(good); if (!good) code = 403; else if (docs.has(id)) code = 409; else docs.set(id, f);
+      } catch (e) { calls.push(false); code = 400; }
+      res.statusCode = code; res.setHeader("Content-Type", "application/json"); res.end("{}");
+    });
+  });
+  await new Promise((r) => server.listen(0, "127.0.0.1", r));
+  const b = await launch(mode), out = { mode, checks: 0, fails: [] };
+  const ok = (c, m) => { out.checks++; if (!c) out.fails.push(m); };
+  const fake = `window.SSEYES_CLOUD_BASE = "http://127.0.0.1:${server.address().port}"; window.__ans = 0; window.__deck = 0; (() => {
+    const items = Array.from({ length: 20 }, (_, k) => ({ id: (k + 1).toString(16).padStart(16, "0"), p1: Array.from({ length: 672 }, (_, i) => i > 300 && i < 330 ? null : Math.round(300 * Math.sin(i / 50))),
+      p2: Array.from({ length: 480 }, (_, i) => i > 220 && i < 260 ? -900 : (i * 37) % 200 - 100), ecl: [[3, 3.4]], tc: 10, box_h: 6.5, t_lo: 9, t_hi: 11, sigma: k ? 150 : 53469.5, phase: 0.3, wp: 0.04, ws: 0.04 }));
+    const deck = { v: 1, id: "made-up-20", kind: "practice", size: 20, items };
+    const answers = { v: 1, deck: "made-up-20", answers: Object.fromEntries(items.map((x, i) => [x.id, ["planet", "fake", "unknown"][i % 3]])) };
+    const real = window.fetch.bind(window), reply = (x) => Promise.resolve(new Response(JSON.stringify(x), { status: 200, headers: { "Content-Type": "application/json" } }));
+    window.fetch = (u, o) => { const s = String(u && u.url || u);
+      if (s.includes("practice-deck.json")) { window.__deck++; return reply(deck); }
+      if (s.includes("practice-answers.json")) { window.__ans++; return reply(answers); }
+      return real(u, o); };
+  })();`;
+  const open = async (q = "") => { await goto(b, base + "blind-review/" + q); ok(await waitFor(b, `!!document.querySelector(".ss-blind .ss-rh__go")`, 15000), "the start or answers button did not appear"); };
+  const answer = async (k) => {
+    await waitFor(b, `new RegExp("item ${k + 1} of 20", "i").test((document.querySelector(".ss-rh__prog") || {}).innerText || "")`, 5000);
+    await b.evaluate(`document.querySelectorAll(".ss-blind__ans button")[${k % 3}].click(); document.querySelector(".ss-rh__lock").click()`);
+  };
+  const reveal = `[...document.querySelectorAll(".ss-blind button")].find((e) => e.textContent === "Show the practice answers")`;
+  const saved = () => b.evaluate(`JSON.parse(localStorage.getItem("ss-blind-review-v1") || "{\\"rounds\\":[]}").rounds`);
+  try {
+    await b.send("Page.addScriptToEvaluateOnNewDocument", { source: fake });
+    if (cloudOnly) {
+      await b.send("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
+      for (const owner of [false, true]) {
+        await goto(b, base + "blind-review/"); await b.evaluate(`localStorage.clear()`); await open(owner ? "?o=1#owner" : "");
+        ok((await b.evaluate(`window.__deck`)) === 1, "the made-up deck must replace the real one");
+        await b.evaluate(`document.querySelector(".ss-rh__go").click()`);
+        for (let k = 0; k < 20; k++) {
+          await answer(k);
+          if (k === 10) { await sleep(800); ok(calls.length === 0, "a half-done sitting must not be sent"); }
+        }
+        ok(await waitFor(b, `document.querySelector(".ss-blind").innerText.includes("All done")`, 8000), "the end screen did not appear");
+        if (!owner) { await sleep(2500); ok(calls.length === 0, `a visitor's sitting must be sent nowhere (${calls.length} calls)`); }
+        else {
+          ok(await waitFor(b, `document.querySelector(".ss-rh__cloud").innerText.includes("safe in the cloud")`, 15000), "the page should say the sitting is safe in the cloud");
+          await sleep(1500);
+          const f = [...docs.values()][0];
+          ok(docs.size === 1 && calls.length === 1 && calls[0], `one document, sent once, in the shape the rules accept (${docs.size} documents, ${calls.length} calls)`);
+          ok(!!f && f.source.stringValue === "blind-review-v1:made-up-20" && f.mode.stringValue === "practice" && f.status.stringValue === "done" && f.a.arrayValue.values.length === 20, "the document is the finished made-up sitting of 20");
+          ok(!!f && f.a.arrayValue.values.every((v) => !("cls" in v.mapValue.fields) && "ans" in v.mapValue.fields), "each answer is sent, with no truth");
+        }
+      }
+    } else {
+      for (const [w, h] of [[390, 844], [768, 1024], [1440, 900]]) {
+        const tag = `${w}x${h}`;
+        await b.send("Emulation.setDeviceMetricsOverride", { width: w, height: h, deviceScaleFactor: 1, mobile: w < 768 });
+        await goto(b, base + "blind-review/"); await b.evaluate(`localStorage.removeItem("ss-blind-review-v1")`); await open();
+        ok((await b.evaluate(`window.__deck`)) === 1, `${tag}: the made-up deck must replace the real one`);
+        ok(await b.evaluate(`document.querySelector(".ss-blind").innerText.includes("same device and the same browser")`), `${tag}: the one-device message is missing`);
+        await b.evaluate(`document.querySelector(".ss-rh__go").click()`); await sleep(400);
+        const q = await b.evaluate(`(() => { const s = document.querySelectorAll(".ss-rh__panel svg"), p = s[1] && s[1].getBoundingClientRect(), bt = [...document.querySelectorAll(".ss-blind button")];
+          const c = getComputedStyle(document.querySelector(".ss-rh-line"));
+          return { n: s.length, side: document.documentElement.scrollWidth - innerWidth, small: bt.filter((e) => e.getBoundingClientRect().height < 44).length, ans: document.querySelectorAll(".ss-blind__ans button").length,
+            cut: p ? [...s[1].querySelectorAll("text")].filter((t) => t.textContent.includes("427756")).map((t) => t.getBoundingClientRect().left - p.left) : [], dis: document.querySelector(".ss-rh__lock").disabled, line: c.stroke, fill: c.fill }; })()`);
+        ok(q.n === 3 && q.ans === 3 && q.dis, `${tag}: three panels, three answers, and Lock off until one is chosen`);
+        ok(q.side <= 1 && q.small === 0, `${tag}: sideways scroll (${q.side}) or buttons under 44 px (${q.small})`);
+        ok(q.cut.length === 2 && q.cut.every((x) => x >= 0), `${tag}: the largest numbers are cut off (${q.cut})`);
+        ok(q.line !== "none" && q.fill === "none", `${tag}: the light line is not drawn`);
+        for (let k = 0; k < 5; k++) await answer(k);
+        await open();
+        let r = await saved();
+        ok(r.length === 1 && r[0].status === "open" && r[0].a.length === 5 && (await b.evaluate(`document.querySelector(".ss-rh__go").textContent`)).includes("5 of 20 done"), `${tag}: after a reload, it must carry on from item 6`);
+        await b.evaluate(`document.querySelector(".ss-rh__go").click()`);
+        for (let k = 5; k < 20; k++) {
+          if (k === 19) ok(!(await b.evaluate(`!!${reveal}`)) && (await b.evaluate(`window.__ans`)) === 0, `${tag}: no answers before the last item is locked`);
+          await answer(k);
+        }
+        ok(await waitFor(b, `!!${reveal}`, 8000) && (await b.evaluate(`window.__ans`)) === 0, `${tag}: after item 20 the button is there, and the answers are still not loaded`);
+        await b.evaluate(`${reveal}.click()`);
+        ok(await waitFor(b, `document.querySelectorAll(".ss-blind__row").length === 20`, 8000) && (await b.evaluate(`window.__ans`)) === 1, `${tag}: pressing it loads the answers once and shows 20 rows`);
+        await b.evaluate(`document.querySelector(".ss-blind__row").open = true`); await sleep(300);
+        const z = await b.evaluate(`(() => { const s = document.querySelector(".ss-blind__row summary"), c = getComputedStyle(s);
+          return { svg: document.querySelectorAll(".ss-blind__row svg").length, h: s.getBoundingClientRect().height, pad: parseFloat(c.paddingLeft), side: document.documentElement.scrollWidth - innerWidth, txt: s.textContent }; })()`);
+        ok(z.svg === 3 && z.h >= 44 && z.pad >= 24 && z.side <= 1 && z.txt.includes("You said: Planet-like. It was: Planted planet."), `${tag}: an open row needs its 3 pictures, 44 px, room for its icon and no sideways scroll (${JSON.stringify(z)})`);
+        r = await saved(); ok(r.length === 1 && r[0].status === "done" && r[0].a.length === 20, `${tag}: one finished sitting of 20 is saved`);
+      }
+      ok(calls.length === 0, `the page test must send nothing (${calls.length} calls)`);
+    }
+    out.errors = b.errors.filter((e) => !/serviceWorker|sw\.js/.test(e));
+    out.pass = !out.fails.length && !out.errors.length && out.checks >= (cloudOnly ? 12 : 30);
+  } finally { await b.close(); server.close(); }
+  return out;
+}
+
 // FIX-QUEUE 64: the Search window must keep ONE refresh loop however often the page is visited by instant navigation, and none once the reader has left it. Counts requests for watch.json.
 async function watchTimersTest() {
   const b = await launch("watchtimers"), out = { mode: "watchtimers", checks: 0, fails: [] };
@@ -1618,7 +1723,7 @@ async function repairsTest() {
   } finally { await ctx.close(); await browser.close(); }
 }
 
-const modes = { repairs: repairsTest, learn: learnTest, tree: treeTest, hammer, shots, layout, chapter: chapterLayout, eyeslayout: eyesLayout, offline: offlineTest, fail404, update, jsoff, redirect, images, eyes: eyesTest, eyescloud: eyesCloudTest, eyesreal: eyesReal, rehearsal: rehearsalTest, rehearsalcloud: rehearsalCloudTest, watchtimers: watchTimersTest, headertitle: headerTitleTest, textfloor: textFloorTest };
+const modes = { blind: () => blindTest(false), blindcloud: () => blindTest(true), repairs: repairsTest, learn: learnTest, tree: treeTest, hammer, shots, layout, chapter: chapterLayout, eyeslayout: eyesLayout, offline: offlineTest, fail404, update, jsoff, redirect, images, eyes: eyesTest, eyescloud: eyesCloudTest, eyesreal: eyesReal, rehearsal: rehearsalTest, rehearsalcloud: rehearsalCloudTest, watchtimers: watchTimersTest, headertitle: headerTitleTest, textfloor: textFloorTest };
 try {
   const r = await modes[mode]();
   console.log(JSON.stringify(r));
