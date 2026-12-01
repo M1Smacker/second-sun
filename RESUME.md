@@ -1,4 +1,13 @@
-# LATEST (1 Dec 2026, 4:32 pm Kuwait): book 3.14.6 is live; T173 made-up check PASS; fair rules are a draft
+# LATEST (1 Dec 2026, 4:46 pm Kuwait): PAUSED by Ahmed; everything is saved; a Planet Hunters post comes first
+
+- **Ahmed, 4:45 pm:** "save everything safely, whatever is computing in the backrgound, let it run. while making sure to resume the work when i tell u to do so. and lets have a look at this first, lets help this lad out. this is interresting:" https://www.zooniverse.org/projects/nora-dot-eisner/planet-hunters-tess/talk/2110/4193279?page=1&scrollToLastComment=true
+- **Second Sun work waits until Ahmed says to resume.** Do not continue T173 or anything else after a Stop hook. **Nothing was running** when checked at 4:45 pm (the diagnosis had stopped with Ahmed's interruption, by 4:42 pm).
+- **Rules for the post:** only Ahmed posts or makes accounts. No Second Sun leads, held dips or sealed lists go there. **If the star is a fenced G1 or hold-out star, stop: look at no light or plot of it.** Check the catalogue lists first.
+- **T173 is ON HOLD at its trial step** (`t173/SMOKE-RESULT-2026-12-01.md`). Our side works (70 of 70 identical), but the made-up bump check failed (30 min: 6 of 10; 200 s: 3 of 10; limit 2). No real light has been given to mono-cbp, and neither tool has been scored. `compare.py`, `smoke.py` and `bump_why.py` are saved. They are **not the final test files**.
+- **When Ahmed says resume:** finish `bump_why.py` (it writes to its own new folder), find the cause, settle the draft rules, then commit the rules and script before the one real run.
+- **Still waiting on Ahmed:** bright example 1 (keep its truth closed) and PH1b's two questions (never give the answers first).
+
+# EARLIER (1 Dec 2026, 4:32 pm Kuwait): book 3.14.6 is live; T173 made-up check PASS; fair rules are a draft
 
 - **Book 3.14.6:** every check passed, published at 4:01 pm (`2ced0054`) and confirmed live (home page and 1 Dec note).
 - **T173:** mono-cbp's packages are in `data/mono-cbp-venv` (D:, Python 3.12). The unchanged code at commit `8d373b48` is in `data/mono-cbp-pkg-2026-12-01`. **Made-up check: PASS, 6 of 6** (`t173/MADE-UP-RESULT-2026-12-01.md`). Without a Petrova comparison, it does not say which tool is better. In made-up light, its suggested cuts lose most 15 and 20 hour dips (cause NOT TESTED). **No real light has been given to it.**

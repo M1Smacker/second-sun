@@ -114,3 +114,5 @@ abtsevich_zenodo | zenodo.org | RS-007 research; each logged in research/downloa
 - 1 Dec 2026, 4:07 pm: T173 packages installed by 4:06 pm (764 MB). The first try failed because fbpca has no ready-built package. The made-up check is running (no real light, network blocked).
 
 - 1 Dec 2026, 4:32 pm: T173 made-up check finished (PASS, 6 of 6). Nothing is running.
+
+- 1 Dec 2026, 4:46 pm: T173 paused by Ahmed. No job is running.
