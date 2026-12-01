@@ -1,0 +1,32 @@
+problems: {'error ZeroDivisionError: division by zero': 48, 'events without a time or strength': 6, 'no usable light': 406} | light curves mono-cbp could not finish: 0.27%; files Petrova's preparation could not read: 0.00%
+planets with no usable planted light (kept in the total, missed by both): 29
+planets 415, stars 160, light curves 9033 (5729 untouched), each run both ways
+Petrova at 7, before its tier checks: alarms 1695 real, 1403 upside-down; planets found 61.8%; planted bumps 'found' 3.6%
+
+MAIN: the code's own length and dependence cuts: limit 4.96 (BELOW the authors suggested 5); alarms 1536 real, 1400 upside-down
+  planets found 66.7%; difference from Petrova +5.0 points (-0.9 to +10.9); planted bumps 'found' 14.0%
+  found by both 257, only Petrova 26, only mono-cbp 34, neither 98
+  for scale, at the authors' own limit of 5: alarms 1524 real, 1392 upside-down; planets found 66.7% (unequal alarms)
+
+side: no cuts: limit 6.20; alarms 1415 real, 1402 upside-down
+  planets found 65.2%; difference from Petrova +3.4 points (-2.1 to +9.1); planted bumps 'found' 14.0%
+  found by both 258, only Petrova 25, only mono-cbp 29, neither 103
+
+Splits of the main run (they decide nothing): planets | Petrova % | mono-cbp %
+  T under 12: 279 | 84.2 | 87.1
+  T 12 to 14: 136 | 35.3 | 35.3
+  period bin 1 of 5: 50 | 44.0 | 66.0
+  period bin 2 of 5: 59 | 40.7 | 47.5
+  period bin 3 of 5: 66 | 59.1 | 63.6
+  period bin 4 of 5: 101 | 83.2 | 78.2
+  period bin 5 of 5: 139 | 82.0 | 78.4
+  dips under 10 h (middle): 321 | 73.2 | 76.9
+  dips of 10 h or longer: 65 | 73.8 | 67.7
+  fast noise below the middle star: 207 | 84.5 | 87.4
+  fast noise at or above it: 208 | 51.9 | 52.9
+  only QLP, Sectors 1 to 93 light (its own equal alarms): 352 | 69.3 | 72.2
+  only QLP, Sector 94 on (FIX 110) light (its own equal alarms): 78 | 70.5 | 78.2
+  only TESS-SPOC light (its own equal alarms): 319 | 74.0 | 75.9
+  only SPOC light (its own equal alarms): 275 | 79.6 | 64.0
+
+VERDICT: NOT TESTED

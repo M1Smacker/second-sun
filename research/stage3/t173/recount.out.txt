@@ -1,0 +1,15 @@
+agrees | planets 415, stars 160
+agrees | alarms 1695 real, 1403 upside-down; planets found 61.8%; planted bumps 'found' 3.6%
+agrees | limit 4.96
+agrees | alarms 1536 real, 1400 upside-down
+agrees | planets found 66.7%; difference from Petrova +5.0 points
+agrees | planted bumps 'found' 14.0%
+agrees | found by both 257, only Petrova 26, only mono-cbp 34, neither 98
+agrees | limit 6.20
+agrees | alarms 1415 real, 1402 upside-down
+agrees | planets found 65.2%; difference from Petrova +3.4 points
+agrees | planted bumps 'found' 14.0%
+agrees | found by both 258, only Petrova 25, only mono-cbp 29, neither 103
+agrees | VERDICT: NOT TESTED
+agrees | intervals (within 1.0, as each bootstrap is random): report [(-0.9, 10.9), (-2.1, 9.1)] recount [(-0.8, 10.5), (-2.0, 8.8)]
+RECOUNT: AGREES

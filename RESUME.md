@@ -1,4 +1,10 @@
-# LATEST (1 Dec 2026, 8:54 pm Kuwait): T174's non-page work is done except the final rules; the lead lesson is written; T173 still running
+# LATEST (1 Dec 2026, 9:12 pm Kuwait): T173 is done: NOT TESTED; book 3.14.7 is being published
+
+- **T173 finished at 9:10 pm. Verdict: NOT TESTED. The recount AGREES.** mono-cbp counted 14.0% of planted bumps as dips, over the 10% limit set before the run; Petrova counted 3.6%. For the record only: planets found 66.7% against 61.8%, +5.0 points (-0.9 to +10.9), standard light only and before Petrova's checks. **Never use that difference as a win, loss or tie. Don't rerun it or change the limit. Don't use the splits.** The cause of the bumps is NOT TESTED. It gives no route and uses no confirmation try. `research/stage3/t173/RESULT-2026-12-01.md`.
+- **Book 3.14.7:** today's field note (with T173, held dips and the four leads), an example and problem 5 in u2/l4, the recap and the version. The publish starts after this commit: check that it passed and that the page is live.
+- **Next:** T174's page in the book, then its final rules and the one draw (details are in the 8:54 pm block), inside the 20% cap. T179 is ready. T181 and T182 wait for T174. T175 and PH1b wait for Ahmed.
+
+# EARLIER (1 Dec 2026, 8:54 pm Kuwait): T174's non-page work is done except the final rules; the lead lesson is written; T173 still running
 
 - **T174 (made-up tests or totals only; nothing drawn, no item looked at):**
   - After T180's 4 stars were left out, 146 G2 items had no picture. All 146 have no catalogue eclipse length. Usable items are still A 109, B 273, C 112 and D 714. The chooser can fill all 140 places with 140 different stars.

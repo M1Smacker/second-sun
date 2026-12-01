@@ -125,3 +125,5 @@ abtsevich_zenodo | zenodo.org | RS-007 research; each logged in research/downloa
 
 - 1 Dec 2026, 6:46 pm: T173 sloped-bump check finished: PASS.
 - 1 Dec 2026, 6:48 pm: T173 real comparison (`t173/run_real.sh`), once, on files we already have (160 design stars; no download). 18,878 runs for each tool. The estimate of 2 to 3 hours is a guess.
+
+- 1 Dec 2026, 9:10 pm: T173 real comparison finished (report and recount saved). **NOT TESTED**; the recount agrees. Nothing is running.
