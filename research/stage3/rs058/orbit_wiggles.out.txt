@@ -1,0 +1,12 @@
+left out: {'too little light': 151}
+stars with a gain: 112; star-sectors: 601; middle beta 0.02
+10 h gain from other sectors: middle of the stars 1.000 (1.000 to 1.000); half between 1.00 and 1.00; stars with 1.5 or more: 0; below 0.95: 1
+  T under 12: middle gain 1.000; stars with 1.5 or more: 0 of 39
+  T 12 to 14: middle gain 1.000; stars with 1.5 or more: 0 of 73
+  binary under 10 d: middle gain 1.000; stars with 1.5 or more: 0 of 45
+  binary 10 to 20 d: middle gain 1.000; stars with 1.5 or more: 0 of 48
+  binary 20 d or more: middle gain 1.000; stars with 1.5 or more: 0 of 19
+wrong-period control: middle gain 1.000 (111 stars; must be 0.97 to 1.03)
+planted orbit wiggle: possible gain 1.60; share of it won back on a log scale 0.73 (108 stars; must be at least 0.5)
+points reaching 7: 0.3 (0.2 after checks); on T 12 to 14 stars 0.2; 1271 of 1405 crossing rows used their own gain, the rest 1
+DECISION: STOP
