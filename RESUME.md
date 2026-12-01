@@ -1,4 +1,9 @@
-# LATEST (1 Dec 2026, 9:29 pm Kuwait): T174 drawn once; book 3.15.0 with the 20 practice items waits for 3.14.7's publish to end
+# LATEST (1 Dec 2026, 9:47 pm Kuwait): book 3.14.7 is live; 3.15.0 (the practice page) is publishing
+
+- **Book 3.14.7 is confirmed live** (gh-pages `b54bc53`). **3.15.0 is publishing from main `2c2cd981`** (log `data/publish-2026-12-01-3150.log`). `public_check.py` passed again before it started. **Don't edit `research/burn-3-book/tools/*` until it ends.**
+- **When it ends:** confirm 3.15.0 and the practice files are live with ordinary page requests (don't click anything). Then give Ahmed the link and a short "Basically". Everything else is as in the 9:29 pm block.
+
+# EARLIER (1 Dec 2026, 9:29 pm Kuwait): T174 drawn once; book 3.15.0 with the 20 practice items waits for 3.14.7's publish to end
 
 - **Ahmed, 9:23 pm:** too much to read. **When all the work is really done, end with a short, simple "Basically" section that covers everything** (saved in memory as `basically-section`). Keep updates short. Ahmed asked what happened to the leads, which tool was better, where we're stuck and what's next. All of it was answered.
 - **T174 final rules: `332ba1e3`. Drawn ONCE at 9:27 pm. The key's fingerprint and clue report are in `00be9142`** (`t174/DRAW-2026-12-01.md`). **Never draw again.** No accidental clue. Two natural clues: fakes usually have more missing light near the dip and more marked eclipses. **Any result must say this, and must say that the upside-down hint reached the chat.** C and D may be affected, and the hint rule was changed afterwards (see the final rules).
