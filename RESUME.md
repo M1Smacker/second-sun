@@ -1,4 +1,11 @@
-# LATEST (1 Dec 2026, 2:36 pm Kuwait): Eleanor step A verdict: DOES NOT HELP; the FIX 109 check is still running
+# LATEST (1 Dec 2026, 2:39 pm Kuwait): FIX 109 verdict: no important difference; new FIX 110 (QLP from Sector 94 on) is exploratory
+
+- **FIX 109: NO IMPORTANT DIFFERENCE** at T 11.5 to 14 in Sectors 1 to 93, 0.999 (0.972 to 1.023). Limit: only 17 stars, because the cap counted star-sectors. One run only; do not run it again. `rs054/FIX-109-RESULT-2026-12-01.md`.
+- **FIX 110 (new, exploratory):** from Sector 94 on, eclipses are 0.884 (T 8.5 to 11.5) and 0.926 (T 11.5 to 14) as deep in QLP as in SPOC. The cause and the effect on P are NOT KNOWN. Write its rules first, with few sectors for each star. Nothing is re-scored.
+- **Nothing is running.** The chat is nearly full, so compact it before any long paper.
+- **NEXT:** after the chat is compacted, (1) write FIX 110's rules, (2) read PH1b in full and commit the answers before giving Ahmed the link, (3) settle step B's 7 open points. Ahmed's answer on bright example 1 is still awaited (keep its truth closed).
+
+# EARLIER (1 Dec 2026, 2:36 pm Kuwait): Eleanor step A verdict: DOES NOT HELP; the FIX 109 check is still running
 
 - **Step A, run once: DOES NOT HELP** (`t176/STEP-A-RESULT-2026-12-01.md`). Against our best light at 10 hours, the gain is 1.03 (0.96 to 1.08; 150 faint stars, 274 of 365 star-sectors). Against QLP alone it is 1.11 (1.05 to 1.16), which does not decide anything. Never run it again for a better answer.
 - **FIX 109:** the code is confirmed to plant the same full-depth dip in every product (D1, B and D2). The size of any QLP loss is NOT MEASURED until `rs054/qlp_depth.out.txt` is printed. Use only its committed decision.

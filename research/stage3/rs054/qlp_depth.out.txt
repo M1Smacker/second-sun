@@ -1,0 +1,8 @@
+left out: {'no usable eclipse': 170, 'too little light': 26}
+QLP depth / SPOC depth (1 = the same)
+  Sectors 1 to 93, T under 8.5: NOT TESTED (9 stars)
+  Sectors 1 to 93, T 8.5 to 11.5: middle 1.020 (1.000 to 1.052); half of the stars are between 0.99 and 1.06; 19 stars, 120 star-sectors, compared with {'SPOC': 65, 'TESS-SPOC': 55}
+  Sectors 1 to 93, T 11.5 to 14: middle 0.999 (0.972 to 1.023); half of the stars are between 0.97 and 1.02; 17 stars, 120 star-sectors, compared with {'SPOC': 35, 'TESS-SPOC': 85}  <== MAIN: NO IMPORTANT DIFFERENCE
+  Sectors 94 on, T under 8.5: NOT TESTED (13 stars)
+  Sectors 94 on, T 8.5 to 11.5: middle 0.884 (0.871 to 0.929); half of the stars are between 0.87 and 0.94; 24 stars, 60 star-sectors, compared with {'SPOC': 60}
+  Sectors 94 on, T 11.5 to 14: middle 0.926 (0.898 to 0.942); half of the stars are between 0.90 and 0.98; 24 stars, 55 star-sectors, compared with {'SPOC': 55}
