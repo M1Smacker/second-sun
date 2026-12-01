@@ -1,4 +1,11 @@
-# LATEST (1 Dec 2026, 3:37 pm Kuwait): four checks show why faint stars are hard; T176 step B ON HOLD; T173 is next
+# LATEST (1 Dec 2026, 4:02 pm Kuwait): book 3.14.6 is still publishing; T173 code check saved
+
+- **Ahmed, 4:00 pm:** "whats up? whats taking so long? its been quite a while since you're stuck in book's release checks." Checked at 4:01 pm: not stuck. Browser tests ran from 3:28 to 3:37, and `release_gates.mjs` from 3:37 to 3:56 (the script goes on only if it passes). `webkit_gates.mjs` (Safari's engine) started at 3:56 and was still opening pages at 3:59. **Lesson:** when a wait is long, check which step is running and tell Ahmed early. Do not just keep waiting.
+- **Book:** the script pushes gh-pages only after every check passes. At 4:01 pm the live version was still 3.14.5 (`839b6f0c`). When it ends, read its result, then check the live page. If a check fails, fix it and publish again.
+- **T173 step 1 saved** (`t173/MONO-CBP-CODE-2026-12-01.md`, latest commit `1045b204`): mono-cbp 0.1.9, GPL-3.0, commit `8d373b48`. Its source is saved as text only (337 KB, logged). **Nothing is installed or run.** Never load its model `.npz` (`allow_pickle=True`). It does not keep our eclipse mask when it bins light faster than 30 minutes, so cut eclipses first.
+- **NEXT:** after the publish ends (so an install does not slow the timed browser checks), make mono-cbp's own environment on D:, log its size and run made-up checks offline. Then commit the fair rules before any real light. Ahmed's answers on bright 1 and PH1b can come at any time.
+
+# EARLIER (1 Dec 2026, 3:37 pm Kuwait): four checks show why faint stars are hard; T176 step B ON HOLD; T173 is next
 
 - **Ahmed, 2:46 pm** (exact words in the 3:22 pm block): worried that Eleanor is off the plan. Expects our version to be much better, and wants all my power on faint stars.
 - **RS-056 NARROW, RS-057 NOT MAINLY A CHIP-WIDE CAMERA PROBLEM, RS-058 STOP, RS-059 BLENDS UNLIKELY TO BE THE MAIN CAUSE.** Each ran once, with its rules committed first. The numbers and limits are in each result file. RS-059's result says that one crowding summary (RS-057: Spearman -0.06, 25 stars) had been seen first. The summary table is in `rs059/RS-059-RESULT-2026-12-01.md`. **Never rerun them with other settings for a better answer.**
