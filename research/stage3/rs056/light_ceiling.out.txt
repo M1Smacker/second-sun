@@ -1,0 +1,23 @@
+star-sectors: 666 | errors: none | middle sky per pixel (e-/s): {'g2': 92.7, 'g3': 99.2}
+measured star light / predicted: middle 1.076 (382 star-sectors); star-sectors with a pair: 369
+  T under 12, QLP, 10 h: today's noise is 19.83 times L1 physical limit (half between 10.45 and 59.17; 258 star-sectors)
+  T under 12, TESS-SPOC, 10 h: today's noise is 21.70 times L1 physical limit (half between 12.08 and 59.30; 210 star-sectors)
+  T under 12, SPOC, 10 h: today's noise is 24.28 times L1 physical limit (half between 15.15 and 58.40; 202 star-sectors)
+  T under 12, QLP, 10 h: today's noise is 1.03 times L2 processing limit (half between 1.00 and 1.08; 231 star-sectors)
+  T under 12, TESS-SPOC, 10 h: today's noise is 1.04 times L2 processing limit (half between 1.00 and 1.16; 30 star-sectors)
+  T under 12, SPOC, 10 h: today's noise is 1.00 times L2 processing limit (half between 1.00 and 1.05; 201 star-sectors)
+  T under 12, 10 h, best of the pair = 1: shared part 1.02, physical limit 0.05 (231 star-sectors)
+  T 12 to 14, QLP, 10 h: today's noise is 4.82 times L1 physical limit (half between 3.27 and 7.81; 393 star-sectors)
+  T 12 to 14, TESS-SPOC, 10 h: today's noise is 7.01 times L1 physical limit (half between 3.75 and 10.55; 134 star-sectors)
+  T 12 to 14, SPOC, 10 h: today's noise is 5.97 times L1 physical limit (half between 3.02 and 13.90; 65 star-sectors)
+  T 12 to 14, QLP, 10 h: today's noise is 1.18 times L2 processing limit (half between 1.00 and 1.61; 136 star-sectors)
+  T 12 to 14, TESS-SPOC, 10 h: today's noise is 1.12 times L2 processing limit (half between 1.02 and 1.40; 72 star-sectors)
+  T 12 to 14, SPOC, 10 h: today's noise is 1.15 times L2 processing limit (half between 1.08 and 1.49; 64 star-sectors)
+  T 12 to 14, 10 h, best of the pair = 1: shared part 0.95, physical limit 0.15 (136 star-sectors)
+L1 full: 22.1 points reach 7 (16.3 after checks); T 12 to 14 stars: 14.5 of the whole mix, 43.5 inside their group
+L1 halfway: 18.0 points reach 7 (13.3 after checks); T 12 to 14 stars: 10.5 of the whole mix, 31.6 inside their group
+  L1: 1405 of 1405 crossing rows used their own factor; the rest used a group middle
+L2 full: 5.0 points reach 7 (3.7 after checks); T 12 to 14 stars: 4.3 of the whole mix, 13.9 inside their group
+L2 halfway: 2.7 points reach 7 (2.0 after checks); T 12 to 14 stars: 2.6 of the whole mix, 8.9 inside their group
+  L2: 797 of 1405 crossing rows used their own factor; the rest used a group middle
+DECISION: NARROW
