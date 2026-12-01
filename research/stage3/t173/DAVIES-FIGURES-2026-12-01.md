@@ -1,0 +1,11 @@
+# Davies et al. 2026: the figures and reference list (Claude, 1 Dec 2026, 6:50 pm)
+
+Source: <https://arxiv.org/html/2604.09435>. I read the paper's text for RS-050 (30 Nov) and parts of it again at 4:34 pm today. **Today I also looked at all 15 figures and the start of all 98 reference entries (names and the first part of each title), not the papers themselves.** Figures 6 to 9 and 11 to 15 were viewed as small pictures, so the grid numbers below are rounded. Figures 1 to 3, 5 and 10 were viewed smaller still, for shape only. **This was written while T173 was still preparing its light, before any T173 score.**
+
+- **Which cut loses long dips? The authors say it: the smoothing-dependence cut has the largest effect**, above all on long, shallow dips (Appendix A, Figures 11 to 15). **CONFIRMED for their stars, read from small pictures:** for 0.32%-deep dips lasting 0.7 days, roughly two thirds of the found dips survive all the cuts, against nearly nine tenths without that cut. Figure 8 shows their search finds fewer long dips even before the cuts. Their smoothing removes much of a dip's strength once it lasts longer than about 0.7 days (Figure 9).
+- **For our made-up check (15-hour dips: 37 saved, 1 kept)**, this makes the dependence cut the LIKELY cause. We did not test each cut ourselves.
+- **Their search funnel (Figure 4):** 7,176 events, 2,387 after the automatic cuts, 715 transit-like and 932 ambiguous after the model comparison, then 1 candidate after the checks by eye. Eclipses were the largest group removed by eye (1,084). **Manual checks remove almost everything that gets that far**, which also matters for T174.
+- **Known planets (Figure 7):** it finds nearly every dip above a strength of about 10, and fewer below about 8, where some planets have only about half their dips found.
+- **Sample (Figure 3):** middle TESS magnitude about 10.2 and middle period about 11.4 days. **The stars are mostly brighter than our hard group, so their rates do not carry over to T 12 to 14.**
+
+**What this changes: nothing in T173.** The rules, cuts and run stay as committed (`38f7ad5d`). If long dips do badly with the main cuts, the paper already expects that, and the 'no cuts' side run only shows how much. Davies et al. is now read in full, except that some figures were viewed small. Ahmed's reading of it comes after PH1b.

@@ -8,7 +8,7 @@ import collections, pathlib, sys
 camp = sys.argv[1]
 here = pathlib.Path("D:/second-sun/research/stage3/t174")
 txt = (here / "count_reasons.py").read_text(encoding="utf-8")
-head = txt[txt.index("FLAGS = ["):txt.index("ranked, flags, periods")]           # the same reason reader, unchanged
+head = txt[txt.index("FLAGS = ["):txt.index("ranked, flags, periods = ")].replace('g["decision"] = watch', "")      # the same reason reader, unchanged
 P = pathlib.Path("D:/second-sun/research/astra/scripts/023_score.py")
 src = P.read_text(encoding="utf-8")
 
@@ -25,7 +25,7 @@ swap("    O.write_json(", "    return output\n    O.write_json(")
 g = {"__name__": "count", "__file__": str(P), "NOW": []}
 exec(compile(src, str(P), "exec"), g)
 got = collections.defaultdict(list)
-exec(head.replace('g["decision"] = watch', ""), globals())
+exec(head, globals())
 
 
 def outer(row, index, *a):
