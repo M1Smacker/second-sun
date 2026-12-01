@@ -91,6 +91,8 @@ Dilution also works the other way, and it is one of the most common ways a searc
 
 That is why every candidate dip gets the pixel and neighbour checks in Unit 7: is the dip centred on our star, or on a neighbour? For our pair, the TESS Input Catalog estimates that other stars add only about 0.05% to the light in the pixels, so blends are not a worry here. The partner star is.
 
+**A real example.** In December 2026, we checked an old lead, TIC 300446210. Its dip was about 2,500 ppm. A picture of the light lost in each pixel put the middle of the dip 34 arcseconds from our star, and only 3.6 arcseconds from a fainter one. So the dip wasn't on our star, and the fainter one is the likely cause. Problem 5 uses its numbers.
+
 ## In a few sentences
 
 When two stars share one point of light, a planet crossing one of them makes a dip diluted by the other's light: seen depth = \(s\) times the fraction of the crossed star's light that is blocked, roughly \((R_p/R_\star)^2 \times s\), with \(s\) the crossed star's share. Star 2 gives 46% of our pair's light, which turns a 6,176 ppm dip into about 2,860. Forget dilution and planets look too small; an unseen faint eclipsing binary in the same pixels can, diluted, look just like a planet.
@@ -137,7 +139,19 @@ Each twin gives \(s = 0.5\). Undiluted depth \(= 2{,}000 / 0.5 = 4{,}000\) ppm.
 </details>
 </div>
 
+<div class="tw-prob" data-answer="21700" data-tol="0.03" data-unit="ppm" data-hints='{"287.5":"Divide by 0.115, do not multiply.","288":"Divide by 0.115, do not multiply."}' data-why="2,500 ppm of our star's light / 0.115 = about 21,700 ppm." markdown>
+**5.** A neighbour gives 11.5% as much light as our star. A dip on the neighbour takes away as much light as a 2,500 ppm dip on our star. If all the neighbour's light lands in our pixels, how deep is its own dip, in ppm?
+
+<details class="tw-sol" markdown><summary>Worked solution</summary>
+
+\(2{,}500 / 0.115 \approx 21{,}700\) ppm, or about 2.2%. If only part of its light lands in our pixels, its own dip must be deeper.
+
+</details>
+</div>
+
 ## Sources
+
+- The December 2026 example: our own check of TIC 300446210 (task T180), with the TESS sector 93 pixel file and Gaia DR3 brightnesses. The dip not being on our star is confirmed by a rule we saved first. Which star causes it is only likely.
 
 - Planet and star radii: Kostov et al. 2021 ([arXiv 2105.08614](https://arxiv.org/abs/2105.08614)), abstract; the planet first crossed the primary star, then 5 days later the secondary (the crossing in this lesson's plot). Contamination 0.000453 from the paper's table, quoting the TESS Input Catalog (read 15 Nov 2026).
 - 1 Sun radius = 109.08 Earth radii (IAU nominal values).

@@ -1,4 +1,15 @@
-# LATEST (1 Dec 2026, 8:48 pm Kuwait): all four open leads checked, no planet candidate; sealed clues listed; T173 still running
+# LATEST (1 Dec 2026, 8:54 pm Kuwait): T174's non-page work is done except the final rules; the lead lesson is written; T173 still running
+
+- **T174 (made-up tests or totals only; nothing drawn, no item looked at):**
+  - After T180's 4 stars were left out, 146 G2 items had no picture. All 146 have no catalogue eclipse length. Usable items are still A 109, B 273, C 112 and D 714. The chooser can fill all 140 places with 140 different stars.
+  - The score now joins two Wilson intervals the way Newcombe does. The old interval could include the truth as little as 77.1% of the time, against 91.5% for the new one (`t174/interval_check.py`). The number of planets needed to pass was the same in the 5 cases checked. `score.py` passes 21 of 21, and its recount agrees on 8 made-up results. Newcombe's paired-data text was read, **not the separate-groups paper**. Don't call the 56/70 example published.
+  - Practice answers: `draw.py` saves `practice-answers.json` for the 20 practice items only, and the page shows it only after all are locked. Scored items never show answers. The page has a one-device message. Tests: page 43 of 43, draw 16 of 16, plus a phone-size check on made-up items.
+  - **Next:** check the book's colours, light lines and cloud copy, then add the page to the menu, script loader and release checks (including `test_blind_review.mjs`). Then commit the final rules, draw once, commit the key fingerprint and publish the practice items. **`practice-answers.json` must be published as its own file, and `key.json` must never be published.**
+- **Book, committed but not published:** the field note's "Four old leads, checked properly" section, and a real example plus problem 5 in "Light from two stars" (u2/l4). **Add T173's result to the field note first**, then update the recap and version and publish.
+- **T173:** 7,673 of 9,033 light curves at 8:53 pm. No score or verdict.
+- **Usage at 8:53 pm:** weekly 16% of the 20% cap, 5-hour 52%, chat 64% full.
+
+# EARLIER (1 Dec 2026, 8:48 pm Kuwait): all four open leads checked, no planet candidate; sealed clues listed; T173 still running
 
 - **Ahmed, 8:22 pm: the weekly cap is now 20%.** Check every lead that's safe to open, "fully, A to Z", and present them. Save a list of the sealed ones.
 - **Sealed clues:** `research/stage3/t180/SEALED-CLUES.md` (G1's two groups, and G2 leads L1 and L3). Each opens after its blind test's verdict, or before the project closes. Reaching the P target doesn't open them by itself.
