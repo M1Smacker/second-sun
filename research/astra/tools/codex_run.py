@@ -12,6 +12,8 @@ The runner NEVER hangs unseen. It exits (so the background task wakes Claude) on
            job used --week-points weekly points (5 by default), or the job wrote no meter reading for 10 minutes: same stop. It is checked
            before every run, restarts included, and every 30 seconds while a run is alive. It cannot see usage inside one Codex step, so it stops early.
            (FIX 108, 30 Nov 2026: job 039 ended at 98% of 5 hours, and a time limit could not see it.)
+  WAKE5H   a run stopped at the 5-hour line or ended PARTIAL near it: sleeps until the 5-hour reset and continues (--wakes, 4 by default;
+           --no-wait5h turns it off). The weekly cap is never waited out (Ahmed, 2 Dec 2026).
   REFUSED  a check before the start failed (lock held, dirty worktree, brief missing, codex.exe not found, meter too high or unreadable).
 A heartbeat line is printed every 10 minutes. Everything Codex prints goes to data\\astra\\<NNN>\\exec-<n>.log.
 Usage:
@@ -82,6 +84,21 @@ def meter_block(o, start, m, t, run_start=None):
         if grew >= o.week_points:
             return f"this job has used {grew:.0f} weekly points, and its cap is {o.week_points:.0f}"
     return None
+
+
+def wake_wait(o, start, m, t, status, text, wakes):
+    """WAKE5H: seconds to sleep before continuing the job, or None. Only for the 5-hour window, never the weekly cap."""
+    if not getattr(o, "wait5h", True) or wakes >= getattr(o, "wakes", 4) or m is None or not m["five"][1]:
+        return None
+    if start is not None:                                   # weekly cap checked on its own: meter_block names only the first reason
+        w0, w1 = used(start["week"], start["read"]), used(m["week"], t)
+        if (w1 - w0 if w1 >= w0 else w1) >= o.week_points:
+            return None
+    if used(m["five"], t) < o.max5h - 15:
+        return None
+    if not (status == "METER" or (status == "EXITED" and "PARTIAL" in text[-1500:])):
+        return None
+    return max(60, m["five"][1] - t + 120)
 
 
 def now():
@@ -213,7 +230,7 @@ def main():
     a.add_argument("--hours", type=float, default=2); a.add_argument("--idle", type=float, default=25)
     a.add_argument("--model", default="gpt-6-astra"); a.add_argument("--effort", default="medium")  # model: 15 Nov 2026, Astra for big jobs (023 to 025 ran on Sol by mistake)
     a.add_argument("--max5h", type=float, default=85); a.add_argument("--week-points", type=float, default=5)
-    a.add_argument("--retries", type=int, default=2); a.add_argument("--test", action="store_true"); a.add_argument("--stalltest", action="store_true")
+    a.add_argument("--retries", type=int, default=2); a.add_argument("--wakes", type=int, default=4); a.add_argument("--no-wait5h", dest="wait5h", action="store_false"); a.add_argument("--test", action="store_true"); a.add_argument("--stalltest", action="store_true")
     o = a.parse_args()
     if o.stalltest:
         o.test = True
@@ -273,7 +290,7 @@ def main():
         if ASTRA != DEFAULT_ASTRA:
             prompt += (f" NOTE: this run uses the second worktree {ASTRA} because a bench is running from D:\\second-sun-astra. "
                        f"Treat {ASTRA} exactly as AGENTS.md treats D:\\second-sun-astra (your folder, same rules); do not touch D:\\second-sun-astra.")
-    status, rc, log, last, n, waited = None, None, None, None, 0, 0
+    status, rc, log, last, n, waited, wakes = None, None, None, None, 0, 0, 0
     try:
         while True:
             why = meter_block(o, start, read_meter(), time.time()) if n else None      # a restart after a limit wait is checked again
@@ -294,6 +311,17 @@ def main():
                 say(f"LIMIT: Codex usage limit; waiting {int(wait / 60)} min, then continuing the same job (try {n + 1})")
                 time.sleep(wait)
                 prompt += " NOTE: a previous run of this job stopped at the usage limit; check git log on this branch and continue from where it stopped."
+                continue
+            # WAKE5H (Ahmed, 2 Dec 2026, 9:50 pm: Codex must wake itself when its 5-hour window resets, not wait for him):
+            # a run that stopped at the 5-hour line, or ended PARTIAL with the 5-hour window nearly full, sleeps until that
+            # window resets and continues the same job. The weekly cap is never waited out: it still stops the job.
+            m, t = read_meter(), time.time()
+            wait = wake_wait(o, start, m, t, status, text, wakes)
+            if wait is not None:
+                wakes += 1
+                say(f"WAKE5H: 5-hour window at {used(m['five'], t):.0f}%; sleeping {int(wait / 60)} min until it resets, then continuing (wake {wakes} of {o.wakes})")
+                time.sleep(wait)
+                prompt += " NOTE: a previous run of this job stopped because the 5-hour usage window was nearly full; it has now reset. Check git log and your report on this branch and continue from where it stopped."
                 continue
             if status == "EXITED" and LIMIT_RE.search(text):
                 status = "LIMIT"

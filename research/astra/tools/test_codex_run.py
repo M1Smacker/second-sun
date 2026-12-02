@@ -109,3 +109,19 @@ assert broken("meter_block", lambda *a, **k: None, stopped)                     
 src = pathlib.Path(__file__).with_name("codex_run.py").read_text(encoding="utf-8")
 assert "o.max5h <= 90" in src and src.index("why = meter_block(o, None, start") < src.index('git("checkout", "-B"')   # refused before any branch is made
 print("test_codex_run: all checks passed (8 old ones and the FIX 108 meter stop)")
+
+# --- WAKE5H (2 Dec 2026): sleep until the 5-hour reset and continue; never wait out the weekly cap.
+import importlib
+cr2 = importlib.util.module_from_spec(spec); spec.loader.exec_module(cr2)
+o = types.SimpleNamespace(max5h=85, week_points=20, wait5h=True, wakes=4)
+t0 = 1_000_000.0
+st = {"week": (8.0, t0 + 900000), "read": t0}
+m_full = {"at": t0, "five": (86.0, t0 + 3600), "week": (20.0, t0 + 900000)}
+w = cr2.wake_wait(o, st, m_full, t0, "METER", "", 0); assert w == 3600 + 120, w
+w = cr2.wake_wait(o, st, {**m_full, "five": (75.0, t0 + 3600)}, t0, "EXITED", "blah PARTIAL, near the five-hour stop", 0); assert w == 3720, w
+assert cr2.wake_wait(o, st, {**m_full, "five": (40.0, t0 + 3600)}, t0, "EXITED", "PARTIAL", 0) is None          # 5-hour not near: a real stop
+assert cr2.wake_wait(o, st, m_full, t0, "EXITED", "DONE all steps", 0) is None                                 # finished: no wake
+assert cr2.wake_wait(o, st, {**m_full, "week": (30.0, t0 + 900000)}, t0, "METER", "", 0) is None                          # weekly cap hit: stop
+assert cr2.wake_wait(o, st, m_full, t0, "METER", "", 4) is None                                                # wakes used up
+assert cr2.wake_wait(types.SimpleNamespace(**{**vars(o), "wait5h": False}), st, m_full, t0, "METER", "", 0) is None
+print("WAKE5H tests ok")
