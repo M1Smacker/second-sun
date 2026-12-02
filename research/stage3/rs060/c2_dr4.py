@@ -61,6 +61,8 @@ m["aoff"] = np.abs(np.where(off > 0.5, off - 1, off))
 m["inw"] = m["aoff"] < 0.5 * m["w_phase"]
 m["swap"] = np.abs(m["aoff"] - 0.5) < 0.5 * m["w_phase"]
 m["G"] = gi["G"]; m["rank"] = gi["global_ranking"]; m["P"] = m["Per"]
+if which == "dr4":
+    m["rvflag"] = gi["frequency_rv_consistency_flag"].values; m["sclass"] = gi["sample_classification"].astype(str).str.split("-").str[0].values
 m["good"] = (m["cls"] == "same") & m["inw"]
 q = m[m.src != "TTC3"]                              # TTC3 is the negative control, not a test pair
 
@@ -82,6 +84,11 @@ for by, bins, labels in (("G", [0, 11, 12, 13, 14, 16, 21], ["<11", "11-12", "12
                          ("rank", [0, 0.3, 0.4, 0.5, 0.6, 1], ["<.3", ".3-.4", ".4-.5", ".5-.6", ">.6"])):
     tb = table(by, bins, labels)
     usable += [f"{by} {ix}" for ix, r in tb.iterrows() if r.n >= 30 and r.good >= 0.9]
+if which == "dr4":                                   # Amendment 1 groups
+    for by in ("rvflag", "sclass"):
+        s2 = q.groupby(by).agg(n=("cls", "size"), same_period=("cls", lambda c: (c == "same").mean()), good=("good", "mean"))
+        print(f"\nby {by} (TTC4 + Prsa):\n" + s2.round(3).to_string())
+        usable += [f"{by} {ix}" for ix, r in s2.iterrows() if r.n >= 30 and r.good >= 0.9]
 for src in ("TTC3", "TTC4", "Prsa"):
     x = m[m.src == src]
     print(f"{src}: n {len(x)}, same period {(x.cls == 'same').mean() if len(x) else float('nan'):.3f}, good {x.good.mean() if len(x) else float('nan'):.3f}")
