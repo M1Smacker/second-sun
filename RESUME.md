@@ -2,7 +2,7 @@
 
 - Ahmed, 4:58 pm: "No, all clear" about practice. Page code frozen and fingerprinted in `research/stage3/t174/FREEZE-2026-12-02.md` (commit `846a9d39`); `freeze_check.py` must PASS before every publish and before scoring.
 - Book 3.16.0: `blind-review.md` now loads `assets/t174/scored-deck.json` (byte copy of `data/t174/deck-scored.json`, 120 items, 6 sittings of 20, no answers). Practice moved to `blind-review/practice.md` (answers still viewable). `public_check_scored.py` replaces `public_check.py` for this phase: PASS (and FAILs on a changed deck). Browser test `site_check.mjs` blind mode now also plays a made-up scored deck. Local strict build passed.
-- **3.16.0 is LIVE (5:38 pm, gh-pages `23734de`):** every publish check passed (blind and blindcloud included). Live: blind-review/ loads the scored deck (byte-identical to the private one), blind-review/practice/ works, key.json and the private file names give 404. The scored test is OPEN for Ahmed.
+- **3.16.0 is LIVE (5:38 pm, gh-pages `23734de`):** every publish check passed (blind and blindcloud included). Live: blind-review/ loads the scored deck (byte-identical to the private one), blind-review/practice/ works, key.json and the private file names give 404. The scored test is OPEN for Ahmed. **Book 3.16.1 live (6:16 pm, gh-pages `244a21b`):** field note for 2 Dec and Tree recap; all checks passed; key still 404.
 - **After that:** wait for Ahmed's 6 sittings. When all 120 are in the cloud: `pipeline/eyes_scores.py`, `freeze_check.py`, then `score.py real <rounds.jsonl> <key sha256>` ONCE, then `score_recount.py real`. Key fingerprint in `DRAW-2026-12-01.md`.
 
 # EARLIER (2 Dec 2026, 12:21 pm Kuwait): Ahmed did the 20 practice items; read and saved
