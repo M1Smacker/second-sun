@@ -28,6 +28,8 @@ def get(url, timeout=60):                  # release-day load: retry 502/503 and
         try:
             return urllib.request.urlopen(url, timeout=timeout).read()
         except Exception as e:
+            if getattr(e, "code", None) == 404:
+                sys.exit("STOP: job gone (404); the overnight wrapper resubmits")   # 2 Dec: a job vanished once
             print(time.strftime("%H:%M:%S"), "retry", k, url[-40:], e, flush=True)
             time.sleep(180)
     sys.exit("gave up on " + url)
