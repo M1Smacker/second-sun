@@ -37,6 +37,8 @@ def union_positions():
 
 def main(path, tag, epoch):
     g = pd.read_csv(path, dtype={"source_id": str})
+    if "ref_epoch" in g and set(g.ref_epoch.dropna().unique()) - {epoch}:   # RS-060, 2 Dec 2026: DR4 is J2017.5, DR3 J2016.0
+        sys.exit(f"STOP: the file's ref_epoch {sorted(g.ref_epoch.dropna().unique())} is not the epoch given ({epoch})")
     dt = 2000.0 - epoch
     g["ra0"] = g.ra + np.nan_to_num(g.pmra) * dt / 3.6e6 / np.cos(np.radians(g.dec))
     g["dec0"] = g.dec + np.nan_to_num(g.pmdec) * dt / 3.6e6
