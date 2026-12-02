@@ -243,6 +243,11 @@ def main():
         print("REFUSED: --max5h must be over 0 and at most 90 (Ahmed's limit), and --week-points must be over 0"); return
     start = read_meter()
     why = meter_block(o, None, start, time.time())
+    if why and o.wait5h and "5-hour" in why and start["five"][1]:   # WAKE5H before run 1: wait for the 5-hour reset instead of refusing
+        wait = max(60, start["five"][1] - time.time() + 120)
+        say(f"WAKE5H: {why}; sleeping {int(wait / 60)} min until the 5-hour reset before starting")
+        time.sleep(wait)
+        start = read_meter(); why = meter_block(o, None, start, time.time())
     if why:
         print("REFUSED: " + why); return
     start["read"] = time.time()
