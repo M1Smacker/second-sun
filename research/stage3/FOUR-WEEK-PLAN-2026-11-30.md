@@ -1,5 +1,7 @@
 # The four weeks: is it the light, or is it Petrova? (Claude and Ahmed, written 30 Nov 2026, 5:07 pm)
 
+**CHANGED 3 Dec 2026, 1:47 am (Ahmed, after Donnie pass 4, `research/DONNIE-AUDIT-4-2026-12-03.md`):** P becomes a guardrail, not the goal. Codex 040c finishes the stacked P gains already running; then ONE WEEK readiness pilot (T183): can we supply about 60 new bright detached binaries a week with checked eclipse times and new TESS phases, within a review cap? The rest of December follows the pilot's pass or fail. The +10 mark, the 174/79 alarm limits and the 28 Dec decision day stay; the G1 bar is unchanged.
+
 **GO: Ahmed, 30 Nov 2026, 5:06 pm:** "I agree with you. Totally. 100%. ... follow your procedure, follow your plan." This covers Claude's 4:51 pm take: T175, T173 and T174, four weeks, and a mark of about 10 points. Claude wrote the exact rules below. They were written after the overall bright and faint scores were seen, but **before any reason for missing planets was split by brightness, and before any T173 or T174 result**.
 
 ## The one question
