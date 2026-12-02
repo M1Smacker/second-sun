@@ -27,7 +27,7 @@ Rows are copied from the files named, not re-run tonight. "Fresh" means a new pl
 | Too faint for the detector | 22 points (perfect light), 5.0 (3.7) fixable by better light | Eleanor DOES NOT HELP; our own pixel light on hold | RS-056, T176 |
 | Shorter detrending (c1a) | detection 64 to 71% | FAILED at tier level (Codex 027) | Tree 1.3 |
 | Stray-light bit 4096 cadences | 269 of 404 planted crossings dropped at load | Admitting the bit FAILED (upside-down 79 to 172); under the notch about 1 point at most, NOT STARTED | Codex 025, Tree idea |
-| QLP flag bit 31 after Sector 56 (FIX 84) | effect NOT TESTED | open bug | FIX-QUEUE |
+| QLP flag bit 31 after Sector 56 (FIX 84) | none | **CLOSED 15 Nov (0 of 61,289 flagged cadences survive load); ledger wrongly said open, caught by Donnie 3 Dec** | FIX-QUEUE line 19 |
 | Binaries of 5 to 10 days | R 0.13 (6 of 48) | loss before detection, cause LIKELY detrending | Tree 1.5 |
 | Mask in slow binaries (M4) | M4 lost 5.6 points | REJECTED | Codex 026 |
 
@@ -38,3 +38,7 @@ Codex 028 lever (ceiling under 1 point); D1 (failed a, b, f, g); per-box window 
 - The rule-safe pieces are D2 (box at 6 + cap, +2.8 fresh) and C3 (+1.6 fresh); the notch N1 (030) is a separate change. They overlap partly; a stack of them is LIKELY worth +3 to +4, NOT TESTED.
 - X1 and F1 are bigger (+3 to +4) but carry new real events that are mostly eclipse leftovers: real false leads, the reason rule 4 exists. Fixing the leftover eclipses (so M2 stops making them) would unlock part of that; NOT TESTED.
 - Nothing here reaches +10 alone. P 85 has no known route.
+
+## D. Outside audit leads (Donnie, 3 Dec 2026, `research/DONNIE-AUDIT-1-2026-12-03.md`)
+- CONFIRMED by Claude: new-event matching can reuse one old event (040b_recount.py line 141); one-to-one diagnostic added to 040c.
+- Leads, gain UNKNOWN, NOT TESTED: secondary eclipse at catalogue phase for vetting (Stage 3 uses 0.5); alternate product per duration band; joint local transit plus noise fit for faint stars; mask cap double-charging repeated phases; repeat-veto threshold depends on unrelated events; resume cache without input check; box score infinity when MAD is 0; test runner exits 0 on an unknown selector.
