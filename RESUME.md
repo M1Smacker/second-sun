@@ -1,4 +1,10 @@
-# LATEST (2 Dec 2026, 11:26 am Kuwait): Ahmed on a break today; Jordan's candidate reviewed
+# LATEST (2 Dec 2026, 12:21 pm Kuwait): Ahmed did the 20 practice items; read and saved
+
+- Ahmed finished practice at 12:13 pm (4.6 min, device 78nrw9). Pulled with `pipeline/eyes_scores.py`; read with `research/stage3/t174/practice_read.py`; result `research/stage3/t174/PRACTICE-2026-12-02.md`: planets kept 7 of 10, fakes passed 4 of 6, unknowns passed 0 of 4. Practice never counts.
+- **Next (T174 order):** ask Ahmed if anything was unclear; fix only on made-up items; freeze the page and commit its fingerprint; publish the scored deck (6 sittings of 20); after all 120 are in the cloud, `score.py real` ONCE then `score_recount.py real`. Run `public_check.py` before every publish.
+- Rule saved today: near auto-compaction (about 95%) save state here and keep working, never ask Ahmed to /compact.
+
+# EARLIER (2 Dec 2026, 11:26 am Kuwait): Ahmed on a break today; Jordan's candidate reviewed
 
 - Ahmed is taking 2 Dec off, so probably no Second Sun work. **Cap is now 25% weekly.**
 - Jordan (Planet Hunters) replied by private message and on the forum about TIC 459982800. I gave Ahmed my view and a draft reply (only Ahmed posts). Private notes: `data/community-help-2026-12-01/TIC459982800-NOTES.md` (not in Git). No light curve or pixel opened.

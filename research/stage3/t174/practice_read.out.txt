@@ -1,0 +1,29 @@
+deck: t174-practice-1 kind: practice items: 20
+truth keys: ['answers', 'deck', 'v']
+sitting: blind-review-v1:t174-practice-1 practice done n 20 answers 20 device 78nrw9 t0 1796202811542 t1 1796203090133
+round keys: ['a', 'device', 'id', 'mode', 'n', 's', 'source', 'status', 't0', 't1', 'v']
+answer keys: ['ans', 'conf', 'i', 'id', 'ms']
+truth values: Counter({'planet': 10, 'fake': 6, 'unknown': 4})
+deck item keys: ['box_h', 'ecl', 'id', 'p1', 'p2', 'phase', 'sigma', 't_hi', 't_lo', 'tc', 'wp', 'ws']
+started 02 Dec 12:13 PM took 4.6 min
+ 1  truth fake     answer planet   conf high  74 s
+ 2  truth unknown  answer not      conf low  23 s
+ 3  truth planet   answer planet   conf high  10 s
+ 4  truth planet   answer planet   conf medium  18 s
+ 5  truth planet   answer planet   conf high  12 s
+ 6  truth planet   answer not      conf high  8 s
+ 7  truth unknown  answer not      conf high  13 s
+ 8  truth planet   answer not      conf high  10 s
+ 9  truth planet   answer not      conf None  7 s
+10  truth planet   answer planet   conf high  7 s
+11  truth fake     answer unclear  conf medium  12 s
+12  truth planet   answer planet   conf high  8 s
+13  truth planet   answer planet   conf None  12 s
+14  truth fake     answer planet   conf high  16 s
+15  truth unknown  answer not      conf high  8 s
+16  truth fake     answer planet   conf high  5 s
+17  truth unknown  answer not      conf medium  6 s
+18  truth fake     answer not      conf high  13 s
+19  truth fake     answer planet   conf low  10 s
+20  truth planet   answer planet   conf high  6 s
+truth x answer: {('fake', 'planet'): 4, ('unknown', 'not'): 4, ('planet', 'planet'): 7, ('planet', 'not'): 3, ('fake', 'unclear'): 1, ('fake', 'not'): 1}
