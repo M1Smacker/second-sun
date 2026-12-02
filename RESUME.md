@@ -4,7 +4,9 @@
 3. Gaia DR4 result when landed (c2_dr4.py dr4, RESULT file, downloads.csv), then FIX 105 and FIX 107.
 4. Donnie pass 6 (prompt `research/donnie/PASS-6-PROMPT.md`): when his file comes back, verify key claims by script, file every finding on the Tree and queues.
 5. FIX 106 (T174 pre-key check), then the open Donnie pass 3 items (A4, A6, B2, B5, C) and Donnie pass 5 unchecked counts (Prsa, TTC, IJspeert, Kepler-47 times).
-6. T184 published-control windows, T185 null note, T175 bright 1 questions.
+6. T184 published-control windows (now D6-3), T185 null note, T175 bright 1 questions.
+7. **Gaia DR4 from ESA CDN (3 Dec 2:55 am):** full vari_eclipsing_binary table downloading to `data/gaia_dr4_cdn_2026-12-03/` (1,788 Parquet, 400,260,250 bytes, MD5 checked; log fetch.log). When DONE: count rows (Donnie: 2,392,500; 172,199 with P > 5 d), write the P > 5 d subset in the columns `c2_dr4.py` reads, run it, then stop the two Heidelberg TAP waiters (tasks bcak682o1, b4bpfbqcp) ONLY for the main job; Jordan's neighbour query still needs TAP or a local cone on the CDN gaia_source.
+8. **Donnie pass 6** saved `research/DONNIE-AUDIT-6-2026-12-03.md`; lanes D6-1 to D6-6 in BUILD-QUEUE and Tree. Claude checked: the CDN file list (1,788 files, 400,260,250 bytes, exact) and the TIC 172900988 b T109 facts (SNR 8.3 and 15.7, both tier 2, TESS-SPOC 1.5/2.4). His catalogue funnels, N-body forecasts and yield model are NOT CHECKED.
 
 # LATEST (3 Dec 2026, 2:20 am Kuwait): CANONICAL STATUS, read this first (older blocks below are history; the 2 Dec 8:12 pm block's job URLs and "both queued" are SUPERSEDED)
 - **Donnie pass 5 saved** `research/DONNIE-AUDIT-5-2026-12-03.md`. Claude checked: target-list counts (G1 549, G2 895, G3 612, R1 2,056 = union), his 149 ranked leads (149 distinct, 0 on old lists), t138 E (0.81 + 0.37 rule A f 1.8; 1.24 + 0.57 rule B), eta arithmetic (25.4%, 13.8%, 48.3%; Pr0 at 28% = 3.7%, half-depth 11.9%), TOI-1338 S89/93/96/98 results in T109: all CONFIRMED. Catalogue counts (Prsa, TTC, IJspeert, spectroscopic) and Kepler-47 times NOT CHECKED.

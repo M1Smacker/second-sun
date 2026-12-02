@@ -142,3 +142,12 @@ TOI-1338 S89/93/96/98 (done in T109), Kepler-47 b S15/41/55/75/82, Kepler-47 c S
 
 ## T185 (node 3.4; Donnie pass 5 section 4): methods and sensitivity note on the null
 What G3/R1 measured (event excess, efficiencies, losses), NOT an occurrence limit. Ideal-case arithmetic re-derived by Claude: E 0.81 + 0.37 (t138 f 1.8 rule A) gives 25.4% at 95%; half-depth 48%; it is a planning number, not a result.
+
+## D6 lanes (Donnie pass 6, 3 Dec 2026, `research/DONNIE-AUDIT-6-2026-12-03.md`; one task each, ranked as he ranked them)
+- **D6-1 (node 3.3) New hosts against extra seasons.** Freeze 40 permitted design comparisons (extra usable seasons on design stars) beside T183's new hosts; time the first 10, no swaps; buy whichever gives more usable new phase per review hour (his tasks 1, 2, 11). His 500 ranked leads (14 grade A, 486 grade B) and the 40 formally detached A list are in the appendix; none certified ready.
+- **D6-2 (node 1.3) Same-conjunction pair rescue lane.** TIC 172900988 b: Petrova found both S21 transits and held both at tier 2 (ramp, gap edge, step; TESS-SPOC copy too noisy to agree). Prototype a narrow paired-event lane on S21 plus 24 design hosts with two-event plants and artifact pairs, at fixed alarm and review burden (tasks 4, 6, 14).
+- **D6-3 (node 1.3) Rebuild T184.** Split into (a) verified detection controls (TOI-1338, TIC 172900988 S21) and (b) forecast-only windows. His nominal N-body forecasts: Kepler-47 b and c in S119/S121/S126/S127 (Jul 2027 to Mar 2028), Kepler-1647 b S120 (Aug 2027, but G1, FENCE A), Kepler-38 b S125 (G1, FENCE A). Forecasts are never counted as found or missed.
+- **D6-4 (node 3.3) Rank by apparent transit depth, not magnitude** (task 12): 21 of 40 detached hosts give under 1,000 ppm for a 6 Earth-radius planet.
+- **D6-5 (node 1.3) Alternate product may veto only a dip it could have seen** (task 16): three states, agree / disagree / uninformative.
+- **D6-6 (node 3.3) Eclipse timing as adjudication only** (task 5): 156 design hosts with Tmag < 13 have enough eclipses; 12-system pilot, at most 4 h.
+- Lower: near-eclipse rescue lane (15), detector-position placebo (17), binary-specific stability (13), confirmation-rich ranking (18), short-host pilot (19), sequential hard stops (20), archival flagged leads (9, gain about 0.015), vetting protocol (10).
