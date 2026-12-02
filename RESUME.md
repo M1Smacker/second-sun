@@ -1,3 +1,14 @@
+# RESUME HERE (2 Dec 2026, 8:12 pm Kuwait): waiting on two Gaia DR4 jobs at Heidelberg, nothing else to do tonight
+
+- **Running on Ahmed's PC (he keeps it on tonight), both QUEUED at 8:11 pm, polling every 3 min:**
+  1. Main RS-060 download: job https://gaia.ari.uni-heidelberg.de/tap/async/1796231274796, log `data/gaia_dr4_2026-12-02/fetch.log` (Claude task bbef177m7). The older job 1796229344127 is GONE; ignore it.
+  2. Jordan's neighbours (private): job https://gaia.ari.uni-heidelberg.de/tap/async/1796231223126, log `data/community-help-2026-12-01/dr4_neighbours.log` (task br2729bv8).
+- **If a script died:** resume, never resubmit: `.venv/Scripts/python.exe -I research/stage3/rs060/fetch_dr4_slow_ebs.py <job url> >> fetch.log` (same for `dr4_neighbours.py <job url>`). Resubmit only if the job URL gives 404.
+- **When main lands (log says "rows 172199"):** `.venv/Scripts/python.exe -I research/stage3/rs060/c2_dr4.py dr4`; apply the rule in `research/stage3/rs060/RULES-2026-12-02.md` (90%/n>=30 per group, else DR4 stays WHO only); write `rs060/RESULT-2026-12-02.md` (plain verdict line first); downloads.csv row; RS-060 status in research-sessions.md; Tree node; ledger; commit (book publish waits for Ahmed's word).
+- **When Jordan's lands:** which neighbours (805, 801, 793, 794) are in DR4 EB, planetary-transit or vari_summary; add to `TIC459982800-NOTES.md` (not Git); offer Ahmed an updated draft (only he posts). vari_summary column names were unverified: if ERROR, fix names and resubmit.
+- **Tell Ahmed both together** ("tell me when both are in"): old vs new numbers, better or worse, what it changes. Weekly 34% at 7:54 pm, ceiling 40%, "dont spend it fully".
+- Rule (8:11 pm): auto-compact is now 400k; at every stop keep this block instantly resumable.
+
 # LATEST (2 Dec 2026, 7:38 pm Kuwait): RS-060 Gaia DR4 check running (Ahmed: cap raised to 40%, "dont spend it fully")
 
 - Ahmed, 7:22 pm: "check gaia dr4 completely. tell me what needs my answers first". Answers list given (T174 sittings, T175 bright 1 picture resent, PH1b two questions, T172 and Census forks). Weekly was 27% at 7:23 pm; stint cap 4 points.
