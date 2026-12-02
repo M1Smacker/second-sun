@@ -4,3 +4,4 @@
 3. Why Petrova held it back: "Because maybe it looked like a cut of data for a very tiny part. My answer might be 100% wrong so don't take my answer as automatically correct"
 
 # PH1b (RS-055) Q1, same time: when would you have believed it? "When gaps changed"
+# PH1b Q2 (10:46 pm, saved before Claude's answer is shown): "If it looks like a sudden cut or glitch in the data or a flare then I think it's from the camera"
