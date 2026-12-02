@@ -57,8 +57,9 @@ def interval(a, b):
     return [100 * float(d - np.hypot(pa - la, ub - pb)), 100 * float(d + np.hypot(ua - pa, pb - lb))]
 
 
-def verdict(diff, lo, hi):
-    if diff >= 40 and lo > 20:
+def verdict(diff, lo, hi, exact=None):
+    """exact: the 40-point test on whole counts (FIX 102, 3 Dec 2026, before any scored answer: 38 of 40 against 22 of 40 is exactly +40, but the float is 39.99999999999999)"""
+    if (diff >= 40 if exact is None else exact) and lo > 20:
         return "EYES CAN TELL THEM APART"
     return "EYES DO NOT HELP" if hi < 20 else "NOT CLEAR"
 
@@ -84,7 +85,8 @@ def report(key, ans):
         out.append(f"  {x}: {sum(by[x, 'A'])} of {len(by[x, 'A'])} | {sum(by[x, 'B'])} of {len(by[x, 'B'])}")
     out.append(f"If a full review of the one-reason pile went the same way (rough): at most {9.0 * s['A'].mean():.1f} points of planets, about {303 * s['B'].mean():.0f} more upside-down alarms "
                f"(79 today) and about {850 * s['D'].mean():.0f} more real events. This is not P.")
-    out.append("VERDICT: " + verdict(diff, lo, hi))
+    ka, na, kb, nb = int(s["A"].sum()), len(s["A"]), int(s["B"].sum()), len(s["B"])
+    out.append("VERDICT: " + verdict(diff, lo, hi, exact=100 * (ka * nb - kb * na) >= 40 * na * nb))
     return out
 
 
@@ -134,6 +136,7 @@ def selftest():
     chk.append(("a worked example (56 of 70 against 48 of 80: 5.24 to 33.39 points; not checked against the original paper)", abs(ex[0] - 5.24) < .01 and abs(ex[1] - 33.39) < .01))
     w = [interval(np.arange(40) < i, np.arange(40) < j) for i, j in ((40, 0), (0, 0), (40, 40))]
     chk.append(("all-yes and all-no groups still have uncertainty, and limits stay within -100 to 100", all(hi - lo > 10 and -100 <= lo and hi <= 100 + 1e-9 for lo, hi in w)))
+    chk.append(("exactly +40 (38 of 40 against 22 of 40, interval above 20) passes", v(38, 22) == "VERDICT: EYES CAN TELL THEM APART"))
     chk.append(("the verdict's edges", [verdict(40, 20.1, 60), verdict(39.9, 21, 60), verdict(45, 20, 70), verdict(5, -10, 19.9), verdict(5, -10, 20)] ==
                 ["EYES CAN TELL THEM APART", "NOT CLEAR", "NOT CLEAR", "EYES DO NOT HELP", "NOT CLEAR"]))
     for name, good in chk:
@@ -142,22 +145,110 @@ def selftest():
     sys.exit(0 if all(g for _, g in chk) else 1)
 
 
-def real(path, fingerprint):
-    done = D / "score-done.txt"
-    if done.exists():
-        sys.exit("already scored")
-    raw = (D / "key.json").read_bytes()
-    if hashlib.sha256(raw).hexdigest() != fingerprint:
-        sys.exit("STOP: the key is not the one committed before the first answer. No score.")
-    key = json.loads(raw)
-    rounds = [json.loads(l) for l in open(path, encoding="utf-8") if l.strip()]
+def drill():
+    """FIX 103 failure drill: made-up key and answers in a temporary folder, never data/t174"""
+    import tempfile
+    global report
+    key, rounds, ans = made_up(38, 22)
+    raw = json.dumps(key).encode()
+    fp = hashlib.sha256(raw).hexdigest()
+    chk = []
+
+    def run(path, d):
+        try:
+            real(str(path), fp, d)
+            return 0
+        except SystemExit as e:
+            return e.code or 0
+
+    def folder(t, name):
+        f = t / name
+        f.mkdir()
+        (f / "key.json").write_bytes(raw)
+        return f
+
+    def jsonl(path, rs):
+        path.write_text("".join(json.dumps(r) + "\n" for r in rs), encoding="utf-8")
+        return path
+    with tempfile.TemporaryDirectory() as t:
+        t = pathlib.Path(t)
+        good = jsonl(t / "rounds.jsonl", rounds)
+        bad = t / "bad.jsonl"
+        bad.write_text("{not json\n", encoding="utf-8")
+        f = folder(t, "a")
+        chk.append(("a broken answers file stops before the key is opened (no attempt file)", run(bad, f) != 0 and not (f / "score-attempt.txt").exists()))
+        f = folder(t, "b")
+        chk.append(("a good run saves the report with the right verdict", run(good, f) == 0 and "VERDICT: EYES CAN TELL THEM APART" in (f / "score-report.txt").read_text(encoding="utf-8")))
+        chk.append(("a second run refuses", run(good, f) != 0))
+        f = folder(t, "c")
+        opened = jsonl(t / "open.jsonl", [dict(rounds[0], status="open")] + rounds[1:])
+        chk.append(("a wrong sitting gives no score, the attempt is recorded, a rerun refuses",
+                    run(opened, f) != 0 and (f / "score-attempt.txt").exists() and not (f / "score-report.txt").exists() and run(good, f) != 0))
+        f = folder(t, "d")
+        keep = report
+
+        def crash(k, a):
+            raise KeyError("snr")
+        report = crash
+        try:
+            code = run(good, f)
+        finally:
+            report = keep
+        chk.append(("a crash while building the report: no report, failure recorded, a rerun refuses",
+                    code != 0 and not (f / "score-report.txt").exists() and "FAILED" in (f / "score-attempt.txt").read_text(encoding="utf-8") and run(good, f) != 0))
+    for name, ok in chk:
+        print("pass" if ok else "FAIL", "|", name)
+    print(f"DRILL: {sum(ok for _, ok in chk)} of {len(chk)} passed")
+    sys.exit(0 if all(ok for _, ok in chk) else 1)
+
+
+def real(path, fingerprint, d=D):
+    """FIX 103 (3 Dec 2026, before any scored answer). The answers file is read before the key. An attempt file, created exclusively, is the lock and is
+    written before the key is opened. The SAVED report (temp file, then rename) is the result. Any failure after the key is opened ends it for good:
+    no automatic retry, tell Ahmed. `drill` runs this on made-up files only."""
+    import os
+    attempt, report_file = d / "score-attempt.txt", d / "score-report.txt"
+    if (d / "score-done.txt").exists() or report_file.exists() or attempt.exists():
+        sys.exit("already scored or attempted: never run again; read score-attempt.txt and score-report.txt")
     try:
-        ans = answers(rounds, key)
-    except ValueError as e:
-        sys.exit(f"NO SCORE: {e}")
-    done.write_text("scored once")
-    print("\n".join(report(key, ans)))
+        rounds = [json.loads(l) for l in open(path, encoding="utf-8") if l.strip()]
+    except (OSError, ValueError) as e:
+        sys.exit(f"NO SCORE (key not opened): the answers file cannot be read: {e}")
+    with open(attempt, "x", encoding="utf-8") as f:                          # a second run at the same time fails here
+        f.write(f"key opened for the one score; answers file {path}\n")
+    try:
+        raw = (d / "key.json").read_bytes()
+        if hashlib.sha256(raw).hexdigest() != fingerprint:
+            sys.exit("STOP: the key is not the one committed before the first answer. No score.")
+        key = json.loads(raw)
+        try:
+            ans = answers(rounds, key)
+        except ValueError as e:
+            sys.exit(f"NO SCORE: {e}")
+        text = "\n".join(report(key, ans)) + "\n"
+        tmp = report_file.with_suffix(".tmp")
+        with open(tmp, "w", encoding="utf-8") as f:
+            f.write(text)
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(tmp, report_file)
+    except SystemExit as e:
+        with open(attempt, "a", encoding="utf-8") as f:
+            f.write(f"ended without a score: {e.code}\n")
+        raise
+    except Exception as e:
+        with open(attempt, "a", encoding="utf-8") as f:
+            f.write(f"FAILED after the key was opened: {e!r}. No retry; tell Ahmed.\n")
+        sys.exit(f"FAILED after the key was opened: {e!r}. No retry; tell Ahmed.")
+    print(text + f"saved: {report_file}")
 
 
 if __name__ == "__main__":
-    selftest() if sys.argv[1] == "selftest" else real(sys.argv[2], sys.argv[3])
+    if sys.argv[1:2] == ["selftest"]:
+        selftest()
+    elif sys.argv[1:2] == ["drill"]:
+        drill()
+    elif sys.argv[1:2] == ["real"] and len(sys.argv) == 4:
+        real(sys.argv[2], sys.argv[3])
+    else:
+        sys.exit("use: selftest | drill | real <rounds.jsonl> <sha256>")

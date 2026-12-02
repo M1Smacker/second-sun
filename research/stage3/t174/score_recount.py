@@ -39,8 +39,8 @@ def agree(text, res):
     m = re.search(r"K minus F: ([+-][\d.]+) points \(([+-][\d.]+) to ([+-][\d.]+)\)", text)
     ok &= bool(m) and abs(float(m[1]) - diff) < 0.06 and abs(float(m[2]) - lo) < 0.06 and abs(float(m[3]) - hi) < 0.06
     v = re.search(r"^VERDICT: (.*)$", text, re.M)
-    lim = [float(m[2]), float(m[3])] if m else [0, 0]                                                      # the report's own interval decides; this checks its wording
-    want = "EYES CAN TELL THEM APART" if round(diff, 9) >= 40 and lim[0] > 20 else "EYES DO NOT HELP" if lim[1] < 20 else "NOT CLEAR"
+    # FIX 102 (3 Dec 2026): its own solved limits and whole counts decide, never the printed, rounded numbers
+    want = "EYES CAN TELL THEM APART" if 100 * (yes["A"] * n["B"] - yes["B"] * n["A"]) >= 40 * n["A"] * n["B"] and lo > 20 else "EYES DO NOT HELP" if hi < 20 else "NOT CLEAR"
     return ok and bool(v) and v[1] == want
 
 
@@ -55,6 +55,13 @@ def dry():
         ok = agree(text, numbers(rounds, key))
         good &= ok
         print("pass" if ok else "FAIL", f"| {a} of 40 planets kept and {b} of 40 fakes passed: both scripts agree | {text.splitlines()[-1]}")
+    bad = 0                                                                  # FIX 102: every possible pair of counts; both scripts must give the same verdict
+    for a in range(41):
+        for b in range(41):
+            k2, r2, _ = S.made_up(a, b, seed=1)
+            bad += not agree("\n".join(S.report(k2, S.answers(r2, k2))), numbers(r2, k2))
+    good &= bad == 0
+    print("pass" if bad == 0 else "FAIL", f"| all 1,681 pairs of counts: both scripts agree ({bad} differ)")
     key, rounds, ans = S.made_up(34, 4)
     text = "\n".join(S.report(key, S.answers(rounds, key)))
     swap = copy.deepcopy(key)
