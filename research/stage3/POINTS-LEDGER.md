@@ -8,9 +8,9 @@ Rows are copied from the files named, not re-run tonight. "Fresh" means a new pl
 
 | Change | Gain (95% range) | Alarms (real / upside-down) | Why it was not taken | Source |
 |---|---|---|---|---|
-| D2: notch score at threshold 6 + depth cap | +2.78 fresh (rule a) | 140 / 76 | Failed rule f by 0.01 (Saturn bench must not drop) | `stage3/d2/D2-RESULT-2026-11-30.md` |
-| C3: depth cap + ramp and gap-edge holds released | +2.66 choosing, +1.56 fresh | 173 / 73 | Under the +2.0 fresh minimum (F1 rule 2) | `fable-method/X11-SAFE-RELEASES.md` |
-| X1: cap + release rule R2 + mask timing M2 | +3.94 fresh (+2.18 to +6.04), P 56.1 | 172 / 66 | Rule 4: too many NEW real events (M2 17.1, R2 11.0); M2's new ones are mostly eclipse leftovers | `fable-method/X1-FRESH-SEED.md`, X5 |
+| D2: ordinary box detector at threshold 6 (was 7) + depth cap. **Corrected 2 Dec, 8:56 pm (Codex 040): NOT the notch** | +2.78 fresh, seed 2026112401 (+1.49 to +4.11) | 140 / 76 (Codex 040 recount CONFIRMED) | Failed rule f by 0.01 (Saturn bench must not drop) | `stage3/d2/D2-RESULT-2026-11-30.md` |
+| C3: depth cap + ramp and gap-edge holds released | +2.66 choosing (Codex 040: +2.66, +1.66 to +3.76, CONFIRMED), +1.56 fresh | 173 / 73; new-real rule excess +3.0 (passes) | Under the +2.0 fresh minimum (F1 rule 2) | `fable-method/X11-SAFE-RELEASES.md` |
+| X1: cap + release rule R2 + mask timing M2 | +4.08 choosing (Codex 040, CONFIRMED), +3.94 fresh (+2.18 to +6.04) | 172 / 66; new-real rule excess +27.1 (fails) | Rule 4: too many NEW real events (M2 17.1, R2 11.0); M2's new ones are mostly eclipse leftovers | `fable-method/X1-FRESH-SEED.md`, X5 |
 | F1: B + cap + dump shape DS + M2 | +3.3 (+2.0 to +4.7) choosing; Saturn bench +2.9 | 156 / 59 | Rule 4 (DS 12.1, M2 17.1) | `fable-method/F1-PETROVA-1.1-VERDICT.md` |
 | Notch N1 at 6.5 (Codex 030) | +2.09 fresh | inside limits | Failed rule f (Saturn bench R 34.2 to 31.7) | `stage3/rs039/RECOUNT-030-2026-11-18.md` |
 | Dump hold released by shape (DS) alone | +1.89 (+1.06 to +2.79) | +19 / +3 | Rule 4 | F4 |
@@ -35,6 +35,6 @@ Rows are copied from the files named, not re-run tonight. "Fresh" means a new pl
 Codex 028 lever (ceiling under 1 point); D1 (failed a, b, f, g); per-box window A12 and fallback A13 (no gain over notch); M4 mask (-5.6); mono-cbp head-to-head T173 (NOT TESTED, 14% bump hits).
 
 ## Honest reading
-- The rule-safe pieces are D2's notch (+2.8 fresh) and C3 (+1.6 fresh). They overlap partly; a stack of them is LIKELY worth +3 to +4, NOT TESTED.
+- The rule-safe pieces are D2 (box at 6 + cap, +2.8 fresh) and C3 (+1.6 fresh); the notch N1 (030) is a separate change. They overlap partly; a stack of them is LIKELY worth +3 to +4, NOT TESTED.
 - X1 and F1 are bigger (+3 to +4) but carry new real events that are mostly eclipse leftovers: real false leads, the reason rule 4 exists. Fixing the leftover eclipses (so M2 stops making them) would unlock part of that; NOT TESTED.
 - Nothing here reaches +10 alone. P 85 has no known route.
