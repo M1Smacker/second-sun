@@ -127,3 +127,5 @@ abtsevich_zenodo | zenodo.org | RS-007 research; each logged in research/downloa
 - 1 Dec 2026, 6:48 pm: T173 real comparison (`t173/run_real.sh`), once, on files we already have (160 design stars; no download). 18,878 runs for each tool. The estimate of 2 to 3 hours is a guess.
 
 - 1 Dec 2026, 9:10 pm: T173 real comparison finished (report and recount saved). **NOT TESTED**; the recount agrees. Nothing is running.
+
+- 2 Dec 2026, 7:32 pm: RS-060 Gaia DR4 download (slow eclipsing binaries, P over 5 d, 172,199 rows expected, maybe 50 to 80 MB) from the Heidelberg ARI mirror, async query, into `data/gaia_dr4_2026-12-02/` (`research/stage3/rs060/fetch_dr4_slow_ebs.py`). Why: test whether DR4 periods can serve Census and the mask.
