@@ -26,6 +26,7 @@
 - **12:00 am, 3 Dec: Donnie's copy-paste brief given in chat (read-only audit plus small and big P gains; full repo read; no Codex/Work tasks; no local access; sealed light is not in the repo). Waits for Donnie's reply via Ahmed; then check each idea against POINTS-LEDGER and give a verdict.**
 - **12:18 am, 3 Dec: Donnie audit 1 saved (`research/DONNIE-AUDIT-1-2026-12-03.md`); Claude CONFIRMED matching reuse (040b_recount.py l.141) and FIX 84 closed; 040c brief amended before start (one-to-one diagnostic, secondary phase and alternate product first); ledger section D. Follow-up prompt for Donnie given to Ahmed (injection code, arm symmetry, tier logic; joint-fit test design; faint-star papers). Paste-back waits on Donnie.**
 - **12:20 am: Donnie work queue of six read-only tasks: `research/DONNIE-QUEUE-2026-12-03.md` (sent to Ahmed; he feeds them one at a time). Check key claims of each answer before the ledger.**
+- **12:37 am: Donnie pass 2 saved (`research/DONNIE-AUDIT-2-2026-12-03.md`), graded about 8/10; CONFIRMED before/after context imbalance in 033_planet_score.py l.283-284/310; 040c amendment 2 added before start; ledger updated. Donnie's next use: check Codex 040c's numbers after it reports.**
 - Rule (8:11 pm): auto-compact is now 400k; at every stop keep this block instantly resumable.
 
 # LATEST (2 Dec 2026, 7:38 pm Kuwait): RS-060 Gaia DR4 check running (Ahmed: cap raised to 40%, "dont spend it fully")
