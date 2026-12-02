@@ -38,7 +38,7 @@ if len(sys.argv) > 1:                      # resume an existing job instead of s
 else:
     for k in range(80):                    # submitting also fails under load: retry every 3 min
         try:
-            job = post(BASE, {"REQUEST": "doQuery", "LANG": "ADQL", "FORMAT": "csv", "QUERY": sql, "MAXREC": "250000", "PHASE": "RUN"}).geturl()
+            job = post(BASE, {"REQUEST": "doQuery", "LANG": "ADQL", "FORMAT": "csv", "QUERY": sql, "MAXREC": "250000", "EXECUTIONDURATION": "14400", "PHASE": "RUN"}).geturl()
             break
         except Exception as e:
             print(time.strftime("%H:%M:%S"), "submit retry", k, e, flush=True); time.sleep(180)
@@ -46,6 +46,7 @@ else:
         sys.exit("could not submit")
 print("job", job, flush=True)
 print("maxRec ok:", b'"maxrec">250000' in get(job).lower(), flush=True)
+import re as _re; print("executionDuration:", _re.findall(rb"<executionDuration>([0-9]+)", get(job)), flush=True)   # 2 Dec, 9:01 pm: first job ABORTED at the 1800 s default
 t0 = time.time()
 while True:
     phase = get(job + "/phase").decode().strip()
