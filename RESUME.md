@@ -1,4 +1,10 @@
-# LATEST (1 Dec 2026, 10:23 pm Kuwait): book 3.15.0 is LIVE; Ahmed can start the 20 practice items
+# LATEST (2 Dec 2026, 11:26 am Kuwait): Ahmed on a break today; Jordan's candidate reviewed
+
+- Ahmed is taking 2 Dec off, so probably no Second Sun work. **Cap is now 25% weekly.**
+- Jordan (Planet Hunters) replied by private message and on the forum about TIC 459982800. I gave Ahmed my view and a draft reply (only Ahmed posts). Private notes: `data/community-help-2026-12-01/TIC459982800-NOTES.md` (not in Git). No light curve or pixel opened.
+- Everything else is unchanged from the block below: the practice items still wait for Ahmed.
+
+# EARLIER (1 Dec 2026, 10:23 pm Kuwait): book 3.15.0 is LIVE; Ahmed can start the 20 practice items
 
 - **3.15.0 is confirmed live** (gh-pages `72e3807`, from main `2c2cd981`). All release checks passed. The Blind review page and both practice files are live and match the commit. `key.json` and `deck-scored.json` give 404. The answers file isn't in offline mode.
 - **Waiting for Ahmed:** 20 practice items at https://m1smacker.github.io/second-sun/blind-review/, on one device and one browser. **After practice:** ask if anything was unclear, fix it on made-up items only, and test it. Then freeze the page, commit its fingerprint and publish the scored deck. Practice never counts. **Once the scored test starts, the page can't change.**
