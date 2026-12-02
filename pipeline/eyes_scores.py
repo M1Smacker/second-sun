@@ -10,7 +10,8 @@ import eyes_firestore as F
 
 ROOT = pathlib.Path(r"D:\second-sun")
 PUBLIC, LOCAL = ROOT / "research" / "eyes-scores" / "rounds.jsonl", ROOT / "data" / "eyes-real" / "rounds.jsonl"
-REHEARSAL = ROOT / "research" / "eyes-scores" / "rehearsal-rounds.jsonl"   # rung 3 rounds (book/docs/rehearsal.md): mode "practice" in the cloud, kept apart so they never mix into the practice stats
+REHEARSAL = ROOT / "research" / "eyes-scores" / "rehearsal-rounds.jsonl"
+BLIND = ROOT / "data" / "t174" / "scored-rounds.jsonl"   # FIX 104 (3 Dec 2026): T174 scored sittings stay private (data/ is never in Git); practice stays public   # rung 3 rounds (book/docs/rehearsal.md): mode "practice" in the cloud, kept apart so they never mix into the practice stats
 
 
 # Devices that are Claude's own browser, not Ahmed's phone. The cloud copy is create-only, so a test round that reached it cannot be deleted; it is ignored here instead.
@@ -21,6 +22,10 @@ TEST_DEVICES = {"g5hko8"}
 def is_test(r):
     return (str(r.get("source", "")).startswith("e2e") or str((r.get("device") or {}).get("label", "")).lower().startswith("e2e")
             or str((r.get("device") or {}).get("id", "")) in TEST_DEVICES)
+
+
+def is_scored_blind(r):
+    return str(r.get("source", "")).startswith("blind-review-v1:") and "scored" in str(r.get("source", ""))
 
 
 def is_rehearsal(r):
@@ -46,11 +51,13 @@ def main():
     rounds = [r for r in F.list_rounds() if not is_test(r)]
     real = [r for r in rounds if r.get("mode") == "real"]
     reh = [r for r in rounds if r.get("mode") != "real" and is_rehearsal(r)]
-    plain = [r for r in rounds if r.get("mode") != "real" and not is_rehearsal(r)]
+    blind = [r for r in rounds if is_scored_blind(r)]
+    plain = [r for r in rounds if r.get("mode") != "real" and not is_rehearsal(r) and not is_scored_blind(r)]
+    save(BLIND, blind) if blind or BLIND.exists() else None
     changed_public = save(PUBLIC, plain)
     changed_reh = save(REHEARSAL, reh)
     save(LOCAL, real) if real or LOCAL.exists() else None
-    print(f"read {len(rounds)} round(s) from the cloud: {len(plain)} practice/test, {len(reh)} rehearsal, {len(real)} real. Public file {'updated' if changed_public else 'unchanged'}.")
+    print(f"read {len(rounds)} round(s) from the cloud: {len(plain)} practice/test, {len(reh)} rehearsal, {len(real)} real, {len(blind)} scored blind-review sittings (private).  Public file {'updated' if changed_public else 'unchanged'}.")
     devs = {}
     for r in rounds:                                            # the book only uploads from Ahmed's devices; a device that is not his would show up here
         d = str((r.get("device") or {}).get("id", "?")); devs[d] = devs.get(d, 0) + 1

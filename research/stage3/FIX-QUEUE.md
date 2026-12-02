@@ -91,7 +91,7 @@ New items continue from 93. Closed today (text in the archive): 12 superseded by
 ## FIX 103 (node 1; Donnie pass 3; CONFIRMED by reading score.py:145-163; OPEN, same yes as FIX 102): T174 one shot can be spent with no saved result
 `real()` writes score-done.txt BEFORE the report is built and only prints it. A crash in `report` or a lost window spends the one shot. Fix: build and save the report file first (temp file, then rename), and that saved report is the "done" marker; parse rounds before reading the key; a dry failure drill on made-up files only.
 
-## FIX 104 (node 1; Donnie pass 3; CONFIRMED by reading pipeline/eyes_scores.py:18-21; OPEN): scored blind-review rounds would go to the PUBLIC rounds file
+## FIX 104 (node 1; Donnie pass 3; CONFIRMED by reading pipeline/eyes_scores.py:18-21; DONE 3 Dec 1:28 am, routing test 4 of 4, public file had 0 scored rounds): scored blind-review rounds would go to the PUBLIC rounds file
 Rounds with mode "test" (the scored T174 sittings) fall in `plain` and are saved to research/eyes-scores/rounds.jsonl, which is committed. Answers are not the key, so blindness is not broken, but practice_read.py would also print them beside practice truth. Fix: route source "blind-review-v1:t174-scored-1" to data/ only before the next pull.
 
 ## FIX 105 (node 3.3; Donnie pass 3; CONFIRMED: gaia_join.py:62,72-73 read phot_g_mean_mag, DR4 fetch has g_median; OPEN, before any Census use of DR4): census join fails on the DR4 file
