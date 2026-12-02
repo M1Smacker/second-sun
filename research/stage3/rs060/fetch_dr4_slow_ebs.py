@@ -23,12 +23,25 @@ def post(url, data=None):
     return urllib.request.urlopen(req, timeout=120)
 
 
-r = post(BASE, {"REQUEST": "doQuery", "LANG": "ADQL", "FORMAT": "csv", "QUERY": sql, "PHASE": "RUN"})
-job = r.geturl()
+def get(url, timeout=60):                  # release-day load: retry 502/503 and timeouts instead of failing
+    for k in range(40):
+        try:
+            return urllib.request.urlopen(url, timeout=timeout).read()
+        except Exception as e:
+            print(time.strftime("%H:%M:%S"), "retry", k, url[-40:], e, flush=True)
+            time.sleep(30)
+    sys.exit("gave up on " + url)
+
+
+if len(sys.argv) > 1:                      # resume an existing job instead of submitting a new one
+    job = sys.argv[1]
+else:
+    job = post(BASE, {"REQUEST": "doQuery", "LANG": "ADQL", "FORMAT": "csv", "QUERY": sql, "MAXREC": "250000", "PHASE": "RUN"}).geturl()
 print("job", job, flush=True)
+print("maxRec ok:", b'"maxrec">250000' in get(job).lower(), flush=True)
 t0 = time.time()
 while True:
-    phase = urllib.request.urlopen(job + "/phase", timeout=60).read().decode().strip()
+    phase = get(job + "/phase").decode().strip()
     print(time.strftime("%H:%M:%S"), phase, flush=True)
     if phase in ("COMPLETED", "ERROR", "ABORTED"):
         break
@@ -38,6 +51,9 @@ while True:
 if phase != "COMPLETED":
     print(urllib.request.urlopen(job + "/error", timeout=60).read().decode()[:2000])
     sys.exit(1)
-data = urllib.request.urlopen(job + "/results/result", timeout=1800).read()
+data = get(job + "/results/result", timeout=1800)
 open(OUT, "wb").write(data)
-print("rows", data.count(b"\n") - 1, "bytes", len(data))
+n = data.count(b"\n") - 1
+print("rows", n, "bytes", len(data))
+if n != 172199:
+    sys.exit("STOP: expected 172,199 rows (count at Heidelberg, 7:32 pm); the answer may be cut off")

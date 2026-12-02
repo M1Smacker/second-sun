@@ -1,3 +1,10 @@
+# LATEST (2 Dec 2026, 7:38 pm Kuwait): RS-060 Gaia DR4 check running (Ahmed: cap raised to 40%, "dont spend it fully")
+
+- Ahmed, 7:22 pm: "check gaia dr4 completely. tell me what needs my answers first". Answers list given (T174 sittings, T175 bright 1 picture resent, PH1b two questions, T172 and Census forks). Weekly was 27% at 7:23 pm; stint cap 4 points.
+- CONFIRMED on ESA pages: DR4 is released; epoch J2017.5, TCB; `vari_eclipsing_binary.reference_time` = BJD(TCB) - 2455197.5 (same as DR3, so BTJD = ref - 1802.5); DR4 source ids are not DR3's; known issues: eclipse duration errors sometimes 0, about 3 M binaries lack proper motion in gaia_source (use all_source_astrometry), scanning-law periods are a flag.
+- ESA archive refused anonymous jobs (queue of 50 full). Heidelberg ARI mirror has gaiadr4: 172,199 rows with frequency < 0.2. Rules committed first: `research/stage3/rs060/RULES-2026-12-02.md` (`4527a0c9`).
+- Download running: async job https://gaia.ari.uni-heidelberg.de/tap/async/1796229344127 (MAXREC 250000; first job aborted because the default 100,000-row cap would have cut it). Resume with `rs060/fetch_dr4_slow_ebs.py <job url>` -> `data/gaia_dr4_2026-12-02/dr4_slow_ebs.csv`, log `fetch.log`; stops unless 172,199 rows. Then `rs060/c2_dr4.py dr4` (`dr3` mode reproduced C2 exactly: TTC4 7/131, Prsa 50/90, landing 63%, TTC3 0). Then RESULT note, downloads.csv row, Tree, ledger, tell Ahmed.
+
 # LATEST (2 Dec 2026, 5:03 pm Kuwait): T174 page frozen; scored test (book 3.16.0) publishing
 
 - Ahmed, 4:58 pm: "No, all clear" about practice. Page code frozen and fingerprinted in `research/stage3/t174/FREEZE-2026-12-02.md` (commit `846a9d39`); `freeze_check.py` must PASS before every publish and before scoring.
