@@ -29,14 +29,21 @@ def get(url, timeout=60):                  # release-day load: retry 502/503 and
             return urllib.request.urlopen(url, timeout=timeout).read()
         except Exception as e:
             print(time.strftime("%H:%M:%S"), "retry", k, url[-40:], e, flush=True)
-            time.sleep(30)
+            time.sleep(180)
     sys.exit("gave up on " + url)
 
 
 if len(sys.argv) > 1:                      # resume an existing job instead of submitting a new one
     job = sys.argv[1]
 else:
-    job = post(BASE, {"REQUEST": "doQuery", "LANG": "ADQL", "FORMAT": "csv", "QUERY": sql, "MAXREC": "250000", "PHASE": "RUN"}).geturl()
+    for k in range(80):                    # submitting also fails under load: retry every 3 min
+        try:
+            job = post(BASE, {"REQUEST": "doQuery", "LANG": "ADQL", "FORMAT": "csv", "QUERY": sql, "MAXREC": "250000", "PHASE": "RUN"}).geturl()
+            break
+        except Exception as e:
+            print(time.strftime("%H:%M:%S"), "submit retry", k, e, flush=True); time.sleep(180)
+    else:
+        sys.exit("could not submit")
 print("job", job, flush=True)
 print("maxRec ok:", b'"maxrec">250000' in get(job).lower(), flush=True)
 t0 = time.time()
@@ -45,9 +52,9 @@ while True:
     print(time.strftime("%H:%M:%S"), phase, flush=True)
     if phase in ("COMPLETED", "ERROR", "ABORTED"):
         break
-    if time.time() - t0 > 4 * 3600:
-        sys.exit("gave up after 4 h")
-    time.sleep(30)
+    if time.time() - t0 > 16 * 3600:
+        sys.exit("gave up after 16 h")
+    time.sleep(180)
 if phase != "COMPLETED":
     print(urllib.request.urlopen(job + "/error", timeout=60).read().decode()[:2000])
     sys.exit(1)
