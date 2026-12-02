@@ -11,7 +11,7 @@
 3. **A diagnosis is not a gain.** T175 and T173 can point to a route, but they cannot pass the mark. At most **two routes** may go to a confirmation test. Each gets one run on fresh planets, with its rules committed first and no second try. Two tries give luck two chances, so the report must say so. A pass only makes a proposal. It still needs two keys and Ahmed's yes.
 4. **Eyes (T174)** give their own score, "filter plus eyes". It is never called P. Before any scored test, its written rules must set the number of dips Ahmed can really review, the planets kept, the fakes passed and a pass mark. The G1 fence stays.
 5. **If nothing reaches the mark by the last day, we stop chasing P.** Then Ahmed chooses one final search, or a careful end with a clear account of what was searched and what could have been missed. Reaching the mark does not force anyone to go on. **Ahmed can stop at any time.**
-6. No small filter fixes in these weeks. T172 (the D2 retest) and T171 (new pixel rules) stay on hold. Bugs that could make a result wrong are still fixed.
+6. **Replaced 2 Dec 2026, 8:44 pm (Ahmed: "Yes, approve it"): small real steps are now the main path, judged by `research/stage3/SMALL-STEP-RULE-2026-12-02.md`; every measurement goes in `research/stage3/POINTS-LEDGER.md`; small gains count toward the +10.** Old text: No small filter fixes in these weeks. T172 (the D2 retest) and T171 (new pixel rules) stay on hold. Bugs that could make a result wrong are still fixed.
 
 ## The order
 1. **T175:** split the old missed-planet table by brightness (choosing planets, B). Then study missed design-star examples with Ahmed, who answers before seeing Claude's answer. One example is never a rate.

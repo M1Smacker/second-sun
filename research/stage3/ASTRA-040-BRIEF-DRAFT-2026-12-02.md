@@ -2,7 +2,7 @@
 
 ## Before you start (Claude does steps 0a and 0b)
 0a. Your worktree D:\second-sun-astra is reset to current main on a new branch `astra/040-p-gains`; `pipeline/` already matched main on 2 Dec, 8:30 pm, the notes did not (180 commits behind).
-0b. Read AGENTS.md, `research/stage3/POINTS-LEDGER.md`, `research/stage3/SMALL-STEP-RULE-DRAFT-2026-12-02.md` (as approved), F4, F1, X1, X5/X11, D2-RESULT, RECOUNT-030.
+0b. Read AGENTS.md, `research/stage3/POINTS-LEDGER.md`, `research/stage3/SMALL-STEP-RULE-2026-12-02.md`, F4, F1, X1, X5/X11, D2-RESULT, RECOUNT-030.
 
 ## Your job
 Raise P (share of possible planted planets reaching tier 1) by small, real, stackable steps, against B on frozen Petrova 1.0.0 (P 48.4, alarms 174 / 79). You may read every part of the filter.

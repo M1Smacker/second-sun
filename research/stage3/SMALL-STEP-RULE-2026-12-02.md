@@ -1,6 +1,6 @@
-# Small-step pass rule: DRAFT for Ahmed's yes (Claude, 2 Dec 2026, 8:45 pm)
+# Small-step pass rule: APPROVED by Ahmed, 2 Dec 2026, 8:44 pm ("Yes, approve it"); written by Claude 8:45 pm draft
 
-Replaces, if Ahmed says yes: four-week plan rule 6 ("No small filter fixes in these weeks") and, for small steps only, the +2.0 minimum of F1 rule 2. The +10 mark, the 28 Dec last day and the stop rule of the four-week plan stay; small gains count toward the +10.
+Replaces (approved): four-week plan rule 6 ("No small filter fixes in these weeks") and, for small steps only, the +2.0 minimum of F1 rule 2. The +10 mark, the 28 Dec last day and the stop rule of the four-week plan stay; small gains count toward the +10.
 
 **Honest note:** this rule is written after the ledger numbers were seen. That is why every step is judged only on a NEW planet seed, never used and never looked at, and why only one combined run is allowed.
 
