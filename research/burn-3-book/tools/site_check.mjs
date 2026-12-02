@@ -948,18 +948,20 @@ async function blindTest(cloudOnly) {
   await new Promise((r) => server.listen(0, "127.0.0.1", r));
   const b = await launch(mode), out = { mode, checks: 0, fails: [] };
   const ok = (c, m) => { out.checks++; if (!c) out.fails.push(m); };
-  const fake = `window.SSEYES_CLOUD_BASE = "http://127.0.0.1:${server.address().port}"; window.__ans = 0; window.__deck = 0; (() => {
+  const fake = `window.SSEYES_CLOUD_BASE = "http://127.0.0.1:${server.address().port}"; window.__ans = 0; window.__deck = 0; window.__sdeck = 0; (() => {
     const items = Array.from({ length: 20 }, (_, k) => ({ id: (k + 1).toString(16).padStart(16, "0"), p1: Array.from({ length: 672 }, (_, i) => i > 300 && i < 330 ? null : Math.round(300 * Math.sin(i / 50))),
       p2: Array.from({ length: 480 }, (_, i) => i > 220 && i < 260 ? -900 : (i * 37) % 200 - 100), ecl: [[3, 3.4]], tc: 10, box_h: 6.5, t_lo: 9, t_hi: 11, sigma: k ? 150 : 53469.5, phase: 0.3, wp: 0.04, ws: 0.04 }));
     const deck = { v: 1, id: "made-up-20", kind: "practice", size: 20, items };
+    const sdeck = { v: 1, id: "made-up-scored", kind: "scored", size: 20, items: [...items, ...items.map((x, k) => ({ ...x, id: (k + 101).toString(16).padStart(16, "0") }))] };
     const answers = { v: 1, deck: "made-up-20", answers: Object.fromEntries(items.map((x, i) => [x.id, ["planet", "fake", "unknown"][i % 3]])) };
     const real = window.fetch.bind(window), reply = (x) => Promise.resolve(new Response(JSON.stringify(x), { status: 200, headers: { "Content-Type": "application/json" } }));
     window.fetch = (u, o) => { const s = String(u && u.url || u);
       if (s.includes("practice-deck.json")) { window.__deck++; return reply(deck); }
+      if (s.includes("scored-deck.json")) { window.__sdeck++; return reply(sdeck); }
       if (s.includes("practice-answers.json")) { window.__ans++; return reply(answers); }
       return real(u, o); };
   })();`;
-  const open = async (q = "") => { await goto(b, base + "blind-review/" + q); ok(await waitFor(b, `!!document.querySelector(".ss-blind .ss-rh__go")`, 15000), "the start or answers button did not appear"); };
+  const open = async (q = "") => { await goto(b, base + "blind-review/practice/" + q); ok(await waitFor(b, `!!document.querySelector(".ss-blind .ss-rh__go")`, 15000), "the start or answers button did not appear"); };
   const answer = async (k) => {
     await waitFor(b, `new RegExp("item ${k + 1} of 20", "i").test((document.querySelector(".ss-rh__prog") || {}).innerText || "")`, 5000);
     await b.evaluate(`document.querySelectorAll(".ss-blind__ans button")[${k % 3}].click(); document.querySelector(".ss-rh__lock").click()`);
@@ -971,7 +973,7 @@ async function blindTest(cloudOnly) {
     if (cloudOnly) {
       await b.send("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
       for (const owner of [false, true]) {
-        await goto(b, base + "blind-review/"); await b.evaluate(`localStorage.clear()`); await open(owner ? "?o=1#owner" : "");
+        await goto(b, base + "blind-review/practice/"); await b.evaluate(`localStorage.clear()`); await open(owner ? "?o=1#owner" : "");
         ok((await b.evaluate(`window.__deck`)) === 1, "the made-up deck must replace the real one");
         await b.evaluate(`document.querySelector(".ss-rh__go").click()`);
         for (let k = 0; k < 20; k++) {
@@ -993,7 +995,7 @@ async function blindTest(cloudOnly) {
       for (const [w, h] of [[390, 844], [768, 1024], [1440, 900]]) {
         const tag = `${w}x${h}`;
         await b.send("Emulation.setDeviceMetricsOverride", { width: w, height: h, deviceScaleFactor: 1, mobile: w < 768 });
-        await goto(b, base + "blind-review/"); await b.evaluate(`localStorage.removeItem("ss-blind-review-v1")`); await open();
+        await goto(b, base + "blind-review/practice/"); await b.evaluate(`localStorage.removeItem("ss-blind-review-v1")`); await open();
         ok((await b.evaluate(`window.__deck`)) === 1, `${tag}: the made-up deck must replace the real one`);
         ok(await b.evaluate(`document.querySelector(".ss-blind").innerText.includes("same device and the same browser")`), `${tag}: the one-device message is missing`);
         await b.evaluate(`document.querySelector(".ss-rh__go").click()`); await sleep(400);
@@ -1023,6 +1025,18 @@ async function blindTest(cloudOnly) {
         ok(z.svg === 3 && z.h >= 44 && z.pad >= 24 && z.side <= 1 && z.txt.includes("You said: Planet-like. It was: Planted planet."), `${tag}: an open row needs its 3 pictures, 44 px, room for its icon and no sideways scroll (${JSON.stringify(z)})`);
         r = await saved(); ok(r.length === 1 && r[0].status === "done" && r[0].a.length === 20, `${tag}: one finished sitting of 20 is saved`);
       }
+      // the scored page (made-up scored deck of 2 sittings): it starts sitting 1, never offers or loads answers, and keeps sittings apart
+      await b.send("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
+      await goto(b, base + "blind-review/"); await b.evaluate(`localStorage.removeItem("ss-blind-review-v1")`);
+      ok(await waitFor(b, `!!document.querySelector(".ss-blind .ss-rh__go")`, 15000), "scored: the start button did not appear");
+      ok((await b.evaluate(`window.__sdeck`)) === 1 && (await b.evaluate(`window.__deck`)) === 0, "scored: the made-up scored deck must replace the real one, and the practice deck must not load");
+      ok((await b.evaluate(`document.querySelector(".ss-rh__go").textContent`)).includes("Start sitting 1 of 2"), "scored: the button must start sitting 1 of 2");
+      ok(await b.evaluate(`document.querySelector(".ss-blind").innerText.includes("can't be scored together")`), "scored: the two-device warning is missing");
+      await b.evaluate(`document.querySelector(".ss-rh__go").click()`);
+      for (let k = 0; k < 20; k++) await answer(k);
+      ok(await waitFor(b, `(document.querySelector(".ss-rh__go") || {}).textContent === "Start sitting 2 of 2 (20 items)"`, 8000), "scored: after 20 answers the page must offer sitting 2, not an end screen");
+      ok(!(await b.evaluate(`!!${reveal}`)) && (await b.evaluate(`window.__ans`)) === 0, "scored: no answers button and no answers file");
+      const rs = await saved(); ok(rs.length === 1 && rs[0].status === "done" && rs[0].mode === "test" && rs[0].a.length === 20, "scored: one finished test sitting of 20 is saved");
       ok(calls.length === 0, `the page test must send nothing (${calls.length} calls)`);
     }
     out.errors = b.errors.filter((e) => !/serviceWorker|sw\.js/.test(e));

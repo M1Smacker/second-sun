@@ -1,4 +1,11 @@
-# LATEST (2 Dec 2026, 12:21 pm Kuwait): Ahmed did the 20 practice items; read and saved
+# LATEST (2 Dec 2026, 5:03 pm Kuwait): T174 page frozen; scored test (book 3.16.0) publishing
+
+- Ahmed, 4:58 pm: "No, all clear" about practice. Page code frozen and fingerprinted in `research/stage3/t174/FREEZE-2026-12-02.md` (commit `846a9d39`); `freeze_check.py` must PASS before every publish and before scoring.
+- Book 3.16.0: `blind-review.md` now loads `assets/t174/scored-deck.json` (byte copy of `data/t174/deck-scored.json`, 120 items, 6 sittings of 20, no answers). Practice moved to `blind-review/practice.md` (answers still viewable). `public_check_scored.py` replaces `public_check.py` for this phase: PASS (and FAILs on a changed deck). Browser test `site_check.mjs` blind mode now also plays a made-up scored deck. Local strict build passed.
+- **Running:** `publish_book.ps1 -Test` (about 34 min). Then confirm live (blind-review/ and blind-review/practice/ load; key.json still 404) and tell Ahmed the scored test is open.
+- **After that:** wait for Ahmed's 6 sittings. When all 120 are in the cloud: `pipeline/eyes_scores.py`, `freeze_check.py`, then `score.py real <rounds.jsonl> <key sha256>` ONCE, then `score_recount.py real`. Key fingerprint in `DRAW-2026-12-01.md`.
+
+# EARLIER (2 Dec 2026, 12:21 pm Kuwait): Ahmed did the 20 practice items; read and saved
 
 - Ahmed finished practice at 12:13 pm (4.6 min, device 78nrw9). Pulled with `pipeline/eyes_scores.py`; read with `research/stage3/t174/practice_read.py`; result `research/stage3/t174/PRACTICE-2026-12-02.md`: planets kept 7 of 10, fakes passed 4 of 6, unknowns passed 0 of 4. Practice never counts.
 - **Next (T174 order):** ask Ahmed if anything was unclear; fix only on made-up items; freeze the page and commit its fingerprint; publish the scored deck (6 sittings of 20); after all 120 are in the cloud, `score.py real` ONCE then `score_recount.py real`. Run `public_check.py` before every publish.
