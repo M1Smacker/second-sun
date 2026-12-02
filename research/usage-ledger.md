@@ -335,3 +335,4 @@ Reading: porting and re-using existing scripts ran 0.2 to 0.4 of the estimate ag
 | 2 Dec 2026 8:20 to 8:49 pm | Claude Opus 5.5 | Points ledger, small-step rule (approved), Astra 040 brief and launch, Jordan query split | 35% weekly at 8:21 pm; 5-hour about 95% | under 1 point (estimate) |
 | 3 Dec 2026 1:14 to 1:26 am | Claude Opus 5.5 | T174 training cards: teaching research (2 papers in full), train_draw.py, page, tests, amendment, Tree fix | build + research | cap 45% weekly | 40% weekly at 1:25 am (from about 38%); context 264K | about 2 points |
 | 3 Dec 2026 1:26 to 1:32 am | Claude Opus 5.5 | Donnie pass 3 checks; FIX 102, 103, 104; RS-060 RV-flag group fix; Donnie pass 4 prompt | fixes + tests | cap 45% | about 1.5 points (estimate) |
+| 3 Dec 2:20 am | Donnie pass 5 check and T183 amendment | review | medium | about 0.8 | verified 6 claims by script; amendment, 5 queue items |

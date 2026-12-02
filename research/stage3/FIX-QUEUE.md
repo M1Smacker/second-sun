@@ -95,3 +95,9 @@ New items continue from 93. Closed today (text in the archive): 12 superseded by
 Rounds with mode "test" (the scored T174 sittings) fall in `plain` and are saved to research/eyes-scores/rounds.jsonl, which is committed. Answers are not the key, so blindness is not broken, but practice_read.py would also print them beside practice truth. Fix: route source "blind-review-v1:t174-scored-1" to data/ only before the next pull.
 
 ## FIX 105 (node 3.3; Donnie pass 3; CONFIRMED: gaia_join.py:62,72-73 read phot_g_mean_mag, DR4 fetch has g_median; OPEN, before any Census use of DR4): census join fails on the DR4 file
+
+## FIX 106 (node 1; Donnie pass 5 section 5; OPEN, before the T174 key is opened): end-to-end pre-key check
+Before `score.py real`: check the frozen deck hash, exactly 120 distinct valid answer ids across 6 locked rounds, input digest equal for score.py and score_recount.py, using made-up truth and a read-only preflight on the real answers. Recount agreement on counts alone cannot catch a common wrong pairing. Never run the one-shot scorer to test it.
+
+## FIX 107 (node 3.3; Donnie pass 5 section 5; OPEN): RS-060 time scale
+Subtracting 2455197.5 from Gaia times moves the zero, it does not turn TCB into TDB. Before any Gaia time is used for WHEN, convert explicitly (TCB runs about 1.55e-8 fast, so an offset of tens of seconds by now) and check one known eclipse. C2 stays phase only until then.

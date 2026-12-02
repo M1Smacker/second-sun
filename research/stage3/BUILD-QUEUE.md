@@ -133,3 +133,12 @@ esearch/stage3/census_union/, 24,902 stars; result note T139-UNION-RESULT-2026-1
 - [ ] [PARKED until Ahmed restarts Eyes practice] **T59e. Eye-training record page** (unbuilt). Cost: about 1. Who: Claude.
 - [ ] [PARKED until Ahmed restarts Eyes practice] **T59g. Eyes sittings still needed.** Ahmed's own time on the Eyes pages. Cost: none of mine. Who: Ahmed.
 - [ ] [PARKED until Ahmed restarts Eyes practice] **T110. Compare the Eyes pass line with our own sittings** (Q13): both papers are read (PHT II has no single-volunteer accuracy; Davenport confirms the flare template). What is left is to set the clear-hit and false-alarm lines from our own Eyes data and keep feedback in training. Cost: about 0.3. Who: Claude, needs Ahmed's sittings. Kind: B.
+
+## T183a (node 3.3; Donnie pass 5, 3 Dec 2026): T183 scorer plus the 11 negative fixtures, before Day 1
+Write the T183 validator code against AMENDMENT 1 in `research/stage3/t183/RULES-2026-12-03.md`; each fixture must fail a deliberately wrong version. No T183 count before it passes.
+
+## T184 (node 1.3; Donnie pass 5 section 3): published-control windows for Petrova
+TOI-1338 S89/93/96/98 (done in T109), Kepler-47 b S15/41/55/75/82, Kepler-47 c S54, TIC 172900988 S21 (S44-47 as negatives), each with preregistered placebo windows; measure product disagreement, mask loss and 4/8/14 h noise first. Label: known / forecast only / could not test. Times are NOT CHECKED against Orosz 2019 Table 10 yet.
+
+## T185 (node 3.4; Donnie pass 5 section 4): methods and sensitivity note on the null
+What G3/R1 measured (event excess, efficiencies, losses), NOT an occurrence limit. Ideal-case arithmetic re-derived by Claude: E 0.81 + 0.37 (t138 f 1.8 rule A) gives 25.4% at 95%; half-depth 48%; it is a planning number, not a result.
