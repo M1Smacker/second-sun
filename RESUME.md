@@ -1,3 +1,11 @@
+# WHEN AHMED RAISES THE WEEKLY CAP (saved 3 Dec 2026, 2:23 am, on his word): do these in order
+1. T183a: T183 scorer and the 11 negative fixtures (AMENDMENT 1 in `research/stage3/t183/RULES-2026-12-03.md`); then T183 Day 1 metadata count.
+2. Codex 040c: when done, fence_check, check its table against files, merge, ledger.
+3. Gaia DR4 result when landed (c2_dr4.py dr4, RESULT file, downloads.csv), then FIX 105 and FIX 107.
+4. Donnie pass 6 (prompt `research/donnie/PASS-6-PROMPT.md`): when his file comes back, verify key claims by script, file every finding on the Tree and queues.
+5. FIX 106 (T174 pre-key check), then the open Donnie pass 3 items (A4, A6, B2, B5, C) and Donnie pass 5 unchecked counts (Prsa, TTC, IJspeert, Kepler-47 times).
+6. T184 published-control windows, T185 null note, T175 bright 1 questions.
+
 # LATEST (3 Dec 2026, 2:20 am Kuwait): CANONICAL STATUS, read this first (older blocks below are history; the 2 Dec 8:12 pm block's job URLs and "both queued" are SUPERSEDED)
 - **Donnie pass 5 saved** `research/DONNIE-AUDIT-5-2026-12-03.md`. Claude checked: target-list counts (G1 549, G2 895, G3 612, R1 2,056 = union), his 149 ranked leads (149 distinct, 0 on old lists), t138 E (0.81 + 0.37 rule A f 1.8; 1.24 + 0.57 rule B), eta arithmetic (25.4%, 13.8%, 48.3%; Pr0 at 28% = 3.7%, half-depth 11.9%), TOI-1338 S89/93/96/98 results in T109: all CONFIRMED. Catalogue counts (Prsa, TTC, IJspeert, spectroscopic) and Kepler-47 times NOT CHECKED.
 - **T183 AMENDMENT 1** appended to `research/stage3/t183/RULES-2026-12-03.md` (Donnie's replacement text adopted before any count; ADOPTED on Ahmed's yes 2:17 am). New: T183a (scorer + 11 fixtures before Day 1), T184 (published-control windows), T185 (null as sensitivity note) in BUILD-QUEUE; FIX 106 (T174 pre-key end-to-end check), FIX 107 (Gaia TCB to TDB) in FIX-QUEUE; Tree nodes added, tree_check PASS.
