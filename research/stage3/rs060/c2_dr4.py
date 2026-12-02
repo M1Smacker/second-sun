@@ -62,7 +62,8 @@ m["inw"] = m["aoff"] < 0.5 * m["w_phase"]
 m["swap"] = np.abs(m["aoff"] - 0.5) < 0.5 * m["w_phase"]
 m["G"] = gi["G"]; m["rank"] = gi["global_ranking"]; m["P"] = m["Per"]
 if which == "dr4":
-    m["rvflag"] = gi["frequency_rv_consistency_flag"].values; m["sclass"] = gi["sample_classification"].astype(str).str.split("-").str[0].values
+    rv = gi["frequency_rv_consistency_flag"].values                         # 3 Dec, 1:30 am, before any DR4 result (Donnie pass 3, B3): the rule is flag 1 AGAINST ALL OTHER VALUES (missing counts as other)
+    m["rvflag"] = np.where(rv == 1, "1", "not 1"); m["rvflag_each"] = pd.Series(rv).fillna(-99).astype(int).astype(str).values; m["sclass"] = gi["sample_classification"].astype(str).str.split("-").str[0].values
 m["good"] = (m["cls"] == "same") & m["inw"]
 q = m[m.src != "TTC3"]                              # TTC3 is the negative control, not a test pair
 
@@ -89,6 +90,8 @@ if which == "dr4":                                   # Amendment 1 groups
         s2 = q.groupby(by).agg(n=("cls", "size"), same_period=("cls", lambda c: (c == "same").mean()), good=("good", "mean"))
         print(f"\nby {by} (TTC4 + Prsa):\n" + s2.round(3).to_string())
         usable += [f"{by} {ix}" for ix, r in s2.iterrows() if r.n >= 30 and r.good >= 0.9]
+    s3 = q.groupby("rvflag_each").agg(n=("cls", "size"), good=("good", "mean"))
+    print("\nby each rv flag value (diagnostic only, never decides; -99 = missing):\n" + s3.round(3).to_string())
 for src in ("TTC3", "TTC4", "Prsa"):
     x = m[m.src == src]
     print(f"{src}: n {len(x)}, same period {(x.cls == 'same').mean() if len(x) else float('nan'):.3f}, good {x.good.mean() if len(x) else float('nan'):.3f}")
