@@ -1,0 +1,40 @@
+# Points ledger: every measured gain or loss of P, in one place (Claude, started 2 Dec 2026, 8:40 pm)
+
+Ahmed, 2 Dec 2026: small real steps are the main path; nothing measured may be lost in old files again. **Every new measurement of P gets a row here the same day.** P = share of possible planted planets that reach tier 1. Baseline: **B on frozen Petrova 1.0.0, P 48.4 (968 choosing planets), alarms 174 real / 79 upside-down on the untouched background.**
+
+Rows are copied from the files named, not re-run tonight. "Fresh" means a new planet seed the change was not chosen on. Gains from different rows overlap and **must not be added up**: only a combined run says what a stack is worth.
+
+## A. Measured gains that were never taken
+
+| Change | Gain (95% range) | Alarms (real / upside-down) | Why it was not taken | Source |
+|---|---|---|---|---|
+| D2: notch score at threshold 6 + depth cap | +2.78 fresh (rule a) | 140 / 76 | Failed rule f by 0.01 (Saturn bench must not drop) | `stage3/d2/D2-RESULT-2026-11-30.md` |
+| C3: depth cap + ramp and gap-edge holds released | +2.66 choosing, +1.56 fresh | 173 / 73 | Under the +2.0 fresh minimum (F1 rule 2) | `fable-method/X11-SAFE-RELEASES.md` |
+| X1: cap + release rule R2 + mask timing M2 | +3.94 fresh (+2.18 to +6.04), P 56.1 | 172 / 66 | Rule 4: too many NEW real events (M2 17.1, R2 11.0); M2's new ones are mostly eclipse leftovers | `fable-method/X1-FRESH-SEED.md`, X5 |
+| F1: B + cap + dump shape DS + M2 | +3.3 (+2.0 to +4.7) choosing; Saturn bench +2.9 | 156 / 59 | Rule 4 (DS 12.1, M2 17.1) | `fable-method/F1-PETROVA-1.1-VERDICT.md` |
+| Notch N1 at 6.5 (Codex 030) | +2.09 fresh | inside limits | Failed rule f (Saturn bench R 34.2 to 31.7) | `stage3/rs039/RECOUNT-030-2026-11-18.md` |
+| Dump hold released by shape (DS) alone | +1.89 (+1.06 to +2.79) | +19 / +3 | Rule 4 | F4 |
+| Gap-edge hold released | +0.82 (+0.31 to +1.41) | +14 / +5 | Small; folded into C3 | F4 |
+| Eclipse-overlap hold released | +0.32 (0.00 to +0.72) | +2 / 0 | Tiny; never filed | F4 |
+| Planet veto and orbit lock off | +1.39 | +292 real | Far too many alarms | T157 |
+
+## B. Pools of lost planets with no working fix yet
+
+| Pool | Size | Status | Source |
+|---|---|---|---|
+| Step flag holds | 23 planets, 2.4 points | Release adds 113 upside-down; needs a better step test (mono-cbp's is a candidate). NOT TESTED | F4 |
+| Soft-flag holds (orbit vouching) | about 5.6 points held, about 2 harvestable | X2 vouching rejected; vouching limited to soft flags NOT TESTED | F4 section 3 |
+| Too faint for the detector | 22 points (perfect light), 5.0 (3.7) fixable by better light | Eleanor DOES NOT HELP; our own pixel light on hold | RS-056, T176 |
+| Shorter detrending (c1a) | detection 64 to 71% | FAILED at tier level (Codex 027) | Tree 1.3 |
+| Stray-light bit 4096 cadences | 269 of 404 planted crossings dropped at load | Admitting the bit FAILED (upside-down 79 to 172); under the notch about 1 point at most, NOT STARTED | Codex 025, Tree idea |
+| QLP flag bit 31 after Sector 56 (FIX 84) | effect NOT TESTED | open bug | FIX-QUEUE |
+| Binaries of 5 to 10 days | R 0.13 (6 of 48) | loss before detection, cause LIKELY detrending | Tree 1.5 |
+| Mask in slow binaries (M4) | M4 lost 5.6 points | REJECTED | Codex 026 |
+
+## C. Tried and closed (do not redo)
+Codex 028 lever (ceiling under 1 point); D1 (failed a, b, f, g); per-box window A12 and fallback A13 (no gain over notch); M4 mask (-5.6); mono-cbp head-to-head T173 (NOT TESTED, 14% bump hits).
+
+## Honest reading
+- The rule-safe pieces are D2's notch (+2.8 fresh) and C3 (+1.6 fresh). They overlap partly; a stack of them is LIKELY worth +3 to +4, NOT TESTED.
+- X1 and F1 are bigger (+3 to +4) but carry new real events that are mostly eclipse leftovers: real false leads, the reason rule 4 exists. Fixing the leftover eclipses (so M2 stops making them) would unlock part of that; NOT TESTED.
+- Nothing here reaches +10 alone. P 85 has no known route.
