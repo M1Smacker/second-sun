@@ -21,7 +21,7 @@ Planet level (Codex 006, two keys, 14 Nov): **P = 0.48 (0.44 to 0.52), FIX FIRST
 ## ACTIVE path now
 **Backbone (Ahmed, 1 Dec 2026): make it better, find better stars, then go big. Long-term target: P of at least 85 (no known route yet). `research/PETROVA-BACKBONE.md`.**
 
-1. **1 Dec 2026, 9:29 pm: the mono-cbp test doesn't count, so we can't say which tool is better. The four old leads we can open aren't planet candidates. P is still 48.4. Next: Ahmed does 20 Blind review practice items, then the blind test. Last day: 28 Dec.**
+1. **2 Dec 2026, 5:38 pm: Ahmed did the 20 practice items (planets and fakes were hard to tell apart; practice never counts). The page is frozen and the blind test of 120 items is open. P is still 48.4. Next: Ahmed's 6 sittings of 20, then one score. Last day: 28 Dec.**
 2. **Active: Book 3.0 and the learning rebuild (node 4.1).** The Tree page, the learning app and the first lessons; plan `research/stage3/BOOK3-BUILD-PLAN-2026-11-15.md`, decisions `research/stage3/REDESIGN-DECISIONS-2026-11-15.md`.
 
 **Bench so far:** Petrova 1.0.0 R 27.5% [20.7, 33.7]. **Baseline now (repeater rule b plus FIX 91, adopted, not frozen): R 33.3% [25.9, 40.1]**, background real 176, upside-down 83 (Codex 005 part 0, all three gates PASS). **Update 14 Nov 2026, 10:18 pm: adopted set (not frozen) = repeater rule b + FIX 91 + OAE (Codex 009) + known spacecraft events flag FIX 95 (Ahmed's yes, two keys: RS-029, Codex 013). On it: P 48.11%, T156 reference R 34.21%, background 174 real / 79 upside-down. DS held for Fable (frees mostly pre-dump real events the upside-down meter cannot see).**

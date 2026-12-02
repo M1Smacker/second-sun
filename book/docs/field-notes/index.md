@@ -25,6 +25,7 @@ Each note has the same parts: **in plain words** · **what we did and why** · *
 | [10 November 2026](2026-11-10.md) | Our eclipse mask was deleting planets and our tests could not see it: what the audit found, how we measured it, and what every floor number in the book now means |
 | [11 November 2026](2026-11-11.md) | We searched the hidden light again, found nothing, and learned how to read a null |
 | [14 November 2026](2026-11-14.md) | The spacecraft's own hiccups make fake dips, and a fairness check that only sees bumps cannot catch them |
+| [2 December 2026](2026-12-02.md) | Practice done and the blind test open: planets and fakes were hard to tell apart, and why the page was frozen first |
 | [1 December 2026](2026-12-01.md) | How quiet could our light ever be? Most of the noise is not a lack of starlight or a chip-wide camera problem, so our own Eleanor is on hold |
 | [30 November 2026](2026-11-30.md) | A big eclipse hid a small-dip problem: planted planet dips lose far more to smoothing than our deep eclipse did, and two of our lesson explanations were wrong |
 | [24 November 2026](2026-11-24.md) | The lists run out, the light does not: every public eclipsing-binary list merged, and why the Census must find periods itself |
