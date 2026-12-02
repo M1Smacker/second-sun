@@ -10,3 +10,5 @@ Ahmed asked (3 Dec, 1:14 am) for a training set so he actually learns to tell pl
 - The feedback names the held reason. Reasons differ between planets and fakes (in the pool, "step" is 190 of 300 fakes but 30 of 122 planets). Learning that is a real-review skill, like the two natural clues in `DRAW-2026-12-01.md`; the result must say it can be part of the score.
 
 **Order:** if any scored sitting was finished before Ahmed opened the training page, report those sittings separately (the cloud rounds carry times; training answers stay on his device only and are never read by the scorer).
+
+**Known limit (Donnie pass 3, A5, CONFIRMED in panels.py):** the panels always draw the pair's second eclipse at half an orbit. In an eccentric pair it really sits elsewhere, so a leftover eclipse can look unrelated to an eclipse. This holds for the test and the training cards alike; disclose it in any result; fix only in a future edition.
