@@ -1,7 +1,7 @@
-# DRAFT brief 040 for Codex (GPT-6 Astra high): find and stack small real gains in P. NOT SENT; waits for Ahmed.
+# 040: find and stack small real gains in P (Codex, GPT-6 Astra high). Sent by Claude on Ahmed's go, 2 Dec 2026, 8:46 pm
 
 ## Before you start (Claude does steps 0a and 0b)
-0a. Your worktree D:\second-sun-astra is reset to current main on a new branch `astra/040-p-gains`; `pipeline/` already matched main on 2 Dec, 8:30 pm, the notes did not (180 commits behind).
+0a. You are on branch `astra/040-p-gains`, made from current main by the runner.
 0b. Read AGENTS.md, `research/stage3/POINTS-LEDGER.md`, `research/stage3/SMALL-STEP-RULE-2026-12-02.md`, F4, F1, X1, X5/X11, D2-RESULT, RECOUNT-030.
 
 ## Your job
@@ -19,4 +19,8 @@ Raise P (share of possible planted planets reaching tier 1) by small, real, stac
 - Never use seeds 2026120101 or 2026120102 or any seed not on the choosing bench.
 - Every number with its 95% range; label CONFIRMED, LIKELY, UNCERTAIN, NOT TESTED.
 - Never push. Report in `research/astra/reports/040-report.md`; one row per measurement for the points ledger.
-- Budget: Ahmed sets the Codex cap; stop and report at it.
+
+## Usage cap (Ahmed, 2 Dec 2026, 8:46 pm, exact)
+- **Stop when your weekly usage meter reaches 50%.** Check it before every long step. Save your work (commit) before you stop.
+- **Never raise the cap yourself.** If there is more you would like to do, say so straight at the end of your report, under the heading `## Wants more usage`: what exactly you would do, why, and **how many more weekly percent points** it needs. Claude reports this to Ahmed; only Ahmed can raise the cap.
+- If you finish before 50%, stop anyway and report; do not invent extra work to fill the cap.
