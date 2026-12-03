@@ -7,9 +7,10 @@ Rule: in chat and on the book, every item is called by its nickname. The number 
 |---|---|---|---|
 | second-eclipse fix | T190 | mask the binary's real second eclipse, not the halfway point | not tested on real light yet (041b); needs a sealed two-step Codex job (043) |
 | Kepler-47 check | T184 | known planets as a test of Petrova; Kepler-47 2027 to 2028 windows | FROZEN 3 Dec; scored when the 2027 light arrives |
-| timing test v2 | T189 | redo the new-star timing test with a fairer design | new fitter, then 20 design-star controls |
+| timing test v2 | T189 | redo the new-star timing test with a fairer design | FAIL 17 of 20 (Donnie 016); next: check the flux column at eligibility, requalify |
 | next Petrova version | FIX 101, 111 to 114, T190 | bundle of filter fixes | Codex 042 patch set (running from 3 Dec 11:15 pm) |
 | missed-planet examples | T175 | study planted planets Petrova missed, Ahmed answers first | done (6 of 6); summary given |
+| pixel check | T191 | which star really dims, for every serious dip (L5 was the neighbour) | filed; benchmark on design blends first |
 | eye-review exam | T174 | Ahmed's 120-card blind exam | Ahmed's sittings |
 
 ## All nicknames
