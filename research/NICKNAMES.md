@@ -10,6 +10,8 @@ Rule: in chat and on the book, every item is called by its nickname. The number 
 | timing test v2 | T189 | redo the new-star timing test with a fairer design | FAIL 17 of 20 (Donnie 016); next: check the flux column at eligibility, requalify |
 | next Petrova version | FIX 101, 111 to 114, T190 | bundle of filter fixes | Codex 042 patch set (running from 3 Dec 11:15 pm) |
 | missed-planet examples | T175 | study planted planets Petrova missed, Ahmed answers first | done (6 of 6); summary given |
+| short dips lane | T192 | extra 0.75 to 2.5 h boxes beside the 3 h minimum (Donnie side dice: 107 to 225 of 781 short planted dips) | filed; full-tier shadow test next |
+| orbit-linked dips | T193 | add weak dips at orbit-predicted times | filed; after T192 |
 | pixel check | T191 | which star really dims, for every serious dip (L5 was the neighbour) | filed; benchmark on design blends first |
 | eye-review exam | T174 | Ahmed's 120-card blind exam | Ahmed's sittings |
 
