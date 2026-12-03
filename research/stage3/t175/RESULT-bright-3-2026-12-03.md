@@ -1,0 +1,8 @@
+# T175 bright example 3: truth and comparison (Claude, 3 Dec 2026, 8:12 pm; truth opened after both answers were saved; Ahmed's Q1 and Q2 not blind, see NOTE-bright-3-SPOILED)
+
+Truth (`data/t175/truth-bright-3.json`): one planted dip at day 23.758, 5.8 h long (about day 23.64 to 23.88), 5,767 ppm deep, TESS-SPOC, Sector 41, signal 30.0. Binary period 26.28 d, planet period 123.9 d (Codex 006 run file).
+- **Ahmed:** "6.2", then "another dip from 6.4 to 7 before smoothing": both are the stellar eclipse cut in grey at day 6.1 to 6.6 and its edge. Not the planet. Decoy "9.5 to 10.5": the slow sag in the raw light, which smoothing removes. Why held: "no idea".
+- **Claude:** day 23.6 to 23.9, 6 to 7 ppt, high confidence: RIGHT. Guessed the gap-edge check: WRONG.
+- **Why held, what the files say (CONFIRMED):** in the frozen Codex 006 run this planet reached the TOP tier (1A) in all three products, no flags, light on both sides (cover_post 1.0), and the run with no planet has no event there. It is not counted as found under the adopted recipe B in Codex 023 (`D:/second-sun-astra/data/astra/023/combined-planets.json`: real false for B, B+C96, B+DS, B+C96+DS, B+C96+M1, B+C96+DS+M1; TRUE only for B+C96+M2 and B+C96+DS+M2, the recentred eclipse-mask timing, FIX 94 V2). So it is lost by something that recipe B adds or by B's mask timing, and the M2 mask fix recovers it. Which exact rule: NOT CHECKED.
+- Lesson (one example, never a rate): "held back" in these examples means held under recipe B, which is stricter than the frozen run's tiers; a planet can be top tier in the run and still lost by the bench recipe.
+- Score after 5 examples: Ahmed 2 of 5 (bright 3 not blind), Claude 4 of 5 on where; Claude's held-back guesses 2 of 3 bright right.
