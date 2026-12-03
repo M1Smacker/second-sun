@@ -1,0 +1,2 @@
+# T175 faint 3: no Claude blind answer (3 Dec 2026, 8:13 pm)
+Ahmed keeps the app's prompt suggestions on ("prompt suggestions stay", 8:09 pm). Anything Claude writes or reads before his answer can reach his message box as a suggestion (it spoiled bright 3). So for faint 3 Claude does not view the picture or write an answer before Ahmed answers. Claude's look after his answer is not independent and is not scored.
