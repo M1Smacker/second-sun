@@ -1,0 +1,31 @@
+{
+ "tess": {
+  "rows": 22932,
+  "after_tic_exclusion": 21321,
+  "screen": {
+   "fail": 12465,
+   "provisional": 8855,
+   "pass": 1
+  },
+  "period_5_to_7_counted_apart": 1345,
+  "quarantined_near_our_lists": 8,
+  "quarantined_3arcsec_pairs": 54,
+  "eligible": 8794,
+  "drawn": 60
+ },
+ "gaia": {
+  "rows": 5231,
+  "after_tic_exclusion": 5224,
+  "screen": {
+   "fail": 2940,
+   "provisional": 2284
+  },
+  "period_5_to_7_counted_apart": 1733,
+  "quarantined_near_our_lists": 0,
+  "quarantined_3arcsec_pairs": 0,
+  "eligible": 2284,
+  "drawn": 60
+ },
+ "seed": "T183|2026-12-03",
+ "draw_sha256": "68a030926ac84162fbb9eeefba6124f154db3eb7b12e205b205d6283a3356151"
+}

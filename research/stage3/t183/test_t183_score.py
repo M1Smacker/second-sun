@@ -114,6 +114,7 @@ MUTANTS = {   # (old, new) text replacements in t183_score.py, each a plausible 
     "no proper motion": ("p = propagate(ra, dec, pmra, pmdec, years)", "p = (ra, dec)"),
     "missing PM passes": ("return False, \"missing proper motion or epoch\"", "pmra, pmdec, years = 0.0, 0.0, 0.0"),
     "near stranger merged": ("quar.update({sid, k})", "pass"),
+    "dec window too narrow": ("reach = POS_TOL_ARCSEC / 3600 + 1e-9", "reach = 1 / 3600"),
     "missing product passes": ("if any(sec.get(k) is None for k in need):", "if False:"),
     "products double counted": ("best[k] = max(best.get(k, 0.0), s[\"ooe_days\"])", "best[(k, s['product'])] = s['ooe_days']"),
     "dips not stars": ("mean + Z95 * sd", "mean"),

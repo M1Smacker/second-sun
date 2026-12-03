@@ -70,18 +70,22 @@ def dedupe(systems):
     """One physical system once. Same TIC or same Gaia id collapse into the first (source priority order
     is the input order). A different source within 3 arcsec is QUARANTINED (both), never assumed same or
     different. Returns (kept ids, quarantined ids, collapsed {dropped: kept})."""
+    from bisect import bisect_left, bisect_right, insort
     kept, quar, collapsed = [], set(), {}
     seen_tic, seen_gaia = {}, {}
+    by_dec = []                                   # (dec, ra, id) of kept rows, sorted by dec: same pairwise rule, fast
+    reach = POS_TOL_ARCSEC / 3600 + 1e-9
     for s in systems:
         sid = s["id"]
         own = seen_tic.get(s.get("tic")) or (seen_gaia.get(s.get("gaia")) if s.get("gaia") else None)
         if own is not None:
             collapsed[sid] = own
             continue
-        for k in kept:
-            o = next(x for x in systems if x["id"] == k)
-            if sep_arcsec((s["ra"], s["dec"]), (o["ra"], o["dec"])) <= POS_TOL_ARCSEC:
+        lo, hi = bisect_left(by_dec, (s["dec"] - reach,)), bisect_right(by_dec, (s["dec"] + reach, float("inf")))
+        for dec, ra, k in by_dec[lo:hi]:
+            if sep_arcsec((s["ra"], s["dec"]), (ra, dec)) <= POS_TOL_ARCSEC:
                 quar.update({sid, k})
+        insort(by_dec, (s["dec"], s["ra"], sid))
         kept.append(sid)
         seen_tic[s.get("tic")] = sid
         if s.get("gaia"):

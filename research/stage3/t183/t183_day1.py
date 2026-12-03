@@ -66,7 +66,7 @@ frozen = []
 for lane, L in (("tess", tess), ("gaia", gaia)):
     c = dict(rows=len(L))
     L = L[~L.tic.isin(excl)].copy(); c["after_tic_exclusion"] = len(L)
-    st = [S.screen(dict(tmag=r.tmag, pbin=r.pbin, detached=r.detached)) for r in L.itertuples()]
+    st = [S.screen(dict(tmag=num(r.tmag), pbin=num(r.pbin), detached=None if r.detached is None or r.detached != r.detached else bool(r.detached))) for r in L.itertuples()]   # NaN in the table = missing, not invalid (fixed 4:12 pm after a voided first freeze)
     L["screen"] = [s[0] for s in st]; L["why"] = [s[1] for s in st]
     c["screen"] = L.screen.value_counts().to_dict()
     c["period_5_to_7_counted_apart"] = int(((L.pbin > 5) & (L.pbin <= 7)).sum())

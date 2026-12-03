@@ -1,0 +1,37 @@
+DR4 rows 5965 | with a TIC 5658 | dropped (2+ TICs) 22
+pairs by source: {'Prsa': 141, 'TTC3': 44, 'TTC4': 32}
+
+TTC4 + Prsa pairs: n 173 | same period 0.607 | same AND lands 0.520 | classes {'same': 105, 'other': 56, 'double': 10, 'half': 2}
+among same-period pairs: lands within half a width 0.857 | on the other eclipse 0.010
+old negative control TTC3: n 44 | same period 0.477
+shifted control: n 173 | same period 0.000 | same AND lands 0.000 | OK (<= 5%)
+
+by G:
+         n  same_period   good
+G                             
+<11    102        0.578  0.490
+11-12   27        0.704  0.593
+12-13   44        0.614  0.545
+
+by P_ref:
+        n  same_period   good
+P_ref                        
+5-7    57        0.825  0.719
+7-10   56        0.589  0.500
+10-15  36        0.528  0.472
+15-25  19        0.211  0.211
+25-60   5        0.400  0.000
+
+by rank:
+        n  same_period   good
+rank                         
+.4-.5  13        0.385  0.308
+.5-.6  76        0.539  0.474
+>.6    84        0.702  0.595
+
+by rv flag:
+             n  same_period   good
+not 1      120        0.475  0.392
+rv flag 1   53        0.906  0.811
+
+VERDICT: DR4 stays WHO only (no subset reaches 90% of 30+ pairs)

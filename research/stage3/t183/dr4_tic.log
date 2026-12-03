@@ -1,2 +1,13 @@
 batch 0 asked 500 got 470
 batch 1 asked 500 got 470
+batch 2 asked 500 got 471
+batch 3 asked 500 got 477
+batch 4 asked 500 got 474
+batch 5 asked 500 got 492
+batch 6 asked 500 got 482
+batch 7 asked 500 got 465
+batch 8 asked 500 got 482
+batch 9 asked 500 got 477
+batch 10 asked 500 got 473
+batch 11 asked 465 got 447
+{"rows": 5965, "p_over_7": 3941, "batches_failed": 0, "with_tic": 5680, "source_ids_with_2plus_tic": 22, "artifact": 0, "split_or_dup": 54}
