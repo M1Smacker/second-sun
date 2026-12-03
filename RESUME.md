@@ -1,3 +1,10 @@
+## LATEST 8r (3 Dec 2026, 6:08 pm): Codex 041 running, Donnie 014 written, FIX 105 and 107 done
+- Ahmed 6:03 pm: give T184 and T190 to Codex (my decision), more important work to Donnie, I find other work; may install a PDF reader (not needed: used arXiv LaTeX source).
+- Codex 041 (research/astra/inbox/041-...): Part A T190 secondary-phase gate (prereg, fixtures, 20 design binaries), Part B T184 Kepler-47 N-body check. Started 6:05 pm via codex_run.py (6 h, idle 30, 8 weekly points; Codex meter 33% weekly at start); log data/astra/041-runner.log. On finish: fence_check.py, read report, merge.
+- Donnie 014 (D:\second-sun-donnie\inbox-timing-test-v2-groundwork.md): why the T183 clocks failed, QLP coverage loss on design stars, draft T189 prereg, outside rebuild of T185. Waits for Ahmed's "start".
+- FIX 105 DONE (census join reads g_median for DR4). FIX 107 DONE (Gaia TCB to TDB, 19 to 24 s). Note: TREE.md uses "FIX 105" for a different (book lessons) item: id collision, harmless for tree_check.
+- Open FIX items left need the next Petrova version (101, 111 to 114) or are conditional (115).
+
 ## LATEST 8q (3 Dec 2026, 6:02 pm): Donnie 013 KILLED, T190 filed, RS-061 paused
 - Donnie 013 (TIC 53059882 S108): KILLED; shallow dip is the binary's secondary at phase 0.436 (checked by script). Saved research/DONNIE-AUDIT-13-2026-12-03.md. Petrova 0/0.
 - T190 filed (Tree node 1.7): validated secondary-phase lookup for the Petrova mask; candidate change for the next Petrova version.
