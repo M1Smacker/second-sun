@@ -6,6 +6,7 @@
 5. FIX 106 (T174 pre-key check), then the open Donnie pass 3 items (A4, A6, B2, B5, C) and Donnie pass 5 unchecked counts (Prsa, TTC, IJspeert, Kepler-47 times).
 6. T184 published-control windows (now D6-3), T185 null note, T175 bright 1 questions.
 7. **Gaia DR4 from ESA CDN (3 Dec 2:55 am):** full vari_eclipsing_binary table downloading to `data/gaia_dr4_cdn_2026-12-03/` (1,788 Parquet, 400,260,250 bytes, MD5 checked; log fetch.log). When DONE: count rows (Donnie: 2,392,500; 172,199 with P > 5 d), write the P > 5 d subset in the columns `c2_dr4.py` reads, run it, then stop the two Heidelberg TAP waiters (tasks bcak682o1, b4bpfbqcp) ONLY for the main job; Jordan's neighbour query still needs TAP or a local cone on the CDN gaia_source.
+8b. **Donnie passes 7 and 8** (prompts `research/donnie/PASS-7-PROMPT.md`, `PASS-8-PROMPT.md`, given 3 Dec 3:01 and 3:05 am, Ahmed sends them overnight): when the files come back, check key claims by script (pass 8 has real measurements: re-run at least one of them ourselves), file results on the Tree.
 8. **Donnie pass 6** saved `research/DONNIE-AUDIT-6-2026-12-03.md`; lanes D6-1 to D6-6 in BUILD-QUEUE and Tree. Claude checked: the CDN file list (1,788 files, 400,260,250 bytes, exact) and the TIC 172900988 b T109 facts (SNR 8.3 and 15.7, both tier 2, TESS-SPOC 1.5/2.4). His catalogue funnels, N-body forecasts and yield model are NOT CHECKED.
 
 # LATEST (3 Dec 2026, 2:20 am Kuwait): CANONICAL STATUS, read this first (older blocks below are history; the 2 Dec 8:12 pm block's job URLs and "both queued" are SUPERSEDED)
