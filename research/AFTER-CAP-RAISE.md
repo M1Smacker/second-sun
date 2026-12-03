@@ -11,4 +11,5 @@ The one tracker for work saved until the cap raise. Tick items here and in RESUM
 7. **Donnie passes 6 to 9 checks**: verify key claims by script; pass 7 sections 1 to 3 into build tasks; pass 9 clock fix (measured secondary epoch) and mono-cbp findings filed.
 8. **FIX 106** (T174 pre-key check), open Donnie pass 3 items (A4, A6, B2, B5, C) and pass 5 unchecked counts.
 9. **T184 / D6-3, T185, T175.**
-10. **Book**: version bump, versions row and footer for the batch; publish only on Ahmed's word.
+10. **Donnie task 012** (mask-loss census, in his inbox 12:40 pm): read and verify when Ahmed says "check Donnie's work".
+11. **Book**: version bump, versions row and footer for the batch; publish only on Ahmed's word.
