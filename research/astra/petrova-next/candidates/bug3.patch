@@ -1,0 +1,40 @@
+--- a/pipeline/petrova_mask.py
++++ b/pipeline/petrova_mask.py
+@@ -217,9 +217,12 @@
+ 
+ 
+ # ---------------------------------------------------------------- event veto (part 3)
+-def veto_events(ev):
++def veto_events(ev, *, replayable_sectors=None):
+     """ev = DataFrame of the PRIMARY events of a run (columns tic, kind, sector, center, dur_h, depth_ppm, p1_P, p1_T0, p1_off). Returns a bool array, True = vetoed. Real events are judged against
+-    real events, upside-down against upside-down (one code, both arms). Binaries of P under 13 d are never vetoed."""
++    real events, upside-down against upside-down (one code, both arms). Binaries of P under 13 d are never vetoed.
++    Omit replayable_sectors for legacy semantics only. New callers must provide an arm-independent callback
++    (tic, sector, phase, dur_h) -> independently searchable sector IDs; None means unassessable and raises.
++    Explicitly distinguish no eligible sectors (empty set) from missing search coverage (None)."""
+     out = np.zeros(len(ev), bool); pos = {ix: n for n, ix in enumerate(ev.index)}
+     need = ev[ev["p1_P"].notna() & (ev["p1_P"] >= VETO_PSLOW)]
+     for _, g in need.groupby(["tic", "kind"]):
+@@ -229,12 +232,20 @@
+         d = g["dur_h"].values.astype(float); a = np.abs(g["depth_ppm"].values.astype(float)) + 1e-9
+         for i in range(len(g)):
+             oth = np.where(sec != sec[i])[0]
+-            nmin = VETO_NMIN if len(set(sec[oth])) >= 3 else 1          # a star with 3 or more other sectors: a real eclipse returns in at least NMIN of them
++            if replayable_sectors is None:
++                other = set(sec[oth])
++            else:
++                eligible = replayable_sectors(int(g.tic.iloc[0]), int(sec[i]), float(ph[i]), float(d[i]))
++                if eligible is None:
++                    raise ValueError("missing replayable phase coverage")
++                other = set(eligible) - {int(sec[i])}
++            nmin = VETO_NMIN if len(other) >= 3 else 1
+             hits = set()
+             for j in oth:
+                 dist_h = min(abs(ph[i] - ph[j]), 1 - abs(ph[i] - ph[j])) * Ps[i] * 24
+                 if dist_h < (d[i] + d[j]) / 2 + VETO_TOL_H and max(d[i], d[j]) <= VETO_DUR_R * min(d[i], d[j]) and max(a[i], a[j]) <= VETO_DEP_R * min(a[i], a[j]):
+-                    hits.add(int(sec[j]))
++                    if int(sec[j]) in other:
++                        hits.add(int(sec[j]))
+             out[pos[ix[i]]] = len(hits) >= nmin
+     return out
+ 

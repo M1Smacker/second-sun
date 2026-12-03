@@ -1,0 +1,98 @@
+--- a/pipeline/stage3_core.py
++++ b/pipeline/stage3_core.py
+@@ -24,18 +24,25 @@
+ 
+ class Ephem:
+     """Catalogue eclipse ephemeris per star (Villanova: bjd0 in BJD-2400000, period p_bin_d)."""
+-    def __init__(self, tg, widths=None):
++    def __init__(self, tg, widths=None, catalogue=None):
+         self.widths = widths or {}
++        self.catalogue = catalogue or {}
+         self.by = {}
+         for q in tg.itertuples():
+             self.by.setdefault(int(q.tic), []).append((float(q.bjd0) - 57000.0, float(q.p_bin_d), float(q.tic_radius_rsun)))
+ 
+     def dist(self, tic, center):
+-        """Days from `center` to the nearest catalogue primary eclipse or phase 0.5 (circular secondary); inf if the star has no ephemeris."""
++        """Days from `center` to the nearest primary or secondary using the supplied mask catalogue; inf if the star has no ephemeris."""
+         best = np.inf
+         for t0, P, _ in self.by.get(int(tic), []):
++            c = self.catalogue.get(int(tic))
++            secondary = 0.5
++            if c is not None:
++                t0, P = c['T0'], c['P']
++                if np.isfinite(c['phs']) and np.isfinite(c['ws']):
++                    secondary = c['phs'] % 1.0
+             ph = ((center - t0) / P) % 1.0
+-            best = min(best, min(ph, 1 - ph) * P, abs(ph - 0.5) * P)
++            best = min(best, min(ph, 1 - ph) * P, min((ph - secondary) % 1.0, (secondary - ph) % 1.0) * P)
+         return best
+ 
+     def overlap(self, tic, center, dur_h):
+@@ -44,14 +51,24 @@
+         applies to them)."""
+         w = self.widths.get(int(tic))
+         for t0, P, R in self.by.get(int(tic), []):
+-            if w is not None:
++            c = self.catalogue.get(int(tic))
++            secondary = 0.5
++            if c is not None:
++                t0, P = c['T0'], c['P']
++                if np.isfinite(c['phs']) and np.isfinite(c['ws']):
++                    secondary = c['phs'] % 1.0
++            ph = ((center - t0) / P) % 1.0
++            if c is not None:
++                Tp = c['wp']
++                Ts = c['ws'] if np.isfinite(c['phs']) and np.isfinite(c['ws']) else c['wp']
++            elif w is not None:
+                 Tp, Ts = w[0] * P, w[1] * P
+             elif np.isfinite(R):
+                 Tp = Ts = min(P / np.pi * ECL_RFAC * R / (215.03 * (ECL_MTOT * (P / 365.25) ** 2) ** (1 / 3)), ECL_MAX_FRAC * P)
+             else:
+                 continue
+             ph = ((center - t0) / P) % 1.0
+-            if min(ph, 1 - ph) * P <= Tp / 2 + dur_h / 48 or abs(ph - 0.5) * P <= Ts / 2 + dur_h / 48:
++            if min(ph, 1 - ph) * P <= Tp / 2 + dur_h / 48 or min((ph - secondary) % 1.0, (secondary - ph) % 1.0) * P <= Ts / 2 + dur_h / 48:
+                 return True
+         return False
+ 
+--- a/pipeline/stage3.py
++++ b/pipeline/stage3.py
+@@ -52,7 +52,7 @@
+     T.install(S2)                                                # v6: paths ending in sap_twin.SUFFIX are read as SAP (no effect on any other path)
+     S2.GROUPS = pathlib.Path(groups_dir)
+     S3["tag"] = tag
+-    S3["ephem"] = C.Ephem(pd.read_csv(C.TARGETS, comment="#"), C.eb_widths())
++    S3["ephem"] = C.Ephem(pd.read_csv(C.TARGETS, comment="#"), C.eb_widths(), catalogue=__import__("petrova_mask").cat() if "sc" in C.V.ON else None)
+     S3["qlp"] = C.qlp_only_tics()
+ 
+ 
+--- a/pipeline/stage3_report.py
++++ b/pipeline/stage3_report.py
+@@ -59,7 +59,7 @@
+     for i in ev.index[P]:
+         ev.at[i, "tier"] = C.tier_of(ev.loc[i].to_dict())
+     if "c6" in C.V.ON:                      # v8 candidate: orbit-locked flag, judged on the tiers above (partners must be tier 1)
+-        ep = C.Ephem(pd.read_csv(C.TARGETS, comment="#"), C.eb_widths())
++        ep = C.Ephem(pd.read_csv(C.TARGETS, comment="#"), C.eb_widths(), catalogue=__import__("petrova_mask").cat() if "sc" in C.V.ON else None)
+         E = ev[P]; ev["orbit_lock"] = False
+         ev.loc[P, "orbit_lock"] = C.orbit_locked(E, {int(t): [p for _, p, _ in ep.by.get(int(t), [])] for t in set(E.tic)})
+         for i in ev.index[P & ev["orbit_lock"].values]:
+@@ -76,7 +76,7 @@
+ def load(groups_dir, extra=True):
+     """Events and star-sector meta of a run folder. If the folder has a sibling `groups_sap` (v6 and later) the SAP-twin events are read too and merged by merge_sap; if the run folder
+     also holds v7.json (v7 and later) the v7 flags are applied on top (apply_v7)."""
+-    ephem, qlp = C.Ephem(pd.read_csv(C.TARGETS, comment="#"), C.eb_widths()), C.qlp_only_tics()
++    ephem, qlp = C.Ephem(pd.read_csv(C.TARGETS, comment="#"), C.eb_widths(), catalogue=__import__("petrova_mask").cat() if "sc" in C.V.ON else None), C.qlp_only_tics()
+     dirs = [pathlib.Path(groups_dir)]
+     if dirs[0].with_name("groups_sap").exists():
+         dirs.append(dirs[0].with_name("groups_sap"))
+--- a/pipeline/vopts.py
++++ b/pipeline/vopts.py
+@@ -16,5 +16,5 @@
+ import os
+ 
+ ON = frozenset(x for x in os.environ.get("VESPER_OPTS", "").replace("+", ",").split(",") if x)
+-KNOWN = {"bf4", "c1a", "c1b", "c1c", "c2", "c6", "dg", "nd", "fl", "p1"}
++KNOWN = {"bf4", "c1a", "c1b", "c1c", "c2", "c6", "dg", "nd", "fl", "p1", "sc"}
+ assert ON <= KNOWN, f"unknown VESPER_OPTS switch: {sorted(ON - KNOWN)}"
