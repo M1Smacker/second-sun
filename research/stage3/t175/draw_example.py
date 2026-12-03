@@ -125,11 +125,12 @@ def draw(np, got, pr, title, path):
     s = (pr.bf - 1) * 1e3
     b = np.nanpercentile(s[good], [0.1, 99.9])
     lim = [(q[0] - 0.35 * (q[1] - q[0]), q[1] + 0.25 * (q[1] - q[0])) for q in (a, b)]
-    fig, ax = plt.subplots(2 * n, 1, figsize=(9, 3.1 * 2 * n), constrained_layout=True)
+    # Ahmed 3 Dec 2026, 8:16 pm: whole picture without scrolling; one column per week, before smoothing above after
+    fig, ax = plt.subplots(2, n, figsize=(5.2 * n, 7.4), constrained_layout=True, squeeze=False)
     fig.suptitle(title, fontsize=15)
     for i in range(n):
         for j in (0, 1):
-            q = ax[2 * i + j]
+            q = ax[j][i]
             for r in idx:
                 q.axvspan(t[r[0]] - t0, t[r[-1]] - t0, color="0.85", lw=0)
             if j == 0:
@@ -139,11 +140,13 @@ def draw(np, got, pr, title, path):
             q.set_xlim(7 * i, 7 * (i + 1))
             q.set_ylim(*lim[j])
             q.set_xticks(np.arange(7 * i, 7 * (i + 1) + 0.01, 0.5), minor=True)
+            q.tick_params(labelsize=10)
             q.set_xticks(range(7 * i, 7 * (i + 1) + 1))
             q.grid(alpha=0.25)
-            q.set_title(("Before smoothing" if j == 0 else "After smoothing: what Petrova scores") + f" (days {7 * i} to {7 * (i + 1)})", fontsize=11, loc="left")
-            q.set_ylabel("parts per thousand")
-    ax[-1].set_xlabel("Days from the start. Grey = cut as an eclipse.")
+            q.set_title(("Before smoothing" if j == 0 else "After smoothing (Petrova scores this)") + f", days {7 * i} to {7 * (i + 1)}", fontsize=11, loc="left")
+            if i == 0:
+                q.set_ylabel("parts per thousand")
+    fig.supxlabel("Days from the start. Grey = cut as a stellar eclipse (never the planet).", fontsize=12)
     fig.savefig(path, dpi=110)
     plt.close(fig)
 
@@ -153,6 +156,17 @@ def main():
     print("CHECK ok: T175 part 1 comes back (17.2 bright held, 46.6 faint too faint)")
     print("planets and stars:", {g: (len(P[g]), len(order[g])) for g in P})
     if sys.argv[1:] == ["check"]:
+        return
+    if sys.argv[1] == "redraw":                               # same example, new layout only (Ahmed 3 Dec 8:16 pm); never re-picks, never prints the truth
+        g, n = sys.argv[2], int(sys.argv[3])
+        pic, truth = OUT / f"example-{g}-{n}.png", OUT / f"truth-{g}-{n}.json"
+        tr = json.load(open(truth, encoding="utf-8"))
+        k = (tr["camp"], int(tr["trial"]))
+        got = replay(k, star[k][1], tr["crossing"])
+        assert not isinstance(got, str) and abs(got[4] - tr["replayed"]) < 0.01, "replay differs from the saved example"
+        names = dict(bright="bright star: Petrova saw this planet, then held it back", faint="faint star: too faint for Petrova's limit")
+        draw(got[0], got[1], got[2], f"Example {g} {n}: {names[g]}", pic)
+        print(f"redrawn: {pic.name} (same example, new layout)")
         return
     g, n = sys.argv[1], int(sys.argv[2])
     assert g in order and 1 <= n <= 3, "group must be bright or faint, and the number 1 to 3"
