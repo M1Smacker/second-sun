@@ -5,10 +5,10 @@ Rule: in chat and on the book, every item is called by its nickname. The number 
 ## Live now
 | Nickname | Number | One line | Waiting on |
 |---|---|---|---|
-| second-eclipse fix | T190 | mask the binary's real second eclipse, not the halfway point | Codex 041b (running) |
-| Kepler-47 check | T184 | known planets as a test of Petrova; Kepler-47 2027 to 2028 windows | Codex 041b (running) |
+| second-eclipse fix | T190 | mask the binary's real second eclipse, not the halfway point | not tested on real light yet (041b); needs a sealed two-step Codex job (043) |
+| Kepler-47 check | T184 | known planets as a test of Petrova; Kepler-47 2027 to 2028 windows | FROZEN 3 Dec; scored when the 2027 light arrives |
 | timing test v2 | T189 | redo the new-star timing test with a fairer design | new fitter, then 20 design-star controls |
-| next Petrova version | FIX 101, 111 to 114, T190 | bundle of filter fixes | Codex 042 patch set (after 041b) |
+| next Petrova version | FIX 101, 111 to 114, T190 | bundle of filter fixes | Codex 042 patch set (running from 3 Dec 11:15 pm) |
 | missed-planet examples | T175 | study planted planets Petrova missed, Ahmed answers first | done (6 of 6); summary given |
 | eye-review exam | T174 | Ahmed's 120-card blind exam | Ahmed's sittings |
 

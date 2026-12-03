@@ -16,3 +16,6 @@ Read `AGENTS.md`; every fence holds. Nicknames (`research/NICKNAMES.md`): this i
 
 ## Report
 `research/astra/reports/042-report.md`: plain verdict per patch (READY, NOT READY, NOT INCLUDED) and for the bundle, with bench numbers, then log, labels, commit hashes, and the exact list of files Claude must copy into a new frozen version.
+
+## Update before start (Claude, 3 Dec 11:14 pm)
+041b is merged: the second-eclipse fix (T190) was NOT TESTED on real light, so patch 4 is NOT INCLUDED; say so in the report. Kepler-47 check (T184) is frozen and not part of this job.

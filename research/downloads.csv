@@ -2309,3 +2309,5 @@ s039\cbp-archive\pscomppars_cb_flag.csv,RS-039 A4 bench realism: test-planet siz
 2026-12-03,14:38,T183 QLP held-out sectors for 60 stars (after sealed predictions),MAST (lightkurve),under 200 MB expected,data/t183_qlp_2026-12-03/heldout/
 2026-12-03,14:56,Orosz et al. 2019 Kepler-47 paper (RS-061),arxiv.org/pdf/1904.07255,9709257,data/papers_rs061_2026-12-03/orosz2019_kepler47.pdf
 2026-12-03,14:57,Orosz 2019 LaTeX source (RS-061),arxiv.org/e-print/1904.07255,see folder,data/papers_rs061_2026-12-03/src/
+2026-12-03,23:12,tess-point 0.9.5.post1 (T184 chip check) in its own venv,pypi.org (pip),262 MB venv,data/tesspoint-venv-2026-12-03/
+2026-12-03,23:13,TIC row for 271548206 (Kepler-47 coordinates; printed only),MAST Catalogs (astroquery),one row,not saved
