@@ -1,0 +1,323 @@
+--- a/pipeline/stage2_search.py
++++ b/pipeline/stage2_search.py
+@@ -66,7 +66,7 @@
+         cands = []
+         for d in DURS_H:
+             c, snr, m = self.scores(d)
+-            for i in np.where(np.nan_to_num(snr) >= thr)[0]:
++            for i in np.flatnonzero(np.isfinite(snr) & (snr >= thr)):
+                 cands.append((snr[i], c[i], d, (self.meds.get(d, self.med) - m[i]) * 1e6))
+         cands.sort(reverse=True); ev = []
+         for snr, c, d, depth in cands:
+@@ -133,6 +133,67 @@
+             lc = lk.read(p, quality_bitmask="none"); t = lc.time.value; q = np.asarray(lc.quality.value, int)
+             d = t[(q & 32) > 0]; S["dumps"][sector] = d[np.isfinite(d)]
+     return S["dumps"][sector]
++
++
++
++def translate_dump_times(reference_btjd, reference_timecorr, target_btjd, target_timecorr):
++    """Translate target-dependent BJD through the common TESS spacecraft time.
++    Days (BTJD_TDB) throughout. Do not extrapolate off the target support.
++    Preserve unconverted reference values there and report their count.
++    """
++    rb, rc, tb, tc = [np.asarray(x, dtype=float) for x in
++                      (reference_btjd, reference_timecorr, target_btjd, target_timecorr)]
++    if any(x.ndim != 1 for x in (rb, rc, tb, tc)) or rb.shape != rc.shape or tb.shape != tc.shape:
++        raise ValueError("invalid timing vector shape")
++    if len(tb) < 2 or not all(np.isfinite(a).all() for a in (rb, rc, tb, tc)):
++        raise ValueError("invalid correction support")
++    target_sc = tb - tc
++    if not (np.diff(target_sc) > 0).all():
++        raise ValueError("nonmonotonic target spacecraft time")
++    reference_sc = rb - rc
++    mask = (reference_sc >= target_sc[0]) & (reference_sc <= target_sc[-1])
++    translated = rb.copy()
++    translated[mask] = reference_sc[mask] + np.interp(reference_sc[mask], target_sc, tc)
++    return translated, int(np.sum(~mask))
++
++
++def read_clock_columns(path, with_quality=False):
++    from astropy.io import fits
++    with fits.open(path, mode="readonly", memmap=True) as f:
++        h, table = f[1].header, f[1].data
++        if h.get("TIMESYS") != "TDB" or h.get("BJDREFI") != 2457000 or h.get("BJDREFF", 0.0) != 0:
++            raise ValueError("not BTJD_TDB")
++        names = set(table.names)
++        if not {"TIME", "TIMECORR"} <= names or with_quality and "QUALITY" not in names:
++            raise ValueError("missing local barycentric correction")
++        units = {col.name: str(col.unit).lower().strip() for col in f[1].columns}
++        if units["TIME"] not in ("d", "day", "bjd - 2457000, days") or units["TIMECORR"] not in ("d", "day"):
++            raise ValueError("timing columns not expressed in days")
++        t, c = [np.asarray(table[k], dtype=float).copy() for k in ("TIME", "TIMECORR")]
++        ok = np.isfinite(t) & np.isfinite(c)
++        if with_quality:
++            ok &= (np.asarray(table["QUALITY"], dtype=np.int64) & 32) > 0
++        return t[ok], c[ok]
++
++
++def dumps_on_target_clock(sector, target, legacy):
++    reference = S["spoc_by_sector"].get(sector)
++    if reference is None or not len(legacy):
++        return legacy, "legacy/no reference dumps"
++    if pathlib.Path(reference) == pathlib.Path(target):
++        return legacy, "own target BTJD"
++    try:
++        rt, rc = S.setdefault("dump_ref_columns", {}).get(sector, (None, None))
++        if rt is None:
++            rt, rc = read_clock_columns(reference, with_quality=True)
++            S["dump_ref_columns"][sector] = (rt, rc)
++        if rt.shape != np.asarray(legacy).shape:
++            return legacy, "legacy/incomplete correction column"
++        to, dt = read_clock_columns(target)
++        result, n = translate_dump_times(rt, rc, to, dt)
++        return result, "target BTJD" if n == 0 else f"mixed/{n} endpoints not translated"
++    except (OSError, ValueError, TypeError, KeyError, IndexError):
++        return legacy, "legacy/missing or invalid target clock"
+ 
+ 
+ def burst_n(sector, camera, center, own_tic):
+@@ -167,7 +228,7 @@
+         t, f, runs = mask_runs(t, f, A.PER.get(tic, []))
+     if len(t) < 200:
+         return None, {**meta, "status": "too little data after masking"}
+-    return dict(t=t, f=f, runs=runs, edges=edges, meta=meta), {**meta, "status": "ok", "n_searched": len(t)}
++    return dict(t=t, f=f, runs=runs, edges=edges, meta=meta, dump_clock_path=path), {**meta, "status": "ok", "n_searched": len(t)}
+ 
+ 
+ def do_group(args):
+@@ -189,10 +250,13 @@
+     dumps = dumps_for(sector)
+     for name, d in prods.items():
+         m = d["meta"]
++        local_dumps = dumps
++        if "df" in V.ON:
++            local_dumps, m["dump_frame"] = dumps_on_target_clock(sector, d["dump_clock_path"], dumps)
+         real, flip = d["real"].events(), d["flip"].events()
+         none = np.array([])
+-        kept_r, _ = veto(real, d["edges"], dumps, flip, flip_action="flag")
+-        kept_f, _ = veto(flip, d["edges"], dumps, [], flip_action="flag")
++        kept_r, _ = veto(real, d["edges"], local_dumps, flip, flip_action="flag")
++        kept_f, _ = veto(flip, d["edges"], local_dumps, [], flip_action="flag")
+         for kind, evs, key in (("real", kept_r, "real"), ("flip", kept_f, "flip")):
+             for e in evs:
+                 others = [o for n2, o in prods.items() if n2 != name]
+--- a/pipeline/detect_v2.py
++++ b/pipeline/detect_v2.py
+@@ -216,6 +216,8 @@
+     if good.sum() < 20:
+         return centre, np.full_like(m, np.nan), m
+     sig = 1.4826 * np.nanmedian(np.abs(m[good] - np.nanmedian(m[good])))
++    if not np.isfinite(sig) or sig <= 0:
++        return centre, np.full_like(m, np.nan), m
+     return centre, (med - m) / sig, m
+ 
+ 
+@@ -228,7 +230,7 @@
+     cands = []
+     for d in durs_h:
+         c, snr, m = box_scores(bt, bf, d, bin_d=bd)
+-        for i in np.where(np.nan_to_num(snr) >= thr)[0]:
++        for i in np.flatnonzero(np.isfinite(snr) & (snr >= thr)):
+             cands.append((snr[i], c[i], d, (med - m[i]) * 1e6))
+     cands.sort(reverse=True)
+     events = []
+--- a/pipeline/stage3_core.py
++++ b/pipeline/stage3_core.py
+@@ -24,18 +24,25 @@
+ 
+ class Ephem:
+     """Catalogue eclipse ephemeris per star (Villanova: bjd0 in BJD-2400000, period p_bin_d)."""
+-    def __init__(self, tg, widths=None):
++    def __init__(self, tg, widths=None, catalogue=None):
+         self.widths = widths or {}
++        self.catalogue = catalogue or {}
+         self.by = {}
+         for q in tg.itertuples():
+             self.by.setdefault(int(q.tic), []).append((float(q.bjd0) - 57000.0, float(q.p_bin_d), float(q.tic_radius_rsun)))
+ 
+     def dist(self, tic, center):
+-        """Days from `center` to the nearest catalogue primary eclipse or phase 0.5 (circular secondary); inf if the star has no ephemeris."""
++        """Days from `center` to the nearest primary or secondary using the supplied mask catalogue; inf if the star has no ephemeris."""
+         best = np.inf
+         for t0, P, _ in self.by.get(int(tic), []):
++            c = self.catalogue.get(int(tic))
++            secondary = 0.5
++            if c is not None:
++                t0, P = c['T0'], c['P']
++                if np.isfinite(c['phs']) and np.isfinite(c['ws']):
++                    secondary = c['phs'] % 1.0
+             ph = ((center - t0) / P) % 1.0
+-            best = min(best, min(ph, 1 - ph) * P, abs(ph - 0.5) * P)
++            best = min(best, min(ph, 1 - ph) * P, min((ph - secondary) % 1.0, (secondary - ph) % 1.0) * P)
+         return best
+ 
+     def overlap(self, tic, center, dur_h):
+@@ -44,14 +51,24 @@
+         applies to them)."""
+         w = self.widths.get(int(tic))
+         for t0, P, R in self.by.get(int(tic), []):
+-            if w is not None:
++            c = self.catalogue.get(int(tic))
++            secondary = 0.5
++            if c is not None:
++                t0, P = c['T0'], c['P']
++                if np.isfinite(c['phs']) and np.isfinite(c['ws']):
++                    secondary = c['phs'] % 1.0
++            ph = ((center - t0) / P) % 1.0
++            if c is not None:
++                Tp = c['wp']
++                Ts = c['ws'] if np.isfinite(c['phs']) and np.isfinite(c['ws']) else c['wp']
++            elif w is not None:
+                 Tp, Ts = w[0] * P, w[1] * P
+             elif np.isfinite(R):
+                 Tp = Ts = min(P / np.pi * ECL_RFAC * R / (215.03 * (ECL_MTOT * (P / 365.25) ** 2) ** (1 / 3)), ECL_MAX_FRAC * P)
+             else:
+                 continue
+             ph = ((center - t0) / P) % 1.0
+-            if min(ph, 1 - ph) * P <= Tp / 2 + dur_h / 48 or abs(ph - 0.5) * P <= Ts / 2 + dur_h / 48:
++            if min(ph, 1 - ph) * P <= Tp / 2 + dur_h / 48 or min((ph - secondary) % 1.0, (secondary - ph) % 1.0) * P <= Ts / 2 + dur_h / 48:
+                 return True
+         return False
+ 
+--- a/pipeline/stage3.py
++++ b/pipeline/stage3.py
+@@ -52,7 +52,7 @@
+     T.install(S2)                                                # v6: paths ending in sap_twin.SUFFIX are read as SAP (no effect on any other path)
+     S2.GROUPS = pathlib.Path(groups_dir)
+     S3["tag"] = tag
+-    S3["ephem"] = C.Ephem(pd.read_csv(C.TARGETS, comment="#"), C.eb_widths())
++    S3["ephem"] = C.Ephem(pd.read_csv(C.TARGETS, comment="#"), C.eb_widths(), catalogue=__import__("petrova_mask").cat() if "sc" in C.V.ON else None)
+     S3["qlp"] = C.qlp_only_tics()
+ 
+ 
+--- a/pipeline/stage3_report.py
++++ b/pipeline/stage3_report.py
+@@ -59,7 +59,7 @@
+     for i in ev.index[P]:
+         ev.at[i, "tier"] = C.tier_of(ev.loc[i].to_dict())
+     if "c6" in C.V.ON:                      # v8 candidate: orbit-locked flag, judged on the tiers above (partners must be tier 1)
+-        ep = C.Ephem(pd.read_csv(C.TARGETS, comment="#"), C.eb_widths())
++        ep = C.Ephem(pd.read_csv(C.TARGETS, comment="#"), C.eb_widths(), catalogue=__import__("petrova_mask").cat() if "sc" in C.V.ON else None)
+         E = ev[P]; ev["orbit_lock"] = False
+         ev.loc[P, "orbit_lock"] = C.orbit_locked(E, {int(t): [p for _, p, _ in ep.by.get(int(t), [])] for t in set(E.tic)})
+         for i in ev.index[P & ev["orbit_lock"].values]:
+@@ -76,7 +76,7 @@
+ def load(groups_dir, extra=True):
+     """Events and star-sector meta of a run folder. If the folder has a sibling `groups_sap` (v6 and later) the SAP-twin events are read too and merged by merge_sap; if the run folder
+     also holds v7.json (v7 and later) the v7 flags are applied on top (apply_v7)."""
+-    ephem, qlp = C.Ephem(pd.read_csv(C.TARGETS, comment="#"), C.eb_widths()), C.qlp_only_tics()
++    ephem, qlp = C.Ephem(pd.read_csv(C.TARGETS, comment="#"), C.eb_widths(), catalogue=__import__("petrova_mask").cat() if "sc" in C.V.ON else None), C.qlp_only_tics()
+     dirs = [pathlib.Path(groups_dir)]
+     if dirs[0].with_name("groups_sap").exists():
+         dirs.append(dirs[0].with_name("groups_sap"))
+--- a/pipeline/vopts.py
++++ b/pipeline/vopts.py
+@@ -10,11 +10,12 @@
+   nd   (v9 candidate, task T32, re-scoped) an unphysical event (the dg test) is left out of the dominance comparison, so a broken light curve's absurd SNR cannot mark real events as dominated
+   fl   (v9 candidate, task T33) flare-shape check: the asymmetry of the dip, (late third - early third) / depth in the search's orientation, is stored for every event (asym) and an event above 1.0 goes to tier 2 (flag flare)
+   c2   step test without its data-cover rule (that duplicates the gap rule; phase A showed every 8 h step flag came from it); a side with no data is not judged
++  df   Optional momentum-dump reference conversion from its BTJD into the target BTJD; default off.
+   p1   Petrova 1.0 (Re-search 1, research/stage3/R1-PREREGISTRATION.md): the data-driven eclipse mask is replaced by pipeline/petrova_mask.py (catalogue windows in time, a within-sector repeat lane,
+        and an event-stage cross-sector phase veto for binaries of 13 d or more, flagged to tier 2); each event also records whether it lies in recovered light. Run as VESPER_OPTS=c6,p1
+ """
+ import os
+ 
+ ON = frozenset(x for x in os.environ.get("VESPER_OPTS", "").replace("+", ",").split(",") if x)
+-KNOWN = {"bf4", "c1a", "c1b", "c1c", "c2", "c6", "dg", "nd", "fl", "p1"}
++KNOWN = {"bf4", "c1a", "c1b", "c1c", "c2", "c6", "dg", "nd", "fl", "p1", "sc", "df"}
+ assert ON <= KNOWN, f"unknown VESPER_OPTS switch: {sorted(ON - KNOWN)}"
+--- a/pipeline/petrova_mask.py
++++ b/pipeline/petrova_mask.py
+@@ -136,27 +136,47 @@
+     return out
+ 
+ 
++def merged_circular_intervals(old, center, half):
++    """Circular union on [0,1]; preserve inputs. half is in cycles."""
++    if half >= 0.5:
++        return [(0.0, 1.0)]
++    center %= 1.0
++    lo, hi = center - half, center + half
++    spans = ([(0.0, hi), (lo + 1.0, 1.0)] if lo < 0 else
++             [(lo, 1.0), (0.0, hi - 1.0)] if hi > 1 else [(lo, hi)])
++    out = []
++    for a, b in sorted([*old, *spans]):
++        if out and a <= out[-1][1]:
++            out[-1] = (out[-1][0], max(out[-1][1], b))
++        else:
++            out.append((a, b))
++    return out
++
++
+ def complement(t, f, keep, c, P):
+     """Boolean mask (True = remove) of runs that recur at the same binary phase in a different cycle of this sector, for period P. Built from f only; the caller applies it to both arms."""
+     wp = c["wp"] if c is not None else np.nan; T0 = c["T0"] if c is not None else 0.0
+     off = refit(t, f, c) if c is not None else 0.0
+     runs = find_runs(t, f, keep, wp)
+-    ph = [((tc - T0 - off) / P) % 1.0 for _, tc, _, _ in runs]; cyc = [np.floor((tc - T0 - off) / P + 0.5) for _, tc, _, _ in runs]
++    ph = [((tc - T0 - off) / P) % 1.0 for _, tc, _, _ in runs]
+     tol = TOL_H / 24
+     rec = []
+     for i, (sign, tc, hs, zp) in enumerate(runs):
+         hit = False
+         for j, (s2, tc2, hs2, _) in enumerate(runs):
+-            if j != i and s2 == sign and cyc[j] != cyc[i] and max(hs, hs2) <= WRATIO * min(hs, hs2) and max(zp, runs[j][3]) <= ZRATIO * min(zp, runs[j][3]):
+-                d = min(abs(ph[i] - ph[j]), 1 - abs(ph[i] - ph[j])) * P
++            delta = abs(tc2 - tc)
++            n_orbits = int(np.rint(delta / P))
++            if j != i and s2 == sign and n_orbits >= 1 and max(hs, hs2) <= WRATIO * min(hs, hs2) and max(zp, runs[j][3]) <= ZRATIO * min(zp, runs[j][3]):
++                d = abs(delta - n_orbits * P)
+                 hit |= d < hs + hs2 + tol
+         if hit:
+             rec.append((zp, ph[i], hs * (1 + PAD) + 0.5 / 24))
+-    out = np.zeros(len(t), bool); used = 0.0
++    out = np.zeros(len(t), bool); occupied = []
+     for zp, p0, half in sorted(rec, reverse=True):
+-        if used + 2 * half / P > CAP:
++        proposal = merged_circular_intervals(occupied, p0, half / P)
++        if sum(r - l for l, r in proposal) > CAP + 1e-12:
+             continue
+-        used += 2 * half / P
++        occupied = proposal
+         pt = ((t - T0 - off) / P) % 1.0
+         out |= np.minimum(np.abs(pt - p0), 1 - np.abs(pt - p0)) * P <= half
+     return out
+@@ -217,9 +237,12 @@
+ 
+ 
+ # ---------------------------------------------------------------- event veto (part 3)
+-def veto_events(ev):
++def veto_events(ev, *, replayable_sectors=None):
+     """ev = DataFrame of the PRIMARY events of a run (columns tic, kind, sector, center, dur_h, depth_ppm, p1_P, p1_T0, p1_off). Returns a bool array, True = vetoed. Real events are judged against
+-    real events, upside-down against upside-down (one code, both arms). Binaries of P under 13 d are never vetoed."""
++    real events, upside-down against upside-down (one code, both arms). Binaries of P under 13 d are never vetoed.
++    Omit replayable_sectors for legacy semantics only. New callers must provide an arm-independent callback
++    (tic, sector, phase, dur_h) -> independently searchable sector IDs; None means unassessable and raises.
++    Explicitly distinguish no eligible sectors (empty set) from missing search coverage (None)."""
+     out = np.zeros(len(ev), bool); pos = {ix: n for n, ix in enumerate(ev.index)}
+     need = ev[ev["p1_P"].notna() & (ev["p1_P"] >= VETO_PSLOW)]
+     for _, g in need.groupby(["tic", "kind"]):
+@@ -229,12 +252,20 @@
+         d = g["dur_h"].values.astype(float); a = np.abs(g["depth_ppm"].values.astype(float)) + 1e-9
+         for i in range(len(g)):
+             oth = np.where(sec != sec[i])[0]
+-            nmin = VETO_NMIN if len(set(sec[oth])) >= 3 else 1          # a star with 3 or more other sectors: a real eclipse returns in at least NMIN of them
++            if replayable_sectors is None:
++                other = set(sec[oth])
++            else:
++                eligible = replayable_sectors(int(g.tic.iloc[0]), int(sec[i]), float(ph[i]), float(d[i]))
++                if eligible is None:
++                    raise ValueError("missing replayable phase coverage")
++                other = set(eligible) - {int(sec[i])}
++            nmin = VETO_NMIN if len(other) >= 3 else 1
+             hits = set()
+             for j in oth:
+                 dist_h = min(abs(ph[i] - ph[j]), 1 - abs(ph[i] - ph[j])) * Ps[i] * 24
+                 if dist_h < (d[i] + d[j]) / 2 + VETO_TOL_H and max(d[i], d[j]) <= VETO_DUR_R * min(d[i], d[j]) and max(a[i], a[j]) <= VETO_DEP_R * min(a[i], a[j]):
+-                    hits.add(int(sec[j]))
++                    if int(sec[j]) in other:
++                        hits.add(int(sec[j]))
+             out[pos[ix[i]]] = len(hits) >= nmin
+     return out
+ 

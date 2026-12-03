@@ -1,0 +1,22 @@
+--- a/pipeline/petrova_mask.py
++++ b/pipeline/petrova_mask.py
+@@ -141,14 +141,16 @@
+     wp = c["wp"] if c is not None else np.nan; T0 = c["T0"] if c is not None else 0.0
+     off = refit(t, f, c) if c is not None else 0.0
+     runs = find_runs(t, f, keep, wp)
+-    ph = [((tc - T0 - off) / P) % 1.0 for _, tc, _, _ in runs]; cyc = [np.floor((tc - T0 - off) / P + 0.5) for _, tc, _, _ in runs]
++    ph = [((tc - T0 - off) / P) % 1.0 for _, tc, _, _ in runs]
+     tol = TOL_H / 24
+     rec = []
+     for i, (sign, tc, hs, zp) in enumerate(runs):
+         hit = False
+         for j, (s2, tc2, hs2, _) in enumerate(runs):
+-            if j != i and s2 == sign and cyc[j] != cyc[i] and max(hs, hs2) <= WRATIO * min(hs, hs2) and max(zp, runs[j][3]) <= ZRATIO * min(zp, runs[j][3]):
+-                d = min(abs(ph[i] - ph[j]), 1 - abs(ph[i] - ph[j])) * P
++            delta = abs(tc2 - tc)
++            n_orbits = int(np.rint(delta / P))
++            if j != i and s2 == sign and n_orbits >= 1 and max(hs, hs2) <= WRATIO * min(hs, hs2) and max(zp, runs[j][3]) <= ZRATIO * min(zp, runs[j][3]):
++                d = abs(delta - n_orbits * P)
+                 hit |= d < hs + hs2 + tol
+         if hit:
+             rec.append((zp, ph[i], hs * (1 + PAD) + 0.5 / 24))
