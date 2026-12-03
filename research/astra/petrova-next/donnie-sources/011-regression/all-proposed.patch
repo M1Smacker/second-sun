@@ -1,0 +1,125 @@
+--- a/pipeline/petrova_mask.py
++++ b/pipeline/petrova_mask.py
+@@ -136,27 +136,47 @@
+     return out
+ 
+ 
++def merged_circular_intervals(old, center, half):
++    """Circular union on [0,1]; preserve inputs. half is in cycles."""
++    if half >= 0.5:
++        return [(0.0, 1.0)]
++    center %= 1.0
++    lo, hi = center - half, center + half
++    spans = ([(0.0, hi), (lo + 1.0, 1.0)] if lo < 0 else
++             [(lo, 1.0), (0.0, hi - 1.0)] if hi > 1 else [(lo, hi)])
++    out = []
++    for a, b in sorted([*old, *spans]):
++        if out and a <= out[-1][1]:
++            out[-1] = (out[-1][0], max(out[-1][1], b))
++        else:
++            out.append((a, b))
++    return out
++
++
+ def complement(t, f, keep, c, P):
+     """Boolean mask (True = remove) of runs that recur at the same binary phase in a different cycle of this sector, for period P. Built from f only; the caller applies it to both arms."""
+     wp = c["wp"] if c is not None else np.nan; T0 = c["T0"] if c is not None else 0.0
+     off = refit(t, f, c) if c is not None else 0.0
+     runs = find_runs(t, f, keep, wp)
+-    ph = [((tc - T0 - off) / P) % 1.0 for _, tc, _, _ in runs]; cyc = [np.floor((tc - T0 - off) / P + 0.5) for _, tc, _, _ in runs]
++    ph = [((tc - T0 - off) / P) % 1.0 for _, tc, _, _ in runs]
+     tol = TOL_H / 24
+     rec = []
+     for i, (sign, tc, hs, zp) in enumerate(runs):
+         hit = False
+         for j, (s2, tc2, hs2, _) in enumerate(runs):
+-            if j != i and s2 == sign and cyc[j] != cyc[i] and max(hs, hs2) <= WRATIO * min(hs, hs2) and max(zp, runs[j][3]) <= ZRATIO * min(zp, runs[j][3]):
+-                d = min(abs(ph[i] - ph[j]), 1 - abs(ph[i] - ph[j])) * P
++            delta = abs(tc2 - tc)
++            n_orbits = int(np.rint(delta / P))
++            if j != i and s2 == sign and n_orbits >= 1 and max(hs, hs2) <= WRATIO * min(hs, hs2) and max(zp, runs[j][3]) <= ZRATIO * min(zp, runs[j][3]):
++                d = abs(delta - n_orbits * P)
+                 hit |= d < hs + hs2 + tol
+         if hit:
+             rec.append((zp, ph[i], hs * (1 + PAD) + 0.5 / 24))
+-    out = np.zeros(len(t), bool); used = 0.0
++    out = np.zeros(len(t), bool); occupied = []
+     for zp, p0, half in sorted(rec, reverse=True):
+-        if used + 2 * half / P > CAP:
++        proposal = merged_circular_intervals(occupied, p0, half / P)
++        if sum(r - l for l, r in proposal) > CAP + 1e-12:
+             continue
+-        used += 2 * half / P
++        occupied = proposal
+         pt = ((t - T0 - off) / P) % 1.0
+         out |= np.minimum(np.abs(pt - p0), 1 - np.abs(pt - p0)) * P <= half
+     return out
+@@ -217,9 +237,12 @@
+ 
+ 
+ # ---------------------------------------------------------------- event veto (part 3)
+-def veto_events(ev):
++def veto_events(ev, *, replayable_sectors=None):
+     """ev = DataFrame of the PRIMARY events of a run (columns tic, kind, sector, center, dur_h, depth_ppm, p1_P, p1_T0, p1_off). Returns a bool array, True = vetoed. Real events are judged against
+-    real events, upside-down against upside-down (one code, both arms). Binaries of P under 13 d are never vetoed."""
++    real events, upside-down against upside-down (one code, both arms). Binaries of P under 13 d are never vetoed.
++    Omit replayable_sectors for legacy semantics only. New callers must provide an arm-independent callback
++    (tic, sector, phase, dur_h) -> independently searchable sector IDs; None means unassessable and raises.
++    Explicitly distinguish no eligible sectors (empty set) from missing search coverage (None)."""
+     out = np.zeros(len(ev), bool); pos = {ix: n for n, ix in enumerate(ev.index)}
+     need = ev[ev["p1_P"].notna() & (ev["p1_P"] >= VETO_PSLOW)]
+     for _, g in need.groupby(["tic", "kind"]):
+@@ -229,12 +252,20 @@
+         d = g["dur_h"].values.astype(float); a = np.abs(g["depth_ppm"].values.astype(float)) + 1e-9
+         for i in range(len(g)):
+             oth = np.where(sec != sec[i])[0]
+-            nmin = VETO_NMIN if len(set(sec[oth])) >= 3 else 1          # a star with 3 or more other sectors: a real eclipse returns in at least NMIN of them
++            if replayable_sectors is None:
++                other = set(sec[oth])
++            else:
++                eligible = replayable_sectors(int(g.tic.iloc[0]), int(sec[i]), float(ph[i]), float(d[i]))
++                if eligible is None:
++                    raise ValueError("missing replayable phase coverage")
++                other = set(eligible) - {int(sec[i])}
++            nmin = VETO_NMIN if len(other) >= 3 else 1
+             hits = set()
+             for j in oth:
+                 dist_h = min(abs(ph[i] - ph[j]), 1 - abs(ph[i] - ph[j])) * Ps[i] * 24
+                 if dist_h < (d[i] + d[j]) / 2 + VETO_TOL_H and max(d[i], d[j]) <= VETO_DUR_R * min(d[i], d[j]) and max(a[i], a[j]) <= VETO_DEP_R * min(a[i], a[j]):
+-                    hits.add(int(sec[j]))
++                    if int(sec[j]) in other:
++                        hits.add(int(sec[j]))
+             out[pos[ix[i]]] = len(hits) >= nmin
+     return out
+ 
+--- a/pipeline/detect_v2.py
++++ b/pipeline/detect_v2.py
+@@ -216,6 +216,8 @@
+     if good.sum() < 20:
+         return centre, np.full_like(m, np.nan), m
+     sig = 1.4826 * np.nanmedian(np.abs(m[good] - np.nanmedian(m[good])))
++    if not np.isfinite(sig) or sig <= 0:
++        return centre, np.full_like(m, np.nan), m
+     return centre, (med - m) / sig, m
+ 
+ 
+@@ -228,7 +230,7 @@
+     cands = []
+     for d in durs_h:
+         c, snr, m = box_scores(bt, bf, d, bin_d=bd)
+-        for i in np.where(np.nan_to_num(snr) >= thr)[0]:
++        for i in np.flatnonzero(np.isfinite(snr) & (snr >= thr)):
+             cands.append((snr[i], c[i], d, (med - m[i]) * 1e6))
+     cands.sort(reverse=True)
+     events = []
+--- a/pipeline/stage2_search.py
++++ b/pipeline/stage2_search.py
+@@ -66,7 +66,7 @@
+         cands = []
+         for d in DURS_H:
+             c, snr, m = self.scores(d)
+-            for i in np.where(np.nan_to_num(snr) >= thr)[0]:
++            for i in np.flatnonzero(np.isfinite(snr) & (snr >= thr)):
+                 cands.append((snr[i], c[i], d, (self.meds.get(d, self.med) - m[i]) * 1e6))
+         cands.sort(reverse=True); ev = []
+         for snr, c, d, depth in cands:

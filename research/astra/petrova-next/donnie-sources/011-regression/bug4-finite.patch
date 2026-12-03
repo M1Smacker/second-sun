@@ -1,0 +1,31 @@
+--- a/pipeline/detect_v2.py
++++ b/pipeline/detect_v2.py
+@@ -216,6 +216,8 @@
+     if good.sum() < 20:
+         return centre, np.full_like(m, np.nan), m
+     sig = 1.4826 * np.nanmedian(np.abs(m[good] - np.nanmedian(m[good])))
++    if not np.isfinite(sig) or sig <= 0:
++        return centre, np.full_like(m, np.nan), m
+     return centre, (med - m) / sig, m
+ 
+ 
+@@ -228,7 +230,7 @@
+     cands = []
+     for d in durs_h:
+         c, snr, m = box_scores(bt, bf, d, bin_d=bd)
+-        for i in np.where(np.nan_to_num(snr) >= thr)[0]:
++        for i in np.flatnonzero(np.isfinite(snr) & (snr >= thr)):
+             cands.append((snr[i], c[i], d, (med - m[i]) * 1e6))
+     cands.sort(reverse=True)
+     events = []
+--- a/pipeline/stage2_search.py
++++ b/pipeline/stage2_search.py
+@@ -66,7 +66,7 @@
+         cands = []
+         for d in DURS_H:
+             c, snr, m = self.scores(d)
+-            for i in np.where(np.nan_to_num(snr) >= thr)[0]:
++            for i in np.flatnonzero(np.isfinite(snr) & (snr >= thr)):
+                 cands.append((snr[i], c[i], d, (self.meds.get(d, self.med) - m[i]) * 1e6))
+         cands.sort(reverse=True); ev = []
+         for snr, c, d, depth in cands:

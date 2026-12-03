@@ -1,0 +1,61 @@
+2026-12-03T09:21:59.729433+00:00 Runtime 3.12.10 NumPy 1.26.4 Pandas 2.3.3 synthetic-only
+2026-12-03T09:21:59.729433+00:00 [baseline] cycle
+masked [same-orbit rounding straddle, +1 orbit, +1 orbit wrap]: real=[555, 555, 0], flip=[555, 555, 0]
+FAIL masked [same-orbit rounding straddle, +1 orbit, +1 orbit wrap]: real=[555, 555, 0], flip=[555, 555, 0]
+2026-12-03T09:21:59.797881+00:00 [baseline] cap
+masked and centres [1.1,2.5,3.3] days: real=(966, [True, False, False]), flip=(966, [True, False, False])
+FAIL masked and centres [1.1,2.5,3.3] days: real=(966, [True, False, False]), flip=(966, [True, False, False])
+2026-12-03T09:21:59.865756+00:00 [baseline] cap-guards
+FAIL legacy blunt sum has no circular union
+2026-12-03T09:21:59.877961+00:00 [baseline] p1
+4 searchable absent/present unrelated event: [True, True, False] / [False, False, False, False]; flip=[True, True, False]; joint=[True, True, False, False, False, False, False]; 3 searchable=[True, True, False]; sector2 unsearchable=[True, True, False]
+FAIL ([True, True, False], [False, False, False, False], [True, True, False], [True, True, False, False, False, False, False])
+2026-12-03T09:21:59.946101+00:00 [baseline] zero-kernel
+flat-dip 3h box +inf=47 -inf=0 finite=0; inverted +inf=0 -inf=47; noisy peak=178.120701
+FAIL 
+2026-12-03T09:21:59.991233+00:00 [baseline] zero-find
+selected=[(1.03, inf)]; strict JSON=STRICT_JSON_REJECTS
+FAIL 
+2026-12-03T09:22:00.002408+00:00 [baseline] zero-prod
+selected=[(1.03, inf)]; strict JSON=STRICT_JSON_REJECTS
+FAIL 
+2026-12-03T09:22:00.017991+00:00 [patched] cycle
+masked [same-orbit rounding straddle, +1 orbit, +1 orbit wrap]: real=[0, 555, 555], flip=[0, 555, 555]
+PASS
+2026-12-03T09:22:00.044657+00:00 [patched] cap
+masked and centres [1.1,2.5,3.3] days: real=(2898, [True, True, True]), flip=(2898, [True, True, True])
+PASS
+2026-12-03T09:22:00.068941+00:00 [patched] cap-guards
+exact CAP centers=[True, True, False], union=[(0.0, 0.1), (0.195, 0.245), (0.9, 1.0)]
+PASS
+2026-12-03T09:22:00.090769+00:00 [patched] p1
+4 searchable absent/present unrelated event: [False, False, False] / [False, False, False, False]; flip=[False, False, False]; joint=[False, False, False, False, False, False, False]; 3 searchable=[True, True, False]; sector2 unsearchable=[False, False, False]
+PASS
+2026-12-03T09:22:00.116794+00:00 [patched] zero-kernel
+flat-dip 3h box +inf=0 -inf=0 finite=0; inverted +inf=0 -inf=0; noisy peak=178.120701
+PASS
+2026-12-03T09:22:00.139307+00:00 [patched] zero-find
+selected=[(1.0, 8.0)]; strict JSON=[{"center": 1.0, "dur_h": 3.0, "snr": 8.0, "depth_ppm": 1000.0000000000009}]
+PASS
+2026-12-03T09:22:00.150885+00:00 [patched] zero-prod
+selected=[(1.0, 8.0)]; strict JSON=[{"center": 1.0, "dur_h": 3.0, "snr": 8.0, "depth_ppm": 1000.0000000000009}]
+PASS
+2026-12-03T09:22:00.162452+00:00 [mutant-1] cycle
+masked [same-orbit rounding straddle, +1 orbit, +1 orbit wrap]: real=[555, 555, 0], flip=[555, 555, 0]
+FAIL masked [same-orbit rounding straddle, +1 orbit, +1 orbit wrap]: real=[555, 555, 0], flip=[555, 555, 0]
+2026-12-03T09:22:00.187764+00:00 [mutant-2] cap
+masked and centres [1.1,2.5,3.3] days: real=(966, [True, False, False]), flip=(966, [True, False, False])
+FAIL masked and centres [1.1,2.5,3.3] days: real=(966, [True, False, False]), flip=(966, [True, False, False])
+2026-12-03T09:22:00.216370+00:00 [mutant-3] p1
+4 searchable absent/present unrelated event: [True, True, False] / [False, False, False, False]; flip=[True, True, False]; joint=[True, True, False, False, False, False, False]; 3 searchable=[True, True, False]; sector2 unsearchable=[True, True, False]
+FAIL ([True, True, False], [False, False, False, False], [True, True, False], [True, True, False, False, False, False, False])
+2026-12-03T09:22:00.246673+00:00 [mutant-4] zero-kernel
+flat-dip 3h box +inf=47 -inf=0 finite=0; inverted +inf=0 -inf=47; noisy peak=178.120701
+FAIL 
+2026-12-03T09:22:00.266260+00:00 [mutant-5] zero-find
+selected=[(1.03, inf)]; strict JSON=STRICT_JSON_REJECTS
+FAIL 
+2026-12-03T09:22:00.286885+00:00 [mutant-6] zero-prod
+selected=[(1.03, inf)]; strict JSON=STRICT_JSON_REJECTS
+FAIL 
+2026-12-03T09:22:00.306792+00:00 Unexpected results: 0

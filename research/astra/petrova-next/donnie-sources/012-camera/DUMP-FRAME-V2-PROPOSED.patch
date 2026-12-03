@@ -1,0 +1,111 @@
+--- a/pipeline/vopts.py
++++ b/pipeline/vopts.py
+@@ -10,11 +10,12 @@
+   nd   (v9 candidate, task T32, re-scoped) an unphysical event (the dg test) is left out of the dominance comparison, so a broken light curve's absurd SNR cannot mark real events as dominated
+   fl   (v9 candidate, task T33) flare-shape check: the asymmetry of the dip, (late third - early third) / depth in the search's orientation, is stored for every event (asym) and an event above 1.0 goes to tier 2 (flag flare)
+   c2   step test without its data-cover rule (that duplicates the gap rule; phase A showed every 8 h step flag came from it); a side with no data is not judged
++  df   Optional momentum-dump reference conversion from its BTJD into the target BTJD; default off.
+   p1   Petrova 1.0 (Re-search 1, research/stage3/R1-PREREGISTRATION.md): the data-driven eclipse mask is replaced by pipeline/petrova_mask.py (catalogue windows in time, a within-sector repeat lane,
+        and an event-stage cross-sector phase veto for binaries of 13 d or more, flagged to tier 2); each event also records whether it lies in recovered light. Run as VESPER_OPTS=c6,p1
+ """
+ import os
+ 
+ ON = frozenset(x for x in os.environ.get("VESPER_OPTS", "").replace("+", ",").split(",") if x)
+-KNOWN = {"bf4", "c1a", "c1b", "c1c", "c2", "c6", "dg", "nd", "fl", "p1"}
++KNOWN = {"bf4", "c1a", "c1b", "c1c", "c2", "c6", "dg", "nd", "fl", "p1", "df"}
+ assert ON <= KNOWN, f"unknown VESPER_OPTS switch: {sorted(ON - KNOWN)}"
+--- a/pipeline/stage2_search.py
++++ b/pipeline/stage2_search.py
+@@ -133,6 +133,67 @@
+             lc = lk.read(p, quality_bitmask="none"); t = lc.time.value; q = np.asarray(lc.quality.value, int)
+             d = t[(q & 32) > 0]; S["dumps"][sector] = d[np.isfinite(d)]
+     return S["dumps"][sector]
++
++
++
++def translate_dump_times(reference_btjd, reference_timecorr, target_btjd, target_timecorr):
++    """Translate target-dependent BJD through the common TESS spacecraft time.
++    Days (BTJD_TDB) throughout. Do not extrapolate off the target support.
++    Preserve unconverted reference values there and report their count.
++    """
++    rb, rc, tb, tc = [np.asarray(x, dtype=float) for x in
++                      (reference_btjd, reference_timecorr, target_btjd, target_timecorr)]
++    if any(x.ndim != 1 for x in (rb, rc, tb, tc)) or rb.shape != rc.shape or tb.shape != tc.shape:
++        raise ValueError("invalid timing vector shape")
++    if len(tb) < 2 or not all(np.isfinite(a).all() for a in (rb, rc, tb, tc)):
++        raise ValueError("invalid correction support")
++    target_sc = tb - tc
++    if not (np.diff(target_sc) > 0).all():
++        raise ValueError("nonmonotonic target spacecraft time")
++    reference_sc = rb - rc
++    mask = (reference_sc >= target_sc[0]) & (reference_sc <= target_sc[-1])
++    translated = rb.copy()
++    translated[mask] = reference_sc[mask] + np.interp(reference_sc[mask], target_sc, tc)
++    return translated, int(np.sum(~mask))
++
++
++def read_clock_columns(path, with_quality=False):
++    from astropy.io import fits
++    with fits.open(path, mode="readonly", memmap=True) as f:
++        h, table = f[1].header, f[1].data
++        if h.get("TIMESYS") != "TDB" or h.get("BJDREFI") != 2457000 or h.get("BJDREFF", 0.0) != 0:
++            raise ValueError("not BTJD_TDB")
++        names = set(table.names)
++        if not {"TIME", "TIMECORR"} <= names or with_quality and "QUALITY" not in names:
++            raise ValueError("missing local barycentric correction")
++        units = {col.name: str(col.unit).lower().strip() for col in f[1].columns}
++        if units["TIME"] not in ("d", "day", "bjd - 2457000, days") or units["TIMECORR"] not in ("d", "day"):
++            raise ValueError("timing columns not expressed in days")
++        t, c = [np.asarray(table[k], dtype=float).copy() for k in ("TIME", "TIMECORR")]
++        ok = np.isfinite(t) & np.isfinite(c)
++        if with_quality:
++            ok &= (np.asarray(table["QUALITY"], dtype=np.int64) & 32) > 0
++        return t[ok], c[ok]
++
++
++def dumps_on_target_clock(sector, target, legacy):
++    reference = S["spoc_by_sector"].get(sector)
++    if reference is None or not len(legacy):
++        return legacy, "legacy/no reference dumps"
++    if pathlib.Path(reference) == pathlib.Path(target):
++        return legacy, "own target BTJD"
++    try:
++        rt, rc = S.setdefault("dump_ref_columns", {}).get(sector, (None, None))
++        if rt is None:
++            rt, rc = read_clock_columns(reference, with_quality=True)
++            S["dump_ref_columns"][sector] = (rt, rc)
++        if rt.shape != np.asarray(legacy).shape:
++            return legacy, "legacy/incomplete correction column"
++        to, dt = read_clock_columns(target)
++        result, n = translate_dump_times(rt, rc, to, dt)
++        return result, "target BTJD" if n == 0 else f"mixed/{n} endpoints not translated"
++    except (OSError, ValueError, TypeError, KeyError, IndexError):
++        return legacy, "legacy/missing or invalid target clock"
+ 
+ 
+ def burst_n(sector, camera, center, own_tic):
+@@ -167,7 +228,7 @@
+         t, f, runs = mask_runs(t, f, A.PER.get(tic, []))
+     if len(t) < 200:
+         return None, {**meta, "status": "too little data after masking"}
+-    return dict(t=t, f=f, runs=runs, edges=edges, meta=meta), {**meta, "status": "ok", "n_searched": len(t)}
++    return dict(t=t, f=f, runs=runs, edges=edges, meta=meta, dump_clock_path=path), {**meta, "status": "ok", "n_searched": len(t)}
+ 
+ 
+ def do_group(args):
+@@ -189,10 +250,13 @@
+     dumps = dumps_for(sector)
+     for name, d in prods.items():
+         m = d["meta"]
++        local_dumps = dumps
++        if "df" in V.ON:
++            local_dumps, m["dump_frame"] = dumps_on_target_clock(sector, d["dump_clock_path"], dumps)
+         real, flip = d["real"].events(), d["flip"].events()
+         none = np.array([])
+-        kept_r, _ = veto(real, d["edges"], dumps, flip, flip_action="flag")
+-        kept_f, _ = veto(flip, d["edges"], dumps, [], flip_action="flag")
++        kept_r, _ = veto(real, d["edges"], local_dumps, flip, flip_action="flag")
++        kept_f, _ = veto(flip, d["edges"], local_dumps, [], flip_action="flag")
+         for kind, evs, key in (("real", kept_r, "real"), ("flip", kept_f, "flip")):
+             for e in evs:
+                 others = [o for n2, o in prods.items() if n2 != name]
