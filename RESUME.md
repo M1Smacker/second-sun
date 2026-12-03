@@ -1,3 +1,10 @@
+## LATEST 8z (3 Dec 2026, 8:32 pm): missed-planet examples finished (6 of 6), Donnie 015 audited, new rule
+- Faint 3: truth day 18.0, 10.2 h, 5,107 ppm, signal 3.1; Ahmed "3.56 to 4.5" wrong, reason "very faint" right. RESULT-faint-3 committed. T175 part 2 done: bright misses held (2 gap edge, 1 recipe B vs run tier, recovered by M2 mask timing); faint misses all too faint (2.66, 5.7, 3.1).
+- New rule (Ahmed 8:27 pm): check Donnie's outbox myself before going idle. In CLAUDE.md + memory feedback_check_donnie_outbox_before_idle.md; sync_kit run.
+- Donnie 015 audited (research/DONNIE-AUDIT-15-2026-12-03.md): NOT CLEAR, 6 of 67 clocks certified, counts CONFIRMED from receipts. FIX 112 stays out of the next Petrova version default (shadow switch only).
+- Donnie inbox is now empty: write his next task (ask Ahmed sizing first per memory, or default big).
+- Waiting: Codex 041b about 11:06 pm, then 042 patch set; book publish (Ahmed).
+
 ## LATEST 8y (3 Dec 2026, 8:19 pm): new picture layout, faint 3 out blind, bright 3 done
 - Bright 3 result: planet day 23.758; top tier in the 006 run, lost under recipe B, recovered only with M2 mask timing (FIX 94). M2 recovers 18 B-lost planets, loses 3 (023 counts); FIX 94 is not in Codex 042: weigh it with FIX 112 and T190 at the next Petrova version.
 - Ahmed 8:16 pm: pictures must fit one screen, before and after together. draw_example.py now draws one column per week (2 rows x 4); "redraw" mode re-renders drawn examples. All 6 redrawn. Memory feedback_picture_layout_no_scroll.md; sync_kit run.

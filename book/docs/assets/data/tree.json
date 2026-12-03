@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-03T19:34",
+ "generated": "2026-12-03T20:28",
  "goal": {
   "title": "Find a planet around two suns",
   "plain": "The whole project in one line. We search NASA's TESS light for a planet that circles two stars at once. Finding one is a win, and so is proving, with measured numbers, that none was there to find.",
@@ -52,7 +52,7 @@
    "name": "missed-planet examples",
    "id": "T175",
    "line": "study planted planets Petrova missed, Ahmed answers first",
-   "waiting": "next: faint 2"
+   "waiting": "done (6 of 6); summary given"
   },
   {
    "name": "eye-review exam",
