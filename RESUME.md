@@ -1,3 +1,9 @@
+## LATEST 8q (3 Dec 2026, 6:02 pm): Donnie 013 KILLED, T190 filed, RS-061 paused
+- Donnie 013 (TIC 53059882 S108): KILLED; shallow dip is the binary's secondary at phase 0.436 (checked by script). Saved research/DONNIE-AUDIT-13-2026-12-03.md. Petrova 0/0.
+- T190 filed (Tree node 1.7): validated secondary-phase lookup for the Petrova mask; candidate change for the next Petrova version.
+- RS-061 Kepler-47 (T184) paused by Ahmed's stop at 6:00 pm: paper table ends Dec 2026; N-body script research/stage3/rs061/k47_nbody.py written, not run.
+- Waiting on Ahmed: go for T190 or RS-061, nickname choice, next Petrova version, book publish.
+
 ## LATEST 8p (3 Dec 2026, 5:56 pm): T183 gate 2 FAIL (7 of 30), T189 filed, T184 draft
 - T183 new-star timing test: predictions sealed in 5d44b329 before held-out fetch; gate 2 FAIL 7 of 30 (TESS 4/15, Gaia 3/15). Diagnosis: 5 true clock misses, 6 coverage under 60%, 4 eclipse not in held-out sector (long P), 5 no QLP file yet, 3 thin training. research/stage3/t183/RESULT-GATE2-2026-12-03.md. Verdict stands; v2 = T189 (new prereg, new stars).
 - T184 registration DRAFT (research/stage3/T184-KNOWN-PLANET-WINDOWS-DRAFT-2026-12-03.md); freeze needs Kepler-47 times checked against Orosz 2019 (full read) + independent integration.
