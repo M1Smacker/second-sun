@@ -16,6 +16,7 @@ Rows are copied from the files named, not re-run tonight. "Fresh" means a new pl
 | Dump hold released by shape (DS) alone | +1.89 (+1.06 to +2.79) | +19 / +3 | Rule 4 | F4 |
 | Gap-edge hold released | +0.82 (+0.31 to +1.41) | +14 / +5 | Small; folded into C3 | F4 |
 | Eclipse-overlap hold released | +0.32 (0.00 to +0.72) | +2 / 0 | Tiny; never filed | F4 |
+| K (Codex 040c): radius cap + ramp, gap-edge and eclipse-overlap holds released, dump holds kept; detection unchanged | +2.67 choosing (+1.37 to +3.99), merged 3 Dec 3:37 pm, numbers checked against saved files by Claude; fresh confirmation NOT TESTED | 164 / 73; new 47 / 20; rule-3 excess +1.0 (passes) | Waiting for a confirmation run on unseen seeds, then a new Petrova version | `research/astra/reports/040c-candidate.md` |
 | Planet veto and orbit lock off | +1.39 | +292 real | Far too many alarms | T157 |
 
 ## B. Pools of lost planets with no working fix yet
