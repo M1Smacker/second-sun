@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-03T19:00",
+ "generated": "2026-12-03T19:34",
  "goal": {
   "title": "Find a planet around two suns",
   "plain": "The whole project in one line. We search NASA's TESS light for a planet that circles two stars at once. Finding one is a win, and so is proving, with measured numbers, that none was there to find.",
@@ -40,19 +40,19 @@
    "name": "timing test v2",
    "id": "T189",
    "line": "redo the new-star timing test with a fairer design",
-   "waiting": "Donnie 014 groundwork"
+   "waiting": "new fitter, then 20 design-star controls"
   },
   {
    "name": "next Petrova version",
    "id": "FIX 101, 111 to 114, T190",
    "line": "bundle of filter fixes",
-   "waiting": "Donnie 014 report, then Claude"
+   "waiting": "Codex 042 patch set (after 041b)"
   },
   {
    "name": "missed-planet examples",
    "id": "T175",
    "line": "study planted planets Petrova missed, Ahmed answers first",
-   "waiting": "next: bright 2"
+   "waiting": "next: faint 2"
   },
   {
    "name": "eye-review exam",
