@@ -130,3 +130,4 @@ abtsevich_zenodo | zenodo.org | RS-007 research; each logged in research/downloa
 
 - 2 Dec 2026, 7:32 pm: RS-060 Gaia DR4 download (slow eclipsing binaries, P over 5 d, 172,199 rows expected, maybe 50 to 80 MB) from the Heidelberg ARI mirror, async query, into `data/gaia_dr4_2026-12-02/` (`research/stage3/rs060/fetch_dr4_slow_ebs.py`). Why: test whether DR4 periods can serve Census and the mask.
 - 3 Dec 2026 2:55 am: Gaia DR4 vari_eclipsing_binary full table from ESA CDN, 1,788 files, 400 MB, into data/gaia_dr4_cdn_2026-12-03/ (log fetch.log; script research/stage3/rs060/fetch_dr4_cdn.py). Running. DONE 3:18 am, 1,788 files, bad 0; Heidelberg main TAP job stopped 3:19 am.
+- 3 Dec 3:41 pm: T183 Day 1 Gaia lane TIC match (12 MAST batches of 500 ids), background; output data/t183_dr4_tic_2026-12-03
