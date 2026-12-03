@@ -17,6 +17,20 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "book" / "docs" / "assets" / "data" / "tree.json"
+
+
+def live_now():
+    """Nicknames first (Ahmed, 3 Dec 2026): the 'Live now' table of research/NICKNAMES.md for the Tree home page."""
+    p = ROOT / "research" / "NICKNAMES.md"
+    if not p.exists():
+        return []
+    sec = p.read_text(encoding="utf-8").split("## Live now", 1)[-1].split("\n## ", 1)[0]
+    rows = []
+    for line in sec.splitlines():
+        c = [x.strip() for x in line.strip().strip("|").split("|")]
+        if len(c) == 4 and c[0] not in ("Nickname", "") and not set(c[0]) <= set("-: "):
+            rows.append({"name": c[0], "id": c[1], "line": c[2], "waiting": c[3]})
+    return rows
 GITHUB = "https://github.com/M1Smacker/second-sun/blob/main/"
 TYPES = {"finding", "change", "decision", "lesson", "research", "fix", "build", "question", "run", "version", "rule", "lead", "idea"}
 STATUSES = {"open", "done", "superseded"}
@@ -311,7 +325,7 @@ def build(root=ROOT, write=True):
         ph["from"] = str(ph["from"])
     result = {"generated": dt.datetime.now().strftime("%Y-%m-%dT%H:%M"), "goal": {"title": plain["goal"]["title"], "plain": plain["goal"]["plain"], "tree": tree["goal"]},
               "bench": tree["bench"], "path": tree["path"],
-              "now": tree["now"], "nodes": out_nodes, "leaves": sorted(leaves, key=lambda l: l["when"] or "", reverse=True),
+              "now": tree["now"], "live": live_now(), "nodes": out_nodes, "leaves": sorted(leaves, key=lambda l: l["when"] or "", reverse=True),
               "days": sorted(days.values(), key=lambda d: d["date"]), "phases": sorted(phases, key=lambda p: p["from"])}
     if write:
         OUT.parent.mkdir(parents=True, exist_ok=True)

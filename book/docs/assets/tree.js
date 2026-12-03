@@ -43,7 +43,7 @@
     D=data; D.nodes.forEach(n=>nodes[n.id]=n);D.leaves.forEach(l=>leaves[l.id]=l);
     const last=S.get("sst-last-visit");if(last)D.leaves.forEach(l=>{if((l.when||"")>last)newIds.add(l.id);});
     host.querySelector(".sst-static")?.setAttribute("hidden","");host.classList.add("sst");
-    host.insertAdjacentHTML("afterbegin",`<div class="ssta-page"><div class="ssta-top"><h1>The Tree</h1><nav><a href="field-notes/">Field notes &#8250;</a><a href="watch/">Search window &#8250;</a></nav></div>${D.now?`<p class="sst-now"><b>Now:</b> ${esc(D.now.replace(/^Now\s*(\([^)]*\))?:\s*/, "$1 ").trim())}</p>`:""}
+    host.insertAdjacentHTML("afterbegin",`<div class="ssta-page"><div class="ssta-top"><h1>The Tree</h1><nav><a href="field-notes/">Field notes &#8250;</a><a href="watch/">Search window &#8250;</a></nav></div>${D.now?`<p class="sst-now"><b>Now:</b> ${esc(D.now.replace(/^Now\s*(\([^)]*\))?:\s*/, "$1 ").trim())}</p>`:""}${D.live&&D.live.length?`<div class="sst-live"><b>Live now</b><ul>${D.live.map(x=>`<li><b>${esc(x.name)}</b> <span>${esc(x.line)}</span> <i>Waiting on: ${esc(x.waiting)}</i></li>`).join("")}</ul></div>`:""}
       <div class="sst-bar"><div class="sst-seg" role="group" aria-label="Tree view"><button type="button" data-view="mission">Mission</button><button type="button" data-view="journey">Journey</button></div>
       <label class="sst-search"><input type="search" placeholder="Search the Tree" aria-label="Search the Tree" autocomplete="off" enterkeyhint="search"></label>
       ${newIds.size?`<button type="button" class="sst-new" aria-pressed="false"><b>${newIds.size}</b> new</button><button type="button" class="sst-read" hidden>Mark updates read</button>`:""}</div>
