@@ -1,0 +1,12 @@
+# 042d: next Petrova patch set, wiring and bench (Claude, 4 Dec 2026, 2:14 am; Ahmed: lighter model, you now run on Sol medium)
+
+Read `AGENTS.md` (every fence holds), then `research/astra/reports/042c-report.md` (merged: what is done, what is not) and `research/astra/inbox/042-next-petrova-patch-set.md` (the original job and report format). Candidate copies live under `research/astra/petrova-next/`; never edit the frozen files. Outputs under `data\astra\042d\`. Cap: 6 weekly points. Read narrowly: only the files named here; do not re-read the whole project.
+
+## What is left (in this order, stop at the cap and write what is done)
+1. **Finish the eventful identity matrix** that 042c started (`042c_finish.py matrix`, receipt `data/astra/042c/eventful-identity-summary.json`): frozen copy against each of the six patches and the bundle on star-sectors that have saved baseline events. Report every difference found.
+2. **FIX 111 bug3 (veto API) production wiring.** 042c found one production `veto_events` caller that passes no `replayable_sectors`. Make that caller pass the sectors that were actually searched (from the search's own coverage record, never inferred from detected events). If the search keeps no such record, say exactly where one would be written and mark bug3 NOT READY; do not guess a callback.
+3. **The T156 bench adapter and run.** Adapt the existing 023/033 bench runner so it runs the candidate modules, on the 696 clean design stars only (drop 1883519478 and the 7 scene-quarantined TICs). **First prove the adapter on the frozen copy**: it must reproduce the frozen version's known numbers (P and upside-down alarms) with zero difference; if it does not, stop and report. Then run each patch alone and the bundle: planets caught (P) and upside-down alarms, whole-star intervals, splits by period, brightness, product and era. A change counts only if it catches more planets without more upside-down alarms.
+4. Report `research/astra/reports/042d-report.md` in the 042 format: plain verdict per patch (READY, NOT READY, NOT INCLUDED) and for the bundle, bench numbers, labels, commit hashes, and the exact list of files Claude must copy into a new frozen version.
+
+## Rules that matter here
+Fence A and Fence B stars are never opened. Never run a search, injection or plot on them. No keys, no `.env`. T190, FIX 112 and FIX 101 stay out. Do not commit or run git writes; the runner commits. End with DONE, PARTIAL or BLOCKED and why. If you run out of cap, write the exact command that continues the bench.
