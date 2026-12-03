@@ -70,7 +70,7 @@ for lane, L in (("tess", tess), ("gaia", gaia)):
     L["screen"] = [s[0] for s in st]; L["why"] = [s[1] for s in st]
     c["screen"] = L.screen.value_counts().to_dict()
     c["period_5_to_7_counted_apart"] = int(((L.pbin > 5) & (L.pbin <= 7)).sum())
-    L = L[L.screen != "fail"]
+    L = L[L.screen.isin(["pass", "provisional"])]
     near = [any(S.sep_arcsec((r.ra, r.dec), o) <= 3.0 for o in ours if abs(o[1] - r.dec) < 0.001)
             if r.ra is not None and r.dec is not None and r.ra == r.ra else False for r in L.itertuples()]
     L = L[~np.array(near, bool)]; c["quarantined_near_our_lists"] = int(sum(near))

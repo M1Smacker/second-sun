@@ -38,9 +38,12 @@ def F05_gap():            # secondary falls in a data gap: unassessable, counts 
             and S.gate2(short) == ("NOT CLEAR", 25, 25))
 def F06_bad_brightness():
     return (S.screen(dict(tmag=10.5, pbin=12.0, detached=True))[0] == "pass"
-            and S.screen(dict(tmag=float("nan"), pbin=12.0, detached=True))[0] == "fail"
-            and S.screen(dict(tmag=10.5, pbin=float("nan"), detached=True))[0] == "fail"
-            and S.screen(dict(tmag=-9.0, pbin=12.0, detached=True))[0] == "fail"
+            and S.screen(dict(tmag=float("nan"), pbin=12.0, detached=True))[0] == "quarantine"
+            and S.screen(dict(tmag=10.5, pbin=float("nan"), detached=True))[0] == "quarantine"
+            and S.screen(dict(tmag=0.0, pbin=12.0, detached=True))[0] == "quarantine"
+            and S.screen(dict(tmag=10.5, pbin=0.0, detached=True))[0] == "quarantine"
+            and S.screen(dict(tmag=-9.0, pbin=12.0, detached=True))[0] == "quarantine"
+            and S.screen(dict(tmag=12.0, pbin=12.0, detached=True))[0] == "fail"
             and S.screen(dict(tmag=None, pbin=12.0, detached=True))[0] == "provisional")
 def F07_high_pm():        # Barnard-like 10 arcsec/yr over 10 years: catalogue position is 100 arcsec off
     base = dict(ra=150.0, dec=20.0, pmra=10000.0, pmdec=0.0, years=10.0)
@@ -56,11 +59,11 @@ def F08_repeated_aliases():   # one system listed 3 times (TIC, Gaia, near-dupli
     kept, quar, coll = S.dedupe(sy)
     return kept == ["e"] and quar == ["a", "d"] and coll == {"b": "a", "c": "a"}
 def F09_missing_product():
-    good = dict(sector=70, product="SPOC", version_ok=True, identity_ok=True, ooe_days=20.0, min_cad_8h=24)
+    good = dict(sector=70, product="SPOC", version_ok=True, identity_ok=True, ooe_days=20.0, min_cad_8h=24, target_frac=0.91, neighbour_ppm=400.0)
     miss = {**good, "product": None}
     return S.sector_usable(good)[0] and not S.sector_usable(miss)[0] and S.exposure_days([miss]) == 0.0
 def F10_two_products():
-    a = dict(sector=70, product="SPOC", version_ok=True, identity_ok=True, ooe_days=20.0, min_cad_8h=24)
+    a = dict(sector=70, product="SPOC", version_ok=True, identity_ok=True, ooe_days=20.0, min_cad_8h=24, target_frac=0.91, neighbour_ppm=400.0)
     b = {**a, "product": "TESS-SPOC", "ooe_days": 18.0}
     c = {**a, "sector": 71}
     return S.exposure_days([a, b]) == 20.0 and S.exposure_days([a, b, c]) == 40.0
@@ -72,13 +75,35 @@ def G1_33_per_lane():        # RULES note: 30/30 per lane projects 55.04 (not ju
     l30 = {k: dict(passed=30, attempts=30, queued=30, cap=30, budget=30) for k in ("tess", "gaia")}
     l33 = {k: dict(passed=30, attempts=30, queued=33, cap=33, budget=33) for k in ("tess", "gaia")}
     return S.gate1(l30) == ("60/week not established", 55.04) and S.gate1(l33)[0] == "scale trial justified"
+def B_boundaries():   # Donnie pass 7 section 1 boundaries
+    sc = lambda t, p: S.screen(dict(tmag=t, pbin=p, detached=True))[0]
+    sec = dict(sector=1, product="SPOC", version_ok=True, identity_ok=True, ooe_days=12.0, min_cad_8h=6, target_frac=0.8, neighbour_ppm=999.0)
+    u = lambda **k: S.sector_usable({**sec, **k})[0]
+    pr = dict(P=10.0, t_pri=2000.0, t_sec=2006.8, w14_h=2.0)
+    tt = lambda dsec, sig_s=600: S.timing_trial(pr, [dict(label="primary", t=2000.0 + 50 * 10 + dsec / 86400, sigma_h=sig_s / 3600),
+                                                    dict(label="secondary", t=2006.8 + 50 * 10, sigma_h=sig_s / 3600)])[0]
+    pr1 = {**pr, "w14_h": 1.0}
+    t1 = lambda dsec: S.timing_trial(pr1, [dict(label="primary", t=2500.0 + dsec / 86400, sigma_h=0.1),
+                                          dict(label="secondary", t=2506.8, sigma_h=0.1)])[0]
+    return (sc(11.999, 7.001) == "pass" and sc(12.0, 7.001) == "fail" and sc(11.999, 7.0) == "fail"
+            and u() and not u(ooe_days=11.999) and not u(min_cad_8h=5) and not u(target_frac=0.7999) and not u(neighbour_ppm=1000.0)
+            and tt(1799) == "pass" and tt(1800) == "pass" and tt(1801) == "fail"
+            and tt(0, 900) == "pass" and tt(0, 901) == "fail" and t1(900) == "pass" and t1(901) == "fail"
+            and S.gate3(14.999, 10.0)[0] == "fail" and S.gate3(15.0, 10.0)[0] == "pass" and S.gate3(15.0, 0)[0] == "NOT CLEAR")
+def G_oracle():       # Donnie pass 7: 33 x (0.917276 + 0.863596) = 58.77
+    lanes = dict(tess=dict(passed=30, attempts=30, queued=33, cap=33, budget=33), gaia=dict(passed=29, attempts=30, queued=33, cap=33, budget=33))
+    return (abs(S.wilson_lower(30, 30) - 0.917276) < 1e-6 and abs(S.wilson_lower(29, 30) - 0.863596) < 1e-6
+            and S.gate1(lanes) == ("60/week not established", 58.77))
+def F02b_extra_eclipse():
+    return S.timing_trial(PRED, meas() + [dict(label="extra", t=T0 + N * P + 4.5, sigma_h=0.1)]) == ("fail", "extra eclipse not in the hypothesis")
 def V_verdict():
     return (S.verdict(["scale trial justified", "pass", "pass", "pass"]).startswith("PASS")
             and S.verdict(["60/week not established", "pass", "pass", "pass"]) == "FAIL"
             and S.verdict(["scale trial justified", "NOT CLEAR", "pass", "pass"]) == "NOT CLEAR")
 
 FIXTURES = [F01_clean, F02_alias, F03_label_swap, F04_drift, F05_gap, F06_bad_brightness, F07_high_pm,
-            F08_repeated_aliases, F09_missing_product, F10_two_products, F11_alarms_one_star, G1_33_per_lane, V_verdict]
+            F08_repeated_aliases, F09_missing_product, F10_two_products, F11_alarms_one_star, G1_33_per_lane, V_verdict,
+            B_boundaries, G_oracle, F02b_extra_eclipse]
 
 MUTANTS = {   # (old, new) text replacements in t183_score.py, each a plausible wrong scorer
     "no alias check": ("for f in (0.5, 2.0):", "for f in ():"),
@@ -93,7 +118,15 @@ MUTANTS = {   # (old, new) text replacements in t183_score.py, each a plausible 
     "products double counted": ("best[k] = max(best.get(k, 0.0), s[\"ooe_days\"])", "best[(k, s['product'])] = s['ooe_days']"),
     "dips not stars": ("mean + Z95 * sd", "mean"),
     "unassessable not a failure": ("passed = sum(o == \"pass\" for", "passed = sum(o != \"fail\" for"),
-    "two-sided Wilson": ("Z95 = 1.645", "Z95 = 1.96"),
+    "two-sided Wilson": ("Z95 = 1.644853626951", "Z95 = 1.96"),
+    "z rounded": ("Z95 = 1.644853626951", "Z95 = 1.65"),
+    "sentinel zero passes": ("(t == 0 or not", "(not"),
+    "no target fraction": ("if sec[\"target_frac\"] < MIN_TARGET_FRAC:", "if False:"),
+    "neighbour strict": ("if sec[\"neighbour_ppm\"] >= MAX_NEIGHBOUR_PPM:", "if sec[\"neighbour_ppm\"] > MAX_NEIGHBOUR_PPM:"),
+    "extra eclipse ignored": ("return \"fail\", \"extra eclipse not in the hypothesis\"", "continue"),
+    "sigma not halved": ("m[\"sigma_h\"] > tol_h / 2", "m[\"sigma_h\"] > tol_h"),
+    "residual strict": ("if res_h > tol_h:", "if res_h >= tol_h:"),
+    "faint edge inclusive": ("if t is not None and t >= TMAG_MAX:", "if t is not None and t > TMAG_MAX:"),
     "fill across lanes": ("first[lane].append(out)", "first.setdefault('_all', []).append(out)"),
 }
 

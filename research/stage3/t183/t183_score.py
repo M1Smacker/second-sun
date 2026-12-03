@@ -7,10 +7,11 @@ Tests: test_t183_score.py (11 negative fixtures + mutation check).
 """
 from math import sqrt, cos, radians
 
-Z95 = 1.645                   # one-sided 95%
+Z95 = 1.644853626951          # one-sided 95% (Donnie pass 7 oracle)
 TMAG_MAX, PBIN_MIN = 12.0, 7.0
 POS_TOL_ARCSEC = 3.0
 MIN_OOE_DAYS, MIN_CAD_8H = 12.0, 6
+MIN_TARGET_FRAC, MAX_NEIGHBOUR_PPM = 0.8, 1000.0
 TIMING_HMAX = 0.5             # hours
 GATE2_NEED, GATE2_N, GATE2_PER_LANE = 27, 30, 15
 REACH_MIN = 1.5
@@ -20,15 +21,16 @@ WEEK_TARGET = 60
 
 # ------------------------------------------------------------------ Day 1 screen and identity
 def screen(s):
-    """'pass', 'provisional' (missing value) or 'fail' plus reason. s: tmag, pbin, detached (True/False/None)."""
+    """'pass', 'provisional' (missing value), 'quarantine' (invalid or sentinel value) or 'fail' plus reason.
+    s: tmag, pbin, detached (True/False/None). Only 'pass' and 'provisional' may enter a draw."""
     t, p, d = s.get("tmag"), s.get("pbin"), s.get("detached")
     for name, v in (("tmag", t), ("pbin", p)):
         if v is not None and not (isinstance(v, (int, float)) and v == v and abs(v) != float("inf")):
-            return "fail", f"invalid {name}"
-    if t is not None and not (-2.0 < t < 25.0):
-        return "fail", "invalid tmag"
+            return "quarantine", f"invalid {name}"
+    if t is not None and (t == 0 or not (-2.0 < t < 25.0)):
+        return "quarantine", "invalid or sentinel tmag"
     if p is not None and p <= 0:
-        return "fail", "invalid pbin"
+        return "quarantine", "invalid or sentinel pbin"
     if t is not None and t >= TMAG_MAX:
         return "fail", "too faint"
     if p is not None and p <= PBIN_MIN:
@@ -91,7 +93,7 @@ def dedupe(systems):
 def sector_usable(sec):
     """A sector is 'listed' until its file passes every check. sec: product, version_ok, identity_ok,
     ooe_days, min_cad_8h. Missing field = not usable."""
-    need = ("product", "version_ok", "identity_ok", "ooe_days", "min_cad_8h")
+    need = ("product", "version_ok", "identity_ok", "ooe_days", "min_cad_8h", "target_frac", "neighbour_ppm")
     if any(sec.get(k) is None for k in need):
         return False, "missing " + ",".join(k for k in need if sec.get(k) is None)
     if not (sec["version_ok"] and sec["identity_ok"]):
@@ -100,6 +102,10 @@ def sector_usable(sec):
         return False, "under 12 clean out-of-eclipse days"
     if sec["min_cad_8h"] < MIN_CAD_8H:
         return False, "under 6 cadences in an 8 h template"
+    if sec["target_frac"] < MIN_TARGET_FRAC:
+        return False, "target flux fraction under 0.8"
+    if sec["neighbour_ppm"] >= MAX_NEIGHBOUR_PPM:
+        return False, "a neighbour could mimic 1,000 ppm"
     return True, ""
 
 
@@ -123,20 +129,22 @@ def timing_trial(pred, meas):
     for m in meas:
         if m.get("t") is None:
             continue
-        got.setdefault(m["label"], []).append(m)
+        if m["label"] not in ("primary", "secondary"):
+            return "fail", "extra eclipse not in the hypothesis"
+        got[m["label"]].append(m)
     if not got["primary"] or not got["secondary"]:
         return "fail", "missing primary or secondary"
     P = pred["P"]
     for lab, t0 in (("primary", pred["t_pri"]), ("secondary", pred["t_sec"])):
         for m in got[lab]:
             n = round((m["t"] - t0) / P)
-            res_h = abs(m["t"] - (t0 + n * P)) * 24
+            res_h = round(abs(m["t"] - (t0 + n * P)) * 86400, 3) / 3600   # seconds, rounded to 1 ms (stated policy)
             if m.get("sigma_h") is None or m["sigma_h"] > tol_h / 2:
                 return "fail", f"{lab} centre too uncertain"
             if res_h > tol_h:
                 other = pred["t_sec"] if lab == "primary" else pred["t_pri"]
                 k = round((m["t"] - other) / P)
-                if abs(m["t"] - (other + k * P)) * 24 <= tol_h:
+                if round(abs(m["t"] - (other + k * P)) * 86400, 3) / 3600 <= tol_h:
                     return "fail", "label swap"
                 for f in (0.5, 2.0):
                     j = round((m["t"] - t0) / (P * f))
