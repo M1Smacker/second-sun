@@ -1,3 +1,11 @@
+## LATEST 8v (3 Dec 2026, 7:36 pm): bright 2 result, answer format saved, Donnie 014 audited, faint 2 out
+- Ahmed 7:29 pm: bright 2 answer (6.7 and 10.7; decoy 13.6; 25.9 'an eclipse'); "answer me a format which directly mentions my question and then answers them and explains them and teaches them. save this format. keep t175 here on chat. also donnie 014 is done."
+- Bright 2 truth: day 25.84, 7.5 h, 3,109 ppm, signal 33. Claude right; Ahmed named the binary's eclipses and called the planet an eclipse. Which check held it NOT CHECKED (census: one crossing scored, one no safe window). RESULT-bright-2 committed.
+- Format saved: memory feedback_answer_his_points_format.md (You said / Answer / Why / Lesson); sync_kit run.
+- Donnie 014 audited (research/DONNIE-AUDIT-14-2026-12-03.md): my script CONFIRMS the T183 fitter starves eclipses over about 28 h (31 h keeps 50%, 43 h 8%) and gives a precise centre on flat light; T185 note fixed (0.881 is rounding of 5.0685; '73' is a detection threshold). T189 needs a new fitter and 20 design-star controls first.
+- Faint 2 drawn, Claude's blind answer committed (guess day 8.1 to 8.4, low), picture sent; waits for Ahmed. Then open data/t175/truth-faint-2.json.
+- Donnie 015 (drifting eclipse clocks) is in his inbox; Ahmed tells him. Codex 041b sleeps to about 11:06 pm; then fence_check, merge, launch 042; next Petrova version after 042.
+
 ## LATEST 8u (3 Dec 2026, 7:03 pm): Live now box on the book's Tree home (committed, not published)
 - Self-chosen task: Tree home page now shows a "Live now" box (nickname, one line, waiting on), read from the "## Live now" table in research/NICKNAMES.md by research/tree/brain_build.py live_now(); rendered in book/docs/assets/tree.js (.sst-live in tree.css). Commit c11ec6c4.
 - Checked on the local preview: 6 items, 375 px no overflow (scrollWidth 375), dark and light text readable. Stale preview earlier was only mkdocs not yet rebuilt.
