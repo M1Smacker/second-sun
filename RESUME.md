@@ -1,3 +1,11 @@
+## LATEST 8t (3 Dec 2026, 6:57 pm): nicknames live, Donnie 015 and Codex 042 queued, missed-planet examples faint 1 done, bright 2 out
+- Ahmed 6:53 pm: answered faint 1; "Do the nickname change, after donnie reports, do the next v of petrova. and give more tasks to codex and donnie ... and you find something to do."
+- Missed-planet examples (T175): faint 1 RESULT (both missed; dip 3,500 ppm at day 19.79, signal 2.66, truly too faint). Bright 2 drawn, Claude's blind answer committed, picture sent; waits for Ahmed.
+- Nicknames: research/NICKNAMES.md + CLAUDE.md rule + memory; use nickname first from now on.
+- Donnie 015 (drifting eclipse clocks, FIX 112) in his inbox after 014. Codex 042 (next Petrova version patch set: FIX 111, 113, 114, + T190 if adopted; bench) committed; launch after 041b merges.
+- Codex 041b sleeping until its 5-hour reset (about 11:06 pm), then continues by itself; watcher wakes Claude at its end.
+- NEXT after Donnie 014: build and freeze the next Petrova version from Codex 042's ready patches.
+
 ## LATEST 8s (3 Dec 2026, 6:20 pm): Codex 041 merged (PARTIAL), 041b running, T175 faint 1 waiting on Ahmed
 - Codex 041 merged (6030be20): T190 fixtures pass, 20 binaries drawn (sha 383504f8...), prereg draft not sealed; Kepler-47 N-body reproduces Orosz 2019 table (max 0.0205 d b, 0.208 d c; Codex's own 0.05 d gate stopped forecasts). Fence check branch clean.
 - Codex 041b running since 6:19 pm (runner log data/astra/041b-runner.log; watcher task wakes Claude): seal prereg then T190 gate on real light; Kepler-47 forecast S119 to S127.
