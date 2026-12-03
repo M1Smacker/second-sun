@@ -5,7 +5,8 @@
 - **Book 3.17.0 prepared** (footer, versions row), uncommitted; T174 freeze_check PASS and public_check_scored PASS at 1:59 am.
 - **Low-Claude days (Ahmed 2:05 am):** max 5% weekly per day to the reset (8 Dec 1:00 am); Codex builds and prepares the next Petrova version freeze, Claude freezes; Donnie on a free "miracle" side task (no report until he stops). 80% cap still holds (71% at 2:05 am).
 - **Waiting:** Codex 042c (WAKE5H, resumes about 4:10 am); then merge (fence_check first) and Codex 043; Donnie's later tasks after his side task.
-- **Next:** dry run passes -> commit script fixes and 3.17.0 -> publish (fast mode) -> confirm live page.
+- **Done 2:27 am:** Book 3.17.0 published in fast mode (5 min: 7 light tests plus quick gates, 234 s) and confirmed live. Donnie side dice audited (numbers recounted exactly; T192 short dips lane, T193 orbit-linked dips filed). Codex 042c merged (partial), 042d queued on Sol medium (wakes about 4:10 am). Donnie task 017 (teach Claude) waits in his inbox.
+- **Next:** 042d result -> fence_check -> merge; brief T192 full-filter test for Codex.
 
 ## LATEST 9a (3 Dec 2026, 11:18 pm): Codex 041b merged, Kepler-47 check frozen, patch set running, Donnie 016 audited (L5 KILLED)
 - Codex 041b DONE 11:09 pm, fence_check (041b: 0 fenced ids, 0 frozen files; NEEDS A LOOK only from Claude's own data folders), merged. Kepler-47 forecast: 10 of 10 times within 19.87 s of Donnie. Second-eclipse fix (T190) NOT TESTED on real light: Codex wanted a pre-light commit and cannot write Git.
