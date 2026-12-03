@@ -1,3 +1,12 @@
+## LATEST 9b (4 Dec 2026, 2:07 am): fast book publish; low-Claude days to the reset
+
+- **Fast publish (Ahmed 1:42 am):** "not stress test everything to the max"; publish whenever I think necessary once fixed (CLAUDE.md and memory updated). publish_book.ps1 step 4a picks browser tests by files changed since the last published main (light set always: layout, chapter, offline, jsoff, headertitle, textfloor; heavy ones per part; shared files or unknown last publish = full; -Full forces), runs 4 at a time, fails closed ($testsDone). Old full run timed: learn test alone 6 min. Commit 2a24ab20 plus fixes (exit code handle, job removal, working dir, log path, fail-closed) not yet committed; dry run b8obaxb4b running.
+- **Text floor bug fixed:** Live now box note 13 px -> 14 px (tree.css), caught by textfloor test.
+- **Book 3.17.0 prepared** (footer, versions row), uncommitted; T174 freeze_check PASS and public_check_scored PASS at 1:59 am.
+- **Low-Claude days (Ahmed 2:05 am):** max 5% weekly per day to the reset (8 Dec 1:00 am); Codex builds and prepares the next Petrova version freeze, Claude freezes; Donnie on a free "miracle" side task (no report until he stops). 80% cap still holds (71% at 2:05 am).
+- **Waiting:** Codex 042c (WAKE5H, resumes about 4:10 am); then merge (fence_check first) and Codex 043; Donnie's later tasks after his side task.
+- **Next:** dry run passes -> commit script fixes and 3.17.0 -> publish (fast mode) -> confirm live page.
+
 ## LATEST 9a (3 Dec 2026, 11:18 pm): Codex 041b merged, Kepler-47 check frozen, patch set running, Donnie 016 audited (L5 KILLED)
 - Codex 041b DONE 11:09 pm, fence_check (041b: 0 fenced ids, 0 frozen files; NEEDS A LOOK only from Claude's own data folders), merged. Kepler-47 forecast: 10 of 10 times within 19.87 s of Donnie. Second-eclipse fix (T190) NOT TESTED on real light: Codex wanted a pre-light commit and cannot write Git.
 - Kepler-47 check (T184) FROZEN: research/stage3/T184-KNOWN-PLANET-WINDOWS-FROZEN-2026-12-03.md (SHA256 9a04bd4b...). Claude's tess-point 0.9.5.post1 (new venv data/tesspoint-venv-2026-12-03, 262 MB; logged in downloads.csv): on chip S119, S120, S121, S126, S127, none S122 to S125; MAST TIC confirms TIC 271548206 = KIC 10020423. Commit eb6059dc.
@@ -7,6 +16,7 @@
 - 11:19 pm: Codex 042 ended PARTIAL in 3 min (Donnie's sources outside its paths; FIX 114 mismatch reproduced on 12 synthetic cases); fence_check clean, merged a187833e. Claude staged Donnie 011/012 sources unchanged in research/astra/petrova-next/donnie-sources/ (39c1744b; stage2_search.py copies carry the same 5 catalogue constants as frozen pipeline/stage2_search.py). Codex 042b RUNNING since 11:19 pm (branch astra/042b-petrova-next-patches, task bkefk7fig, out data/astra/042b-runner.out). Weekly meter 69% of the 80% cap at 11:20 pm.
 - 11:29 pm: Codex 042b stopped at its 5-point meter (no report; 181 files of candidate copies and scripts), fence_check clean, merged f56d4514. Codex 042c (finish, cap 6 points, --week-points 6) RUNNING since 11:29 pm, branch astra/042c-petrova-next-finish, task bw4uwozdw, out data/astra/042c-runner.out.
 - Waiting: Codex 042c, then the next Petrova version build and Codex 043; book publish (Ahmed); Donnie's next task (Ahmed sizes Donnie work; candidates: T191 pixel check benchmark, T189 requalify).
+
 
 ## LATEST 8z (3 Dec 2026, 8:32 pm): missed-planet examples finished (6 of 6), Donnie 015 audited, new rule
 - Faint 3: truth day 18.0, 10.2 h, 5,107 ppm, signal 3.1; Ahmed "3.56 to 4.5" wrong, reason "very faint" right. RESULT-faint-3 committed. T175 part 2 done: bright misses held (2 gap edge, 1 recipe B vs run tier, recovered by M2 mask timing); faint misses all too faint (2.66, 5.7, 3.1).

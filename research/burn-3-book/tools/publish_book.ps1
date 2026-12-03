@@ -147,8 +147,19 @@ if (-not $full) {
         $msg = (git -C $pub log -1 --format=%s origin/gh-pages)
         if ($msg -match 'built from main ([0-9a-f]{7,})') { $last = $Matches[1] }
     }
-    $changed = if ($last) { @(git -C $live diff --name-only $last (git -C $src rev-parse HEAD) 2>$null) } else { $null }
-    if (-not $last -or $LASTEXITCODE -ne 0 -or $null -eq $changed) { $full = $true; $why = "last published commit unknown" }
+    # A build whose browser tests all passed (dry run or publish) leaves its main hash in tested-main.txt; everything up to it was tested
+    # (each run tests everything changed since the run before), so compare against it when it is newer than the last publish.
+    $head = (git -C $src rev-parse HEAD).Trim()
+    $stamp = if (Test-Path "$work\tested-main.txt") { (Get-Content "$work\tested-main.txt" -Raw).Trim() } else { $null }
+    if ($stamp -and $last) { git -C $live merge-base --is-ancestor $last $stamp 2>$null; if ($LASTEXITCODE -eq 0) { git -C $live merge-base --is-ancestor $stamp $head 2>$null; if ($LASTEXITCODE -eq 0) { $last = $stamp } } }
+    $changed = if ($last) { @(git -C $live diff --name-only $last $head 2>$null) } else { $null }
+    $diffOk = $LASTEXITCODE -eq 0
+    # The version footer line in mkdocs.yml changes at every publish; a change to that one line alone is not a shared change.
+    if ($diffOk -and $changed -contains "book/mkdocs.yml") {
+        $mk = @(git -C $live diff -U0 $last $head -- book/mkdocs.yml | Where-Object { $_ -match '^[+-][^+-]' -and $_ -notmatch '^[+-]copyright:' })
+        if (-not $mk.Count) { $changed = @($changed | Where-Object { $_ -ne "book/mkdocs.yml" }) }
+    }
+    if (-not $last -or -not $diffOk -or $null -eq $changed) { $full = $true; $why = "last published commit unknown" }
     elseif (@($changed | Where-Object { $_ -match $shared }).Count) { $full = $true; $why = "shared files changed: $((@($changed | Where-Object { $_ -match $shared }) | Select-Object -First 3) -join ', ')" }
 }
 if ($full) { $modes = $allModes; $gatePages = "all" }
@@ -170,37 +181,44 @@ if ($Test -or -not $DryRun) {
         # Each job: a name and its node arguments. Each test starts its own Chrome with its own profile, so they can run side by side.
         $jobs = @($modes | ForEach-Object { , @($_, @("$tools\site_check.mjs", $_, "http://127.0.0.1:8490/", "--site=$build")) })
         foreach ($g in "release_gates.mjs", "webkit_gates.mjs") { $jobs += , @($g, @("$tools\$g", "http://127.0.0.1:8490/", "--pages=$gatePages")) }
+        $testsDone = $false
         $t0 = Get-Date
-        $failed = @()
         for ($try = 1; $try -le 2; $try++) {
-            $run = @(); $queue = [Collections.Queue]::new(); foreach ($j in $jobs) { $queue.Enqueue($j) }
+            $max = if ($try -eq 1) { 4 } else { 1 }        # the retry runs one at a time
+            $queue = [Collections.Queue]::new(); foreach ($j in $jobs) { $queue.Enqueue($j) }
+            $run = [Collections.Generic.List[object]]::new(); $failed = @()
             while ($queue.Count -or $run.Count) {
-                while ($queue.Count -and $run.Count -lt $(if ($try -eq 1) { 4 } else { 1 })) {
+                while ($queue.Count -and $run.Count -lt $max) {
                     $j = $queue.Dequeue(); $f = "$outDir\$($j[0])-$try"
-                    $p = Start-Process node -ArgumentList ($j[1] | ForEach-Object { "`"$_`"" }) -PassThru -WindowStyle Hidden -RedirectStandardOutput "$f.out" -RedirectStandardError "$f.err"
-                    $run += , @($j, $p, $f)
+                    $p = Start-Process node -ArgumentList ($j[1] | ForEach-Object { "`"$_`"" }) -PassThru -WindowStyle Hidden -WorkingDirectory $live -RedirectStandardOutput "$f.out" -RedirectStandardError "$f.err"
+                    $null = $p.Handle                         # keep the handle, or ExitCode reads empty after the process ends
+                    $run.Add([pscustomobject]@{ job = $j; proc = $p; file = $f })
                 }
                 Start-Sleep -Milliseconds 300
-                foreach ($r in @($run | Where-Object { $_[1].HasExited })) {
-                    $r[1].WaitForExit()
-                    $o = ((Get-Content "$($r[2]).out", "$($r[2]).err" -Raw -ErrorAction SilentlyContinue) -join "`n")
-                    if ($r[1].ExitCode -eq 0) { Write-Host "$($r[0][0]) : pass$(if ($try -gt 1) { ' (after a retry)' }) ($([int]((Get-Date) - $t0).TotalSeconds) s)" }
+                foreach ($r in @($run | Where-Object { $_.proc.HasExited })) {
+                    $r.proc.WaitForExit()
+                    [void]$run.Remove($r)
+                    $o = ((Get-Content "$($r.file).out", "$($r.file).err" -Raw -ErrorAction SilentlyContinue) -join "`n")
+                    if ($r.proc.ExitCode -eq 0) { Write-Host "$($r.job[0]) : pass$(if ($try -gt 1) { ' (after a retry)' }) ($([int]((Get-Date) - $t0).TotalSeconds) s)" }
                     else {
-                        # Headless Chrome occasionally fails to start (seen twice, never a real defect): one retry, run one at a time; the first failure is PRINTED and kept.
-                        Write-Host "$($r[0][0]) attempt $try FAILED: $($o.Substring(0, [Math]::Min(700, $o.Length)))" -ForegroundColor Yellow
-                        [IO.File]::AppendAllText("$PSScriptRoot\..\browser-test-failures.log", "=== $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss') $($r[0][0]) attempt $try`n$o`n", (New-Object Text.UTF8Encoding $false))
-                        $failed += , $r[0]
+                        # Headless Chrome occasionally fails to start (seen twice, never a real defect): one retry; the first failure is PRINTED and kept.
+                        Write-Host "$($r.job[0]) attempt $try FAILED (exit $($r.proc.ExitCode)): $($o.Substring(0, [Math]::Min(700, $o.Length)))" -ForegroundColor Yellow
+                        [IO.File]::AppendAllText("$PSScriptRoot\..\browser-test-failures.log", "=== $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss') $($r.job[0]) attempt $try`n$o`n", (New-Object Text.UTF8Encoding $false))
+                        $failed += , $r.job
                     }
-                    $run = @($run | Where-Object { $_ -ne $r })
                 }
             }
             if (-not $failed.Count) { break }
             if ($try -eq 2) { throw "browser test(s) failed twice: $(($failed | ForEach-Object { $_[0] }) -join ', '). Refusing to publish." }
-            $jobs = $failed; $failed = @()
+            $jobs = $failed
         }
+        $testsDone = $true
+        Set-Content -Encoding ascii "$work\tested-main.txt" (git -C $src rev-parse HEAD).Trim()
         Write-Host "all browser tests and release gates passed in $([int]((Get-Date) - $t0).TotalSeconds) s"
     }
     finally { Stop-Process -Id $srv.Id -Force -ErrorAction SilentlyContinue }
+    # fail closed: any error that skipped the end of the test block (not only a failed test) stops the publish
+    if (-not $testsDone) { Write-Host "Browser tests did not all finish. Refusing to publish." -ForegroundColor Red; exit 1 }
 }
 
 Step "4c. Same-day lesson rule: is the book behind the work? (reminder, never blocks)"
