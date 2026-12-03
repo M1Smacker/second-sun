@@ -1,3 +1,9 @@
+## LATEST 8s (3 Dec 2026, 6:20 pm): Codex 041 merged (PARTIAL), 041b running, T175 faint 1 waiting on Ahmed
+- Codex 041 merged (6030be20): T190 fixtures pass, 20 binaries drawn (sha 383504f8...), prereg draft not sealed; Kepler-47 N-body reproduces Orosz 2019 table (max 0.0205 d b, 0.208 d c; Codex's own 0.05 d gate stopped forecasts). Fence check branch clean.
+- Codex 041b running since 6:19 pm (runner log data/astra/041b-runner.log; watcher task wakes Claude): seal prereg then T190 gate on real light; Kepler-47 forecast S119 to S127.
+- T175 faint 1 drawn; Claude's blind answer committed; picture sent to Ahmed; waits for his answer, then open truth-faint-1.json.
+- Donnie 014 waits for Ahmed's start.
+
 ## LATEST 8r (3 Dec 2026, 6:08 pm): Codex 041 running, Donnie 014 written, FIX 105 and 107 done
 - Ahmed 6:03 pm: give T184 and T190 to Codex (my decision), more important work to Donnie, I find other work; may install a PDF reader (not needed: used arXiv LaTeX source).
 - Codex 041 (research/astra/inbox/041-...): Part A T190 secondary-phase gate (prereg, fixtures, 20 design binaries), Part B T184 Kepler-47 N-body check. Started 6:05 pm via codex_run.py (6 h, idle 30, 8 weekly points; Codex meter 33% weekly at start); log data/astra/041-runner.log. On finish: fence_check.py, read report, merge.
