@@ -1,0 +1,9 @@
+# T175 faint example 1: truth and comparison (Claude, 3 Dec 2026, 6:55 pm; truth opened after both answers were saved)
+
+Truth (`data/t175/truth-faint-1.json`): one planted dip at day 19.79, 5.4 h long (about day 19.68 to 19.91), 3,500 ppm deep, QLP, Sector 41. Its strongest scored crossing reached a signal of only 2.66 against the limit of 7; the light's scatter in a 10-minute bin is about 7,060 ppm, twice the dip's depth.
+- **Ahmed:** "4.4". Not the planet: day 4.4 is the deep stellar eclipse (about 290 parts per thousand) that the mask cut. Decoy named: "the very slight dip after 10.6"; that is scatter. Why missed: "instrumental glitch, too perfect a dip".
+- **Claude:** could not find it (low confidence); guesses at day 24.5 to 25.5 or 9.6 to 9.8 were wrong. Named the unmasked eclipse at day 17.2 as the decoy and "too faint against the scatter" as the reason.
+- **Both missed it, as expected:** at 3,500 ppm under 7,060 ppm scatter the dip cannot be seen by eye at this scale, and the detector scored it 2.66. This is what "too faint" means: not a wrong check, just not enough signal. It also sits next to a short data gap (about day 19.5 to 19.8).
+- Lesson (one example, never a rate): on faint stars the loss is plain signal-to-noise; no check or mask change would have found this one. A better detector or more sectors stacked is the only route.
+- Teaching point for Ahmed: smooth, deep dips of 25 to 30% that repeat (days 4.4 and 17.2) are one star passing in front of the other, not glitches. A planet dip here would be about 100 times shallower.
+- Open, NOT CHECKED: as in bright 1, a real eclipse (day 17.2) was not cut while the grey cut at day 20.3 to 20.9 covers flat light: the second example showing a misplaced mask (FIX 112, T190). Whether the unmasked eclipse raised the noise estimate for this planet is NOT TESTED.
