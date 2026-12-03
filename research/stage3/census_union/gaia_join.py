@@ -47,7 +47,14 @@ def main(path, tag, epoch):
             sys.exit("STOP: no G magnitude column (phot_g_mean_mag or g_median)")
         g["phot_g_mean_mag"] = g.g_median
     g["P"] = 1 / g.frequency
-    g["t0_btjd"] = g.reference_time - 1802.5 + g.derived_primary_ecl_phase * g.P
+    # FIX 107 (3 Dec 2026): reference_time is BJD(TCB) - 2455197.5. Subtracting 1802.5 only moved the zero; TCB runs fast against
+    # TDB (TESS BTJD), by 19 s in 2016 and 24 s in 2026 (astropy). Convert explicitly.
+    from astropy.time import Time
+    t_tcb = g.reference_time.to_numpy(float) + 2455197.5 + (g.derived_primary_ecl_phase * g.P).to_numpy(float)
+    fin = np.isfinite(t_tcb)
+    t0 = np.full(len(g), np.nan)
+    t0[fin] = Time(t_tcb[fin], format="jd", scale="tcb").tdb.jd - 2457000.0
+    g["t0_btjd"] = t0
     g["w_prim_d"] = g.derived_primary_ecl_duration * g.P
     g["phase_sec"] = (g.derived_secondary_ecl_phase - g.derived_primary_ecl_phase) % 1
 
