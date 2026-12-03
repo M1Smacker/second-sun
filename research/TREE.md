@@ -183,6 +183,7 @@ Dropped 12 (T37b, T36, T50, T101, T117, T118, T121, T122, T123, T124, T140, T148
 
 - **FIX 114** (node 1.1, 3 Dec): Stage 3 judges the secondary at phase 0.5 while the mask knows the real phase; bundle with FIX 111/113. **FIX 115** (node 1.3): two mono-cbp upstream bugs; T173 result stands.
 - **FIX 111** (nodes 1.4 and 1.6, 3 Dec): four small Petrova code bugs proved by Donnie (cycle rounding, cap double charge, P1 sector count, zero-noise infinity); new version only. **FIX 112** (node 1.4, 3 Dec): drifting catalogue clocks mask half of every orbit for 181 stars by now (67 design); measured clocks one star at a time. **FIX 113** (node 1.6, 3 Dec): dump times taken from one star for the whole sector; new version only.
+- **Next Petrova version patch set** (node 1, 3 Dec): Codex 042 builds FIX 111, 113, 114 (+ T190 if adopted) as candidate copies with tests and the T156 bench; Claude freezes the version after Donnie 014 (Ahmed 6:53 pm). Drifting eclipse clocks (FIX 112) studied in Donnie task 015. *Status: QUEUED after Codex 041b.*
 
 **1.5 Blind spot: binaries of 5 to 10 days.** *Weight 3.* R 0.13 (6 of 48). *Status: NEXT after 1.1.* Codex 003: the loss is BEFORE detection (19 of 48 give no event, 40%, against 13% in other bins); flags are not the cause (6 of 48). Binary variability or residual structure upsetting the detrending is LIKELY, not shown. T161 diagnosis (build queue).
 
