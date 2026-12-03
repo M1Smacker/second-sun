@@ -884,3 +884,6 @@ rank,tic,tmag,binary_period_d,archived_visits,archive_W1,archive_W2,archive_rank
 **Fix the loss you can demonstrate.** Petrova detected both known crossings of TIC 172900988 b and held both. Try a limited physical-pair rescue with gap and false-pair controls, and stop if it buys no recovery at the same reviewer burden. Don't relax every veto. ETVs and archival candidate lists are support lanes, not the main bet.
 
 **Don't confuse the plan with a planet.** The full Gaia catalogue and 500 ranked leads give you work worth attempting, not 500 clean stars. A lot of bright hosts make a sub-Saturn dip less than 1,000 ppm. The best chance comes from new good time, the right host radius and flux, and an independent way to verify what dimmed. No planet is guaranteed, and no fence moved.
+
+---
+Claude's check (3 Dec 2026, 3:54 pm, own script on data/xmatch/ebs.csv and TTC table 3): union 12,514 unique TICs CONFIRMED; Prsa/TTC3 exact TIC overlap 0 CONFIRMED; finite P > 0 and 0 < Tmag < 13: 5,966 CONFIRMED; after Prsa Morph in [0, 0.5) keeping TTC3: Claude 3,726 against Donnie 3,733 (LIKELY the 6 duplicate Prsa TIC rows and which row is kept; does not change any decision).
