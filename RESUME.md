@@ -1,3 +1,9 @@
+## LATEST 8y (3 Dec 2026, 8:19 pm): new picture layout, faint 3 out blind, bright 3 done
+- Bright 3 result: planet day 23.758; top tier in the 006 run, lost under recipe B, recovered only with M2 mask timing (FIX 94). M2 recovers 18 B-lost planets, loses 3 (023 counts); FIX 94 is not in Codex 042: weigh it with FIX 112 and T190 at the next Petrova version.
+- Ahmed 8:16 pm: pictures must fit one screen, before and after together. draw_example.py now draws one column per week (2 rows x 4); "redraw" mode re-renders drawn examples. All 6 redrawn. Memory feedback_picture_layout_no_scroll.md; sync_kit run.
+- Prompt suggestions stay on (Ahmed): Claude never views or answers an unanswered example first. Faint 3 sent, not viewed by Claude; waits for Ahmed. Then a short summary of all six.
+- Waiting: Codex 041b about 11:06 pm, then 042; Donnie 015 (Ahmed tells him); book publish (Ahmed).
+
 ## LATEST 8x (3 Dec 2026, 8:05 pm): bright 3 Q1-Q2 spoiled by the app's prompt suggestion
 - Ahmed's message box showed "the dip is at 23.7, 6.3 could fool us" (app prompt suggestion built from chat holding Claude's locked answer). Note NOTE-bright-3-SPOILED committed; Q3 (why held) still blind. Asked Ahmed whether to turn prompt_suggestions off (ccd_settings key prompt_suggestions). Rule from now: never put my locked answer in chat before he answers.
 - Held-why count: research/stage3/t175/HELD-WHY-2026-12-03.md (bright: gap edge 27%, dump 19%, unflagged tier 2 41%).
