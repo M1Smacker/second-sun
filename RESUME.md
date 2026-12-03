@@ -1,3 +1,8 @@
+## LATEST 8x (3 Dec 2026, 8:05 pm): bright 3 Q1-Q2 spoiled by the app's prompt suggestion
+- Ahmed's message box showed "the dip is at 23.7, 6.3 could fool us" (app prompt suggestion built from chat holding Claude's locked answer). Note NOTE-bright-3-SPOILED committed; Q3 (why held) still blind. Asked Ahmed whether to turn prompt_suggestions off (ccd_settings key prompt_suggestions). Rule from now: never put my locked answer in chat before he answers.
+- Held-why count: research/stage3/t175/HELD-WHY-2026-12-03.md (bright: gap edge 27%, dump 19%, unflagged tier 2 41%).
+- Waiting: bright 3 (Ahmed), settings answer (Ahmed), Codex 041b (about 11:06 pm), 042 after it, Donnie 015 (Ahmed tells him), book publish (Ahmed).
+
 ## LATEST 8w (3 Dec 2026, 8:01 pm): faint 2 done (both right), bright 1 and 2 held by the gap-edge check, bright 3 out
 - Faint 2: Ahmed "8.2", truth day 8.175, 11.2 h, 3,942 ppm, signal 5.7 under 7: too faint. Both right. RESULT-faint-2 committed.
 - Bright 1 and 2: CONFIRMED held by "near data-gap edge" (tier 2) from run event files in D:/second-sun-astra/data/astra/006/planet-25-1250-1-g2/trial-NNN/1/groups/.
