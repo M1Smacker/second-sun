@@ -1,3 +1,10 @@
+## LATEST 8o (3 Dec 2026, 5:36 pm): T183 running, Donnie 013 written, T185 done
+- Ahmed 5:11 pm: "go ahead with T183, and write the Donnie note"; next Petrova version paused because he wants more filter changes first (via Donnie, Claude or Codex). Wants simple names instead of bare Txxx (talked, nothing decided: nickname-first idea, "live now" box).
+- Donnie task 013 in D:\second-sun-donnie\inbox-tic53059882-full-look.md: TIC 53059882 S108, by eye first then Petrova, check everything, leads end KILLED or POTENTIAL CANDIDATE, filter-change proposals welcome, no time limit. Waits for Ahmed to say start.
+- T183: fixed fitter research/stage3/t183/t183_timing.py (selftest PASS), fetch/predict/heldout scripts committed before fitting. Training QLP download done 5:35 pm (331 ok, 36 no QLP, 1 failed) in data/t183_qlp_2026-12-03/train. Training fits running (predict.log). NEXT: commit predictions.sha256, then `t183_fetch.py heldout`, then `t183_heldout_score.py` (gate 2 needs 27 of 30).
+- T185 DONE: research/stage3/T185-NULL-METHODS-NOTE-2026-12-03.md.
+- Ledger: correction row (6 to 8 points were Ahmed's other session); T183 prediction 3.0 points, result row open.
+
 ## LATEST 8n (3 Dec 2026, 5:05 pm): T183 Amendment 2, paused by Ahmed's stop
 - Day 1 TESS-lane acquire30 were all CALNet with no period (29 of 30 none in DR3/DR4). TESS catalogues used up: 644 of 645 Prsa and 99 of 99 TTC3 bright slow detached EBs are already in our lists.
 - Amendment 2 (metadata only, before any light; in research/stage3/t183/DAYS2-4-LOCK-2026-12-03.md): TIC Tmag filled for 80 CALNet rows with a DR3 period, frozen screen re-run, Day 1 hash order kept. TESS lane 60 (59 CALNet, 1 Prsa, median P 13.1 d); Gaia lane identical to Day 1. Output data/t183_amend2_2026-12-03/ (draw sha ec0db7c9...). Sector lists for the new 60 done (sectors_listed.csv there; Gaia lane lists stay in the Day 1 folder).
