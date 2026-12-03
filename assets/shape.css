@@ -329,3 +329,14 @@ textarea.ss-eyes__input { width: 100%; padding: 8px 10px; }
 .ss-rh__results h3 { margin: 16px 0 6px; }
 .ss-rh__warn { font-weight: 700; }
 @media (min-width: 900px) { .ss-rh__ans { grid-template-columns: repeat(6, 1fr); } }
+/* T174 training cards (3 Dec 2026) */
+.ss-train .ss-train__ans { grid-template-columns: 1fr 1fr; }
+@media (min-width: 900px) { .ss-train .ss-train__ans { grid-template-columns: 1fr 1fr; } }
+.ss-train__row { display: flex; align-items: center; gap: 12px; margin: 8px 0; }
+.ss-train__row .ss-rh__go { width: auto; flex: 0 0 9.5em; margin: 0; }
+.ss-train__best { color: var(--ss-text-2); font: 500 15px/1.3 var(--ss-ui); }
+.ss-train__verdict { font: 700 18px/1.3 var(--ss-ui); margin: 12px 0 2px; }
+.ss-train__verdict.is-right { color: var(--ss-accent); }
+.ss-train__why { margin: 0 0 8px; }
+.ss-train__ans .ss-rh__a:disabled { cursor: default; opacity: .55; }
+.ss-train__ans .ss-rh__a[aria-pressed="true"]:disabled { opacity: 1; }
