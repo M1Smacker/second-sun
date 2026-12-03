@@ -101,3 +101,8 @@ Before `score.py real`: check the frozen deck hash, exactly 120 distinct valid a
 
 ## FIX 107 (node 3.3; Donnie pass 5 section 5; OPEN): RS-060 time scale
 Subtracting 2455197.5 from Gaia times moves the zero, it does not turn TCB into TDB. Before any Gaia time is used for WHEN, convert explicitly (TCB runs about 1.55e-8 fast, so an offset of tens of seconds by now) and check one known eclipse. C2 stays phase only until then.
+
+## FIX 108 (node 1; Donnie pass 8 fence ledger; CONFIRMED 3 Dec 2026 3:38 am; OPEN, crucial): one star in both the design set and the Fence B hold-out
+TIC 1883519478 (G2 dev, design_seen 1) and TIC 424719589 (G2 sealed, design_seen 0) are the same star: zero separation and the same Gaia DR2 source 2138551219835016320 (Donnie), Tmag 5.454 / 5.438, period 7.6407461 / 7.6407457 d (Claude, `targets/r1_targets.csv` rows 1455 and 1380). So design work has seen the light of one Fence B star.
+Claude's scan of `targets/r1_targets.csv` for period within 0.02% and Tmag within 0.05 finds 12 pairs (not yet positions or Gaia ids): 5 cross design 1 / design 0 (176591772-350743714, 424719589-1883519478, 126865873-189407474, 173254631-385763935, 291512299-376178898), 3 pair a G1 star with a G2/G3 star (121947161-92349924, 185109870-120994036, 267667898-139032070; the partners are design 0, so no G1 light was seen), 4 others. Some will be the same star under two TICs, others neighbours sharing one eclipse (blends).
+To do: positions and Gaia ids for all 12; for every true same-star pair, mark the Fence B member as SEEN in a dated note (the R1 hold-out shrinks by that many, never re-scored); for blends, record which TIC owns the eclipse. Fence check gains a same-Gaia-id and 3 arcsec test (Donnie E10). No result is re-interpreted.

@@ -78,6 +78,7 @@ Dropped 12 (T37b, T36, T50, T101, T117, T118, T121, T122, T123, T124, T140, T148
   - **T184** (node 1.3): published-control windows (Kepler-47, TOI-1338, TIC 172900988) with placebo windows.
   - **T185** (node 3.4): methods and sensitivity note on our null, not an occurrence limit.
   - **D6-1 to D6-6** (nodes 1.3, 3.3; Donnie pass 6): new hosts against extra seasons, same-conjunction pair rescue, T184 rebuild, depth ranking, three-state product veto, eclipse timing as adjudication. `research/stage3/BUILD-QUEUE.md`.
+  - **FIX 108** (node 1, crucial): a Fence B hold-out star is also in the design set under another TIC (Donnie pass 8); 12 period twins to resolve.
   - **FIX 106** (node 1): T174 end-to-end pre-key check. **FIX 107** (node 3.3): Gaia TCB to TDB before any WHEN use.
 - **T181** (node 3.3; WAITS for T174; from T180, 1 Dec): which of our stars are known to have two sets of eclipses, or a catalogue period too uncertain to use? Catalogues only, no light.
 - **T182** (node 3.3; WAITS for T174, and needs its own rules; from T180, 1 Dec): run the automatic pixel and repeat checks on set B's 174 accepted real events on design stars. It counts causes and is never P.
