@@ -42,6 +42,10 @@ def main(path, tag, epoch):
     dt = 2000.0 - epoch
     g["ra0"] = g.ra + np.nan_to_num(g.pmra) * dt / 3.6e6 / np.cos(np.radians(g.dec))
     g["dec0"] = g.dec + np.nan_to_num(g.pmdec) * dt / 3.6e6
+    if "phot_g_mean_mag" not in g:                                       # FIX 105 (3 Dec 2026): DR4 vari tables give g_median
+        if "g_median" not in g:
+            sys.exit("STOP: no G magnitude column (phot_g_mean_mag or g_median)")
+        g["phot_g_mean_mag"] = g.g_median
     g["P"] = 1 / g.frequency
     g["t0_btjd"] = g.reference_time - 1802.5 + g.derived_primary_ecl_phase * g.P
     g["w_prim_d"] = g.derived_primary_ecl_duration * g.P
