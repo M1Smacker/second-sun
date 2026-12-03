@@ -96,7 +96,7 @@ Rounds with mode "test" (the scored T174 sittings) fall in `plain` and are saved
 
 ## FIX 105 (node 3.3; Donnie pass 3; CONFIRMED: gaia_join.py:62,72-73 read phot_g_mean_mag, DR4 fetch has g_median; OPEN, before any Census use of DR4): census join fails on the DR4 file
 
-## FIX 106 (node 1; Donnie pass 5 section 5; OPEN, before the T174 key is opened): end-to-end pre-key check
+## FIX 106 (node 1; Donnie pass 5 section 5; DONE 3 Dec 3:45 pm: research/stage3/t174/preflight.py, never opens the key; selftest catches 9 of 9 broken answer files; found that score.py takes source == exact string while score_recount.py takes any source ending 't174-scored-1', so the preflight refuses look-alike rows; run it before score.py real): end-to-end pre-key check
 Before `score.py real`: check the frozen deck hash, exactly 120 distinct valid answer ids across 6 locked rounds, input digest equal for score.py and score_recount.py, using made-up truth and a read-only preflight on the real answers. Recount agreement on counts alone cannot catch a common wrong pairing. Never run the one-shot scorer to test it.
 
 ## FIX 107 (node 3.3; Donnie pass 5 section 5; OPEN): RS-060 time scale
