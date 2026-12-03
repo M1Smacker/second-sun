@@ -1,3 +1,9 @@
+## LATEST 8w (3 Dec 2026, 8:01 pm): faint 2 done (both right), bright 1 and 2 held by the gap-edge check, bright 3 out
+- Faint 2: Ahmed "8.2", truth day 8.175, 11.2 h, 3,942 ppm, signal 5.7 under 7: too faint. Both right. RESULT-faint-2 committed.
+- Bright 1 and 2: CONFIRMED held by "near data-gap edge" (tier 2) from run event files in D:/second-sun-astra/data/astra/006/planet-25-1250-1-g2/trial-NNN/1/groups/.
+- Bright 3 drawn, Claude's blind answer committed (day 23.6 to 23.9), picture sent; waits for Ahmed. Then faint 3 is the last.
+- Rest as 8v.
+
 ## LATEST 8v (3 Dec 2026, 7:36 pm): bright 2 result, answer format saved, Donnie 014 audited, faint 2 out
 - Ahmed 7:29 pm: bright 2 answer (6.7 and 10.7; decoy 13.6; 25.9 'an eclipse'); "answer me a format which directly mentions my question and then answers them and explains them and teaches them. save this format. keep t175 here on chat. also donnie 014 is done."
 - Bright 2 truth: day 25.84, 7.5 h, 3,109 ppm, signal 33. Claude right; Ahmed named the binary's eclipses and called the planet an eclipse. Which check held it NOT CHECKED (census: one crossing scored, one no safe window). RESULT-bright-2 committed.
