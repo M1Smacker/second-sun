@@ -161,3 +161,6 @@ Pass 10 killed TIC 193068592 S9 because 19 of 20 same-CCD stars dimmed together.
 
 ## T188 (node 1.7; Donnie pass 3 section C, filed 3 Dec 3:46 pm): C-SENS-1 physical sensitivity set beside P (diagnostic only)
 Six cells x 32 independently hosted planets (192), explicit opportunity and recovery denominators, real circumbinary geometry (moving stars, both stars, eccentric) instead of the fixed circular edge-on primary-only replay of `033_orbits.py`. Never replaces P, never tunes a threshold, separate seed, names and manifests; design-only light. Fixture geometry on published systems first. Spec: `research/DONNIE-AUDIT-3-2026-12-03.md` section C (line 101 on). Donnie 012's moving-star injections (`work/012/camera/MOVING-SHAPES-LOCK.md`) are a starting point.
+
+## T189 (node 3.3; filed 3 Dec 5:56 pm after T183 gate 2 FAIL): new-star timing test v2
+Result `research/stage3/t183/RESULT-GATE2-2026-12-03.md`: 7 of 30; 9 failures were test design (no QLP file yet, eclipse not in the sector), 6 coverage, 5 true clock misses, 3 thin training. v2: pick the held-out sector by ephemeris and file availability before opening; measure the coverage loss (QLP hard mask) on design stars; new preregistration, new stars only (the 30 are spent).
