@@ -1,0 +1,32 @@
+# Nicknames (Ahmed, 3 Dec 2026): name first, number second
+
+Rule: in chat and on the book, every item is called by its nickname. The number goes in brackets after it, or is left out. Numbers stay in files, queues, the Tree and Codex/Donnie briefs. New items get a nickname the day they are filed (add a row here).
+
+## Live now
+| Nickname | Number | One line | Waiting on |
+|---|---|---|---|
+| second-eclipse fix | T190 | mask the binary's real second eclipse, not the halfway point | Codex 041b (running) |
+| Kepler-47 check | T184 | known planets as a test of Petrova; Kepler-47 2027 to 2028 windows | Codex 041b (running) |
+| timing test v2 | T189 | redo the new-star timing test with a fairer design | Donnie 014 groundwork |
+| next Petrova version | FIX 101, 111 to 114, T190 | bundle of filter fixes | Donnie 014 report, then Claude |
+| missed-planet examples | T175 | study planted planets Petrova missed, Ahmed answers first | next: bright 2 |
+| eye-review exam | T174 | Ahmed's 120-card blind exam | Ahmed's sittings |
+
+## All nicknames
+| Nickname | Number |
+|---|---|
+| the bench (Petrova's scoreboard) | T156 |
+| new-star timing test (failed 3 Dec, 7 of 30) | T183 |
+| timing test scorer | T183a |
+| null-result note | T185 |
+| sensitivity set | T188 |
+| mask drift blow-up | FIX 101 |
+| four small code bugs | FIX 111 |
+| drifting eclipse clocks | FIX 112 |
+| one-star dump times | FIX 113 |
+| halfway-eclipse guard | FIX 114 |
+| mono-cbp bugs | FIX 115 |
+| new hosts vs extra seasons | D6-1 |
+| pair-rescue lane | D6-2 |
+| eye-review pre-check | FIX 106 |
+| Census Gaia join fixes | FIX 105, FIX 107 |
