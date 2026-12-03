@@ -1,3 +1,9 @@
+## LATEST 8u (3 Dec 2026, 7:03 pm): Live now box on the book's Tree home (committed, not published)
+- Self-chosen task: Tree home page now shows a "Live now" box (nickname, one line, waiting on), read from the "## Live now" table in research/NICKNAMES.md by research/tree/brain_build.py live_now(); rendered in book/docs/assets/tree.js (.sst-live in tree.css). Commit c11ec6c4.
+- Checked on the local preview: 6 items, 375 px no overflow (scrollWidth 375), dark and light text readable. Stale preview earlier was only mkdocs not yet rebuilt.
+- Keep the Live now table in NICKNAMES.md current; it feeds the book. Waits for Ahmed's publish word.
+- Everything else as in 8t (Codex 041b sleeping to about 11:06 pm; Donnie 014 working; bright 2 waits on Ahmed).
+
 ## LATEST 8t (3 Dec 2026, 6:57 pm): nicknames live, Donnie 015 and Codex 042 queued, missed-planet examples faint 1 done, bright 2 out
 - Ahmed 6:53 pm: answered faint 1; "Do the nickname change, after donnie reports, do the next v of petrova. and give more tasks to codex and donnie ... and you find something to do."
 - Missed-planet examples (T175): faint 1 RESULT (both missed; dip 3,500 ppm at day 19.79, signal 2.66, truly too faint). Bright 2 drawn, Claude's blind answer committed, picture sent; waits for Ahmed.
