@@ -2,7 +2,7 @@
 - Faint 3: truth day 18.0, 10.2 h, 5,107 ppm, signal 3.1; Ahmed "3.56 to 4.5" wrong, reason "very faint" right. RESULT-faint-3 committed. T175 part 2 done: bright misses held (2 gap edge, 1 recipe B vs run tier, recovered by M2 mask timing); faint misses all too faint (2.66, 5.7, 3.1).
 - New rule (Ahmed 8:27 pm): check Donnie's outbox myself before going idle. In CLAUDE.md + memory feedback_check_donnie_outbox_before_idle.md; sync_kit run.
 - Donnie 015 audited (research/DONNIE-AUDIT-15-2026-12-03.md): NOT CLEAR, 6 of 67 clocks certified, counts CONFIRMED from receipts. FIX 112 stays out of the next Petrova version default (shadow switch only).
-- Donnie inbox is now empty: write his next task (ask Ahmed sizing first per memory, or default big).
+- Donnie 016 written (D:/second-sun-donnie/inbox/016-settle-l5-then-four-studies.md): Part 1 settle L5 (TIC 151267228, 15.141 d repeats, which star dims) to KILLED or POTENTIAL CANDIDATE; then recipe-B losses, gap-edge priced, T189 fitter + 20 controls, FIX 112 20-host test + recheck plan draft. Big, no limit. Ahmed starts it later (he has something else for Donnie first).
 - Waiting: Codex 041b about 11:06 pm, then 042 patch set; book publish (Ahmed).
 
 ## LATEST 8y (3 Dec 2026, 8:19 pm): new picture layout, faint 3 out blind, bright 3 done
