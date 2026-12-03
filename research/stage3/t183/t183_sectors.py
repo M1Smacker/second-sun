@@ -3,8 +3,10 @@ These are LISTED sectors only (rules: never 'usable' before the file passes). Ou
 import time, pandas as pd
 from astropy.coordinates import SkyCoord
 from astroquery.mast import Tesscut
-D = "D:/second-sun/data/t183_day1_2026-12-03"
-d = pd.read_csv(f"{D}/draw_120.csv"); out = []
+import sys
+D = sys.argv[1] if len(sys.argv) > 1 else "D:/second-sun/data/t183_day1_2026-12-03"
+LANES = sys.argv[2].split(",") if len(sys.argv) > 2 else ["tess", "gaia"]
+d = pd.read_csv(f"{D}/draw_120.csv"); d = d[d.lane.isin(LANES)]; out = []
 for r in d.itertuples():
     for a in range(3):
         try:
