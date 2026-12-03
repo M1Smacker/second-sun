@@ -138,6 +138,7 @@ esearch/stage3/census_union/, 24,902 stars; result note T139-UNION-RESULT-2026-1
 Write the T183 validator code against AMENDMENT 1 in `research/stage3/t183/RULES-2026-12-03.md`; each fixture must fail a deliberately wrong version. No T183 count before it passes.
 
 ## T184 (node 1.3; Donnie pass 5 section 3): published-control windows for Petrova
+**Registration DRAFT written 3 Dec 5:48 pm: `research/stage3/T184-KNOWN-PLANET-WINDOWS-DRAFT-2026-12-03.md`. Freeze waits on: Kepler-47 times checked against Orosz 2019 (full read) plus an independent integration; fence and schedule checks.**
 **Draft ready (3 Dec): Donnie pass 7 section 5 (`research/DONNIE-AUDIT-7-2026-12-03.md` line 126 on): split Kepler-47 forecasting from known-event detection; Donnie 012 replayed TOI-1338 b (Wang and Liu 2024 Table 1): 6 of 9 fitted transits seen natively, Tier 1 at S6/S34/S37.**
 TOI-1338 S89/93/96/98 (done in T109), Kepler-47 b S15/41/55/75/82, Kepler-47 c S54, TIC 172900988 S21 (S44-47 as negatives), each with preregistered placebo windows; measure product disagreement, mask loss and 4/8/14 h noise first. Label: known / forecast only / could not test. Times are NOT CHECKED against Orosz 2019 Table 10 yet.
 

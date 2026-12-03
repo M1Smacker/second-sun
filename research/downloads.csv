@@ -2306,3 +2306,4 @@ s039\cbp-archive\pscomppars_cb_flag.csv,RS-039 A4 bench realism: test-planet siz
 2026-12-03,14:03,T183 Amendment 2 TIC v8.2 Tmag for 80 CALNet rows with a period,MAST Catalogs (TIC),under 10 KB,data/t183_amend2_2026-12-03/tic_tmag_fill.csv
 2026-12-03,14:03,T183 Amendment 2 TESScut sector lists for 60 new TESS-lane stars,MAST TESScut,under 1 MB,data/t183_amend2_2026-12-03/sectors_listed.csv
 2026-12-03,14:13,T183 QLP training sectors for 60 stars (held-out sector not requested),MAST (lightkurve),0.3 to 1 GB expected,data/t183_qlp_2026-12-03/train/
+2026-12-03,14:38,T183 QLP held-out sectors for 60 stars (after sealed predictions),MAST (lightkurve),under 200 MB expected,data/t183_qlp_2026-12-03/heldout/

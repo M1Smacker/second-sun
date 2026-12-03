@@ -39,7 +39,7 @@ def one(r):
     return rows
 
 
-with cf.ThreadPoolExecutor(4) as ex:
+with cf.ThreadPoolExecutor(1) as ex:
     out = [z for rows in ex.map(one, d.itertuples()) for z in rows]
 m = pd.DataFrame(out); m.to_csv(OUT / f"manifest_{mode}.csv", index=False)
 print(m.assign(ok=~m.file.str.startswith(("MISSING", "FAILED", "SEARCH"))).groupby("lane").ok.agg(["size", "sum"]), file=LOG)
