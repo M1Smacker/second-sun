@@ -33,7 +33,7 @@
 .sst-live ul { margin: 4px 0 0; padding-left: 18px; }
 .sst-live li { margin: 3px 0; overflow-wrap: anywhere; }
 .sst-live li b { color: var(--ss-text); font-weight: 600; }
-.sst-live li i { display: block; font-style: normal; color: var(--ss-text-3); font-size: 13px; }
+.sst-live li i { display: block; font-style: normal; color: var(--ss-text-3); font-size: 14px; }
 
 /* ---------- shared pieces ---------- */
 .ssta-mono { font-family: var(--ssta-mono); letter-spacing: .02em; }

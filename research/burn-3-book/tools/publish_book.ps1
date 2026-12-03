@@ -6,9 +6,11 @@
 #
 # Usage (PowerShell):  .\publish_book.ps1            build, check, publish
 #                      .\publish_book.ps1 -DryRun    build + checks only, no push
-#                      .\publish_book.ps1 -Test      also run the browser tests (layout, offline, JS off) on a spare port
-# Scratch folder: D:\ss-pages-work (outside the repo). Takes about a minute.
-param([switch]$DryRun, [switch]$Test)
+#                      .\publish_book.ps1 -Test      same (kept for old notes); with -DryRun it also runs the browser tests
+#                      .\publish_book.ps1 -Full      every browser test and the release gates on every page (version freezes)
+# Every publish runs the browser tests: the light ones always, the heavy ones only for parts that changed (step 4a).
+# Scratch folder: D:\ss-pages-work (outside the repo). Fast mode takes a few minutes; -Full about 30.
+param([switch]$DryRun, [switch]$Test, [switch]$Full)
 
 $ErrorActionPreference = "Continue"            # git writes progress to stderr; PowerShell 5.1 would treat that as an error under "Stop"
 $work    = "D:\ss-pages-work"
@@ -121,36 +123,82 @@ if ($secret) { throw "possible secret in $($secret.Path): refusing to publish." 
 if (-not (Test-Path "$build\sw.js")) { throw "sw.js missing: the hook did not run." }
 Write-Host "ok: $($html.Count) pages, all noindex; $mb MB; no secret patterns"
 
-if ($Test) {
-    Step "4b. Browser tests on a spare port (8490)"
+Step "4a. Which browser tests this publish needs (fast mode: Ahmed, 4 Dec 2026, 1:42 am: 'not stress test everything to the max')"
+# Every publish runs the light browser tests and the release gates on the quick page set (Chrome and WebKit).
+# A heavy test runs only when files it covers changed since the last published main (read from the last gh-pages commit).
+# Anything shared by every page (theme, templates, hooks, service worker, book.js, book3.js, tour.js, watch.js, CSS, fonts)
+# or an unknown last publish means the FULL run, as before. -Full forces it (use at a version freeze).
+$allModes = "layout", "tree", "learn", "chapter", "eyeslayout", "offline", "jsoff", "eyes", "eyescloud", "rehearsal", "rehearsalcloud", "blind", "blindcloud", "watchtimers", "headertitle", "textfloor"
+$light = "layout", "chapter", "offline", "jsoff", "headertitle", "textfloor"
+$heavy = [ordered]@{
+    tree      = 'tree'
+    learn     = 'learn|twinlight'
+    eyes      = 'eyes'; eyeslayout = 'eyes'; eyescloud = 'eyes'
+    rehearsal = 'rehearsal'; rehearsalcloud = 'rehearsal'
+    blind     = 'blind|train'; blindcloud = 'blind|train'
+}
+$shared = '^book/(mkdocs\.yml|overrides/|hooks\.py|shape\.py|sw-template\.js|requirements|docs/assets/(book3?\.js|tour\.js|watch\.js|demos\.js|katex/|fonts/|(extra|observatory|shape|book3).css$))|^book/docs/stylesheets/|^research/burn-3-book/tools/(site_check|release_gates|webkit_gates|gates_measure|serve)'
+$full = [bool]$Full
+$why = "forced with -Full"
+if (-not $full) {
+    $last = $null
+    if (Test-Path "$pub\.git") {
+        RunNet git -C $pub fetch --quiet origin gh-pages
+        $msg = (git -C $pub log -1 --format=%s origin/gh-pages)
+        if ($msg -match 'built from main ([0-9a-f]{7,})') { $last = $Matches[1] }
+    }
+    $changed = if ($last) { @(git -C $live diff --name-only $last (git -C $src rev-parse HEAD) 2>$null) } else { $null }
+    if (-not $last -or $LASTEXITCODE -ne 0 -or $null -eq $changed) { $full = $true; $why = "last published commit unknown" }
+    elseif (@($changed | Where-Object { $_ -match $shared }).Count) { $full = $true; $why = "shared files changed: $((@($changed | Where-Object { $_ -match $shared }) | Select-Object -First 3) -join ', ')" }
+}
+if ($full) { $modes = $allModes; $gatePages = "all" }
+else {
+    $modes = @($light) + @($heavy.Keys | Where-Object { $p = $heavy[$_]; @($changed | Where-Object { $_ -match $p }).Count })
+    $gatePages = "quick"
+    $why = "$($changed.Count) files changed since main $last"
+}
+Write-Host "browser tests: $(if ($full) { 'FULL' } else { 'fast' }) ($why): $($modes -join ', '); gates on $gatePages pages"
+
+if ($Test -or -not $DryRun) {
+    Step "4b. Browser tests on a spare port (8490), four at a time"
     $tools = "$live\research\burn-3-book\tools"
     $env:MSYS_NO_PATHCONV = "1"
     $srv = Start-Process node -ArgumentList "$tools\serve.mjs", "--dir=$build", "--port=8490" -PassThru -WindowStyle Hidden
     Start-Sleep -Seconds 2
+    $outDir = "$work\tests"; Remove-Item -Recurse -Force $outDir -ErrorAction SilentlyContinue; New-Item -ItemType Directory -Force $outDir | Out-Null
     try {
-        foreach ($m in "layout", "tree", "learn", "chapter", "eyeslayout", "offline", "jsoff", "eyes", "eyescloud", "rehearsal", "rehearsalcloud", "blind", "blindcloud", "watchtimers", "headertitle", "textfloor") {
-            # Headless Chrome occasionally fails to start or to clean up its profile (seen twice, never a real defect). One retry is allowed, and the
-            # first failure is PRINTED, never hidden; a second failure stops the publish.
-            $ok = $false
-            for ($try = 1; $try -le 2 -and -not $ok; $try++) {
-                $o = (& node "$tools\site_check.mjs" $m "http://127.0.0.1:8490/" "--site=$build" 2>&1 | Out-String)
-                if ($LASTEXITCODE -eq 0) { $ok = $true } else {
-                    Write-Host "$m attempt $try FAILED: $($o.Substring(0, [Math]::Min(700, $o.Length)))" -ForegroundColor Yellow
-                    # FIX 80 (23 Nov 2026): the full failure text (with the worst-note dump) is kept on disk, since no publish log existed.
-                    [IO.File]::AppendAllText("$PSScriptRoot\..\browser-test-failures.log", "=== $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss') $m attempt $try`n$o`n", (New-Object Text.UTF8Encoding $false))
+        # Each job: a name and its node arguments. Each test starts its own Chrome with its own profile, so they can run side by side.
+        $jobs = @($modes | ForEach-Object { , @($_, @("$tools\site_check.mjs", $_, "http://127.0.0.1:8490/", "--site=$build")) })
+        foreach ($g in "release_gates.mjs", "webkit_gates.mjs") { $jobs += , @($g, @("$tools\$g", "http://127.0.0.1:8490/", "--pages=$gatePages")) }
+        $t0 = Get-Date
+        $failed = @()
+        for ($try = 1; $try -le 2; $try++) {
+            $run = @(); $queue = [Collections.Queue]::new(); foreach ($j in $jobs) { $queue.Enqueue($j) }
+            while ($queue.Count -or $run.Count) {
+                while ($queue.Count -and $run.Count -lt $(if ($try -eq 1) { 4 } else { 1 })) {
+                    $j = $queue.Dequeue(); $f = "$outDir\$($j[0])-$try"
+                    $p = Start-Process node -ArgumentList ($j[1] | ForEach-Object { "`"$_`"" }) -PassThru -WindowStyle Hidden -RedirectStandardOutput "$f.out" -RedirectStandardError "$f.err"
+                    $run += , @($j, $p, $f)
+                }
+                Start-Sleep -Milliseconds 300
+                foreach ($r in @($run | Where-Object { $_[1].HasExited })) {
+                    $r[1].WaitForExit()
+                    $o = ((Get-Content "$($r[2]).out", "$($r[2]).err" -Raw -ErrorAction SilentlyContinue) -join "`n")
+                    if ($r[1].ExitCode -eq 0) { Write-Host "$($r[0][0]) : pass$(if ($try -gt 1) { ' (after a retry)' }) ($([int]((Get-Date) - $t0).TotalSeconds) s)" }
+                    else {
+                        # Headless Chrome occasionally fails to start (seen twice, never a real defect): one retry, run one at a time; the first failure is PRINTED and kept.
+                        Write-Host "$($r[0][0]) attempt $try FAILED: $($o.Substring(0, [Math]::Min(700, $o.Length)))" -ForegroundColor Yellow
+                        [IO.File]::AppendAllText("$PSScriptRoot\..\browser-test-failures.log", "=== $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss') $($r[0][0]) attempt $try`n$o`n", (New-Object Text.UTF8Encoding $false))
+                        $failed += , $r[0]
+                    }
+                    $run = @($run | Where-Object { $_ -ne $r })
                 }
             }
-            if (-not $ok) { throw "browser test '$m' failed twice. Refusing to publish." }
-            Write-Host "$m : pass$(if ($try -gt 2) { ' (after a retry)' } elseif ($try -eq 3) { '' })"
+            if (-not $failed.Count) { break }
+            if ($try -eq 2) { throw "browser test(s) failed twice: $(($failed | ForEach-Object { $_[0] }) -join ', '). Refusing to publish." }
+            $jobs = $failed; $failed = @()
         }
-        # 4b2. Release gates (FIX 99, 15 Nov 2026): what a READER does, every page, phone to PC, both themes, Chrome and WebKit:
-        # menu taps, header and text contrast, overflow against the real width, no transparent pinned blocks, the tour and the splash.
-        # Book 3.2.1 passed every check above and still trapped Ahmed on his phone; these gates fail on that build (data/astra/gates).
-        foreach ($g in "release_gates.mjs", "webkit_gates.mjs") {
-            $o = (& node "$tools\$g" "http://127.0.0.1:8490/" 2>&1 | Out-String)
-            if ($LASTEXITCODE -ne 0) { Write-Host $o.Substring(0, [Math]::Min(3000, $o.Length)) -ForegroundColor Yellow; throw "release gate '$g' failed. Refusing to publish." }
-            Write-Host "$g : pass"
-        }
+        Write-Host "all browser tests and release gates passed in $([int]((Get-Date) - $t0).TotalSeconds) s"
     }
     finally { Stop-Process -Id $srv.Id -Force -ErrorAction SilentlyContinue }
 }
