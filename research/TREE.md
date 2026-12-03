@@ -180,6 +180,7 @@ Dropped 12 (T37b, T36, T50, T101, T117, T118, T121, T122, T123, T124, T140, T148
 
 **1.4 The eclipse mask eats the transit.** *Weight 5.* Loss: 15 of 222 on T156; **planet bench: up to about 64 of 408 never-found planets (RS-025)**. *Status: ACTIVE (FIX 94, Codex 010).* FIX 24 G2 ephemeris for the eclipse flags; FIX 94 timing padding blanks light curves.
 
+- **FIX 114** (node 1.1, 3 Dec): Stage 3 judges the secondary at phase 0.5 while the mask knows the real phase; bundle with FIX 111/113. **FIX 115** (node 1.3): two mono-cbp upstream bugs; T173 result stands.
 - **FIX 111** (nodes 1.4 and 1.6, 3 Dec): four small Petrova code bugs proved by Donnie (cycle rounding, cap double charge, P1 sector count, zero-noise infinity); new version only. **FIX 112** (node 1.4, 3 Dec): drifting catalogue clocks mask half of every orbit for 181 stars by now (67 design); measured clocks one star at a time. **FIX 113** (node 1.6, 3 Dec): dump times taken from one star for the whole sector; new version only.
 
 **1.5 Blind spot: binaries of 5 to 10 days.** *Weight 3.* R 0.13 (6 of 48). *Status: NEXT after 1.1.* Codex 003: the loss is BEFORE detection (19 of 48 give no event, 40%, against 13% in other bins); flags are not the cause (6 of 48). Binary variability or residual structure upsetting the detrending is LIKELY, not shown. T161 diagnosis (build queue).
