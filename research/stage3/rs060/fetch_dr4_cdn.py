@@ -1,7 +1,7 @@
 """Gaia DR4 vari_eclipsing_binary, whole table, from ESA's official CDN (Donnie pass 6 lead, checked 3 Dec 2026 2:55 am:
 1,788 Parquet files, 400,260,250 bytes). Replaces the stuck Heidelberg TAP queue. Resumable; checks every size and MD5."""
 import hashlib, pathlib, sys, time, urllib.request
-BASE = "https://cdn.gea.esac.esa.int/Gaia/gdr4/Variability/VariEclipsingBinary/"
+BASE = "https://cdn.gea.esac.esa.int/Gaia/gdr4/Variability/" + (sys.argv[2] if len(sys.argv) > 2 else "VariEclipsingBinary") + "/"
 OUT = pathlib.Path(sys.argv[1])
 def get(u, tries=6):
     for i in range(tries):
