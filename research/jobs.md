@@ -132,3 +132,4 @@ abtsevich_zenodo | zenodo.org | RS-007 research; each logged in research/downloa
 - 3 Dec 2026 2:55 am: Gaia DR4 vari_eclipsing_binary full table from ESA CDN, 1,788 files, 400 MB, into data/gaia_dr4_cdn_2026-12-03/ (log fetch.log; script research/stage3/rs060/fetch_dr4_cdn.py). Running. DONE 3:18 am, 1,788 files, bad 0; Heidelberg main TAP job stopped 3:19 am.
 - 3 Dec 3:41 pm: T183 Day 1 Gaia lane TIC match (12 MAST batches of 500 ids), background; output data/t183_dr4_tic_2026-12-03
 - 3 Dec 5:03 pm: T183 Amendment 2 metadata: TIC Tmag for 80 rows (done, under 10 KB) and TESScut sector lists for 60 new TESS-lane stars (background), into data/t183_amend2_2026-12-03/
+- 3 Dec 5:13 pm: T183 QLP training-sector download, acquire30 per lane (60 stars), expected 300 to 400 files, 0.3 to 1 GB, from MAST via lightkurve, into data/t183_qlp_2026-12-03/train/ (background)
