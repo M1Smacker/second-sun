@@ -1,0 +1,11 @@
+# FIX 108 scene quarantine, Claude 3 Dec 2026 3:31 pm. Source: Donnie 011 Part A and 012 scene registry (research/DONNIE-AUDIT-11 and -12); separations re-derived by Claude from r1_crossmatch_2026-12-03.csv (all 8 agree; no other cross-fence pair within 90 arcsec).
+# The design TIC of every row is excluded from NEW design work (experiments, injections, recipes, benches) until a scene review clears it. Past results are not re-scored.
+protected_tic,protected_fence,design_tic,sep_arcsec,eclipse_owner,owner_label,state
+424719589,B,1883519478,0.000,same star (same Gaia DR2 and DR3 id),CONFIRMED,IDENTITY_SEEN; design TIC denied
+55222619,B,55222620,4.438,unresolved (both inside one TESS pixel),UNCERTAIN,SCENE_QUARANTINE
+140659980,B,140659978,21.836,design star,LIKELY,SCENE_QUARANTINE
+301741204,B,301741193,31.776,unresolved (periods 6.679 and 6.869 d disagree),UNCERTAIN,SCENE_QUARANTINE
+264679884,B,264679887,33.466,unresolved,UNCERTAIN,SCENE_QUARANTINE
+258918831,B,258918835,40.294,Fence B star,LIKELY,SCENE_QUARANTINE
+122707725,A,122707747,50.649,Fence A star (Kepler EB 5.0825 d; design list has double the period),LIKELY,SCENE_QUARANTINE
+286310830,B,286310836,69.627,Fence B star (ASAS and CHIRON EB 8.37 d),LIKELY,SCENE_QUARANTINE

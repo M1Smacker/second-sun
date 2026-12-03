@@ -1,0 +1,9 @@
+# FIX 108, Claude 3 Dec 2026 3:30 pm: r1 rows with no single Gaia id in Donnie's 011 crossmatch (MAST TIC v8.2 + Gaia DR3 cone). They keep the 3 arcsec position test against every other row.
+tic,reason
+98064760,two Gaia DR3 sources within 3 arcsec (nearest 0.12 arcsec); design
+146559012,two Gaia DR3 sources within 3 arcsec (nearest 0.51 arcsec); Fence B
+158490401,two Gaia DR3 sources within 3 arcsec (nearest 0.31 arcsec); Fence A
+158561566,two Gaia DR3 sources within 3 arcsec (nearest 0.21 arcsec); Fence B
+164413080,two Gaia DR3 sources within 3 arcsec (nearest 0.17 arcsec); Fence A
+260504147,two Gaia DR3 sources within 3 arcsec (nearest 0.17 arcsec); design
+465088681,Tmag 2.5 star too bright for Gaia; no source in 3 arcsec; Fence B
