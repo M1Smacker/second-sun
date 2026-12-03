@@ -1,3 +1,9 @@
+## LATEST 8n (3 Dec 2026, 5:05 pm): T183 Amendment 2, paused by Ahmed's stop
+- Day 1 TESS-lane acquire30 were all CALNet with no period (29 of 30 none in DR3/DR4). TESS catalogues used up: 644 of 645 Prsa and 99 of 99 TTC3 bright slow detached EBs are already in our lists.
+- Amendment 2 (metadata only, before any light; in research/stage3/t183/DAYS2-4-LOCK-2026-12-03.md): TIC Tmag filled for 80 CALNet rows with a DR3 period, frozen screen re-run, Day 1 hash order kept. TESS lane 60 (59 CALNet, 1 Prsa, median P 13.1 d); Gaia lane identical to Day 1. Output data/t183_amend2_2026-12-03/ (draw sha ec0db7c9...). Sector lists for the new 60 done (sectors_listed.csv there; Gaia lane lists stay in the Day 1 folder).
+- No T183 light downloaded. Ahmed interrupted at 5:04 pm; ledger prediction row 3.0 points written, result row open.
+- Next (on Ahmed's word): QLP download of training sectors only for acquire30 per lane, training fits, commit hashed predictions, then held-out sector and t183_score.
+
 # THE TRACKER: research/AFTER-CAP-RAISE.md is the ordered list of everything saved for the cap raise (3 Dec 12:15 pm). Donnie now works on Ahmed's PC through the mailbox D:second-sun-donnie (README, inbox, outbox); task 011 (FIX 108 twins + pass 9 bug tests) is in his inbox.
 
 # WHEN AHMED RAISES THE WEEKLY CAP (saved 3 Dec 2026, 2:23 am, on his word): do these in order

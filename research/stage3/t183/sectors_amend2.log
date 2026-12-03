@@ -19,3 +19,48 @@ tess 18 3
 tess 19 8
 tess 20 8
 tess 21 8
+tess 22 1
+tess 23 5
+tess 24 5
+tess 25 8
+tess 26 45
+tess 27 4
+tess 28 3
+tess 29 10
+tess 30 4
+tess 31 8
+tess 32 12
+tess 33 5
+tess 34 5
+tess 35 8
+tess 36 4
+tess 37 8
+tess 38 9
+tess 39 1
+tess 40 4
+tess 41 3
+tess 42 2
+tess 43 5
+tess 44 6
+tess 45 10
+tess 46 8
+tess 47 10
+tess 48 8
+tess 49 4
+tess 50 11
+tess 51 7
+tess 52 6
+tess 53 6
+tess 54 3
+tess 55 2
+tess 56 1
+tess 57 5
+tess 58 5
+tess 59 5
+tess 60 42
+D:\second-sun\research\stage3\t183\t183_sectors.py:23: FutureWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  print("stars with 0 listed sectors:", o.groupby("lane").apply(lambda x: int((x.n == 0).sum())).to_dict())
+      count      mean       std  min  25%  50%  75%   max
+lane                                                     
+tess   60.0  7.883333  8.700461  1.0  4.0  5.5  8.0  45.0
+stars with 0 listed sectors: {'tess': 0}
