@@ -1,3 +1,5 @@
+# THE TRACKER: research/AFTER-CAP-RAISE.md is the ordered list of everything saved for the cap raise (3 Dec 12:15 pm). Donnie now works on Ahmed's PC through the mailbox D:second-sun-donnie (README, inbox, outbox); task 011 (FIX 108 twins + pass 9 bug tests) is in his inbox.
+
 # WHEN AHMED RAISES THE WEEKLY CAP (saved 3 Dec 2026, 2:23 am, on his word): do these in order
 0. **FIX 108 first** (Donnie pass 8, CONFIRMED 3:38 am): TIC 1883519478 (design) = TIC 424719589 (Fence B sealed), same Gaia DR2 source; 12 period twins in r1_targets to resolve by position and Gaia id. Pass 8 saved `research/DONNIE-AUDIT-8-2026-12-03.md`.
 1. T183a: T183 scorer and the 11 negative fixtures (AMENDMENT 1 in `research/stage3/t183/RULES-2026-12-03.md`); then T183 Day 1 metadata count.
