@@ -1,3 +1,9 @@
+## LATEST 8p (3 Dec 2026, 5:56 pm): T183 gate 2 FAIL (7 of 30), T189 filed, T184 draft
+- T183 new-star timing test: predictions sealed in 5d44b329 before held-out fetch; gate 2 FAIL 7 of 30 (TESS 4/15, Gaia 3/15). Diagnosis: 5 true clock misses, 6 coverage under 60%, 4 eclipse not in held-out sector (long P), 5 no QLP file yet, 3 thin training. research/stage3/t183/RESULT-GATE2-2026-12-03.md. Verdict stands; v2 = T189 (new prereg, new stars).
+- T184 registration DRAFT (research/stage3/T184-KNOWN-PLANET-WINDOWS-DRAFT-2026-12-03.md); freeze needs Kepler-47 times checked against Orosz 2019 (full read) + independent integration.
+- T185 DONE. Donnie 013 waits for Ahmed's "start". Ledger result row written (shared meter not read).
+- NEXT: T184 Kepler-47 check (research stint), or T189 design; book publish only on Ahmed's word.
+
 ## LATEST 8o (3 Dec 2026, 5:36 pm): T183 running, Donnie 013 written, T185 done
 - Ahmed 5:11 pm: "go ahead with T183, and write the Donnie note"; next Petrova version paused because he wants more filter changes first (via Donnie, Claude or Codex). Wants simple names instead of bare Txxx (talked, nothing decided: nickname-first idea, "live now" box).
 - Donnie task 013 in D:\second-sun-donnie\inbox-tic53059882-full-look.md: TIC 53059882 S108, by eye first then Petrova, check everything, leads end KILLED or POTENTIAL CANDIDATE, filter-change proposals welcome, no time limit. Waits for Ahmed to say start.
