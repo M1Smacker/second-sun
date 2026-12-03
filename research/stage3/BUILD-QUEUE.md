@@ -142,6 +142,7 @@ Write the T183 validator code against AMENDMENT 1 in `research/stage3/t183/RULES
 TOI-1338 S89/93/96/98 (done in T109), Kepler-47 b S15/41/55/75/82, Kepler-47 c S54, TIC 172900988 S21 (S44-47 as negatives), each with preregistered placebo windows; measure product disagreement, mask loss and 4/8/14 h noise first. Label: known / forecast only / could not test. Times are NOT CHECKED against Orosz 2019 Table 10 yet.
 
 ## T185 (node 3.4; Donnie pass 5 section 4): methods and sensitivity note on the null
+**DONE 3 Dec 5:15 pm: `research/stage3/T185-NULL-METHODS-NOTE-2026-12-03.md` (numbers checked against G3/R1 result files; Poisson re-derivation matches). Open: an outside reader rebuild of the counts.**
 **Draft ready (3 Dec): Donnie pass 7 section 7 (line 179 on): event excess and sensitivity, not an occurrence limit.**
 What G3/R1 measured (event excess, efficiencies, losses), NOT an occurrence limit. Ideal-case arithmetic re-derived by Claude: E 0.81 + 0.37 (t138 f 1.8 rule A) gives 25.4% at 95%; half-depth 48%; it is a planning number, not a result.
 
