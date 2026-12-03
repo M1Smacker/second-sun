@@ -1,7 +1,7 @@
 # WHEN AHMED RAISES THE WEEKLY CAP (saved 3 Dec 2026, 2:23 am, on his word): do these in order
 0. **FIX 108 first** (Donnie pass 8, CONFIRMED 3:38 am): TIC 1883519478 (design) = TIC 424719589 (Fence B sealed), same Gaia DR2 source; 12 period twins in r1_targets to resolve by position and Gaia id. Pass 8 saved `research/DONNIE-AUDIT-8-2026-12-03.md`.
 1. T183a: T183 scorer and the 11 negative fixtures (AMENDMENT 1 in `research/stage3/t183/RULES-2026-12-03.md`); then T183 Day 1 metadata count.
-2. Codex 040c: when done, fence_check, check its table against files, merge, ledger.
+2. Codex 040c: DONE 5:58 am 3 Dec (astra/040c-p-gains, 117eff88): one recipe, +2.67 points [1.37, 3.99] on the choosing bench, alarms in limits, confirmation NOT TESTED. To do after the cap raise: fence_check, check its table against files, merge, ledger.
 3. Gaia DR4 result when landed (c2_dr4.py dr4, RESULT file, downloads.csv), then FIX 105 and FIX 107.
 4. Donnie pass 6 (prompt `research/donnie/PASS-6-PROMPT.md`): when his file comes back, verify key claims by script, file every finding on the Tree and queues.
 5. FIX 106 (T174 pre-key check), then the open Donnie pass 3 items (A4, A6, B2, B5, C) and Donnie pass 5 unchecked counts (Prsa, TTC, IJspeert, Kepler-47 times).
