@@ -11,5 +11,5 @@ The one tracker for work saved until the cap raise. Tick items here and in RESUM
 7. **Donnie passes 6 to 9 checks**: verify key claims by script; pass 7 sections 1 to 3 into build tasks; pass 9 clock fix (measured secondary epoch) and mono-cbp findings filed.
 8. **FIX 106** (T174 pre-key check), open Donnie pass 3 items (A4, A6, B2, B5, C) and pass 5 unchecked counts.
 9. **T184 / D6-3, T185, T175.**
-10. **Donnie task 012** (two free hours guided to mask losses, same-chip check, shared-pixel fences, better stars; design event files allowed; inbox 12:41 pm): read and verify when Ahmed says "check Donnie's work".
+10. **Donnie task 012** DONE and checked (research/DONNIE-AUDIT-12-2026-12-03.md). To file: FIX item for the momentum-dump time bug (stage2_search.py dumps_for uses one star's times for all; his V2 patch work/012/camera, red/green and mutation checked), new Petrova version only; scene labels META_ONLY / IDENTITY_SEEN / SCENE_QUARANTINE / SCENE_SCIENCE_SEEN into item 1; no camera hard veto (item 4 becomes evidence only, abstain when peers are few); review TIC 53059882 S108 first (40/40 plants, quiet 101 ppm), then 289044378 and 371706494 S86; shadow clock repair TIC 92995573 at a new epoch.
 11. **Book**: version bump, versions row and footer for the batch; publish only on Ahmed's word.
