@@ -6,6 +6,7 @@
 - **Low-Claude days (Ahmed 2:05 am):** max 5% weekly per day to the reset (8 Dec 1:00 am); Codex builds and prepares the next Petrova version freeze, Claude freezes; Donnie on a free "miracle" side task (no report until he stops). 80% cap still holds (71% at 2:05 am).
 - **Waiting:** Codex 042c (WAKE5H, resumes about 4:10 am); then merge (fence_check first) and Codex 043; Donnie's later tasks after his side task.
 - **Done 2:27 am:** Book 3.17.0 published in fast mode (5 min: 7 light tests plus quick gates, 234 s) and confirmed live. Donnie side dice audited (numbers recounted exactly; T192 short dips lane, T193 orbit-linked dips filed). Codex 042c merged (partial), 042d queued on Sol medium (wakes about 4:10 am). Donnie task 017 (teach Claude) waits in his inbox.
+- **2:44 am:** Donnie 017 (5 rules into the auditor skill, synced) and 018 (blind two-dip forecasts fail 0/83; third timing fixes aliasing) audited; T193 and T184 S127 notes in BUILD-QUEUE; Codex 044 brief (T192 full filter) committed.
 - **Next:** 042d result -> fence_check -> merge; brief T192 full-filter test for Codex.
 
 ## LATEST 9a (3 Dec 2026, 11:18 pm): Codex 041b merged, Kepler-47 check frozen, patch set running, Donnie 016 audited (L5 KILLED)
