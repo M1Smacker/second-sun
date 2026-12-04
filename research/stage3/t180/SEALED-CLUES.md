@@ -15,3 +15,5 @@
 3. **If Ahmed ends the project first, all of them are checked before it closes.** Nothing stays here unchecked.
 4. Until then, no clue here may be used to choose a Petrova setting, G1's rules or a star list, and no star may be left out because it is here.
 5. S1 and S2 may share stars. This can't be checked until they open, so don't add their star counts together.
+
+**Rule amendment (Ahmed, 4 Dec 2026, 5:04 pm, approved wording):** After Petrova 1.1 is frozen and an AI eye has passed the AI eye test (T194), G1 light may be shown once to that eye in the blind deck format. Its answers are hashed and committed before Petrova runs on G1. Neither is tuned on the other. The sealed G1 clues (S1, S2) then get their full check. Plan: `research/stage3/AI-EYE-AND-KNOWN-PLANETS-PLAN-2026-12-04.md`.

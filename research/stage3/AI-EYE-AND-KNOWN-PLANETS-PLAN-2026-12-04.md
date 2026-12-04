@@ -35,3 +35,8 @@ The order for every big check from now on: **AI eye first (answers sealed), then
 | 28 Dec | review | Ahmed |
 
 Dates slip if a step fails; a failed step is filed, never re-tuned.
+
+## Ahmed's decisions, 4 Dec 2026, 5:04 pm (question round)
+1. **Fence A wording APPROVED exactly as drafted in Step 3.** It takes effect only after Petrova 1.1 is frozen and an AI eye has passed T194; until then Fence A is unchanged.
+2. **AI eye pass mark:** "he needs to beat Petrova by a margin, big or small doesn't really matter. But he needs to absolutely try his best to increase that margin gap." Rule: on the same scored items, Donnie keeps more planted planets than Petrova at the same (or lower) fake rate, and the paired whole-star 95% interval of that difference is above zero (a real margin, not luck). No fixed 70% / 20% numbers. Donnie is told to push the margin as wide as he can, using only a separate practice deck; the scored deck is answered once.
+3. **K fairness: protect the weak spots.** In the fresh confirmation each of the five period bins and Tmag 12 and fainter may not lose more than 3 points of planted-planet recovery (95% whole-star lower bound above -3), and no era (before 56, 56 to 93, 94 on) or product (SPOC, TESS-SPOC, QLP, SAP versions separate) may get more upside-down alarms than B.
