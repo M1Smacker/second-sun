@@ -1,0 +1,8 @@
+# K confirmation lock, amendment 1 (Claude, 4 Dec 2026, 5:53 pm; before any seed; no outcome seen)
+
+**Cause:** Codex 045b found (CONFIRMED by `045b_match_contract_check.py` on synthetic cases, and by Claude reading the code) that LOCK.md section "Paired arms, attribution and identity" (line 131) describes planet recovery with the rule "centre distance at most 0.1 days plus half the longer duration". That rule is 040c's EVENT matcher (`research/astra/scripts/040c_matching.py`, `compatible`, line 16: `abs(a.center - b.center) <= .1 + max(a.dur_h, b.dur_h)/48`), used to decide whether a K event is new against B and to match alarms. The 040c PLANET recovery rule is different: `research/fable-method/opus-x11/x11_score_orig.py` line 203, `abs(candidates.center - t) <= d / 2`, with t and d the planted crossing's centre and duration, as transformed unchanged by `040c_score.py`.
+
+**Amendment (supersedes LOCK.md line 131 and anything that depends on it):**
+1. **Planet recovery** in the confirmation uses exactly the 040c recovery comparator: a candidate counts for a planted crossing when |candidate centre minus planted centre| is at most half the planted duration, with all other 040c `passing` conditions unchanged (same star, primary product, same arm, score at least 7). This keeps the confirmation comparable with the choosing result it confirms.
+2. **Event and alarm matching** (new events of K against B, untouched background alarms, one-to-one diagnostics) uses the 040c event matcher above, unchanged, as LOCK.md already says for those uses.
+3. Nothing else in LOCK.md changes. This amendment was written before any seed was drawn or any confirmation outcome existed, from a code-versus-text mismatch only. Claude's merge of this file is the amended seal.
