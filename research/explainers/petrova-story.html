@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Petrova, the whole story</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a patient teacher; calm, exact, no hype.
+   IDEA: an observatory logbook pinned to a long horizontal conveyor: light travels left to right through stations.
+   PICTURE: two lanes (real light and upside-down light) running sideways through every Petrova station.
+   COLOUR and TYPE: night sky ink, two star colours (red dwarf rose, blue-white), Sora titles, Inter body.
+   LAYOUT: section links, then the sideways pipeline, then history rail, then one band per question. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f5fb,#0e0c1a);--panel:light-dark(#ffffff,#18152a);--ink:light-dark(#17142a,#ecebf6);
+--mute:light-dark(#5b5872,#a7a4c0);--line:light-dark(#d9d6e8,#2e2a48);
+--rose:light-dark(#d2463a,#ff7a6b);--blue:light-dark(#1f6fd1,#8fc8ff);--hold:light-dark(#8a6a00,#e6c35c);--good:light-dark(#1d8a55,#6fdca4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.1;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(24px,3.2vw,34px)}h3{font-size:18px}
+p{max-width:68ch;margin:.4em 0 .9em}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px);border-top:1px solid var(--line)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{color:var(--mute);font-size:17px}
+.nav{display:flex;gap:8px;overflow-x:auto;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg)}
+.nav a{flex:none;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px;min-height:40px;display:inline-flex;align-items:center}
+.nav a:hover,.nav a:focus-visible{border-color:var(--blue);outline:none}
+@media(min-width:900px){.nav{position:sticky;top:0;z-index:5}}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pulse{animation:none!important}}
+/* sideways pipeline */
+.rail{overflow-x:auto;scroll-snap-type:x proximity;padding:6px 2px 18px;-webkit-overflow-scrolling:touch}
+.track{display:grid;grid-auto-flow:column;grid-auto-columns:250px;grid-template-rows:auto auto;gap:14px 34px;width:max-content;position:relative}
+.st{scroll-snap-align:start;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;position:relative}
+.st::after{content:"";position:absolute;right:-30px;top:34px;width:26px;height:2px;background:var(--mute)}
+.st::before{content:"";position:absolute;right:-31px;top:29px;border:6px solid transparent;border-left:8px solid var(--mute)}
+.st.last::after,.st.last::before,.st.lane2::after,.st.lane2::before{display:none}
+.vc{position:absolute;left:40px;top:-16px;height:15px;border-left:2px dashed var(--rose)}
+.num{font:600 13px Sora,sans-serif;color:var(--blue)}
+.st h3{margin:.2em 0 .35em}.st p{font-size:14.5px;margin:.3em 0}
+.st .eg{font-size:13.5px;color:var(--mute);border-top:1px dashed var(--line);padding-top:6px;margin-top:8px}
+.lane2{grid-row:2}
+.st.flip{border-style:dashed;border-color:var(--rose)}
+.st.flip .num{color:var(--rose)}
+.st.ghost{visibility:hidden}
+.flags{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.flags span{font-size:12.5px;border:1px solid var(--hold);color:var(--hold);border-radius:6px;padding:1px 6px}
+.tiers div{display:flex;gap:8px;align-items:baseline;font-size:14px}
+.tiers b{font-family:Sora;min-width:2.2em}
+.hint{font-size:13.5px;color:var(--mute)}
+.btns{display:flex;gap:8px;margin:8px 0}
+.btns button{min-height:44px;min-width:44px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:500 15px Inter;cursor:pointer;padding:0 14px}
+.btns button:focus-visible{outline:2px solid var(--blue)}
+/* history */
+.hist{display:grid;grid-auto-flow:column;grid-auto-columns:220px;gap:0;width:max-content;position:relative;padding-top:34px}
+.hist::before{content:"";position:absolute;left:0;right:0;top:15px;height:3px;background:linear-gradient(90deg,var(--blue),var(--rose))}
+.ev{padding:0 16px 0 0;position:relative;scroll-snap-align:start}
+.ev::before{content:"";position:absolute;left:0;top:-25px;width:13px;height:13px;border-radius:50%;background:var(--panel);border:3px solid var(--blue)}
+.ev.big::before{border-color:var(--rose);width:17px;height:17px;top:-27px}
+.ev time{font:600 13px Sora;color:var(--blue)}
+.ev.big time{color:var(--rose)}
+.ev h3{font-size:16px;margin:.25em 0}.ev p{font-size:14px;margin:.2em 0}
+.ev.next time{color:var(--good)}.ev.next::before{border-color:var(--good);border-style:dashed}
+/* generic */
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.card p{font-size:15px}
+.tag{display:inline-block;font-size:12.5px;padding:1px 8px;border-radius:999px;border:1px solid currentColor}
+.ok{color:var(--good)}.warn{color:var(--hold)}.bad{color:var(--rose)}
+figure{margin:0}figcaption{font-size:14px;color:var(--mute);margin-top:6px}
+svg text{font-family:Inter,sans-serif}
+.tree{font:14px/1.7 ui-monospace,Consolas,monospace;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow-x:auto;white-space:pre}
+.tree .k{color:var(--blue)}.tree .r{color:var(--rose)}.tree .m{color:var(--mute)}
+.funnel .row{display:flex;align-items:center;gap:10px;margin:6px 0}
+.funnel .bar{height:30px;border-radius:7px;background:var(--blue);display:flex;align-items:center;padding-left:10px;color:#fff;font:600 14px Sora;white-space:nowrap}
+.funnel .lab{font-size:14px;color:var(--mute)}
+details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:10px 0}
+summary{cursor:pointer;font-weight:600;min-height:28px}
+.analogy{border-left:4px solid var(--rose);padding:6px 14px;background:var(--panel);border-radius:0 10px 10px 0;margin:12px 0}
+.pulse{animation:pulse 2.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.55}}
+ul{padding-left:1.2em}li{margin:.25em 0}
+</style>
+</head>
+<body>
+<header class="band" style="border-top:0">
+<div class="wrap">
+<h1>Petrova, the whole story</h1>
+<p class="lede">How your filter turns starlight from the TESS telescope into a short list of dips worth a look, where it came from, and the five questions you asked on 4 December 2026. Written for you to remember in five years.</p>
+</div>
+</header>
+<nav class="nav" aria-label="Sections">
+<a href="#pipeline">The pipeline</a><a href="#history">The history</a><a href="#before-k">Before Recipe K</a><a href="#g1">G1 on your PC</a><a href="#why-g1">Why G1, what next</a><a href="#gaia">The Gaia work</a><a href="#test">Test yourself</a>
+</nav>
+
+<section class="band" id="pipeline">
+<div class="wrap">
+<h2>The pipeline, step by step</h2>
+<p>Read it left to right. The top lane is the real light. The bottom lane is the same light turned upside down, which can only contain fakes. Both lanes go through exactly the same steps.</p>
+<div class="analogy"><b>Remember it as gold panning.</b> Scoop the river (download), wash off the mud (clean and flatten), shake the pan (search), test every shiny bit (flags), check it with a second tool (second product), keep the best (tier 1). The upside-down lane is panning a river you know has no gold: whatever "gold" you see there is fool's gold, and it tells you how much fool's gold to expect in the real river.</div>
+<div class="btns"><button type="button" id="prev" aria-label="Scroll left">&larr;</button><button type="button" id="next" aria-label="Scroll right">&rarr;</button><span class="hint" style="align-self:center">Swipe or use the arrows. 12 stations.</span></div>
+<div class="rail" id="rail" tabindex="0" aria-label="Petrova pipeline, scrolls sideways">
+<div class="track" id="track"></div>
+</div>
+<p class="hint">Settings shown are Petrova 1.0.0, frozen 11 Nov 2026 (Recipe B). Sources: <code>pipeline/detect_v2.py</code>, <code>stage3_core.py</code>, <code>stage3_report.py</code>, <code>petrova_mask.py</code>.</p>
+</div>
+</section>
+
+<section class="band" id="history">
+<div class="wrap">
+<h2>The history: from a first detector to Petrova</h2>
+<p><b>Short version:</b> Petrova was never an old tool we downloaded. It is our own code, built from the first night of the project on standard astronomy parts, renamed from Vesper to Petrova when its eclipse cover was rebuilt.</p>
+<div class="rail"><div class="hist" id="hist"></div></div>
+<div class="grid2" style="margin-top:18px">
+<div class="card"><h3>Why Petrova was built</h3><p>On 10 Nov 2026 the Fable audit found finding F-01: Vesper hid eclipses by folding one sector of light and cutting its low points. In a slowly orbiting pair, a planet dip can sit at a low point too, so <b>the cover deleted planet dips with the eclipses</b>. Petrova 1.0.0 (11 Nov) covers eclipses from the catalogue clock instead (times and widths, no light used), so a planet dip can no longer be mistaken for an eclipse.</p></div>
+<div class="card"><h3>Its backbone</h3><p>Our own chain (Vesper 0.0.0 to 0.8.1), built on: <b>lightkurve</b> to read TESS files, the <b>wotan</b> biweight smoother (Hippke and others 2019) to flatten, a single-dip <b>box search</b> like the classic transit search but for one crossing, and the <b>upside-down control</b>. The catalogue eclipse windows follow the way the professional tools <b>STANLEY</b> (Martin and Fabrycky 2021) and <b>mono-cbp</b> do it. STANLEY was also run on TOI-1338 as a comparison.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="before-k">
+<div class="wrap">
+<h2>Question 1: what came before Recipe K</h2>
+<p>A <b>recipe</b> is Petrova's rulebook for station 9: which dips get in ("worth a look") and which wait outside ("on hold"). Think of a bouncer and his rulebook. <b>Recipe B is the champion</b> (frozen Petrova 1.0.0). <b>Recipe K is the challenger.</b></p>
+<figure>
+<svg viewBox="0 0 760 250" role="img" aria-label="Recipe B and Recipe K share every step except three holds and a size check" style="width:100%;height:auto;color:var(--ink)">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<rect x="10" y="20" width="200" height="200" rx="14" fill="none" stroke="currentColor" opacity=".35"/>
+<text x="110" y="50" text-anchor="middle" font-size="15" font-weight="600" fill="currentColor">Same in B and K</text>
+<text x="110" y="85" text-anchor="middle" font-size="13" fill="currentColor">steps 1 to 8</text>
+<text x="110" y="110" text-anchor="middle" font-size="13" fill="currentColor">box score 7</text>
+<text x="110" y="135" text-anchor="middle" font-size="13" fill="currentColor">eclipse cover</text>
+<text x="110" y="160" text-anchor="middle" font-size="13" fill="currentColor">all other holds</text>
+<text x="110" y="185" text-anchor="middle" font-size="13" fill="currentColor">second opinion</text>
+<line x1="215" y1="120" x2="300" y2="70" stroke="currentColor" marker-end="url(#ar)"/>
+<line x1="215" y1="120" x2="300" y2="180" stroke="currentColor" marker-end="url(#ar)"/>
+<rect x="305" y="30" width="440" height="80" rx="12" fill="none" stroke="var(--blue)" stroke-width="2"/>
+<text x="325" y="60" font-size="15" font-weight="600" fill="var(--blue)">Recipe B (now)</text>
+<text x="325" y="88" font-size="13" fill="currentColor">holds ramp, gap-edge and eclipse-overlap dips; no size check</text>
+<rect x="305" y="140" width="440" height="95" rx="12" fill="none" stroke="var(--rose)" stroke-width="2"/>
+<text x="325" y="168" font-size="15" font-weight="600" fill="var(--rose)">Recipe K (challenger)</text>
+<text x="325" y="195" font-size="13" fill="currentColor">lets those three kinds back in</text>
+<text x="325" y="218" font-size="13" fill="currentColor">adds a size check: too deep for a planet on this star = hold</text>
+</svg>
+<figcaption>K changes only station 9. The momentum-dump hold and every other rule stay.</figcaption>
+</figure>
+<div class="grid2" style="margin-top:16px">
+<div class="card"><h3>How K was chosen</h3><ul>
+<li><b>14 Nov:</b> P measured at 48 out of 100 (Codex 006): Petrova keeps about half of planted planets. The G1 bar became 75 on 15 Nov.</li>
+<li><b>Late Nov to 3 Dec:</b> the recipe contest (Codex 040c) tried about 13 rulebooks on the same planted planets. <b>K won: +2.67 points</b> (range 1.37 to 3.99) with no extra fake alarms on that set.</li>
+<li><b>4 Dec:</b> Donnie's recheck (020) confirmed the sums but showed a stricter count where K loses 2.21 points, and more alarms on bright stars.</li></ul></div>
+<div class="card"><h3>So what is happening now</h3><p>K gets one <b>fresh test</b> on brand-new planted planets nobody has seen, with your weak spots protected: no period group or faint-star group may lose more than 3 points, and no era or product may get more upside-down alarms than B. The test code is built; its last check runs tonight. If K passes, it goes into <b>Petrova 1.1</b>. If it fails, B stays. <span class="tag warn">K: NOT TESTED yet</span></p></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="g1">
+<div class="wrap">
+<h2>Question 3: where G1 sits on your PC</h2>
+<p>G1 is a list plus a folder of light files. No pictures, no scripts.</p>
+<div class="grid2">
+<div><div class="tree"><span class="k">D:\second-sun\</span>
+  targets\
+    <span class="k">g1_targets.csv</span>   <span class="m">the list (opens in Excel)</span>
+  data\
+    <span class="r">g1\</span>               <span class="m">SEALED light, 5.5 GB</span>
+      120253842\       <span class="m">one folder per star (TIC number)</span>
+        hlsp_qlp_tess_ffi_s0014-...llc.fits
+        hlsp_qlp_tess_ffi_s0026-...llc.fits
+        ...
+        _done            <span class="m">download finished</span>
+      ... 549 folders, about 8,100 .fits</div>
+<p class="hint">Only counted for this page; no G1 light was opened.</p></div>
+<div class="card"><h3>What you would see</h3>
+<p><b>The list</b> (552 rows, 549 stars): columns <code>kic</code> and <code>tic</code> (star numbers), <code>tmag</code> (brightness), <code>p_bin_d</code> (orbit in days), <code>bjd0</code> (one eclipse time), <code>morph</code> (shape), <code>tic_radius_rsun</code> (star size). Reading it is allowed.</p>
+<p><b>A light file</b> is <b>FITS</b>, astronomy's standard format: a text header, then a table with TIME, SAP_FLUX, PDCSAP_FLUX, QUALITY. In Notepad: a readable header, then gibberish. It needs Python (lightkurve) or a free viewer like TOPCAT.</p>
+<p class="bad"><b>Do not open a G1 file.</b> Fence A only works if nobody looks before the one search. To learn the format, open any design star's file: same layout.</p></div>
+</div>
+<h3 style="margin-top:20px">If you ran G1 yourself, you would need to know</h3>
+<ol><li>Which frozen Petrova version runs, and its settings fingerprint.</li><li>That the AI eye looks first and its answers are hashed (sealed) before Petrova runs.</li><li>The one start command, written on the G1 run sheet at freeze time.</li><li>How to read the plain verdict line and the counts.</li><li>That G1 runs once. No second try, no tuning after.</li></ol>
+</div>
+</section>
+
+<section class="band" id="why-g1">
+<div class="wrap">
+<h2>Question 4: are G1 good stars, and what comes after</h2>
+<p><b>Honest answer: a sensible bet, not a certainty.</b></p>
+<div class="grid2">
+<div class="card"><h3 class="ok">Why G1 is a good place to look</h3><ul>
+<li>All of Kepler's planets around two stars came from this same catalogue (Villanova Kepler eclipsing binaries).</li>
+<li>Kepler watched these stars for 4 years, so their eclipse clocks are very well known: the cover is accurate.</li>
+<li>Planets around two stars slowly tilt their orbits, so crossings can switch on years later, inside TESS data (Kepler-413 b is the known on-and-off example). <span class="tag warn">LIKELY, paper not re-read today</span></li>
+<li>Filters match what is known: detached pairs, orbit 5 days or more, TESS magnitude 13.5 or brighter.</li></ul></div>
+<div class="card"><h3 class="warn">What we do not know</h3><ul>
+<li>Whether any G1 star has a planet that crosses during TESS data.</li>
+<li>Petrova keeps about half of planted planets today (48); the G1 bar is 75. G1 is one shot, so Petrova improves first.</li></ul>
+<h3 style="margin-top:14px">After G1</h3><ul>
+<li><b>Census:</b> our own list of eclipsing pairs from newer TESS data across the sky (Kepler covers one small patch). Gaia's new catalogue feeds it.</li>
+<li><b>Parked:</b> exomoons (only after a confirmed planet); the Gaia black-hole idea (after 28 Dec).</li></ul></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="gaia">
+<div class="wrap">
+<h2>Question 5: the Gaia work</h2>
+<p>Gaia is a space telescope that measures star positions very precisely. If a pair of stars wobbles a second way, something else may be orbiting them. Gaia's new catalogue, <b>DR4</b>, came out on 2 Dec 2026.</p>
+<div class="grid2">
+<div class="card funnel"><h3>Donnie's overnight work (free-01)</h3>
+<div class="row"><div class="bar" style="width:100%">730</div></div><div class="lab">stars with two orbits in DR4 (strict)</div>
+<div class="row"><div class="bar" style="width:24%">13</div></div><div class="lab">third body possibly light enough to be a planet or brown dwarf</div>
+<div class="row"><div class="bar" style="width:22%;background:var(--rose)">12</div></div><div class="lab">with enough speed measurements to check</div>
+<p><b>Verdict:</b> a small "look later" list, not a new direction. TESS stays our main search. <span class="tag warn">funnel not re-derived by Claude</span></p></div>
+<div class="card"><h3>Claude's check for Jordan's target</h3><p>None of the 15 Gaia stars near that target is in DR4's eclipse or transit tables. Clean but weak: Gaia looks at each star only about 100 to 150 times, so it can miss a 3-hour dip every 16 days.</p>
+<h3>Where it sits</h3><p>Using DR4's 2.39 million eclipsing pairs for the Census (T153) waits for the Census. The black-hole idea (T186) is parked until after 28 Dec.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="test">
+<div class="wrap">
+<h2>Test yourself</h2>
+<p>Answer from memory first, then open. Recalling is what makes it stay.</p>
+<div id="quiz"></div>
+<p class="hint">Teaching method: big picture first, one analogy, real examples, a picture, then recall (Weinstein, Madan and Sumeracki 2018, <a href="https://cognitiveresearchjournal.springeropen.com/articles/10.1186/s41235-017-0087-y">Cognitive Research</a>; summary read, not the full paper). Page made 4 Dec 2026.</p>
+</div>
+</section>
+
+<script>
+{
+const S=[
+{n:"0",t:"Star list",p:"Catalogue pairs of stars that eclipse each other. Kept if detached, orbit 5 days or more, TESS magnitude 13.5 or brighter.",e:"G1: 549 Kepler-field pairs. G2 and G3: TESS-era lists."},
+{n:"1",t:"Download",p:"From MAST (NASA's archive): every TESS light file per star. Products: SPOC 2-min, TESS-SPOC full-frame, QLP.",e:"One .fits file per star per sector. A sector is 27 days."},
+{n:"2",t:"Load and clean",p:"Use the cleaned brightness (PDCSAP). Fill its holes from the raw brightness (SAP). Drop points with bad quality flags.",e:"Flags mark thruster firings, glints, bad pixels."},
+{n:"3",t:"Cover the eclipses",p:"The two stars block each other on a known clock. A time window goes over each eclipse from the catalogue timing and width alone. No light is used, so a planet cannot be covered by mistake.",e:"This is what Petrova fixed on 11 Nov (finding F-01)."},
+{n:"4",t:"Flatten",p:"A 2-day smoother (biweight) removes slow wobbles so only short dips stand out.",e:"2 days is over 3 times the longest dip searched."},
+{n:"5",t:"Search",p:"Light grouped into 10-minute chunks. A box 3 to 15 hours long slides along it. Each box is scored by how far it sits below normal, against the star's own noise.",e:"Score 7 or more = an event."},
+{n:"6",t:"Raw twin search",p:"The raw light (SAP) is searched too and merged. A dip seen only in raw light must still show weakly in the cleaned light.",e:"Catches dips the cleaning smeared."},
+{n:"7",t:"Same-moment check",p:"If 3 or more other stars on the same camera dip within 0.1 day (2.4 hours), it is the spacecraft, not a planet.",e:"Planets do not dip on many stars at once."},
+{n:"8",t:"Suspicion flags",p:"Any flag puts the dip on hold (tier 2). Kept, never deleted.",flags:["gap or dump","ramp after restart","matches upside-down","near eclipse","overlaps eclipse","repeats on binary clock","orbit lock","step","flare shape","over 30% deep","mask veto"]},
+{n:"9",t:"Second opinion",p:"Is the same dip in another product of the same star?",tiers:[["1A","yes, strong (4+)"],["1L","yes, weak (3 to 4)"],["1B","no other product"],["3","other product disagrees"]]},
+{n:"10",t:"Tier 1",p:"1A, 1L and 1B are \"worth a look\". Saved privately in data only; only counts are published.",e:"Recipe K would change stations 8 and 9."},
+{n:"11",t:"Eyes and keys",p:"An AI eye (Donnie, if he passes T194) and people look. Deep checks: is it on this star or a neighbour? Two keys, then your yes. Only then an ExoFOP report.",e:"Two keys plus your yes before any claim."}];
+const F=[{n:"5b",t:"Upside-down search",p:"The same light flipped (2 minus flux) goes through steps 2 to 9. It holds no planets, so every event it finds is a false alarm.",e:"Real minus upside-down = the honest excess."},{n:"8b",t:"Count the fakes",p:"Upside-down events that reach tier 1 are Petrova's false alarm rate. A recipe must not raise it.",e:"Scoreboard P: planted planets kept, out of 100. Now 48."}];
+const tr=document.getElementById('track');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const card=(s,cls)=>`<article class="st ${cls||''}">${cls&&cls.includes('flip')?'<span class="vc" aria-hidden="true"></span>':''}<div class="num">${cls&&cls.includes('flip')?'Upside-down lane':'Station'} ${esc(s.n)}</div><h3>${esc(s.t)}</h3><p>${esc(s.p)}</p>${s.flags?`<div class="flags">${s.flags.map(f=>`<span>${esc(f)}</span>`).join('')}</div>`:''}${s.tiers?`<div class="tiers">${s.tiers.map(([a,b])=>`<div><b>${a}</b><span>${esc(b)}</span></div>`).join('')}</div>`:''}${s.e?`<p class="eg">${esc(s.e)}</p>`:''}</article>`;
+let top=S.map((s,i)=>card(s,i===S.length-1?'last':'')).join('');
+let low=S.map((s,i)=>{const pos={5:F[0],8:F[1]}[i];return pos?card(pos,'flip lane2'):`<div class="st ghost lane2" aria-hidden="true"></div>`}).join('');
+tr.innerHTML=top+low;
+tr.querySelectorAll('.lane2').forEach((el,i)=>{el.style.gridColumn=String(i+1)});
+tr.querySelectorAll('.st:not(.lane2)').forEach((el,i)=>{el.style.gridRow='1';el.style.gridColumn=String(i+1)});
+const rail=document.getElementById('rail');
+document.getElementById('prev').onclick=()=>rail.scrollBy({left:-280,behavior:'smooth'});
+document.getElementById('next').onclick=()=>rail.scrollBy({left:280,behavior:'smooth'});
+rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight')rail.scrollBy({left:280});if(e.key==='ArrowLeft')rail.scrollBy({left:-280})});
+const H=[
+{d:"19 Oct",t:"Founding",p:"Research plan; a check of what others already searched; G1 list approved."},
+{d:"20 Oct",t:"Detector v1",p:"Tested on the known planet TOI-1338 b: found only big planets (7 Earth sizes or more) and 3 of 6 testable crossings."},
+{d:"20 Oct",t:"Detector v2",p:"Same night: longer smoother, box search scored against real noise, eclipses masked from a known period."},
+{d:"23 Oct",t:"Vesper 0.0.0",p:"First real search: about 50 G1 stars, boxes 3 to 15 hours, the upside-down control."},
+{d:"27 to 28 Oct",t:"Vesper 0.1 to 0.7",p:"Tiers, eclipse-overlap and repeat checks, step, ramp, the raw-light twin, the same-moment check."},
+{d:"30 Oct",t:"Vesper 0.8.0, sealed G2",p:"Orbit-lock check added, frozen, one-time search of the sealed G2 stars: no excess of real dips over noise.",big:1},
+{d:"4 Nov",t:"Vesper 0.8.1, G3",p:"Same rules, third star list. G3 search: no excess, 0 leads."},
+{d:"10 Nov",t:"Fable audit F-01",p:"The eclipse cover deleted planet dips around slow binaries. Every earlier no-result carried that blind spot.",big:1},
+{d:"11 Nov",t:"Petrova 1.0.0",p:"Renamed from Vesper. New catalogue-clock eclipse cover. Frozen; used for Re-search 1 of G2 and G3: no excess.",big:1},
+{d:"14 to 15 Nov",t:"P measured",p:"P = 48 out of 100 (Codex 006). G1 bar set at 75."},
+{d:"Late Nov to 3 Dec",t:"Fixes and recipe contest",p:"Benches, bug fixes, then about 13 recipes compared. Recipe K wins on the choosing set (+2.67)."},
+{d:"4 Dec",t:"K fresh test built",p:"Donnie's recheck, then the fresh test locked and its code built. Last check runs tonight."},
+{d:"About 7 to 8 Dec",t:"Petrova 1.1 freeze",p:"With K if it passes, B if not. Two keys and your yes.",next:1},
+{d:"About 9 to 12 Dec",t:"Known-planet check",p:"The 12 known two-star planet systems: AI eye first, then Petrova.",next:1},
+{d:"Mid to late Dec",t:"G1, one shot",p:"AI eye first, answers sealed, then frozen Petrova 1.1.",next:1}];
+document.getElementById('hist').innerHTML=H.map(h=>`<div class="ev ${h.big?'big':''} ${h.next?'next':''}"><time>${esc(h.d)}</time><h3>${esc(h.t)}</h3><p>${esc(h.p)}</p></div>`).join('');
+const Q=[
+["Why does Petrova also search an upside-down copy of the light?","The flipped light can hold no planets, so every event found there is a fake. That count is the false alarm rate. A real signal must show more events in the real lane than in the upside-down lane."],
+["Name three flags that put a dip on hold, and what each one catches.","Any three of: gap or dump (data holes, thruster firings), ramp (camera warming up after a restart), same moment (the spacecraft, not a planet), near or over an eclipse (the stars, not a planet), repeats on the binary clock or orbit lock (the pair itself), step (a jump, not a dip), flare (a star flash), over 30% deep (impossible for a planet)."],
+["Why was Petrova built, and what is its backbone?","On 10 Nov the audit found Vesper's eclipse cover deleted planet dips around slow binaries. Petrova covers eclipses from the catalogue clock instead. Its backbone is our own Vesper chain, built on lightkurve, the wotan smoother, a single-dip box search and the upside-down control; the eclipse windows follow STANLEY and mono-cbp."],
+["What does Recipe K change compared with Recipe B?","Only the hold rules: it lets ramp, gap-edge and eclipse-overlap dips back in, and adds a size check (too deep for a planet on this star). Everything else is the same."],
+["Why must nobody open a G1 file before the search?","Fence A: G1 is the one blind test. Any look before the sealed run could bias the result, and G1 runs only once."]];
+document.getElementById('quiz').innerHTML=Q.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
+}
+</script>
+</body>
+</html>
