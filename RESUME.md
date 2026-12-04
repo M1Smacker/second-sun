@@ -1,3 +1,22 @@
+## LATEST 9d (5 Dec 2026, 2:36 am): CLAUDE PAUSED, weekly 94%; Codex and Donnie keep running, everything saves itself
+
+- **Ahmed 2:32 am:** "stop working ... 94% weekly used ... Only u, let codex and Donnie run, but make sure that everything stays automatically saved ... u can get back to them after the weekly reset." Claude weekly reset: **Tue 8 Dec 1:00 am (Kuwait)**. Claude does nothing but answer him until then (a wake is set for 1:03 am Tue if the session is still alive; otherwise read this block cold).
+- **Done and saved just before the pause:** amendments 2 to 5 approved by Ahmed (2:25 am, in `research/astra/k-confirmation/APPROVALS.md`); amendment 6 (exclude the 2 QLP sky-identity files from K) written, **awaiting Ahmed's word**; briefs 045i, 044f, 047b, 047c, 046e written; codex_run.py false-limit fix on main; Donnie's 022 addendum (wait for the practice-hosts file).
+- **046e DONE 2:34 am:** 150 practice hosts, branch `astra/046e-practice-hosts-2` (commit f9b57613, runner auto-committed in D:\second-sun-astra). CSV `data/astra/046e/practice-hosts-2026-12-05.csv`, report `research/astra/reports/046e-report.md` on that branch. NOT yet reviewed or merged.
+- **Running unattended (no Claude needed):**
+  1. `data/astra/chain-2026-12-05.ps1` (detached PowerShell, PID 15332): waits for no codex_run.py; copies the 046e CSV to `D:\second-sun-donnie\inbox\practice-hosts-2026-12-05.csv` (only if header is `tic` and at least 101 lines); runs **044f** (`astra/044f-t192-score`, cap 6) to `data\astra\044f-runner.out`; then **047c** (worktree D:\second-sun-astra3, branch `astra/047c-truth-list`, cap 5) to `data\astra\047c-runner.out`; writes `data\astra\chain-2026-12-05.done` at the end. The runner commits each Codex job to its branch itself.
+  2. **045h K chain** (coordinator `045h_chain.py`, PID 6840 / 6068, worktree D:\second-sun-astra2): progress `data/astra/045h/progress.json`, planning finish about 8:57 am Sat (UNCERTAIN). It will hit the 2 excluded QLP files in its all-file identity check.
+  3. **044e replay** (PID 21136, D:\second-sun-astra, logs job2.*): ETA about 5 am Sat or later.
+  4. **Donnie** works 022 (AI eye test prep) from `D:\second-sun-donnie\inbox\022-ai-eye-test-prep.md`; synthetic cards only until the practice-hosts file exists; report goes to `outbox\022-ai-eye-test-prep-REPORT.md`.
+- **Fences kept:** nothing here opened G1 light, Fence B stars, any T194 key, or `D:\second-sun-secrets`.
+- **After the reset, in this order (cheap first):**
+  1. List `D:\second-sun-donnie\outbox`; audit new Donnie reports (plain verdict first), copy to `research/DONNIE-AUDIT-NNN-*.md`.
+  2. Read `data/astra/*-runner.out`, `chain-2026-12-05.done`, `research/astra/reports/` on each branch; run `research/astra/tools/fence_check.py` and merge `astra/046e-practice-hosts-2`, `astra/044f-t192-score`, `astra/047c-truth-list` (047c: spot-check transit times against papers; no times in committed files).
+  3. K: read `data/astra/045h/` result; ask Ahmed for amendment 6; run brief 045i (apply amendment 6, execution-seal file, exact launch command, no seed, no launch); merge = execution seal; Claude launches K at 7 workers.
+  4. T194 AI eye test: practice deck to Donnie only after checking; scored deck only after his hashed practice answers. Score only after his answers are hashed and committed.
+  5. Then Petrova 1.1 freeze, known-planet check, G1 (AI eye first, then frozen Petrova).
+- **Caps:** Claude weekly 94% (cap was 90%), nothing more to spend until Tue 8 Dec 1:00 am; Codex one job at a time (shared meter).
+
 ## LATEST 9c (4 Dec 2026, 5:07 pm): break cancelled, cap 90%; AI eye first, then Petrova
 
 - **Ahmed 4:59 pm:** "I don't wanna take the break anymore: new weekly cap 90%." Weekly 80% at 5:00 pm (reset Tue 8 Dec 1:00 am), so about 10 points to the reset. 5%-a-day limit superseded (memory updated).
