@@ -1,0 +1,40 @@
+{
+  "status": "DRAW REFUSED; NO RETRY",
+  "pool_rows": 8775,
+  "pool_arms": {
+    "B": 4187,
+    "A": 4588
+  },
+  "hosts_by_arm": {
+    "B": 336,
+    "A": 175
+  },
+  "cap3_upper_bound": {
+    "B": 832,
+    "A": 468
+  },
+  "parts": {
+    "practice": {
+      "achieved": {
+        "A": 50,
+        "B": 50
+      },
+      "required_per_arm": 50,
+      "hosts": 64
+    },
+    "scored": {
+      "achieved": {
+        "A": 255,
+        "B": 300
+      },
+      "required_per_arm": 300,
+      "hosts": 241
+    }
+  },
+  "same_practice_split_max_flow_scored_items": 600,
+  "draw_attempt_sha256": "6ed06ba041337cd2fb4319e5e042943578ca2fc499b5489dce343387220ec150",
+  "bootstrap_seed": 7683365328922314529,
+  "seed": "a06c70e014410f1a2b2ffed3a86d15b2986ccabbd8531bf24c7f105ac4c7e714",
+  "final_items_written": 0,
+  "scoring_performed": false
+}
