@@ -1,13 +1,13 @@
 """Metadata-only availability check. Never opens keys, events or light.
 
 This is NOT a seal/answer-commit verifier. It must refuse when inputs are absent.
-Writes only data/astra/046/preflight.json in the authorized physical directory.
+Writes only data/astra/046b/preflight.json in the authorized physical directory.
 """
 import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
-OUT = Path('D:/second-sun/data/astra/046')
+OUT = ROOT / 'data/astra/046b'
 
 
 def main():
