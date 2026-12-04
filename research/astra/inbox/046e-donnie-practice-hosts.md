@@ -1,4 +1,4 @@
-# 046e: Donnie's practice-only host list (Claude, 5 Dec 2026, 2:30 am; Sol low or medium; runs right after 046d; small job, cap 1 weekly point)
+# 046e: Donnie's practice-only host list (Claude, 5 Dec 2026, 2:30 am; Sol low or medium; runs right after 046d; small job, cap 2 weekly points)
 
 Read `AGENTS.md`, `research/astra/decisions/T194-ALLOCATION-CONTINUATION-2026-12-05.md`, your `046d-report.md` and draw file. Donnie (the AI eye candidate) asked, through Ahmed, for a **practice-only list of cleared star IDs** so he can plant and view his own practice items on real light without ever touching a star that is in the scored deck, the T174 deck, or a known system.
 
