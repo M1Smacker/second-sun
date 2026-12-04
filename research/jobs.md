@@ -136,3 +136,4 @@ abtsevich_zenodo | zenodo.org | RS-007 research; each logged in research/downloa
 - 3 Dec 5:38 pm: T183 QLP held-out sector (latest listed) for 60 stars, about 60 files, under 200 MB, into data/t183_qlp_2026-12-03/heldout/ (after predictions sealed in 5d44b329)
 - 3 Dec 11:12 pm: tess-point 0.9.5.post1 into data/tesspoint-venv-2026-12-03 (262 MB, pip) for the Kepler-47 chip check (done)
 - 3 Dec 11:14 pm: Codex 042 patch set (runner, background), outputs data/astra/042/
+- 4 Dec 2026, 5:15 am: Codex 044e paired short-dips-lane replay (all 1,237 locked trials, both arms), local CPU, 1 worker, ETA about 5:16 pm; progress data/astra/044e/progress.json
