@@ -28,7 +28,7 @@ DEFAULT_ASTRA = pathlib.Path(r"D:\second-sun-astra")
 MAIN = pathlib.Path(r"D:\second-sun")
 DATA = MAIN / "data" / "astra"
 LOCK = ASTRA / ".codex_run.lock"
-LIMIT_RE = re.compile(r"usage limit|rate limit|limit reached|hit your .*limit|quota", re.I)
+LIMIT_RE = re.compile(r"usage limit|rate limit|limit reached|hit your .*limit|quota (exceeded|reached)", re.I)   # 5 Dec 2026: bare "quota" removed (a report saying "quotas" looked like a limit)
 NOISE = ("rmcp::transport", "Transport channel closed", "error decoding response body")
 
 
@@ -305,7 +305,7 @@ def main():
             n += 1
             status, rc, log, last = run_once(exe, o, prompt, n, outdir, start)
             text = (log.read_text(encoding="utf-8", errors="replace") if log.exists() else "")[-4000:]
-            if status == "EXITED" and LIMIT_RE.search(text) and n <= o.retries:
+            if status == "EXITED" and LIMIT_RE.search(text) and not (last.read_text(encoding="utf-8", errors="replace").strip() if last and last.exists() else "") and n <= o.retries:   # 5 Dec 2026: a run that wrote a final message finished normally, whatever words its report holds
                 wait = parse_reset(text)
                 if wait is None:
                     if waited >= 3 * 3600:
@@ -328,7 +328,7 @@ def main():
                 time.sleep(wait)
                 prompt += " NOTE: a previous run of this job stopped because the 5-hour usage window was nearly full; it has now reset. Check git log and your report on this branch and continue from where it stopped."
                 continue
-            if status == "EXITED" and LIMIT_RE.search(text):
+            if status == "EXITED" and LIMIT_RE.search(text) and not (last.read_text(encoding="utf-8", errors="replace").strip() if last and last.exists() else ""):
                 status = "LIMIT"
             elif status == "EXITED":
                 status = "DONE"
