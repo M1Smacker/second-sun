@@ -2,7 +2,7 @@ STATE 1/5 | Done: Gaia K2A0 funnel, DR3 short clock confirmed, no independent ou
 STATE 2/5 | Done: C8 paired plant and phase-opportunity measures; shadow corroboration patch not applied.
 STATE 3/5 | Done: tight eccentric forecast killed by real control; 042d archived gate and 044 roster/real cadence audited.
 STATE 4/5 | Files: this single free-01 report; work/free-01 locks, QA, aggregate/receipt files, and local exact 044 roster.
-STATE 5/5 | 07:00 UTC checkpoint: packaged for Claude review. Next science: fresh alarm-budget validation; T192 not qualified, no planet claim.
+STATE 5/5 | 07:30 UTC checkpoint: report ready for Claude review, including a published Gaia negative control. Next: fresh alarm-budget validation; T192 not qualified, no planet claim.
 
 # Free work 01: Gaia multiple orbits and next checks
 
@@ -35,6 +35,7 @@ STATE 5/5 | 07:00 UTC checkpoint: packaged for Claude review. Next science: fres
 - 05:00 checkpoint: assembled the source-only review receipt and verified the published 044 series was unchanged.
 - 06:00 checkpoint: organized the final decisions and checked report structure; no new light or scores.
 - 07:00 checkpoint: verified the outbox copy, screened the source-only review package and checked for a newer published 044 report (none present). No new experiment or official controller interaction.
+- 07:30 checkpoint: verified a published Gaia stellar-impostor control; included it without changing the shortlist or running an epoch fit.
 - Above are work and verification checkpoints, not a claim of uninterrupted compute or continuous active time.
 
 ## 1. Gaia DR4: metadata, controls, and a bounded shortlist
@@ -76,6 +77,12 @@ All 77 rows below 80 MJ use the fluxratio_lower origin. [ESA mass schema](https:
 **NOT TESTED** outer RV, despite this availability. ARI links returned HTTP 400 validation errors for the available request forms; AIP anonymous TAP returned its HTML service page with HTTP 200, not CSV and not 21 visits. More official catalogue queries are not a substitute for valid epoch records. Under ideal independent phases and known ephemeris an amplitude of 0.308 km/s with 20 visits would need per-observation residuals below about 0.32 km/s for a nominal 3σ detection (sigma_K≈sigma_RV sqrt(2/N)), before fitting the single-lined orbit or accounting for sampling and deblends. A 7 km/s stellar alternative is much easier to rule out under many assumptions. This lane is still an independent-control project, not a TESS pivot.
 
 **Receipts:** work/free-01/{gaia_control_access_diagnostics.py,gaia_control_rv_metadata.py,gaia_rv_aip_probe.py}. Public Gaia receipt pointer above; the successful science-file count is now 22, 430,200 bytes before two extra HTML service responses; those aren't measurements. No new target observed.
+
+### 1.4 Published stellar impostor: the negative control now has a name
+
+**CONFIRMED in the literature; independent replay NOT TESTED.** The Gaia team reports a two-orbit stellar triple, Gaia DR4 5067447679929532032, with an outer period of about 894 d. Assuming dark companions, it looked like a 44 Jupiter mass body. The measured primary RV semi-amplitude was about five times the astrometric dark prediction, and their joint astrometry plus RV fit gave an outer mass of 0.22 +/- 0.08 solar masses. The paired positive is Gaia-14 in the same paper, about 20 Jupiter masses on the published joint solution. Read Sections 6.4 and 6.5 and the relevant posterior entries; Gaia's results are published fits, not our epoch-data reproduction. We did not independently verify membership in our specific 730-row strict local export for the negative. It is not a claim about the below-25 Jupiter mass cut's contamination rate. [Gaia Collaboration, Sections 6.4-6.5, Tables 10-11](https://arxiv.org/html/2612.06171v1)
+
+**Decision:** replace the out-of-pool architectural example as the first negative-control target, subject to checking the exact local catalogue membership and fence aliases before any target-specific retrieval. Hold back epoch RVs, fit both astrometric branches under blinded labels, and test relative RV prediction before applying a ranking to the other 12 low-mass-proxy rows. Fail if the workflow calls the triple dark, loses the Gaia-14 positive, or cannot retrieve enough usable epochs; the last is an access blocker, not a physical exclusion. Cost is bounded to two archived public controls first; measured gain in real planets remains unknown. No new data products were fetched or fit for this addendum.
 
 ## 2. T192 side audit: agreeing about the same time
 
