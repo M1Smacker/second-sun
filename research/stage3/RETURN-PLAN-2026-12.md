@@ -29,3 +29,9 @@ Ahmed, 11:29 am: after his break the first thing is the new Petrova version, the
 - **Codex:** builds and benches (Sol medium by default; Astra only for a big judgement).
 - **Donnie:** research, independent re-derivations, dice throws, reviews; works freely.
 - **Claude:** briefs, fence checks, audits by own script, merges, freezes, book. Usage: a proper daily cap set by Ahmed after the reset.
+
+## G1 timing (Claude's proposal, 4 Dec 2026, 4:55 pm; Ahmed decides)
+Ahmed asked when the G1 search finally runs. Proposal: run G1 once, blind, on Petrova 1.1 right after it is frozen and passes the larger known-planet check (T109: TOI-1338 b, Kepler-47, TIC 172900988), with the Search window prepared first. Rough dates: week of 8 Dec freeze 1.1; week of 14 Dec known-planet check and Search window prep; about 18 to 21 Dec G1 run and verdict, before the 28 Dec review. The seal rule (SEALED-CLUES rule 1) ends on a blind frozen-Petrova verdict, not on reaching P 85, so this is allowed; then the G1 clues S1 and S2 get their full check. A clean measured null at a known P is a win.
+
+## Donnie and T174 (Claude, 4 Dec 2026)
+Not on Ahmed's deck: T174 measures Ahmed's eye; another sorter on the same deck answers a different question and risks leaking hints. A separate "AI eye" study with its own fresh draw and rules written first is a possible later idea (node 1.6), not now.
