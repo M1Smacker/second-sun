@@ -137,3 +137,4 @@ abtsevich_zenodo | zenodo.org | RS-007 research; each logged in research/downloa
 - 3 Dec 11:12 pm: tess-point 0.9.5.post1 into data/tesspoint-venv-2026-12-03 (262 MB, pip) for the Kepler-47 chip check (done)
 - 3 Dec 11:14 pm: Codex 042 patch set (runner, background), outputs data/astra/042/
 - 4 Dec 2026, 5:15 am: Codex 044e paired short-dips-lane replay (all 1,237 locked trials, both arms), local CPU, 1 worker, ETA about 5:16 pm; progress data/astra/044e/progress.json
+- 4 Dec 2026, 11:25 am: 044e replay found stopped since about 5:30 am (296 background-g2 markers); resumable by markers; PC shut down, project paused

@@ -1,0 +1,38 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "book-preview",
+      "runtimeExecutable": "D:/second-sun/.venv-docs/Scripts/mkdocs.exe",
+      "runtimeArgs": [
+        "serve",
+        "-f",
+        "D:/second-sun/book/mkdocs.yml",
+        "-a",
+        "127.0.0.1:8123",
+        "--no-livereload"
+      ],
+      "port": 8123
+    },
+    {
+      "name": "book-static",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "D:/second-sun/research/burn-3-book/tools/serve.mjs",
+        "--dir=C:/Users/hanzl/AppData/Local/Temp/claude/7e0db8f3d55f49f4/6d48379e-ca11-43c9-82b7-6e9ed82f3c7f/scratchpad/site",
+        "--port=8491"
+      ],
+      "port": 8491
+    },
+    {
+      "name": "blind-test",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "D:/second-sun/research/burn-3-book/tools/serve.mjs",
+        "--dir=D:/second-sun/data/t174/site-test",
+        "--port=8497"
+      ],
+      "port": 8497
+    }
+  ]
+}

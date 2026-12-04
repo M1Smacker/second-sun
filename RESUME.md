@@ -1,3 +1,17 @@
+## PAUSED (4 Dec 2026, 11:25 am): Ahmed is taking a few days fully off (burnout after 3 heavy days); PC shut down
+
+**Nothing is running and nothing is scheduled.** No python process; no Claude cron; all old scheduled tasks disabled. Everything is committed and pushed.
+
+**Resume from exactly here, in this order (no step needs Ahmed except the go to restart):**
+1. **Codex 044e replay (short dips lane, T192), stopped mid-run.** It died quietly at about 5:30 am (cause unknown, likely killed when the Codex runner session ended), 15 min after launch. Done: seal check, synthetic checks, qualify-g2, qualify-g3, and 296 star-sector markers of stage background-g2 (`data/astra/044e/background-markers/g2/`). `progress.json` still says "running": that is stale. The driver skips any stage with a `.complete.json` and any star-sector with a marker, so a restart continues where it stopped. Restart as a detached process that does not belong to a Codex session (from `D:\second-sun-astra`, `research/astra/scripts/044e_run.py`, the job entry point; check the report 044e "What the new driver does" for the exact command), then check after 1 minute that it is alive and writing markers. Remaining: background-g2, background-g3, planets-g2, planets-g3, 4 score stages, reference check (about 12 h or more, 1 worker).
+2. **044f (scoring brief, not written yet):** when 044e progress says complete, Codex reads the paired results, applies the PREREG verdict rules unchanged (ADOPT FOR NEXT VERSION, NOT YET or KILL) and checks the 1,086 reference trials. Caveat from Donnie free-01: at 30-min cadence a 0.75 h box is one or two bins; read the verdict with that, the seal stays.
+3. **Short-plant matrix (230,568 geometries):** not implemented by 044e; needs its own Codex brief.
+4. **Codex review of Donnie's timing eligibility patch** (`D:\second-sun-donnie\work9	iming-eligibility-proposed.patch`, 18/20) after the replay, not beside it.
+5. **Next Petrova version:** FIX 111 bug3 needs a stored per-phase support record (Donnie free-01: 43 to 95% of phases lack 3 visits); then a full raw-light bench; Codex prepares, Claude freezes.
+6. Donnie: may do free work if Ahmed starts him; audit only when Ahmed asks. Both 019 and free-01 are audited and merged.
+
+**Budget:** low-Claude days (about 5% weekly per day) until the weekly reset Tue 8 Dec, 1:00 am Kuwait. Do not restart anything until Ahmed says he is back.
+
 ## LATEST 9b (4 Dec 2026, 2:07 am): fast book publish; low-Claude days to the reset
 
 - **Fast publish (Ahmed 1:42 am):** "not stress test everything to the max"; publish whenever I think necessary once fixed (CLAUDE.md and memory updated). publish_book.ps1 step 4a picks browser tests by files changed since the last published main (light set always: layout, chapter, offline, jsoff, headertitle, textfloor; heavy ones per part; shared files or unknown last publish = full; -Full forces), runs 4 at a time, fails closed ($testsDone). Old full run timed: learn test alone 6 min. Commit 2a24ab20 plus fixes (exit code handle, job removal, working dir, log path, fail-closed) not yet committed; dry run b8obaxb4b running.
