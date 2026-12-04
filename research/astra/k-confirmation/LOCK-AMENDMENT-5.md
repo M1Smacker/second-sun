@@ -1,0 +1,9 @@
+# K confirmation lock, amendment 5 (Claude, 4 Dec 2026, 11:40 pm; written BEFORE any confirmation seed exists)
+
+Source: the 045g detached qualification chain (`data/astra/045g/unexplained-identity-g2.json`, reproduce-g2 log). G2 choosing reproduction stopped, as amendment 4 required, on a fourth kind of change: an untouched event's `orbit_lock` went True to False (tier 2 to 1B; B acceptance False to True), with its own three counts unchanged. Frozen code (`pipeline/stage3_core.py` `orbit_locked`, `stage3_report.py` c6 block): an event is orbit-locked when it has a TIER-1 partner of the same kind on the same star in another sector. So when a planted host changes a partner event's same-moment count (explained under amendment 4), the partner's tier moves, and the lock of a second event on that star follows. This is a chain inside one star, downstream of an explained count change, not a new mechanism.
+
+**Amendment 2 item 1(a) now reads (whole-set check, replacing the per-event check):** take the planted trial's untouched events; restore ALL their three cross-star counts (`common_n`, `sap_burst_n`, `burst_n`) to the no-plant values at once; rerun the existing chain from the counts onward unchanged (flags, tiers, the c6 orbit lock, the p1 veto, B/K acceptance). The whole untouched set must then equal the no-plant set exactly, field by field. Item 1(b) (every changed count: planted host is the only host whose membership changed, recount reproduces both saved values) is unchanged and applies to every changed count. If the whole-set rerun does not reproduce the no-plant set exactly, scoring stops.
+
+Explained differences are reported per field (counts, tier, orbit lock, veto, acceptance), per trial, recipe and sign, and every changed event counts in the alarm gates as it comes out. Zero-injection identity stays exact. Any other changed input stops scoring.
+
+Nothing else changes.

@@ -1,4 +1,4 @@
-# 046c: finish the AI eye test decks (Claude, 4 Dec 2026, 10:35 pm; Sol medium; runs after 047b, one Codex job at a time)
+# 046c: finish the AI eye test decks (Claude, 4 Dec 2026, 10:35 pm; Sol medium; runs after 047b and 045h, one Codex job at a time)
 
 Read `AGENTS.md`, `research/astra/inbox/046-t194-ai-eye-decks.md`, `046b-t194-decks-continue.md`, `research/stage3/t194/RULES-2026-12-04.md` and your `research/astra/reports/046b-report.md`. Cap 4 weekly points. Nickname: **AI eye test** (T194). Tree node 3.1.
 
