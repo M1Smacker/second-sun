@@ -6,4 +6,4 @@
 
 **Rule (same for every job, both arms, planted and unplanted, recorded and counted, never silent):** these 2 files are excluded as inputs from the 044e replay, the T194 decks (046c) and the K confirmation package. The star's other files stay. The 3 arcsec check itself is NOT loosened. If any further file fails the check, the job stops again and reports it.
 
-**G2:** the 044e G2 background stage completed and the 046b G2 qualification completed without this refusal; a G2 header scan is still to be run by 044f before scoring (same script, G2 design stars).
+**G2:** the 044e G2 background stage completed and the 046b G2 qualification completed without this refusal; Claude's G2 header scan (same script, 412 G2 design stars, 18,328 files, 1:10 am): **0 files over 3 arcsec**.
