@@ -1,0 +1,32 @@
+--- a/pipeline/stage2_search.py
++++ b/pipeline/stage2_search.py
+@@ -78,6 +78,29 @@
+         c, snr, _ = self.scores(dur_h)
+         sel = (np.abs(c - center) < 0.5 * dur_h / 24 + 0.1) & np.isfinite(snr)
+         return float(np.max(snr[sel])) if sel.any() else np.nan
++
++
++    def snr_timed_evidence(self, center, dur_h, anchor_effective_d):
++        """Shadow C8 evidence, not used by tiers: keep same-window and nearby scores separate."""
++        if not np.isfinite(anchor_effective_d) or anchor_effective_d <= 0:
++            raise ValueError("anchor_effective_d must be a finite positive day width")
++        if not np.isfinite(center) or not np.isfinite(dur_h) or dur_h <= 0:
++            raise ValueError("invalid anchor time or comparison duration")
++        c, snr, _ = self.scores(dur_h)
++        comparison_d = max(1, int(round(dur_h / (24 * self.bd)))) * self.bd
++        valid = np.isfinite(snr) & np.isfinite(c)
++        nearby = valid & (np.abs(c - center) < dur_h / 48 + .1)
++        overlap_d = np.minimum(c + comparison_d / 2, center + anchor_effective_d / 2) - np.maximum(
++            c - comparison_d / 2, center - anchor_effective_d / 2)
++        aligned = valid & (overlap_d + 1e-10 >= .5 * max(anchor_effective_d, comparison_d))
++        def peak(mask):
++            ix = np.flatnonzero(mask)
++            if not len(ix):
++                return None
++            i = ix[np.argmax(snr[ix])]
++            return {"snr": float(snr[i]), "offset_h": float((c[i] - center) * 24)}
++        return {"anchor_width_h": anchor_effective_d * 24, "comparison_width_h": comparison_d * 24,
++                "aligned": peak(aligned), "nearby": peak(nearby)}
+ 
+     def snr_near_any(self, center):
+         v = [self.snr_near(center, d) for d in DURS_H]
