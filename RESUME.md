@@ -6,7 +6,8 @@
 - **New order (Ahmed 4:59 pm):** AI eye first, then frozen Petrova, on the bigger known-planet check (T109) and on G1; Donnie qualifies first on a fresh blind deck (T194 AI eye test). Plan `research/stage3/AI-EYE-AND-KNOWN-PLANETS-PLAN-2026-12-04.md`. Fence A wording change for G1 waits for his yes.
 - **Ahmed 5:04 pm:** Fence A wording APPROVED (effective after 1.1 frozen and T194 passed); AI eye must beat Petrova by a real margin (interval above 0) and push it as wide as he can; K confirmation protects the weak spots (3-point margin per bin and faint stars; no more upside-down alarms per era or product). Recorded in the plan file.
 - **5:05 pm:** Codex 045 (recipe K confirmation LOCK only, no seed) running in D:second-sun-astra2 (CODEX_WORKTREE, so the 044e replay folder is never switched). T194 rules written `research/stage3/t194/RULES-2026-12-04.md` (300 planted vs 300 upside-down crossings; Donnie scores 0 to 100; cut set at Petrova's fake rate; PASS if margin and its 95% whole-star lower bound are above 0). Codex 046 brief (build decks) queued after 045.
-- **Next:** when 045 ends: fence_check, read, merge = seal, then 045b run; launch 046 in astra2. Donnie 021 waits for "start".
+- **5:32 pm:** Codex 045 DONE and merged = SEAL of the K lock (merge 727fbe80; lock blob 4c627243 checked). Accepted: fairness rule 5 needs independent review else NOT ESTABLISHED; parent-depth companion descriptive; host cap 9. Machine time estimate 24 to 72 h at 2 workers. Codex 045b (build and qualify, no seed) launched 5:35 pm in astra2.
+- **Next:** 045b result: fence_check, merge = second seal, then 045c draws the seed and runs (detached). Then 046 decks in astra2. Donnie 021 waits for "start".
 
 ## (was PAUSED 4 Dec 2026, 11:25 am, RESUMED 4:59 pm; kept for the steps): Ahmed is taking a few days fully off (burnout after 3 heavy days); PC shut down
 
