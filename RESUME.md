@@ -10,6 +10,8 @@
 5. **Next Petrova version:** FIX 111 bug3 needs a stored per-phase support record (Donnie free-01: 43 to 95% of phases lack 3 visits); then a full raw-light bench; Codex prepares, Claude freezes.
 6. Donnie: may do free work if Ahmed starts him; audit only when Ahmed asks. Both 019 and free-01 are audited and merged.
 
+**4:39 pm (Ahmed checked in from his break):** Donnie free-02 (orbit-aware search) audited and merged: clean null, Petrova unchanged; real-light cleanup 0/17 and visit ranking +12.26% re-derived exactly (research/DONNIE-AUDIT-FREE-02-2026-12-04.md). New rule saved: every Donnie audit opens with my plain verdict on HOW he did. Donnie waits for Ahmed's go on a small single-visit depth test.
+
 **After the break (Ahmed 11:29 am):** first thing is Petrova 1.1, plan in `research/stage3/RETURN-PLAN-2026-12.md`.
 
 **Budget:** low-Claude days (about 5% weekly per day) until the weekly reset Tue 8 Dec, 1:00 am Kuwait. Do not restart anything until Ahmed says he is back.
