@@ -157,7 +157,8 @@ def scan_branches(fa, fb, every):
     res = {}
     # for-each-ref, not 'git branch': 'git branch' marks a branch checked out in another worktree with '+ ', which once
     # turned the name into '+ astra/x', made every diff empty and the verdict CLEAN (caught by the 12 Nov mutation test)
-    for br in [b.strip() for b in git("for-each-ref", "--format=%(refname:short)", "refs/heads/astra/").splitlines() if b.strip()]:
+    # donnie/* (Ahmed, 4 Dec 2026, 3:14 am): Donnie's worktree D:\second-sun-donnie-repo gets the same gate as Codex's astra/*
+    for br in [b.strip() for pre in ("refs/heads/astra/", "refs/heads/donnie/") for b in git("for-each-ref", "--format=%(refname:short)", pre).splitlines() if b.strip()]:
         c = collections.Counter()
         names = git("diff", "--name-only", f"main...{br}").split()
         c["frozen files changed"] = sum(Path(n).name in FROZEN and n.startswith("pipeline/") for n in names)
@@ -181,7 +182,7 @@ def scan_data(since):
     c = collections.Counter()
     for dp, dn, fn in os.walk(base):
         rel = Path(dp).relative_to(base)
-        if rel.parts[:1] == ("astra",):
+        if rel.parts[:1] in (("astra",), ("donnie",)):
             dn[:] = []
             continue
         for f in fn:
@@ -214,10 +215,13 @@ def main(argv=None):
     bad += (s["Codex records scanned"] == 0 and not a.allow_no_logs)
     if not a.no_branches:
         br = scan_branches(fa, fb, every)
-        print(f"  astra branches: {len(br)}")
+        print(f"  astra and donnie branches: {len(br)}")
         for name, c in br.items():
             print(f"  branch {name}: " + "; ".join(f"{k} {v}" for k, v in c.items()))
-            bad += sum(v for k, v in c.items() if k != "files changed")
+            # Donnie may name design stars (star data is not private, Ahmed 14 Nov 2026); for him only fences, frozen files and
+            # commit-message ids count as problems. Codex keeps the stricter rule (any list id).
+            skip = {"files changed"} | ({"added lines with any list star id"} if name.startswith("donnie/") else set())
+            bad += sum(v for k, v in c.items() if k not in skip)
     if not a.no_data_scan:
         d = scan_data(since)
         print(f"  data files changed outside data\\astra: {sum(d.values())} " + (str(dict(d.most_common(8))) if d else ""))
