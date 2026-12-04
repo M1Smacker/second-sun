@@ -1,0 +1,147 @@
+diff --git "a/D:\\second-sun-donnie\\work\\016\\t189_controls.py" "b/D:\\second-sun-donnie\\work\\019\\timing_requalify.py"
+index e27b69a..acfe443 100644
+--- "a/D:\\second-sun-donnie\\work\\016\\t189_controls.py"
++++ "b/D:\\second-sun-donnie\\work\\019\\timing_requalify.py"
+@@ -1,21 +1,49 @@
+-from l5_fetch import *
++from guard import *
++rows=sh.rows
++import math,hashlib
++sys.path.insert(0,str(W.parent/'016'))
+ from t189_fitter import fit,mad,DAY,prep
+ from scipy.ndimage import gaussian_filter1d
+ from collections import Counter,defaultdict
+ import re
+-B=M/'work/014/coverage/windows.csv'
+-APPROVED={}
+-ast={x['tic']:x for x in f}
+-ra_p=np.deg2rad(np.array([float(x['ra_deg']) for x in fs]))
+-de_p=np.deg2rad(np.array([float(x['dec_deg']) for x in fs]))
+-pa={s for v in fs for s in (v['gaia_dr2'],v['gaia_dr3']) if s}
+-D0={x['tic']:x for x in t if x['list'] in ('g2','g3') and x['design_seen']=='1' and x['tic'] not in prot}
++OLD=W.parent/'016'
++B=W.parent/'014'/'coverage'/'windows.csv'
++old=json.loads((OLD/'t189-control-freeze.json').read_text())
++excluded={int(x['tic']) for x in old['cases']}
++excluded|={int(x['tic']) for x in json.loads((W/'mask-lock.json').read_text())['rows']}
++excluded|={int(x['tic']) for x in json.loads((W/'alias-design-lock.json').read_text())}
++D0={str(i):sh.CR[i] for i in sh.G if i not in excluded}
+ def auth(tic):
+- x=ast[tic];assert tic in D0 and x['cohort']=='D' and not ({x['gaia_dr2'],x['gaia_dr3']}-{''})&pa
+- y=np.deg2rad(float(x['dec_deg'])); a=np.deg2rad(float(x['ra_deg']))
+- ds=2*np.arcsin(np.sqrt(np.sin((de_p-y)/2)**2 + np.cos(de_p)*np.cos(y)*np.sin((ra_p-a)/2)**2))*180/np.pi*3600
+- assert min(ds)>87.
+- return x,float(min(ds))
++ x=sh.G[int(tic)];assert tic in D0
++ return dict(ra_deg=x['ra'],dec_deg=x['dec']),x['nearest']
++def distance(ra,de,rb,db):
++ return float(np.rad2deg(np.arccos(np.clip(sh.uvec(ra,de)@sh.uvec(rb,db),-1,1)))*3600)
++def eligibility(times,cad,centers):
++ from t189_fitter import geometry
++ out=[]
++ for e in centers:
++  c,w=e['catalog'],e['width']
++  z=np.sort(np.asarray(times,dtype=float)-c); z=z[np.isfinite(z)]
++  if len(z):z=z[np.r_[True,np.diff(z)>=.47*cad]]
++  n,co,gap=geometry(z,0.,w,cad)
++  outer=min(sum((z>=1.75*w)&(z<=2.65*w)),sum((z<=-1.75*w)&(z>=-2.65*w)))
++  accepted=bool(n[0]>=8 and co[0]>=.80 and min(co[1:])>=.65 and gap<=.35 and outer>=4)
++  out.append(dict(name=e['which'],accepted=accepted,n=n.tolist(),cover=co.tolist(),outer=int(outer),gap=gap))
++ return all(z['accepted'] for z in out),out
++def fixture():
++ from t189_fitter import fixture_bank
++ fixture_bank()
++ t=np.arange(-1.,1.,1./720.);w=.25
++ x=[dict(which='primary',catalog=-.45,width=w),dict(which='secondary',catalog=.45,width=w)]
++ o,_=eligibility(t,1./720.,x)
++ assert o
++ keep_secondary=abs(t-.45)>.34
++ bad,det=eligibility(t[keep_secondary],1./720.,x)
++ assert not bad and det[0]['accepted'] and not det[1]['accepted']
++ # Adding duplicate primary timestamps cannot make the missing secondary measurable.
++ bad,_=eligibility(np.repeat(t[keep_secondary],4),1./720.,x)
++ assert not bad
++ print('legacy metadata/SAP passes both; same planned visit with all-NaN evaluation secondary is RED; exact-column gate refuses',flush=True)
+ def archive_paths():
+  keys=defaultdict(list)
+  for g in ['g2','g3']:
+@@ -32,7 +60,7 @@ def read(p,bytes,tic,s,family,mode):
+  k=(tic,str(p)); x,ds=auth(tic)
+  p=Path(p)
+  assert p.parent.parent.parent==R/'data' and p.parent.name==tic and p.parent.parent.name==D0[tic]['list']
+- assert p.resolve()==p and p.stat().st_nlink==1 and p.stat().st_size==int(bytes)
++ assert sh.safe(p,int(bytes)) is None
+  with fits.open(p,mode='readonly',memmap=True) as h:
+   a,b=h[0].header,h[1].header
+   assert int(a.get('TICID',a.get('TIC_ID',b.get('TICID',0))))==int(tic) and int(a.get('SECTOR',b.get('SECTOR',0)))==int(s)
+@@ -94,7 +122,7 @@ def reference(t,y,c,w,step):
+  if sig*DAY>max(2*step*DAY,260):return
+  return dict(center=c+ct,deficit_center=c+centroid,sigma_ref_s=sig*DAY,depth=dep,noise=noise,half_depth_width_h=float(e[1,1]*24))
+ def code_sha():
+- return {fn:hashlib.sha256((W/fn).read_bytes()).hexdigest() for fn in ('t189_fitter.py','t189_controls.py')}
++ return {fn:hashlib.sha256(((OLD if fn=='t189_fitter.py' else W)/fn).read_bytes()).hexdigest() for fn in ('t189_fitter.py','timing_requalify.py')}
+ def freeze():
+  paths=archive_paths()
+  with B.open() as fp:
+@@ -130,12 +158,21 @@ def freeze():
+  qualified=[];reas=Counter()
+  # Certified positives only. Fixed quotas; record every failed reference attempt.
+  quotas={'SPOC':10,'TESS-SPOC':5,'QLP':5}; chosen=Counter()
+- for tic in sorted(opts,key=lambda i:hashlib.sha256(('T189-16-v1:'+i).encode()).hexdigest()):
++ for tic in sorted(opts,key=lambda i:hashlib.sha256(('T189-19-fresh:'+i).encode()).hexdigest()):
+   if sum(chosen.values())>=20:break
++  rejected_preflight=[]
+   for s,ev,ref,ww in sorted(opts[tic],key=lambda v:(-v[0],('SPOC','TESS-SPOC','QLP').index(v[2]),('SPOC','TESS-SPOC','QLP').index(v[1]))):
+    if chosen[ev]>=quotas[ev]:continue
+    try:
+     rp,rlen=paths[tic,s,ref][0]; ep,elen=paths[tic,s,ev][0]
++    based=[dict(which=q['which'],catalog=float(q['btjd']),width=min(float(q['width_h'])/24,.16*float(D0[tic]['p_bin_d']))) for q in ww]
++    et,ey,ec,actual_col=read(ep,elen,tic,s,ev,'evaluation')
++    supported,pre=eligibility(et,ec,based)
++    if not supported:
++     reas[tic,s,ev,ref,'actual evaluation column lacks cadence support']=1
++     rejected_preflight.append(dict(tic=tic,sector=s,ev=ev,ref=ref,col=actual_col,details=pre))
++     with (W/'t189-requalify-preflight.jsonl').open('a',encoding='utf8') as f:f.write(json.dumps(rejected_preflight[-1],default=sh.enc)+'\n')
++     continue
+     t0,y0,cad,key=read(rp,rlen,tic,s,ref,'reference')
+     truth=[]; rows0=[]
+     for z in ww:
+@@ -145,14 +182,14 @@ def freeze():
+      if not oracle or abs(oracle['center']-c)*DAY>max(2*w_min,wact*.55*DAY) or oracle['sigma_ref_s']>w_min*.46:break
+      rows0.append(dict(which=z['which'],cycle=int(z['cycle']),catalog=c,width=wact,truth=oracle))
+     if len(rows0)<2:reas[tic,s,ev,ref,'reference failed']=1;continue
+-    qualified.append(dict(tic=tic,sector=s,evaluation_product=ev,reference_product=ref,fit_path=ep,fit_bytes=elen,ref_path=rp,ref_col=key,ref_beam_s=cad*DAY,ref_bytes=rlen,clock_period=float(D0[tic]['p_bin_d']),tmag=float(D0[tic]['tmag']),events=rows0))
++    qualified.append(dict(tic=tic,sector=s,evaluation_product=ev,reference_product=ref,fit_path=ep,fit_bytes=elen,fit_col=actual_col,preflight=pre,ref_path=rp,ref_col=key,ref_beam_s=cad*DAY,ref_bytes=rlen,clock_period=float(D0[tic]['p_bin_d']),tmag=float(D0[tic]['tmag']),events=rows0))
+     chosen[ev]+=1; print('frozen',tic,s,ev,ref,flush=True);break
+    except Exception as e:reas[tic,s,ev,ref,repr(e)]=1
+  book=dict(code=code_sha(),counts=chosen,eligible_metadata=len(opts),reference_refusals=[list(k) for k in reas],frozen_utc=datetime.now(timezone.utc).isoformat(),cases=qualified)
+- z=(W/'t189-control-freeze.json');z.write_text(json.dumps(book,indent=2))
++ z=(W/'t189-requalify-freeze.json');z.write_text(json.dumps(book,indent=2))
+  print('HASH',hashlib.sha256(z.read_bytes()).hexdigest(),chosen,flush=True)
+ def score():
+- p0=W/'t189-control-freeze.json'; frozen=p0.read_bytes(); z=json.loads(frozen); assert z['code']==code_sha()
++ p0=W/'t189-requalify-freeze.json'; frozen=p0.read_bytes(); z=json.loads(frozen); assert z['code']==code_sha()
+  print('first fitter read of frozen cases',datetime.now(timezone.utc).isoformat(),hashlib.sha256(frozen).hexdigest(),flush=True)
+  out=[]
+  for r in z['cases']:
+@@ -161,6 +198,7 @@ def score():
+   try:t0,y0,step,col=read(r['fit_path'],r['fit_bytes'],tid,s,pr,'evaluation')
+   except Exception as e:
+    out.append(dict(tic=tid,sector=s,product=pr,ok=False,reason=repr(e)));continue
++  assert col==r['fit_col']
+   for e in r['events']:
+    w=e['width'];c=e['catalog']; radius=min(.11*r['clock_period'],max(1.10*w,.09))
+    u=fit(t0,y0,c,w,step,radius,f"{tid}|{s}|{e['which']}|{e['cycle']}")
+@@ -171,8 +209,10 @@ def score():
+   out.append(rr)
+   print(tid,s,pr,rr['ok'],[(e['anchor']['which'],e['residual_s'],e['fit'].get('reason'),e['fit'].get('sigma_s')) for e in events],flush=True)
+  a=dict(freeze_sha256=hashlib.sha256(frozen).hexdigest(),pass_n=sum(x['ok'] for x in out),n=len(out),cases=out)
+- (W/'t189-control-scores.json').write_text(json.dumps(a,indent=2))
++ (W/'t189-requalify-scores.json').write_text(json.dumps(a,indent=2))
+  print('SCORE',a['pass_n'],a['n'],flush=True)
+ if __name__=='__main__':
+- {'freeze':freeze,'score':score}[sys.argv[1]]()
++ {'fixture':fixture,'freeze':freeze,'score':score}[sys.argv[1]]()
++
++
+ 
