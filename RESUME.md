@@ -5,7 +5,8 @@
 - **Donnie 020 (re-check recipe K) audited and merged:** excellent. Arithmetic CONFIRMED by two programs (+2.67 possible; all-observed -2.21 [-4.73, -0.04], from Codex's own table row 25); bright-star and SPOC alarms rise while faint/QLP fall. K goes ALONE to a fresh confirmation (Codex 045, Donnie's lock list and decision line); M2 separate. `research/DONNIE-AUDIT-020-2026-12-04.md`.
 - **New order (Ahmed 4:59 pm):** AI eye first, then frozen Petrova, on the bigger known-planet check (T109) and on G1; Donnie qualifies first on a fresh blind deck (T194 AI eye test). Plan `research/stage3/AI-EYE-AND-KNOWN-PLANETS-PLAN-2026-12-04.md`. Fence A wording change for G1 waits for his yes.
 - **Ahmed 5:04 pm:** Fence A wording APPROVED (effective after 1.1 frozen and T194 passed); AI eye must beat Petrova by a real margin (interval above 0) and push it as wide as he can; K confirmation protects the weak spots (3-point margin per bin and faint stars; no more upside-down alarms per era or product). Recorded in the plan file.
-- **Next:** Codex 045 brief (K confirmation) and T194 rules plus deck brief once his answers are in; Donnie 021 waits for "start".
+- **5:05 pm:** Codex 045 (recipe K confirmation LOCK only, no seed) running in D:second-sun-astra2 (CODEX_WORKTREE, so the 044e replay folder is never switched). T194 rules written `research/stage3/t194/RULES-2026-12-04.md` (300 planted vs 300 upside-down crossings; Donnie scores 0 to 100; cut set at Petrova's fake rate; PASS if margin and its 95% whole-star lower bound are above 0). Codex 046 brief (build decks) queued after 045.
+- **Next:** when 045 ends: fence_check, read, merge = seal, then 045b run; launch 046 in astra2. Donnie 021 waits for "start".
 
 ## (was PAUSED 4 Dec 2026, 11:25 am, RESUMED 4:59 pm; kept for the steps): Ahmed is taking a few days fully off (burnout after 3 heavy days); PC shut down
 
