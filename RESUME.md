@@ -8,7 +8,7 @@
 - **Done 2:27 am:** Book 3.17.0 published in fast mode (5 min: 7 light tests plus quick gates, 234 s) and confirmed live. Donnie side dice audited (numbers recounted exactly; T192 short dips lane, T193 orbit-linked dips filed). Codex 042c merged (partial), 042d queued on Sol medium (wakes about 4:10 am). Donnie task 017 (teach Claude) waits in his inbox.
 - **2:44 am:** Donnie 017 (5 rules into the auditor skill, synced) and 018 (blind two-dip forecasts fail 0/83; third timing fixes aliasing) audited; T193 and T184 S127 notes in BUILD-QUEUE; Codex 044 brief (T192 full filter) committed.
 - **2:56 am:** Donnie task 019 written (Ahmed: all four, no time limit): short dips near eclipses, pixel check T191, orbit alias table T193, timing test T189 requalify; waits for Ahmed to start Donnie.
-- **3:05 am:** Donnie task 020 standing charter written (after 019; he picks within priorities, one report per job, stops at 5 reports or Ahmed's word, then 020-SUMMARY.md). Ahmed will drive Donnie himself and bring Claude a batch of reports.
+- **3:05 am:** Donnie rules for free work, `D:\second-sun-donnie\RULES-FREE-WORK.md` (not a numbered task; Ahmed called the "task 020" name confusing, 3:07 am; after 019 he picks within priorities, reports free-NN, stops at 5 reports or Ahmed's word, then free-SUMMARY-date.md). Ahmed will drive Donnie himself and bring Claude a batch of reports.
 - **Next:** 042d result -> fence_check -> merge; brief T192 full-filter test for Codex.
 
 ## LATEST 9a (3 Dec 2026, 11:18 pm): Codex 041b merged, Kepler-47 check frozen, patch set running, Donnie 016 audited (L5 KILLED)
