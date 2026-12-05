@@ -46,6 +46,7 @@ Dropped 12 (T37b, T36, T50, T101, T117, T118, T121, T122, T123, T124, T140, T148
 ---
 
 ## Research and Codex log (every stint and brief, with its node; newest first; tree_check enforces it from 13 Nov 2026)
+- **T195 Cockpit plan** (5 Dec, node 4.4; Claude, planning only): assessed Donnie's 37-section brief, Ahmed's answers (interlocks plus sign-off ledger; engine call then console; Claude and Codex build equally; tiered research), master plan `research/stage3/T195-COCKPIT-PLAN-2026-12-05.md`, Donnie task 026 (start kit for Claude after the reset). Nothing built.
 - **Codex 035b period finder, stage 2** (30 Nov, node 2.1; PARTIAL, merged 2:24 am): the period now comes from measured eclipse times. The 4-day synthetic passes (0.00011% off; limit 0.1%), and the broken version still fails. Real-star validation is running. 76 of the 150 stars have no exact-target match in the TESS archive query; all 76 come from TTC table 3 (22, 39 and 15 per band). `research/astra/reports/035b-report.md`.
 - **RS-049 cleaner light from pixels** (30 Nov, node 1; Claude, DONE 4:18 am): `unpopular` (Hattori 2022) read in full; its 3 to 6 hour sections cannot protect our dips, and it shows no gain for planets. Better light is the only open lever with an upper bound above 3 points, so one small test follows (T169). `research/stage3/rs049/`.
 - **RS-050 the closest published search** (30 Nov, node 1; Claude, DONE 7:16 am): Davies et al. 2026 (mono-cbp) read in full. No new test: its short windows lose long dips, and a better step check could add at most 2.4 points. Cap 0.7 weekly points. `research/stage3/rs050/`
@@ -272,6 +273,8 @@ esearch/stage3/census_union/T139-UNION-RESULT-2026-11-24.md.
 **4.2 Search window and control room.** *Weight 2.* *Status: WAITS: after G1 or Census (Ahmed).* T159 control room on Netlify (plan `research/stage3/CONTROL-ROOM-PLAN.md`); T51, T53, T50; FIX 77 exporter label.
 
 **4.3 Machine, scripts and housekeeping.** *Weight 1.* *Status: PARKED.* FIX 82 hard-coded paths; FIX 69 preview loop; FIX 78 stale task records; FIX 80 flaky browser test; T55 preview recipe; T143 slim RESUME.
+
+**4.4 Cockpit, the Petrova instrument (T195).** *Weight 3.* *Status: PLANNING ONLY (Ahmed 5 Dec 10:20 pm; no build before his word).* One app for Ahmed, Claude, Codex and Donnie, with our rules (fences, seals, two keys, spend ledger) inside it; first release a headless versioned engine call then a small console; Claude and Codex build it, Donnie researches and rehearses. Plan `research/stage3/T195-COCKPIT-PLAN-2026-12-05.md`; Donnie task 026 and kit `outbox\T195-CLAUDE-KIT\`.
 
 **4.4 Eyes pages.** *Weight 2.* *Status: PARKED.* T59d, T59e, T59g, T110.
 
