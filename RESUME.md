@@ -1,4 +1,4 @@
-## LATEST 9j (5 Dec 2026, 7:46 pm): NASA TESS community call explained to Ahmed (no work, no submission)
+## LATEST 9j (5 Dec 2026, 7:44 pm): NASA TESS community call explained to Ahmed (no work, no submission)
 
 - **Ahmed 7:42 pm:** explain the 15 Dec NASA call fully (what, where, what to attach, send early?), humanized text, then stop until the weekly reset (Tue 8 Dec, 1:00 am).
 - **Claude read the official call myself** (notice page dated 20 Oct 2026 and the 3-page PDF): form closes Dec 15, 2026, no hour or time zone; complete submission = priority ranked CSV of TIC ids + 1 to 2 paragraph justification that says whether partial inclusion helps; review is an informal triage on justification, expected impact and technical feasibility (no first-come rule written); outcomes all, some or none; no funding, no fast cadence; lists valid 3 years, continued processing not guaranteed; SPOC processing from Sector 97, anticipated start January 2027; products at MAST TESS-SPOC.
