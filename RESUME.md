@@ -1,3 +1,11 @@
+## LATEST 9j (5 Dec 2026, 7:46 pm): NASA TESS community call explained to Ahmed (no work, no submission)
+
+- **Ahmed 7:42 pm:** explain the 15 Dec NASA call fully (what, where, what to attach, send early?), humanized text, then stop until the weekly reset (Tue 8 Dec, 1:00 am).
+- **Claude read the official call myself** (notice page dated 20 Oct 2026 and the 3-page PDF): form closes Dec 15, 2026, no hour or time zone; complete submission = priority ranked CSV of TIC ids + 1 to 2 paragraph justification that says whether partial inclusion helps; review is an informal triage on justification, expected impact and technical feasibility (no first-come rule written); outcomes all, some or none; no funding, no fast cadence; lists valid 3 years, continued processing not guaranteed; SPOC processing from Sector 97, anticipated start January 2027; products at MAST TESS-SPOC.
+- **Claude's checks on Donnie's packet:** `D:\second-sun-donnie\work\nasa-tess-call-2026\NASA-TESS-SUBMIT.csv` header `TIC`, 250 unique numeric rows, sha256 b0830841...a7dd7 (matches Donnie's report); zero overlap with g1 (549), g2, g3, r1 (2,056), stage2, the 135 fresh and 150 spent practice hosts (catalogue ids only, no light). Live Google Form not re-checked (Donnie got HTTP 401 anonymously).
+- **Told Ahmed:** attach only the CSV; paste the 2-paragraph justification (final humanized version given in chat; accuracy fix: "orbiting both stars", adds the 13-targets-per-CCD feasibility line from Donnie's projection); nothing in the call rewards early arrival, but send soon because no deadline hour is given. Ahmed submits himself; nothing sent by Claude. CSV also sent to his device.
+- Open: Ahmed submits (needs his own name, email, Google sign-in; affiliation only if truthful). After January 2027 check MAST TESS-SPOC for accepted ids. Everything else unchanged (see 9i).
+
 ## LATEST 9i (5 Dec 2026, 6:13 pm): 046f DONE, 135 fresh hosts delivered to Donnie
 
 - Codex 046f (branch `astra/046f-fresh-hosts`, commit 5ef1c440, 6:07 to 6:11 pm): 135 fresh design hosts, second independent count equal, 13 overlap checks zero, 4 of 4 contamination mutations red, no key content. Report `research/astra/reports/046f-report.md` on the branch (not merged; fence_check first, after the reset). Files `data/astra/046f/fresh-hosts-2026-12-05.csv` and identical `reserve-from-k.csv` (sha 2129ed09...).
