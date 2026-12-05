@@ -1,3 +1,10 @@
+## LATEST 9i (5 Dec 2026, 6:13 pm): 046f DONE, 135 fresh hosts delivered to Donnie
+
+- Codex 046f (branch `astra/046f-fresh-hosts`, commit 5ef1c440, 6:07 to 6:11 pm): 135 fresh design hosts, second independent count equal, 13 overlap checks zero, 4 of 4 contamination mutations red, no key content. Report `research/astra/reports/046f-report.md` on the branch (not merged; fence_check first, after the reset). Files `data/astra/046f/fresh-hosts-2026-12-05.csv` and identical `reserve-from-k.csv` (sha 2129ed09...).
+- **Claude's check:** header `tic`, 135 rows, digits only, zero overlap with the 150 spent. Copied to `D:\second-sun-donnie\inbox\fresh-hosts-2026-12-05.csv`; note appended to inbox 024. Pool skew: 89 / 23 / 23 hosts in bins 5-10 / 10-14 / 14-20 d, none above 20 d.
+- **Recipe K:** LOCK says "Unseen means new randomized trials on allowed design hosts, not new stars", so no K reservation or amendment is needed (LIKELY; Ahmed may still ask for one). The 135 hosts stay in K's design pool.
+- Donnie must still tell Ahmed exact TICs, sectors and products before opening light.
+
 ## LATEST 9h (5 Dec 2026, 6:10 pm): Codex 046f running (fresh design hosts for Donnie)
 
 - **Ahmed 6:06 pm:** start the small Codex job; look for bugs in the code; tell him when Donnie may start. Donnie asked for a TIC-only fresh host list (his 022 roster of 150 is spent); I cannot make it (needs the key-reading script), so Codex does.
