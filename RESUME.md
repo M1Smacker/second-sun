@@ -1,3 +1,9 @@
+## LATEST 9f (5 Dec 2026, 4:46 am): Donnie 3-day window prepared (Ahmed's order)
+
+- **Written for Donnie (folder outside Git, `D:\second-sun-donnie\`):** `README.md` top section "LIMITED-TIME RULES: the 3-day window" (Sat 5 Dec 4:40 am to Tue 8 Dec 1:00 am): eased = up to 5 workers while others run, read access widened (adds `D:\second-sun-astra2\`, Codex briefs and reports up to 045, Recipe K lock, queues), own tasks allowed, public downloads logged in `downloads-log.csv`, ASK-file route when blocked; closed list restated (Fence A, Fence B, Recipe K fresh-test stars, exam material incl. astra3, astra4, briefs and reports 046 and 047, the 12 known systems, secrets, our repos, outward, tuning). New: `inbox\023-free-work-23-three-day-window.md` (free work 23, suggested order: practice starvation, hostile audit of the Recipe K lock, independent re-derivation of decision numbers, patch-and-test fix-queue bugs, where Petrova loses planets, Gaia DR4), `RULES-FREE-WORK.md` pointer.
+- **Closed a notch tighter than before (my call, flagged to Ahmed):** Codex briefs and reports 046 (deck building) now closed like 047, and worktrees astra3 and astra4, because Donnie is the eye being tested.
+- Donnie's reports land as `outbox\free-23-NN-*-REPORT.md`, branches `donnie/free-23-NN-*`. Claude audits after the reset (Tue 8 Dec 1:00 am) or when Ahmed writes.
+
 ## LATEST 9e (5 Dec 2026, 4:30 am): Ahmed pauses everything 3 days, Donnie only; wake deleted; report 022 read
 
 - **Ahmed 4:26 am:** everything paused for the next 3 full days; only Donnie works; he decides what Donnie does; no progress on the main line (no merges, K seal, freeze, G1). Wake (cron 5059fba9) DELETED, so there is no auto-resume: Claude resumes only when Ahmed writes (weekly reset is Tue 8 Dec 1:00 am).
