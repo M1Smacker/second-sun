@@ -1,3 +1,10 @@
+## LATEST 9h (5 Dec 2026, 6:10 pm): Codex 046f running (fresh design hosts for Donnie)
+
+- **Ahmed 6:06 pm:** start the small Codex job; look for bugs in the code; tell him when Donnie may start. Donnie asked for a TIC-only fresh host list (his 022 roster of 150 is spent); I cannot make it (needs the key-reading script), so Codex does.
+- **Brief** `research/astra/inbox/046f-fresh-design-hosts.md` (main, pushed). Runner: background task bkfqrk3iq, `CODEX_WORKTREE=D:\second-sun-astra4`, branch `astra/046f-fresh-hosts`, cap 2 weekly points, 1 hour. Output `data/astra/046f/fresh-hosts-2026-12-05.csv` (all survivors), `reserve-from-k.csv` if K's fresh stars are drawn at seed time, report `research/astra/reports/046f-report.md` on that branch. Includes a self bug check (second independent recount, mutation check, no key content).
+- **When it ends:** read the report and bug-check output; copy the CSV to `D:\second-sun-donnie\inbox\fresh-hosts-2026-12-05.csv` only if header is `tic` and nothing from the key leaked; tell Ahmed to tell Donnie. If K draws its stars at seed time, the reserve list needs a lock amendment (Ahmed's word); do not draw any K seed. Branch merge (fence_check first) waits for the reset.
+- Donnie may start free work 26 steps 1 and 2 now (saved real results, no list needed); see inbox 024 reply at the end.
+
 ## LATEST 9g (5 Dec 2026, 5:50 pm): status check of Codex and Donnie; feedback note 024 written; main line paused to the reset
 
 - **Status read (new files only):** Codex idle since 2:51 am (046e done; 044f and 047c PARTIAL; none merged; 045h G2 reproduction files written 4:51 am but progress.json still says running and no process alive: UNCERTAIN). Donnie delivered free-23 pieces 02 to 06 and 08, free-24 (50 pieces, synthetic ranker 12 vs 5 at 576 reviews), free-25 (archive planner defect, 118 histories restored; keep Petrova unchanged), NASA TESS call report and draft (nothing sent). Free work 26 = `work\free-26\PLAN.md` only, not started.
