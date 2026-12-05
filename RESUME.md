@@ -1,3 +1,10 @@
+## LATEST 9e (5 Dec 2026, 4:30 am): Ahmed pauses everything 3 days, Donnie only; wake deleted; report 022 read
+
+- **Ahmed 4:26 am:** everything paused for the next 3 full days; only Donnie works; he decides what Donnie does; no progress on the main line (no merges, K seal, freeze, G1). Wake (cron 5059fba9) DELETED, so there is no auto-resume: Claude resumes only when Ahmed writes (weekly reset is Tue 8 Dec 1:00 am).
+- **Detached chain finished 2:51 am:** 044f PARTIAL (a 044f_chain.py replay job still runs on the machine), 047c PARTIAL (certified decoys 0, evidence gap). Branches saved by the runner; not reviewed or merged. 046e practice list reached Donnie (his report used it).
+- **Report 022 read** (`research/DONNIE-AUDIT-022-ai-eye-test-prep.md`): practice margin +1 plant, 95% [0, +4], 3 cards per class, 0 fakes at the cut; official AI eye test NOT TESTED. Not re-derived by script.
+- Still running on the machine: 045h K planning chain and the 044f replay chain (CPU, no Claude needed). Donnie keeps to 3 workers while they run.
+
 ## LATEST 9d (5 Dec 2026, 2:36 am): CLAUDE PAUSED, weekly 94%; Codex and Donnie keep running, everything saves itself
 
 - **Ahmed 2:32 am:** "stop working ... 94% weekly used ... Only u, let codex and Donnie run, but make sure that everything stays automatically saved ... u can get back to them after the weekly reset." Claude weekly reset: **Tue 8 Dec 1:00 am (Kuwait)**. Claude does nothing but answer him until then (a wake is set for 1:03 am Tue if the session is still alive; otherwise read this block cold).
