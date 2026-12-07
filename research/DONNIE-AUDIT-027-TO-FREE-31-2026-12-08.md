@@ -34,3 +34,8 @@ Strong, honest, and far too much. Claims are labelled, failed tests stay failed,
 - Fix queue: FIX 116 (K mismatch), 117 (backup witness), 118 (unfinished visit).
 
 Nothing was run on any light, merged, patched or launched.
+
+## Second pass, same night (after the stop hook)
+- Now also read: the nine single reports 034 to 042 (first about 2,000 characters of each), the verdict line of all 71 free-27 and all 195 free-28 files, and the rest of Dice Throw 03. Still unopened: DIGEST, the full bodies of those small files, the rest of the T195 kit.
+- The small files repeat a few themes: a result can be built on the wrong file or an unfinished visit (FIX 118); a backup can vote on what it never saw (FIX 117); joining SAP and PDC events can hide two close dips; nearly every sensitivity tweak was tried and killed.
+- **CONFIRMED:** MAST states a QLP timing error for Orbits 210 to 220 (second half of S99 to end of S104). Local v01 copies: G2 276, G3 258, **G1 0**. Filed as FIX 119.

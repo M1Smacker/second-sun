@@ -136,3 +136,6 @@ G2 trial 946 (period bin 1, real arm): `data/astra/040c/choosing-g2-V0.json` say
 
 ## FIX 118 (node 3.2; Donnie task 031, NOT re-run by Claude; OPEN, before any new search): an unfinished visit can be reported as Tier 1B
 A Stage 2 file with no finished Stage 3 measurements read as Tier 1B in Donnie's made-up test; a duplicate record can also satisfy a count while another visit is missing. Patch proposals on branch donnie/031-findings-patches. No historical number shown changed. Review and apply to the runner before T165.
+
+## FIX 119 (node 1.4; Donnie Dice Throw 03; MAST page read and files counted by Claude 8 Dec 2026, 2:02 am; OPEN): old QLP files for Sectors 99 to 104 carry wrong times
+MAST (https://archive.stsci.edu/hlsp/qlp): barycentric timing error from Orbit 210 (second half of S99) to Orbit 220 (end of S104); redelivery in progress. Local v01 copies by file name: G2 276, G3 258, G1 0. Donnie measured about +380 s on one S102 cutout (not re-measured by me). Before any new run on these files: fetch the redelivered version into a new folder and refuse the old ones (his proposal PROPOSED-QLP-V01-QUARANTINE-v2.diff; never rewrite times by hand). Whether any filed result moved: NOT TESTED. S74 to 79 local copies are all v02 (the corrected release).
