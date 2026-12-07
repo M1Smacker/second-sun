@@ -353,3 +353,4 @@ Reading: porting and re-using existing scripts ran 0.2 to 0.4 of the estimate ag
 | 3 Dec 2026 8:32 pm | Claude Opus 5.5 medium | RESULT T175 faint 3 + six-example summary + Donnie 015 audit + new rule | notes + small scripts | about 1 point estimate | not measured | this commit |
 | 3 Dec 2026 11:18 pm | Claude Opus 5.5 medium | RESULT Codex 041b review + merge, Kepler-47 freeze with own tess-point check, Codex 042 launch, 043 brief, Donnie 016 audit by own difference images and recounts | notes + small scripts | about 2 points estimate | not measured | this commit |
 | 4 Dec 2026 2:27 am | Fast publish build, Donnie side dice audit, Book 3.17.0 publish | Opus | publish 5 min (was 30+) |
+| 8 Dec 2026 1:55 am | Claude Sonnet 5.5 | catch-up: Donnie 028 to 042, Free 27 to 31, 7 Dec Petrova set, Codex K state; FIX 116 to 118 | reading + small scripts | no estimate written first; cap 10% | week 1% to 2% (meter may lag); context 123K to 300K | this commit |

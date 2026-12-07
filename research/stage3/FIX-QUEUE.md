@@ -127,3 +127,12 @@ The mask window half width is 0.75 W + 3 sqrt(eT0^2 + n^2 eP^2), so it grows eve
 
 ## FIX 115 (node 1.3; Donnie pass 9 items 4 and 5; OPEN, only if the mono-cbp rival is used again): two upstream bugs in mono-cbp
 (1) `finder.py` never fills `start_times`/`end_times`, so zipping them silently gives zero events; use the returned event records with a count check. (2) `monofind.py` joins runs by array index, not elapsed time, so a run can bridge a data gap; the paper says 18 points, the code needs 19. Our T173 `compare.py:178-184` did not zip the bound arrays (pass 9), so the T173 result stands. Fixtures and diffs: `research/DONNIE-AUDIT-9-2026-12-03.md` lines 399 to 440. Upstream report only on Ahmed's yes (outward).
+
+## FIX 116 (node 1.6; Claude, 8 Dec 2026; CONFIRMED in two saved runs; OPEN, blocks the Recipe K test): one choosing trial does not reproduce
+G2 trial 946 (period bin 1, real arm): `data/astra/040c/choosing-g2-V0.json` says B and K catch it; `data/astra/045g` and `045h` choosing-reproduction say neither does (worktree D:\second-sun-astra2). `045d_reproduce.py` ends any mismatch as failed, so no seed may be drawn. 045h stopped 5 Dec 4:51 am at 657 trials (status still 'running'). Find where the two paths part for this one trial BEFORE rerunning the whole chain; never edit the recipe or the choosing record to make them agree.
+
+## FIX 117 (node 1.6; Donnie Free 28, code read by Claude 8 Dec 2026; OPEN, new Petrova version only): a second product can vote on a dip it never saw
+`pipeline/stage2_search.py:77-80` (`snr_near`) takes the best box score within half a duration plus 2.4 h and does not require that the other product observed the dip. Donnie's made-up case: Tier 3 became Tier 1A from an unrelated later dip in the backup. Same shape in the Stage 3 pure-PDC check (his checkpoint 168, not read by me). How often on real light: NOT TESTED; count that first.
+
+## FIX 118 (node 3.2; Donnie task 031, NOT re-run by Claude; OPEN, before any new search): an unfinished visit can be reported as Tier 1B
+A Stage 2 file with no finished Stage 3 measurements read as Tier 1B in Donnie's made-up test; a duplicate record can also satisfy a count while another visit is missing. Patch proposals on branch donnie/031-findings-patches. No historical number shown changed. Review and apply to the runner before T165.
