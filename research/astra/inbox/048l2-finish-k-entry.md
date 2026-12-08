@@ -10,6 +10,6 @@ Finish everything under "What remains" in `research/astra/reports/048l-report.md
 
 Two additions:
 1. **Duration.** The inherited figures say 5.4 hours background-only and up to 137 hours of raw work. Measure throughput in the rehearsal and give a real forecast against the 96 hour limit. If it can exceed 96 hours, say so on line 1.
-2. **If free RAM drops below 4 GiB, wait inside your own session** (check every few minutes, up to 3 hours) instead of ending the job.
+2. **The memory floor is now 3 GiB (Ahmed, 9 Dec 12:05 am: "push to 3gb free").** It replaces 4 GiB in 048l and here. Change `memory_floor` in `048l_preflight.py`, its message and `test_memory_floor_refuses` to match, before sealing. If free RAM is below 3 GiB, wait inside your own session (check every few minutes, up to 3 hours) instead of ending the job. Report the measured 7-worker peak; if it does not fit, say so and give the largest safe worker count.
 
 Do not create `data/astra/045h` seed or journal. K's rule, thresholds, population and frozen files do not change.
