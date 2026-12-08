@@ -1,4 +1,6 @@
 ## LATEST 9p (8 Dec 2026, 2:00 am)
+- 9:37 am: 048g did everything (choosing files pinned, guarded plants G2/G3, TOI-1338 diagnostic, 14-stage qualification) but final seal refused research/stage3/SMALL-STEP-RULE-2026-12-02.md: newline-only. Authorized run-only restore for any manifest text file; launched 048h (branch astra/048h-k-seal). FIX 120 widened.
+
 - 8:45 am: 048f fixed line endings (14 restored) and the receipt race (red/green test); replay, raw and full-context identity, sky scan (21,638 kept, 2 excluded) all pass. Stopped: manifest lacked data/astra/033/records/choosing-g2/g3.json; and lock's TOI-1338 known-system diagnostic (LOCK.md 155-159) conflicted with my 048 'no known systems' boilerplate. Decided: add the two choosing files by hash; run the diagnostic as the lock says (private, Codex only). Launched 048g (branch astra/048g-k-seal).
 
 - 8:20 am: 048e stopped before qualification: 44 pinned source files mismatched by bytes. Claude checked: ALL are line endings only (30 CRLF vs LF pin, 14 031_* LF vs CRLF pin); restored copy gave 568/568 and empty ignore-cr diff (then reverted, runner refuses dirty tree). Also a shared .pending receipt race among workers. New tool research/astra/tools/restore_pinned_eol.py; launched 048f (restore after checkout, fix race, qualify, seal; branch astra/048f-k-seal).
