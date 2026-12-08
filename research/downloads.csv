@@ -2311,3 +2311,6 @@ s039\cbp-archive\pscomppars_cb_flag.csv,RS-039 A4 bench realism: test-planet siz
 2026-12-03,14:57,Orosz 2019 LaTeX source (RS-061),arxiv.org/e-print/1904.07255,see folder,data/papers_rs061_2026-12-03/src/
 2026-12-03,23:12,tess-point 0.9.5.post1 (T184 chip check) in its own venv,pypi.org (pip),262 MB venv,data/tesspoint-venv-2026-12-03/
 2026-12-03,23:13,TIC row for 271548206 (Kepler-47 coordinates; printed only),MAST Catalogs (astroquery),one row,not saved
+2026-12-08,09:50,TIC rows (ra dec Tmag contratio) for 1759 R1 hosts with P >= 7 d,MAST Catalogs TIC (astroquery),325715,data/nasa-call-rebuild-2026-12-08/tic-coords.json,NASA call list rebuild
+2026-12-08,09:50,SPOC and TESS-SPOC observation metadata sectors 97-134 for 250 TICs,MAST Observations (astroquery),metadata only,data/nasa-call-rebuild-2026-12-08/existing-spoc-97plus.json,NASA call list rebuild
+2026-12-08,09:50,tess-point 0.9.5.post1 python package,PyPI,small,.venv,sector projection

@@ -19,3 +19,6 @@ Forum #23 is 1 to 3 pm Eastern on 8 Dec = 9 to 11 pm Kuwait; data open at noon E
 
 ## Decision for Ahmed
 Submit as is (cheap, small value), or have Donnie rebuild a list of binaries of 7 d or more, our own hosts allowed (a nomination opens no light, so blind fences are untouched).
+
+## Outcome (12:51 pm)
+Ahmed: 'You will rebuild it.' Claude rebuilt the list: research/nasa-call/SUBMIT-v2.md, CSV data/nasa-call-rebuild-2026-12-08/NASA-TESS-SUBMIT-v2.csv (250 stars, 7 to 40 d, Tmag 12 or brighter).
