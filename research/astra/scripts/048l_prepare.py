@@ -25,6 +25,22 @@ def main():
     seal['qualification'] = dict(old['qualification'], **{k: False for k in P.NEW_REQUIRED})
     seal['sha256'] = dict(old['sha256'])
     seal['sources'] = dict(old['sources'])
+    restoration_path = P.OUT/'eol-restoration.json'
+    if restoration_path.exists():
+        restoration = P.read(restoration_path)
+        assert restoration['status']=='passed' and restoration['content_changes']==0
+        original_pins = P.read(P.ROOT/'data/astra/045/input-hashes.json')['sources']
+        for item in restoration['files']:
+            name = item['path']
+            assert P.digest(P.ROOT/name)==item['after_sha256']==original_pins[name]
+            if item['execution_pin_conflicts']:
+                assert old['sha256'][name]==item['before_sha256']
+                assert item['normalized_equal'] is True
+                seal['sha256'][name] = item['after_sha256']
+        seal['representation_restoration'] = dict(path='data/astra/048l2/eol-restoration.json',
+            sha256=P.digest(restoration_path),scope='Original lock bytes, normalized text unchanged')
+    sample = P.ROOT/'data/astra/044b/identity-sample.json'
+    seal['sha256'][sample.relative_to(P.ROOT).as_posix()] = P.digest(sample)
     for source in sorted(HERE.glob('048l*.py')):
         key = source.relative_to(P.ROOT).as_posix()
         seal['sources'][key] = seal['sha256'][key] = P.digest(source)

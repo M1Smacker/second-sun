@@ -11,7 +11,7 @@ import subprocess
 
 ROOT = Path(__file__).resolve().parents[3]
 HERE = ROOT/'research/astra/scripts'
-OUT = ROOT/'data/astra/048l'
+OUT = ROOT/'data/astra/048l2'
 REQUIRED = ('amendments', 'choosing', 'raw_identity', 'full_zero', 'known',
             'synthetic', 'driver_resume', 'aggregation', 'read_closure', 'timing')
 NEW_REQUIRED = ('cli_rehearsal', 'all_worker_modes', 'killed_worker_resume',
@@ -53,7 +53,9 @@ def output_boundary(output, rehearsal=False):
             raise PermissionError('Rehearsal requires its own scratch child')
     elif path != (ROOT/'data/astra/045h').resolve():
         raise PermissionError('Production output must be data/astra/045h')
-    return path
+    # Preserve the worktree data junction for the inner harness's lexical fence.
+    # Resolved paths above prove location, but are not the harness access path.
+    return OUT/'rehearsal'/path.relative_to(base).parts[0] if rehearsal else ROOT/'data/astra/045h'
 
 
 def source_identity(seal, root, ref, git_read):
@@ -80,11 +82,13 @@ def source_identity(seal, root, ref, git_read):
 
 
 def authority(seal_path, expected, ref, *, root=ROOT, git_read=git,
-              lock_verify=None):
+              lock_verify=None, rehearsal=False):
     """Both seals in the calling process; no source trust from private flags alone."""
     if not re.fullmatch('[0-9a-f]{64}', expected or '') or digest(seal_path) != expected:
         raise RuntimeError('Pinned execution seal digest differs')
     seal = read(seal_path)
+    if seal.get('synthetic_only') and not rehearsal:
+        raise PermissionError('Synthetic fixture cannot authorize production')
     if seal['status'] != 'QUALIFIED_AWAITING_CLAUDE_MERGE':
         raise RuntimeError('Incomplete execution seal; no seed or worker permitted')
     if not all(seal['qualification'].get(k) is True for k in REQUIRED+NEW_REQUIRED):
@@ -137,6 +141,18 @@ def free_gib():
 
 def memory_floor():
     value = free_gib()
-    if value < 4:
-        raise RuntimeError('WAIT: free RAM below 4 GiB')
+    if value < 3:
+        raise RuntimeError('WAIT: free RAM below 3 GiB')
     return value
+
+
+def wait_memory():
+    """Preparation-only wait required by 048l2; production still refuses."""
+    import time
+    started = time.monotonic()
+    while free_gib() < 3:
+        if time.monotonic()-started >= 10800:
+            raise RuntimeError('Free RAM stayed below 3 GiB for three hours')
+        print('WAIT: free RAM below 3 GiB; preparation recheck in 120 seconds',flush=True)
+        time.sleep(120)
+    return memory_floor()
