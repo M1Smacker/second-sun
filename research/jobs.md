@@ -139,3 +139,4 @@ abtsevich_zenodo | zenodo.org | RS-007 research; each logged in research/downloa
 - 4 Dec 2026, 5:15 am: Codex 044e paired short-dips-lane replay (all 1,237 locked trials, both arms), local CPU, 1 worker, ETA about 5:16 pm; progress data/astra/044e/progress.json
 - 4 Dec 2026, 11:25 am: 044e replay found stopped since about 5:30 am (296 background-g2 markers); resumable by markers; PC shut down, project paused
 | 2026-12-08 23:28 | Claude | Recipe K confirmation run (one seed, not repeatable) STARTED on Ahmed's go: codex_run.py 048k, branch astra/048k-k-run, worktree D:\second-sun-astra, runner pid 9224, 96 h max, 15 Codex weekly points; log data/astra/048k/exec-1.log; no download. |
+| 2026-12-09 00:05 | Claude | Codex 048l2 STARTED (finish and rehearse Recipe K's launcher on made-up data, no seed): codex_run.py 048l2, branch astra/048l2-k-entry, runner pid 20432, log data/astra/048l2/exec-1.log, 10 h max; no download. |
