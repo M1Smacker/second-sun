@@ -1,4 +1,4 @@
-﻿# Job list (interim, until the Downloads page exists)
+# Job list (interim, until the Downloads page exists)
 One line per download or long machine run: when, what, from where, why, expected size, state. Started automatically by Claude (Ahmed's rule, 30 Oct 2026).
 
 | Started (30 Oct 2026) | What | From | Why | Size | State |
@@ -138,3 +138,4 @@ abtsevich_zenodo | zenodo.org | RS-007 research; each logged in research/downloa
 - 3 Dec 11:14 pm: Codex 042 patch set (runner, background), outputs data/astra/042/
 - 4 Dec 2026, 5:15 am: Codex 044e paired short-dips-lane replay (all 1,237 locked trials, both arms), local CPU, 1 worker, ETA about 5:16 pm; progress data/astra/044e/progress.json
 - 4 Dec 2026, 11:25 am: 044e replay found stopped since about 5:30 am (296 background-g2 markers); resumable by markers; PC shut down, project paused
+| 2026-12-08 23:28 | Claude | Recipe K confirmation run (one seed, not repeatable) STARTED on Ahmed's go: codex_run.py 048k, branch astra/048k-k-run, worktree D:\second-sun-astra, runner pid 9224, 96 h max, 15 Codex weekly points; log data/astra/048k/exec-1.log; no download. |
