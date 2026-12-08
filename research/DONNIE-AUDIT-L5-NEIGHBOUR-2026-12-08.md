@@ -1,4 +1,4 @@
-# L5 neighbour: is the eclipsing binary real? (Claude, 8 Dec 2026, 4:18 pm)
+# L5 neighbour: is the eclipsing binary real? (Claude, 8 Dec 2026, 4:17 pm)
 
 **Verdict: the dips are real and repeat. Very likely an eclipsing binary. Not a planet, not circumbinary, and not unnoticed.** Donnie's work held up on everything re-checked. Asked by Ahmed.
 
