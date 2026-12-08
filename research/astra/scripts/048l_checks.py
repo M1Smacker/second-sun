@@ -98,12 +98,20 @@ class AuthorityTests(unittest.TestCase):
         with self.assertRaisesRegex(PermissionError, 'Production output'):
             P.output_boundary('data/astra/048l/incorrect-production')
 
+    def test_output_keeps_worktree_junction(self):
+        self.assertEqual(P.output_boundary('data/astra/045h'), P.ROOT/'data/astra/045h')
+
+    def test_synthetic_fixture_cannot_authorize_production(self):
+        self.seal['synthetic_only'] = True
+        with self.assertRaisesRegex(PermissionError, 'cannot authorize production'):
+            self.authorize()
+
     def test_rehearsal_output_isolation(self):
         with self.assertRaisesRegex(PermissionError, 'own scratch child'):
             P.output_boundary('data/astra/045h', rehearsal=True)
         with self.assertRaises(PermissionError):
-            P.output_boundary('data/astra/048l/rehearsal', rehearsal=True)
-        P.output_boundary('data/astra/048l/rehearsal/madeup', rehearsal=True)
+            P.output_boundary('data/astra/048l2/rehearsal', rehearsal=True)
+        P.output_boundary('data/astra/048l2/rehearsal/madeup', rehearsal=True)
 
     def test_unqualified_worker_seal(self):
         self.seal['qualification']['all_worker_modes'] = False
@@ -129,10 +137,12 @@ class AuthorityTests(unittest.TestCase):
 
     def test_memory_floor_refuses(self):
         original = P.free_gib
-        P.free_gib = lambda: 3.99
+        P.free_gib = lambda: 2.99
         try:
-            with self.assertRaisesRegex(RuntimeError, 'WAIT: free RAM below 4 GiB'):
+            with self.assertRaisesRegex(RuntimeError, 'WAIT: free RAM below 3 GiB'):
                 P.memory_floor()
+            P.free_gib = lambda: 3.0
+            self.assertEqual(P.memory_floor(), 3.0)
         finally:
             P.free_gib = original
 
@@ -164,7 +174,7 @@ def main():
     if candidate.exists():
         command = [sys.executable, '-I', '-B', str(HERE/'048l_run.py'), 'background',
             '--campaign', 'g2', '--merged-ref', 'a'*40, '--execution-seal',
-            'data/astra/048l/execution-seal.json', '--seal-sha256', P.digest(candidate)]
+            'data/astra/048l2/execution-seal.json', '--seal-sha256', P.digest(candidate)]
         result = subprocess.run(command, cwd=P.ROOT, capture_output=True, text=True)
         (BASE/'candidate-worker-stderr.txt').write_text(result.stderr, encoding='utf-8')
         assert result.returncode != 0 and 'Incomplete execution seal' in result.stderr
