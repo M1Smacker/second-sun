@@ -12,11 +12,13 @@ Rule: in chat and on the book, every item is called by its nickname. The number 
 | next Petrova version | FIX 101, 111 to 114, T190 | bundle of filter fixes | Codex 042 patch set (running from 3 Dec 11:15 pm) |
 | missed-planet examples | T175 | study planted planets Petrova missed, Ahmed answers first | done (6 of 6); summary given |
 | short dips lane | T192 | extra 0.75 to 2.5 h boxes beside the 3 h minimum (Donnie side dice: 107 to 225 of 781 short planted dips) | filed; full-tier shadow test next |
-| orbit-linked dips | T193 | add weak dips at orbit-predicted times | filed; after T192 |
+| orbit-linked dips, now the two-dip engine | T193, Donnie 047 | add weak dips at orbit-predicted times; engine built and tested by Donnie | Donnie 047 (sent 9 Dec, overnight chain) |
+| eclipse timing | Donnie 049 | find planets that never cross, from shifts in eclipse times; never counts toward P | Donnie 049 (after 047, 048) |
+| review ranker | Donnie 050 | small learned model that sorts dips for review; never vetoes | Donnie 050 (last of the chain) |
 | AI eye test | T194 | Donnie qualifies as an eye on a fresh blind deck; then looks first on known planets and G1 | rules next |
 | G1 launcher | T165, FIX 118 | the program that will run the sealed G1 search, with its safety locks | Codex 050 building |
 | known-planet check | T109 | 12 known circumbinary systems, AI eye first, then Petrova 1.1 | after 1.1 |
-| pixel check | T191 | which star really dims, for every serious dip (L5 was the neighbour) | filed; benchmark on design blends first |
+| pixel check | T191 | which star really dims, for every serious dip (L5 was the neighbour) | Donnie 048 (sent 9 Dec, after 047) |
 | eye-review exam | T174 | Ahmed's 120-card blind exam | Ahmed's sittings |
 
 ## All nicknames
