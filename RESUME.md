@@ -1,4 +1,5 @@
 ## LATEST 9p (8 Dec 2026, 2:00 am)
+- 12:36 pm: Donnie 043 Part A audited (free-31-REPORT): mask-loss numbers recounted, all match; appended to research/DONNIE-AUDIT-043-2026-12-08.md. Open: 048i and 049d running; Donnie next task waits on Ahmed.
 - 12:34 pm: Ahmed awake, status asked. Codex 048i (K reseal) and 049d (P hunt) both paused 10:15 am at 85% of Codex 5h, resumed 12:27 pm. 049d so far: tier and detection diagnostics done (detection pool 31/29 near or above threshold, gap_dump 29/30 outside K), 15 robust in-box ideas picked, none priced yet. Donnie: nothing new since 4:12 am.
 - 10:15 am: 048h SEALED (data/astra/048h/execution-seal.json, sha dc63013a..., 36,955 pins, workers 7). Claude's review: sha recomputed; 111 sources ok; 400 random pins ok; K hosts.json 696 / visits.json 21,640 have 0 G1, 0 Fence B. FOUND: input map pins 56 light files of 27 Fence B stars (inherited from candidate manifest, also in 048f/g seals). Seal NOT accepted. Launched 048i: remove fenced per-star files, find the cause, guard mutation, requalify, reseal.
 
