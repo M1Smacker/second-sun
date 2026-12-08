@@ -34,3 +34,17 @@
 - Nothing new on the plan. Eclipse timing is already Donnie task 049 (sent 9 Dec), which never counts toward P. The published TESS version, Thornton et al. 2025 (arXiv:2512.07934, 27 candidates), was already in the wave-1 gap check and the Donnie audits.
 - Kepler-1660 is a G1 star (Fence A) and is on 049's no-light list, so we cannot reuse her known-answer test.
 - Her pipeline steps are a useful template, already covered by 049's two-way precision check: nested-sampled eclipse times, an LTTE fit, and an N-body stability gate.
+
+
+## Her 2025 ML project, BLSiNet (added 9 Dec 2026, 2:37 am; Ahmed brought a ChatGPT summary)
+I had seen only its title at 2:14 am and should have chased the abstract. Read now **in full**: AAS246 abstract 144.14, https://baas.aas.org/pub/2025n4i144p14/release/1 . No paper or code found (one search; NOT proof none exists).
+
+**CONFIRMED as claims in the abstract:** BLS plus spline fitting masks eclipses and detrends; a CNN trained on 100,000 synthetic light curves; accuracy 97%; "recovered 100% of previously confirmed CBPs"; Kepler-35b found at SNR 23 in about 25 s; blind search of the whole Kepler EB catalogue; 2 candidates with sinusoidal O-C diagrams. ChatGPT quoted these correctly.
+
+**Not in the abstract (ChatGPT's own guesses):** anything about weak signals, false-alarm rate, false-positive rejection, ranking or two-dip search; how the test set was separated from training; which known CBPs, and per system or per transit.
+
+**My reading:** SNR 23 is strong; our "too faint" pool is crossings below 7. Accuracy on synthetic curves is not a false-alarm rate. Kepler light is not TESS light. A clean eclipse-timing sinusoid from a transiting candidate suggests a heavy third body, possibly a star (my estimate, not proof). Her ISEF 2026 project moved to eclipse timing; reason unknown.
+
+**Mentor lead (search summaries only):** Sky and Telescope / AIP report the 2026 National Young Astronomer Award and name Jian Ge as mentor. Ge co-wrote arXiv:2312.02063 (GPU phase folding plus CNN, MNRAS 528, 4053) and arXiv:2605.29428 (DELOS). Neither read. Both are single-star, periodic searches.
+
+**Filed:** T196 learned dip finder (node 1.3), PARKED, not started.
