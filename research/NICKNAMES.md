@@ -14,6 +14,7 @@ Rule: in chat and on the book, every item is called by its nickname. The number 
 | short dips lane | T192 | extra 0.75 to 2.5 h boxes beside the 3 h minimum (Donnie side dice: 107 to 225 of 781 short planted dips) | filed; full-tier shadow test next |
 | orbit-linked dips | T193 | add weak dips at orbit-predicted times | filed; after T192 |
 | AI eye test | T194 | Donnie qualifies as an eye on a fresh blind deck; then looks first on known planets and G1 | rules next |
+| G1 launcher | T165, FIX 118 | the program that will run the sealed G1 search, with its safety locks | Codex 050 building |
 | known-planet check | T109 | 12 known circumbinary systems, AI eye first, then Petrova 1.1 | after 1.1 |
 | pixel check | T191 | which star really dims, for every serious dip (L5 was the neighbour) | filed; benchmark on design blends first |
 | eye-review exam | T174 | Ahmed's 120-card blind exam | Ahmed's sittings |
