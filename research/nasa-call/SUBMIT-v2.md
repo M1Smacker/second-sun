@@ -14,6 +14,13 @@ I'm searching TESS data for planets that orbit both stars of an eclipsing binary
 
 The CSV is in priority order, brightest first. A partial list would still help: please work down from the top and process accepted stars in any sector where they are observed. If a star is already part of the standard selection, there is no need to process it again.
 
+## Justification, humanized (8 Dec 2026, 11:56 pm; use THIS one)
+I'm searching TESS data for planets that orbit both stars of an eclipsing binary. The transiting circumbinary planets known so far all orbit binaries with periods longer than about 7 days, so every star on my list has a catalogued binary period between 7 and 40 days and a TESS magnitude of 12 or brighter. By my projection, each one lands on a TESS detector in at least two sectors between 97 and 134.
+
+The transits of these planets change in timing and depth from one crossing to the next, and one sector rarely catches more than one. SPOC light curves, reduced the same way across more sectors, would give me a chance to catch repeat crossings and to compare them with the QLP light curves I already use.
+
+The CSV is in priority order, brightest first. Even part of the list would help, so please work down from the top and process accepted stars in any sector where they're observed. If a star is already in the standard selection, there's no need to process it twice.
+
 ## How it was built (script `research/nasa-call/rebuild_list.py`)
 - Pool: our 1,759 R1 hosts with binary period 7 d or more (catalogue columns only, no light opened) plus Donnie's 5 public 7 d+ binaries: 1,764.
 - Dropped: 8 scene-quarantine ids, Tmag above 13.5, TIC contamination ratio 0.5 or more, fewer than 2 on-chip sectors 97 to 134 (tess-point 0.9.5, Donnie's pointing file, which matches NASA's live table exactly for sectors 108 to 121; 15 px rim). Eligible 1,155.
