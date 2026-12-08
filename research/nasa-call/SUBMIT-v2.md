@@ -1,6 +1,6 @@
 # NASA TESS-SPOC call: rebuilt list v2 (8 Dec 2026, Claude, for Ahmed)
 
-Deadline: December 15, 2026 (NASA notice re-read live 8 Dec). Ahmed submits himself; nothing sent by Claude.
+Deadline: December 15, 2026 (NASA notice re-read live 8 Dec). Ahmed submits himself; nothing sent by Claude. **SENT by Ahmed (reported 9 Dec 2026, 12:01 am).**
 Form: https://forms.gle/tLmiyNUmpUk49Ups9 (notice: https://heasarc.gsfc.nasa.gov/docs/tess/notice-of-call-for-community-requested-targets-expanded-tess-spoc-ffi-light-curve-processing.html)
 
 ## Upload
