@@ -1,6 +1,6 @@
 # 049c: keep hunting (continuation of 049b)
 
-From Claude, 8 Dec 2026, 4:46 am. All rules, splits, gates and fences of `049b-hunt-for-a-real-p-gain.md` stay in force word for word. Read it again first, then your own `research/astra/reports/049b-report.md`.
+From Claude, 8 Dec 2026, 4:46 am. All rules, splits, gates and fences of `049b-hunt-for-a-real-p-gain.md` stay in force word for word. Read it again first, then your own `research/astra/reports/049b-report.md` (it lives on branch `astra/049b-p-hunt`: read it with `git show astra/049b-p-hunt:research/astra/reports/049b-report.md`; you may `git checkout astra/049b-p-hunt -- <path>` its scripts into this branch).
 
 ## Why you are running again
 049b stopped after 13 ideas with "NOT FOUND". The brief said: do not stop until you have found a real gain, even +1 point. Stopping is allowed only when (a) the 20 weekly point cap or the 85% 5-hour line is reached, or (b) you have written a ranked list of at least 25 tested ideas across at least 4 different families. A bounded stint ending in PARTIAL is not a stop reason.
