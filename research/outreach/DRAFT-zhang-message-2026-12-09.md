@@ -1,3 +1,5 @@
+**DROPPED: Ahmed, 9 Dec 2:27 am (no LinkedIn Pro, 'Leave her'). Not sent.**
+
 # Draft: Ahmed to Elizabeth Zhang (LinkedIn message or via Harker science research)
 
 Not sent. Ahmed sends it himself if he wants to. No leads, star ids or results of ours are mentioned, as the fences and the two-key rule require.
