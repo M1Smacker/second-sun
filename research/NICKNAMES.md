@@ -15,7 +15,7 @@ Rule: in chat and on the book, every item is called by its nickname. The number 
 | orbit-linked dips, now the two-dip engine | T193, Donnie 047 | add weak dips at orbit-predicted times; engine built and tested by Donnie | Donnie 047 (sent 9 Dec, overnight chain) |
 | eclipse timing | Donnie 049 | find planets that never cross, from shifts in eclipse times; never counts toward P | Donnie 049 (after 047, 048) |
 | review ranker | Donnie 050 | small learned model that sorts dips for review; never vetoes | Donnie 050 (last of the chain) |
-| learned dip finder | T196 | a neural network that looks for dip shapes, run beside Petrova | parked; Ahmed's go and research first |
+| learned dip finder | T196 | a neural network that looks for dip shapes, run beside Petrova | Donnie 051 researching (sent 9 Dec) |
 | AI eye test | T194 | Donnie qualifies as an eye on a fresh blind deck; then looks first on known planets and G1 | rules next |
 | G1 launcher | T165, FIX 118 | the program that will run the sealed G1 search, with its safety locks | Codex 050 building |
 | known-planet check | T109 | 12 known circumbinary systems, AI eye first, then Petrova 1.1 | after 1.1 |
