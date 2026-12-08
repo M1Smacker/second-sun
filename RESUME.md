@@ -1,4 +1,6 @@
 ## LATEST 9p (8 Dec 2026, 2:00 am)
+- 10:15 am: 048h SEALED (data/astra/048h/execution-seal.json, sha dc63013a..., 36,955 pins, workers 7). Claude's review: sha recomputed; 111 sources ok; 400 random pins ok; K hosts.json 696 / visits.json 21,640 have 0 G1, 0 Fence B. FOUND: input map pins 56 light files of 27 Fence B stars (inherited from candidate manifest, also in 048f/g seals). Seal NOT accepted. Launched 048i: remove fenced per-star files, find the cause, guard mutation, requalify, reseal.
+
 - 9:40 am: 049c DONE: NOT FOUND, 27 ideas / 4 families; best trapezoid +0.72 (interval 0 to 1.47, upside-down recovery fell). Waterfall (600 draws, 458 eligible, stock 216): detection 120, tiering 70, loaded support 37, eclipse mask 12, windows 3. Launched 049d (astra3, branch astra/049d-two-big-losses): split detection into physics floor vs real miss, name the tier rule for each of 70 (overlap with K), then hunt the biggest recoverable bucket on fresh draws.
 
 - 9:37 am: 048g did everything (choosing files pinned, guarded plants G2/G3, TOI-1338 diagnostic, 14-stage qualification) but final seal refused research/stage3/SMALL-STEP-RULE-2026-12-02.md: newline-only. Authorized run-only restore for any manifest text file; launched 048h (branch astra/048h-k-seal). FIX 120 widened.
