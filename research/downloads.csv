@@ -2316,3 +2316,4 @@ s039\cbp-archive\pscomppars_cb_flag.csv,RS-039 A4 bench realism: test-planet siz
 2026-12-08,09:50,tess-point 0.9.5.post1 python package,PyPI,small,.venv,sector projection
 2026-12-09T00:47+03:00,TESScut S97 41x41 around TIC 66668289,https://mast.stsci.edu/tesscut/api/v0.1/astrocut,774420480,data/odd-dip-check-2026-12-09,odd dip same-detector check
 2026-12-08T23:19Z,Donnie 047 Gaia DR4 double-lined binary metadata (7958 rows; anonymous; no ids sent),ESA Gaia archive,901445,D:\second-sun-donnie\work\047,measured binary mass ratios for two-dip forecasts,donnie
+2026-12-09T00:19Z,four arXiv HTML pages (2606.18932; 2605.29428; 2312.02063; 2502.07542),https://arxiv.org/html/,1527976,data/rs063,RS-063 learned dip finder reading,claude
