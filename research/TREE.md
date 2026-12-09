@@ -47,6 +47,7 @@ Dropped 12 (T37b, T36, T50, T101, T117, T118, T121, T122, T123, T124, T140, T148
 
 ## Research and Codex log (every stint and brief, with its node; newest first; tree_check enforces it from 13 Nov 2026)
 - **Donnie 047 two-dip engine** (9 Dec, node 1.3, T193; AUDITED 2:49 am): frozen build rejected (new alerts on 149 fresh stars: 4 real, 13 flipped; zero allowed). Its planted test was blind (needed score above 57 to 76), so the idea is NOT tested. `research/DONNIE-AUDIT-047-2026-12-09.md`.
+- **Codex 048n2 K SAP fix and READY** (10 Dec, node 1.6; launched 1:05 am, Ahmed): 048n stopped NOT READY on a real bug (::sap path reaches the file reader in materialize and family_map); fix, requalify, reseal; Claude then starts K.
 - **Codex 048n K wired and timed** (9 Dec, node 1.6; launched 5:15 am, Ahmed): connect fast and pausable parts to the real Recipe K, qualify, measure the full time; no seed. Claude reviews, then starts K.
 - **Donnie 051 learned dip finder research** (9 Dec, node 1.3, T196; sent 2:48 am, Ahmed): 30 minutes, no building; verdict TRY, WAIT or DROP.
 - **RS-062 Zhang's ML search (BLSiNet) and the ISEF link** (9 Dec, node 1.3; Claude, DONE 2:37 am): both abstracts read in full; no paper or code found; no measured gain for us. Filed as T196, parked. `research/notes/ZHANG-ISEF-2026-ETV-CHECK.md`.
