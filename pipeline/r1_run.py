@@ -12,8 +12,8 @@ Set OMP_NUM_THREADS, MKL_NUM_THREADS, OPENBLAS_NUM_THREADS, NUMEXPR_NUM_THREADS,
 import os, sys, json, pathlib, datetime
 import pandas as pd
 
-if os.environ.get("SS_SET") not in ("g2", "g3"):
-    sys.exit("SS_SET must be g2 or g3 (G1 follows by a later amendment)")
+if os.environ.get("SS_SET") not in ("g1", "g2", "g3"):
+    sys.exit("SS_SET must be g1, g2 or g3")        # G1 added by amendment G1-A1 (research/stage3/G1-AMENDMENT-2026-12-10.md, Ahmed's go 10 Dec 2026): unseen stratum only, own go file
 import dataset as DS, vopts as V, stage3 as S3, stage3_core as C, stage2_search as S2
 
 STAGE3 = C.ROOT / "research" / "stage3"
@@ -157,7 +157,9 @@ def main():
             sys.exit("prerequisites NOT met")
         return run_search(st, DS.RUNS / f"r1dev_{DS.NAME}_{stratum}_{h[:12]}", n, h, s, pv, dict(mode="development, before the freeze"))
     st, s, h = guard(stratum)
-    go = STAGE3 / f"R1-GO-{stratum}.txt"
+    if DS.NAME == "g1" and stratum != "unseen":
+        sys.exit("G1 has only the unseen stratum")
+    go = STAGE3 / (f"R1-GO-g1-{stratum}.txt" if DS.NAME == "g1" else f"R1-GO-{stratum}.txt")
     if not go.exists():
         sys.exit(f"REFUSED: {go} does not exist. This run needs the explicit go; the file is written only after it is given.")
     if not prereq(st):
