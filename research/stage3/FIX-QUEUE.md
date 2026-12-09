@@ -146,3 +146,9 @@ Recipe K's lock checks actual file bytes. A branch checkout writes LF, but 14 `0
 
 ## FIX 121 (node 1.6; Claude's K seal review, 8 Dec 2026, 10:12 am; IN PROGRESS as Codex 048i): K execution manifest pinned Fence B light
 The 048h seal's input map (36,955 pins) included 56 light files of 27 Fence B stars (`data/g2/<tic>/...lc.fits`), inherited from the candidate manifest (also in the 048f and 048g seals). K's hosts (696) and visits (21,640) hold 0 fenced stars, so no fenced star is in the experiment, but a pin is a read permit. 048i removes every per-star file of fenced stars from the manifest, finds the cause, adds a guard mutation, requalifies and reseals. Lesson for every future seal: run a fence scan over the manifest itself, not only over the host list.
+
+## FIX 122 (node 1.6; Codex 048n, confirmed by Claude 10 Dec 2026, 1:00 am; IN PROGRESS as Codex 048n2): K scripts hand `::sap` paths to the file reader
+`045d_science.materialize` (line 149) and `045h_results.family_map` (line 93) call `runtime.raw_load` with SAP twin paths still ending in `::sap`; `pipeline/sap_twin.load_sap` passes them to `lk.read`, so the sealed K would crash on its first trial with a SAP twin. Fix in the K scripts only, then requalify and reseal before any seed.
+
+## FIX 123 (node 1.3; Donnie 050, confirmed by Claude reading the code 10 Dec 2026): infinite box score sorts first
+`pipeline/stage2_search.py:69-70` admits on `np.nan_to_num(snr)` but appends raw `snr[i]`; a +inf score sorts ahead and can crowd out a real event within its merge radius. Donnie: 4 entries in 462 visits, 1 finite event crowded out, 0 losses after his patch (`D:\second-sun-donnie\work(\STOCK-FINITE-FIRST-ready-not-applied.diff`). Frozen file: next Petrova version only, with the T156 bench.
