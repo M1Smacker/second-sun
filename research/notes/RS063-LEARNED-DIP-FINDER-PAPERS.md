@@ -52,3 +52,6 @@ PC: i7-8700K, 16 GB, RX 6800 XT. AMD's Windows ROCm PyTorch lists I found cover 
 
 ## Plan change
 Before any training: run question 1 of `research/astra/inbox/049d-attack-the-two-big-losses.md` (split the 120 detection losses into below-threshold floor, within 30%, and clearly above). No new method needed. Suggested gate, set before looking: if "within 30%" plus "clearly above" is under 30 of 458 per sign, drop T196; otherwise a one-week bounded pilot after Recipe K and G1. Waits for Ahmed. Donnie 051 asks the same question and would repeat much of this.
+
+## Correction (9 Dec, 3:27 am)
+The floor split asked for above was already done by Codex 049d on 8 Dec (branch `astra/049d-two-big-losses`, not merged): by box noise low 52 / 55, near 26 / 26, above 5 / 3, no valid box 37 / 38. Near plus above 31 / 29 of 458 sits on the suggested gate of 30, so it decides nothing. Replaced by the oracle ceiling test, brief 051.
