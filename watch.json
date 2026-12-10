@@ -1,8 +1,8 @@
 {
  "label": "G1 HUNT: Petrova 1.0.0 on the 549 Kepler-field stars (lead hunt, blind, counts only)",
  "blind": true,
- "phase": "pdc",
- "updated": "2026-12-10T00:44:27+00:00",
+ "phase": "finished",
+ "updated": "2026-12-10T00:45:33+00:00",
  "loop_s": 60,
  "run": {
   "folder": "r1_g1_unseen_bcd29c7aabb0",
@@ -36,8 +36,8 @@
   }
  },
  "machine": {
-  "workers": 3,
-  "cpu": 23
+  "workers": 2,
+  "cpu": 4
  },
  "started": "2026-12-10T00:01:54+00:00",
  "progress": {
@@ -50,7 +50,7 @@
    1420
   ],
   "pdc": [
-   1159,
+   1420,
    1420
   ],
   "stars": 549,
@@ -359,6 +359,12 @@
    "done": 5082,
    "events": 12115,
    "per_min": 0.0
+  },
+  {
+   "t": 1796863536,
+   "done": 5082,
+   "events": 12115,
+   "per_min": 0.0
   }
  ],
  "notes": [
@@ -386,24 +392,24 @@
  "leads": {
   "schema": 1,
   "blind": true,
-  "final": false,
-  "verdict": "Not finished. No verdict yet.",
+  "final": true,
+  "verdict": "Finished. Counts only on this page; the scoring is filed (see the notes and the 4 Nov field note).",
   "stages": [
    {
     "label": "Dips found (signal-to-noise 7 or more)",
-    "both": 3352
+    "both": 4965
    },
    {
     "label": "Kept: no safety check fired",
-    "both": 162
+    "both": 25
    },
    {
     "label": "Confirmed: a second light curve agrees",
-    "both": 68
+    "both": 8
    },
    {
     "label": "Leads: stars with a confirmed real dip, no known planet",
-    "both": 43
+    "both": 7
    }
   ],
   "known": null,
