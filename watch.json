@@ -2,7 +2,7 @@
  "label": "G1 HUNT: Petrova 1.0.0 on the 549 Kepler-field stars (lead hunt, blind, counts only)",
  "blind": true,
  "phase": "search",
- "updated": "2026-12-10T00:17:22+00:00",
+ "updated": "2026-12-10T00:18:31+00:00",
  "loop_s": 60,
  "run": {
   "folder": "r1_g1_unseen_bcd29c7aabb0",
@@ -37,12 +37,12 @@
  },
  "machine": {
   "workers": 3,
-  "cpu": 26
+  "cpu": 82
  },
  "started": "2026-12-10T00:01:54+00:00",
  "progress": {
   "search": [
-   3177,
+   3426,
    5082
   ],
   "sap": [
@@ -54,53 +54,53 @@
    1420
   ],
   "stars": 549,
-  "per_min": 201.4,
+  "per_min": 191.9,
   "eta_min": 9
  },
  "files": {
-  "read_ok": 5075,
+  "read_ok": 5433,
   "skipped": {
-   "no safe windows": 20,
+   "no safe windows": 21,
    "too little data after masking": 16
   },
   "products": {
-   "QLP": 3150,
-   "SPOC": 827,
-   "TESS-SPOC": 1098
+   "QLP": 3398,
+   "SPOC": 871,
+   "TESS-SPOC": 1164
   }
  },
  "events": {
-  "found": 4877,
+  "found": 5219,
   "stopped_by": [
    {
     "flag": "gap_dump",
     "text": "Near a data gap or a spacecraft momentum dump",
-    "n": 1888
+    "n": 2036
    },
    {
     "flag": "flipmatch",
     "text": "The upside-down copy has the same wiggle",
-    "n": 43
+    "n": 45
    },
    {
     "flag": "c5",
     "text": "Sits at a catalogue eclipse phase",
-    "n": 1421
+    "n": 1569
    },
    {
     "flag": "ecl_overlap",
     "text": "Overlaps a predicted eclipse",
-    "n": 321
+    "n": 335
    },
    {
     "flag": "repeater",
     "text": "Many similar dips in the same light curve",
-    "n": 836
+    "n": 859
    },
    {
     "flag": "step",
     "text": "The baseline jumps across the dip",
-    "n": 157
+    "n": 164
    },
    {
     "flag": "ramp",
@@ -119,33 +119,33 @@
    }
   ],
   "tiers": {
-   "2": 4747,
+   "2": 5089,
    "1B": 64,
    "1A": 51,
    "3": 12,
    "1L": 3
   },
   "boxes": {
-   "3": 1895,
-   "4": 608,
-   "5": 397,
-   "6.5": 373,
-   "8": 302,
-   "10": 263,
-   "12": 266,
-   "15": 279,
-   "20": 494
+   "3": 2063,
+   "4": 634,
+   "5": 456,
+   "6.5": 399,
+   "8": 319,
+   "10": 272,
+   "12": 270,
+   "15": 296,
+   "20": 510
   },
   "bands": {
-   "7 to 8": 729,
-   "8 to 10": 847,
-   "10 to 12": 501,
-   "12 and up": 2800
+   "7 to 8": 777,
+   "8 to 10": 887,
+   "10 to 12": 534,
+   "12 and up": 3021
   }
  },
  "selftest": {
-  "fakes": 5494,
-  "second_product_sees": 5020
+  "fakes": 5802,
+  "second_product_sees": 5309
  },
  "history": [
   {
@@ -213,6 +213,12 @@
    "done": 3177,
    "events": 4877,
    "per_min": 201.4
+  },
+  {
+   "t": 1796861916,
+   "done": 3426,
+   "events": 5219,
+   "per_min": 191.9
   }
  ],
  "notes": [
@@ -245,7 +251,7 @@
   "stages": [
    {
     "label": "Dips found (signal-to-noise 7 or more)",
-    "both": 1736
+    "both": 1859
    },
    {
     "label": "Kept: no safety check fired",
