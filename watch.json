@@ -2,7 +2,7 @@
  "label": "G1 HUNT: Petrova 1.0.0 on the 549 Kepler-field stars (lead hunt, blind, counts only)",
  "blind": true,
  "phase": "pdc",
- "updated": "2026-12-10T00:36:26+00:00",
+ "updated": "2026-12-10T00:37:33+00:00",
  "loop_s": 60,
  "run": {
   "folder": "r1_g1_unseen_bcd29c7aabb0",
@@ -37,7 +37,7 @@
  },
  "machine": {
   "workers": 0,
-  "cpu": 6
+  "cpu": 4
  },
  "started": "2026-12-10T00:01:54+00:00",
  "progress": {
@@ -314,6 +314,12 @@
   },
   {
    "t": 1796862989,
+   "done": 5082,
+   "events": 12115,
+   "per_min": 0.0
+  },
+  {
+   "t": 1796863056,
    "done": 5082,
    "events": 12115,
    "per_min": 0.0
