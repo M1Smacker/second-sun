@@ -6,7 +6,7 @@ A version number says which exact rules or pages a result, a score or a progress
 |---|---|---|---|
 | Petrova, the search (called Vesper until 11 Nov 2026) | 1.0.0 | Vesper 0.8.1 stays as the old reference; 0.7.1 for the study; 0.8.0 on the sealed G2 stars (scored 30 Oct) | every result depends on its exact rules |
 | The G2 test (lists, rules, scorecard) | rules 1.1, scorecard 1.0 | the lock of 29 Oct | the rules were written before the results |
-| The book | 3.17.0 | 2.12.0, kept whole at /v2/ | it changes often and you read it daily |
+| The book | 3.17.1 | 2.12.0, kept whole at /v2/ | it changes often and you read it daily |
 | Learning (Twinlight) | 1.2 (lessons 1.1 to 2.2) | the old track 1.11, kept at /v2/ | a lesson marked read means what the lesson contained that day |
 | Eyes mode | 1.3 | 1.3 | scores are compared over time |
 
@@ -113,6 +113,7 @@ The rehearsal (step three of the ladder, 2 Nov 2026) is a separate page with its
 | 2.11.5 | 14 Nov | Home recap: the planet-level test (0.48 of planets reach the top list, just under the 0.50 bar) and the two real known planets |
 | 2.11.7 | 14 Nov | Evening recap: the eclipse-mask result and the next step (own eclipse times, Fable on Monday) |
 | 2.11.8 | 14 Nov | Night recap: known spacecraft events plus the dump-shape rule bring the planet score to 0.4998 with no extra upside-down alarms |
+| 3.17.1 | 10 Dec | The Search window is prepared for the G1 hunt (Petrova 1.0.0 on the 549 Kepler-field stars, blind, counts only); Re-search 1 kept as a finished card. Tree recap updated. |
 | 3.17.0 | 4 Dec | New: a "Live now" box on the Tree home names what is running, by nickname. New: 32 training cards for the blind review, with the answer shown after each card (none of their stars is in the scored test). Small text in the Live now box made larger. Publishing is faster: heavy browser tests run only for the parts that changed. |
 | 3.16.1 | 2 Dec | Field note for 2 December: the practice result and why the page was frozen. The Tree recap is up to date. |
 | 3.16.0 | 2 Dec | The blind test is open: 120 items in 6 sittings of 20, with no answers shown. The page code was frozen after practice. Practice moved to its own page, where you can still see its answers. |
