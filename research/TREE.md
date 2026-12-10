@@ -51,6 +51,7 @@ Dropped 12 (T37b, T36, T50, T101, T117, T118, T121, T122, T123, T124, T140, T148
 - **Codex 048n2 K SAP fix and READY** (10 Dec, node 1.6; launched 1:05 am, Ahmed): 048n stopped NOT READY on a real bug (::sap path reaches the file reader in materialize and family_map); fix, requalify, reseal; Claude then starts K.
 - 10 Dec: Codex 048n3 (K primary gap amendment A-048n3, real-location proof, READY or not). Donnie T52 audited (synthetic, no P gain); Donnie T53 real-light long and weak dip rescue (node 1.3), DEV/CHECK split.
 - 10 Dec: G1 hunt done (Petrova 1.0.0): 16 real tier-1 vs 9 upside-down; 11 of 16 coincide with dips on many other stars (FIX 124, burst flag misses shared dimming, node 1.1). Donnie 054 (own blind G1 search) and 055 (vet the 16).
+- 10 Dec: Codex 055 (G1 independent recount; found v7.json is written before pdc_pass and primary choice needs the best-product table) and Codex 055b (final-tier recount), node 3.2.
 - **Codex 048n K wired and timed** (9 Dec, node 1.6; launched 5:15 am, Ahmed): connect fast and pausable parts to the real Recipe K, qualify, measure the full time; no seed. Claude reviews, then starts K.
 - **Donnie 051 learned dip finder research** (9 Dec, node 1.3, T196; sent 2:48 am, Ahmed): 30 minutes, no building; verdict TRY, WAIT or DROP.
 - **RS-062 Zhang's ML search (BLSiNet) and the ISEF link** (9 Dec, node 1.3; Claude, DONE 2:37 am): both abstracts read in full; no paper or code found; no measured gain for us. Filed as T196, parked. `research/notes/ZHANG-ISEF-2026-ETV-CHECK.md`.
