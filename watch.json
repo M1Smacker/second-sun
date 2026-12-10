@@ -2,7 +2,7 @@
  "label": "G1 HUNT: Petrova 1.0.0 on the 549 Kepler-field stars (lead hunt, blind, counts only)",
  "blind": true,
  "phase": "sap",
- "updated": "2026-12-10T00:31:59+00:00",
+ "updated": "2026-12-10T00:33:07+00:00",
  "loop_s": 60,
  "run": {
   "folder": "r1_g1_unseen_bcd29c7aabb0",
@@ -37,7 +37,7 @@
  },
  "machine": {
   "workers": 3,
-  "cpu": 12
+  "cpu": 29
  },
  "started": "2026-12-10T00:01:54+00:00",
  "progress": {
@@ -46,7 +46,7 @@
    5082
   ],
   "sap": [
-   830,
+   1025,
    1420
   ],
   "pdc": [
@@ -54,11 +54,11 @@
    1420
   ],
   "stars": 549,
-  "per_min": 105.9,
+  "per_min": 73.1,
   "eta_min": null
  },
  "files": {
-  "read_ok": 9503,
+  "read_ok": 9852,
   "skipped": {
    "no safe windows": 21,
    "too little data after masking": 31
@@ -67,87 +67,88 @@
    "QLP": 5052,
    "SPOC": 1298,
    "TESS-SPOC": 1708,
-   "SPOC-SAP": 620,
-   "TESS-SPOC-SAP": 825
+   "SPOC-SAP": 774,
+   "TESS-SPOC-SAP": 1020
   }
  },
  "events": {
-  "found": 10494,
+  "found": 11067,
   "stopped_by": [
    {
     "flag": "gap_dump",
     "text": "Near a data gap or a spacecraft momentum dump",
-    "n": 4623
+    "n": 4914
    },
    {
     "flag": "flipmatch",
     "text": "The upside-down copy has the same wiggle",
-    "n": 97
+    "n": 101
    },
    {
     "flag": "c5",
     "text": "Sits at a catalogue eclipse phase",
-    "n": 2813
+    "n": 2897
    },
    {
     "flag": "ecl_overlap",
     "text": "Overlaps a predicted eclipse",
-    "n": 618
+    "n": 644
    },
    {
     "flag": "repeater",
     "text": "Many similar dips in the same light curve",
-    "n": 1564
+    "n": 1701
    },
    {
     "flag": "step",
     "text": "The baseline jumps across the dip",
-    "n": 380
+    "n": 398
    },
    {
     "flag": "ramp",
     "text": "Sits on a slow ramp after data resumes",
-    "n": 39
+    "n": 43
    },
    {
     "flag": "dominated",
     "text": "A stronger event of the other kind in the same curve",
-    "n": 74
+    "n": 78
    },
    {
     "flag": "clean",
     "text": "No flag fired",
-    "n": 286
+    "n": 291
    }
   ],
   "tiers": {
-   "2": 10274,
+   "2": 10843,
    "1B": 88,
-   "1A": 114,
+   "1A": 117,
    "3": 13,
-   "1L": 5
+   "1L": 5,
+   "?": 1
   },
   "boxes": {
-   "3": 3646,
-   "4": 1182,
-   "5": 901,
-   "6.5": 759,
-   "8": 705,
-   "10": 676,
-   "12": 652,
-   "15": 689,
-   "20": 1284
+   "3": 3853,
+   "4": 1243,
+   "5": 937,
+   "6.5": 789,
+   "8": 740,
+   "10": 709,
+   "12": 696,
+   "15": 746,
+   "20": 1354
   },
   "bands": {
-   "7 to 8": 1659,
-   "8 to 10": 1993,
-   "10 to 12": 1166,
-   "12 and up": 5676
+   "7 to 8": 1760,
+   "8 to 10": 2147,
+   "10 to 12": 1230,
+   "12 and up": 5930
   }
  },
  "selftest": {
-  "fakes": 9834,
-  "second_product_sees": 9092
+  "fakes": 10142,
+  "second_product_sees": 9386
  },
  "history": [
   {
@@ -293,6 +294,12 @@
    "done": 5082,
    "events": 10494,
    "per_min": 105.9
+  },
+  {
+   "t": 1796862790,
+   "done": 5082,
+   "events": 11067,
+   "per_min": 73.1
   }
  ],
  "notes": [
@@ -325,19 +332,19 @@
   "stages": [
    {
     "label": "Dips found (signal-to-noise 7 or more)",
-    "both": 3148
+    "both": 3205
    },
    {
     "label": "Kept: no safety check fired",
-    "both": 154
+    "both": 155
    },
    {
     "label": "Confirmed: a second light curve agrees",
-    "both": 62
+    "both": 63
    },
    {
     "label": "Leads: stars with a confirmed real dip, no known planet",
-    "both": 39
+    "both": 40
    }
   ],
   "known": null,
