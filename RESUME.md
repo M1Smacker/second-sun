@@ -1,3 +1,6 @@
+## LATEST 10b (10 Dec 2026, 7:05 pm): Census plan v2 laid out for Ahmed
+- research/stage3/CENSUS-PLAN-2026-12-10.md: phases 0 close G1 (audit Donnie 054, landed 10:37 am, unaudited), 1 clock builder T189, 2 list, 3 Petrova 1.1, 4 prereg and run. Waits for his go.
+
 ## LATEST 10a (10 Dec 2026, 3:10 am): G1 HUNT RUNNING
 - Ahmed (2:45 am): "Go ... push the book automatically ... Prep everything and then start." He chose: G1 now on frozen Petrova 1.0.0; K and Donnie T53 feed the NEXT hunt (Census); Donnie does his own blind G1 search first (task 054), then T53; Petrova runs in parallel, sealed from Donnie; Ahmed sees Donnie's report as soon as done; use Codex to the max (his ChatGPT, so Codex and Donnie, ends soon, renewal maybe in days to weeks; keep Donnie and Codex in the architecture).
 - G1-A1 amendment (`research/stage3/G1-AMENDMENT-2026-12-10.md`, commit 0256d4a4): `r1_run.py` accepts SS_SET g1 (unseen only, go file `R1-GO-g1-unseen.txt`); guard ok, hash bcd29c7aabb0 = frozen; 549 stars, 8,100 files, 5,082 groups; only 39 stars have catalogue windows. G1 is a LEAD HUNT: no statistical verdict (no seen stratum, gates not measured on G1); S1 for the record only; S2 reported.
