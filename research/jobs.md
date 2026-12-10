@@ -140,3 +140,9 @@ abtsevich_zenodo | zenodo.org | RS-007 research; each logged in research/downloa
 - 4 Dec 2026, 11:25 am: 044e replay found stopped since about 5:30 am (296 background-g2 markers); resumable by markers; PC shut down, project paused
 | 2026-12-08 23:28 | Claude | Recipe K confirmation run (one seed, not repeatable) STARTED on Ahmed's go: codex_run.py 048k, branch astra/048k-k-run, worktree D:\second-sun-astra, runner pid 9224, 96 h max, 15 Codex weekly points; log data/astra/048k/exec-1.log; no download. |
 | 2026-12-09 00:05 | Claude | Codex 048l2 STARTED (finish and rehearse Recipe K's launcher on made-up data, no seed): codex_run.py 048l2, branch astra/048l2-k-entry, runner pid 20432, log data/astra/048l2/exec-1.log, 10 h max; no download. |
+
+## 10 Dec 2026, about 3:00 am (G1 hunt night)
+- G1 hunt: frozen Petrova 1.0.0 (`r1_run.py run unseen 3`, SS_SET=g1), 5,082 star-sector groups, 549 stars; log `data/stage3/g1_run_log.txt`; Search window exporter pid 1864 (counts only, blind). Rules `research/stage3/G1-AMENDMENT-2026-12-10.md`.
+- Blind G1 deck for Donnie 054: `research/stage3/g1deck/build_g1_deck.py`, 543 stars, about 10,000 npz files into `D:\second-sun-donnie\work\054\deck\`; key `data/g1_deck_key/`; log `data/g1_deck_build_log.txt`.
+- Codex 048n3 (K, worktree astra) and Codex 055 (G1 recount, worktree astra2).
+- Book publish 3.17.1 (fast mode), log `data/publish_book_log_2026-12-10.txt`.
