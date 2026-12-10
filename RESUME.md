@@ -1,3 +1,6 @@
+## LATEST 10c (10 Dec 2026, 11:12 pm): Donnie 054 audited, G1 closed
+- research/DONNIE-AUDIT-054-2026-12-10.md: all 48 of Donnie's B events (15 hosts) are binary eclipses (30 primaries, 13 repeating secondaries, 5 deep singles off catalogue phase, fold confirms). 0 overlap with Petrova's 16. G1 found nothing in either search. Answered Ahmed: the earlier 15 were unsearched hosts (9 Dec), engines 047 to 050 fates, Zhang BLSiNet ML (T196 parked; vetting is the better ML target). Duet: Ahmed said leave it. Next: Census Phase 1 (clock builder) on his go.
+
 ## LATEST 10b (10 Dec 2026, 7:05 pm): Census plan v2 laid out for Ahmed
 - research/stage3/CENSUS-PLAN-2026-12-10.md: phases 0 close G1 (audit Donnie 054, landed 10:37 am, unaudited), 1 clock builder T189, 2 list, 3 Petrova 1.1, 4 prereg and run. Waits for his go.
 
