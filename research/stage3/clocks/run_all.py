@@ -7,6 +7,8 @@ HERE = pathlib.Path(__file__).resolve().parent; sys.path.insert(0, str(HERE))
 import pandas as pd
 import run_design as R
 import clockbuild as C
+import clockbuild1 as C1
+V1 = os.environ.get('CLOCK_V') == '1'
 
 
 def one(args):
@@ -23,7 +25,8 @@ def one(args):
                 T.append(t); F.append(f)
         if not T:
             return dict(tic=tic, list=lst, status="REFUSE", reason="no light", n_sec=0)
-        b = C.build(np.concatenate(T), np.concatenate(F), dict(P=c["P"], T0=c["T0"], wp=c["wp"]))
+        pr = dict(P=c["P"], T0=c["T0"], wp=c["wp"], phs=c["phs"], ws=c["ws"])
+        b = C1.build(np.concatenate(T), np.concatenate(F), pr) if V1 else C.build(np.concatenate(T), np.concatenate(F), dict(P=c["P"], T0=c["T0"], wp=c["wp"]))
         return dict(tic=tic, list=lst, n_sec=len(T), status=b["status"], reason=b["reason"], P=b["P"], T0=b["T0"], eT0=b["eT0"],
                     eP=b["eP"], wp=b["wp"], ws=b["ws"], phs=b["phs"], n_timed=b["n_timed"], chi2r=b["chi2r"], flags=" | ".join(b["flags"]),
                     prior_offset_h=b.get("prior_offset_h"), cat_P=c["P"], cat_wp=c["wp"])
@@ -44,5 +47,5 @@ if __name__ == "__main__":
     from multiprocessing import Pool
     with Pool(3) as p:
         rows = list(p.imap(one, jobs))
-    df = pd.DataFrame(rows); df.to_csv(R.OUT / "clocks_all.csv", index=False)
+    df = pd.DataFrame(rows); df.to_csv(R.OUT / os.environ.get("CLOCK_OUT", "clocks_all.csv"), index=False)
     print(df.status.value_counts().to_dict(), flush=True)
