@@ -54,6 +54,7 @@ Dropped 12 (T37b, T36, T50, T101, T117, T118, T121, T122, T123, T124, T140, T148
 - 10 Dec: Codex 055 (G1 independent recount; found v7.json is written before pdc_pass and primary choice needs the best-product table) and Codex 055b (final-tier recount), node 3.2.
 - 10 Dec: G1 vetted by Claude: all 16 grade C, found nothing (`research/stage3/G1-VET-2026-12-10.md`). New: T197 secondary-eclipse phase search (node 1.4), T198 tier-1 pixel and neighbour check (node 1.2).
 - 12 Dec: Ahmed (second key) reopens two ideas as full deep dives with their own day and his own reading first: T199 two-dip round 2 (node 1.3, after Donnie 047 tested one frozen build with a blind planted test) and T200 clock wobble round 2 (node 1.5, after Donnie 049).
+- 12 Dec 11:54 pm: T201 fifteen fresh binaries (node 2, Census rehearsal, Donnie 059 after 056). Work plan for the night: `research/stage3/WORK-PLAN-2026-12-13.md` (waits for Ahmed's approval).
 - **Codex 048n K wired and timed** (9 Dec, node 1.6; launched 5:15 am, Ahmed): connect fast and pausable parts to the real Recipe K, qualify, measure the full time; no seed. Claude reviews, then starts K.
 - **Donnie 051 learned dip finder research** (9 Dec, node 1.3, T196; sent 2:48 am, Ahmed): 30 minutes, no building; verdict TRY, WAIT or DROP.
 - **RS-062 Zhang's ML search (BLSiNet) and the ISEF link** (9 Dec, node 1.3; Claude, DONE 2:37 am): both abstracts read in full; no paper or code found; no measured gain for us. Filed as T196, parked. `research/notes/ZHANG-ISEF-2026-ETV-CHECK.md`.

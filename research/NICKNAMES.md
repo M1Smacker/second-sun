@@ -8,6 +8,7 @@ Rule: in chat and on the book, every item is called by its nickname. The number 
 | Cockpit | T195 | one app for Ahmed, Claude, Codex and Donnie with our rules inside it | planning only; Donnie's start kit, then Ahmed's word to build |
 | two-dip round 2 | T199 | deep dive on the two-dip engine; Ahmed reads first, then a long Donnie pass with a fair planted test | Ahmed's reading and his go |
 | clock wobble round 2 | T200 | deep dive on eclipse timing (planets that never cross); never counts toward P | Ahmed's reading and his go |
+| fifteen fresh binaries | T201 | Donnie's 15 unsearched post-G1 binaries as the first end-to-end Census run | Ahmed's approval of the 13 Dec plan; after Donnie 056 |
 | second-eclipse fix | T190 | mask the binary's real second eclipse, not the halfway point | not tested on real light yet (041b); needs a sealed two-step Codex job (043) |
 | Kepler-47 check | T184 | known planets as a test of Petrova; Kepler-47 2027 to 2028 windows | FROZEN 3 Dec; scored when the 2027 light arrives |
 | timing test v2 | T189 | redo the new-star timing test with a fairer design | FAIL 17 of 20 (Donnie 016); next: check the flux column at eligibility, requalify |
