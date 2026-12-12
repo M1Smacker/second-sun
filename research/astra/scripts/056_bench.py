@@ -426,7 +426,26 @@ def main():
     for n,h in plan['evidence'].items():
         if sha(OUT/n)!=h:
             raise RuntimeError('Pre-run input or qualification pin changed')
-    new(OUT/'started.json',dict(utc=datetime.now(timezone.utc).isoformat(),plan_sha256=sha(plan_path)))
+    resuming=(OUT/'started.json').exists()
+    if resuming:
+        previous=read(OUT/'progress.json')
+        if previous.get('state')!='failed' or previous.get('reason')!="TypeError: dict() got multiple values for keyword argument 'host'":
+            raise RuntimeError('Existing run is not the authorized one-line-fix continuation')
+        dev_hosts=sorted((t for t,v in scope.items() if v['panel']=='DEV'),key=lambda t:hashlib.sha256(t.encode()).digest())
+        if len(dev_hosts)!=378 or any(not (OUT/'runs'/'DEV'/t/'control'/'result.json').is_file() for t in dev_hosts):
+            raise RuntimeError('Saved DEV controls are incomplete; refusing rerun')
+        existing_easy=[p for p in (OUT/'runs'/'DEV').glob('*/easy_*/result.json')]
+        if len(existing_easy)!=1 or existing_easy[0].parent.name!='easy_native':
+            raise RuntimeError('Saved easy plant state does not match the known failure point')
+        resume_doc=dict(utc=datetime.now(timezone.utc).isoformat(),
+                        original_started=read(OUT/'started.json'),
+                        previous_failure=previous,
+                        plan_sha256=sha(plan_path),
+                        reused_dev_controls=len(dev_hosts),
+                        reused_easy_native=1)
+        new(OUT/'resume.json',resume_doc)
+    else:
+        new(OUT/'started.json',dict(utc=datetime.now(timezone.utc).isoformat(),plan_sha256=sha(plan_path)))
     guard(scope)
     S,T=load_engine()
     progress=dict(state='running',phase='DEV controls',started_utc=datetime.now(timezone.utc).isoformat(),
@@ -442,16 +461,30 @@ def main():
             if free_gib()<3.:
                 raise RuntimeError('RAM below 3 GiB before host')
             e=scope[t];meta=timing(t,e['plan'])
-            geometry[t]=choose_truth(t,e['host'],e['plan'],meta)
-            new(OUT/'truth-plans'/f'{t}.json',geometry[t])
+            truth_path=OUT/'truth-plans'/f'{t}.json'
+            if resuming and truth_path.is_file():
+                geometry[t]=read(truth_path)
+            else:
+                geometry[t]=choose_truth(t,e['host'],e['plan'],meta)
+                new(truth_path,geometry[t])
             if panel=='DEV' and ix<6:
-                new(OUT/'easy-plans'/f'{t}.json',easy_truth(e,meta))
-            control[t]=process(t,e,'control',geometry[t],S,T)
+                easy_path=OUT/'easy-plans'/f'{t}.json'
+                if not easy_path.exists():
+                    new(easy_path,easy_truth(e,meta))
+            control_path=OUT/'runs'/panel/t/'control'/'result.json'
+            if resuming and panel=='DEV':
+                control[t]=read(control_path)
+            else:
+                control[t]=process(t,e,'control',geometry[t],S,T)
             progress.update(phase=f'{panel} controls',completed=ix+1,planned=len(panel_hosts))
             save(OUT/'progress.json',progress)
         if panel=='DEV':
             policy=calibrate([control[t] for t in panel_hosts])
-            new(OUT/'calibration.json',policy)
+            if resuming:
+                if read(OUT/'calibration.json')!=policy:
+                    raise RuntimeError('Saved DEV calibration does not reproduce from pinned controls')
+            else:
+                new(OUT/'calibration.json',policy)
             # Six preselected DEV hosts get independent single, 3-hour easy
             # plants, nominal SNR 20, at the same fixed control-calibrated cuts.
             easy=[]
@@ -462,7 +495,11 @@ def main():
                     continue
                 one=tr
                 for s in SIGNS:
-                    r=process(t,scope[t],'easy_'+s,one,S,T,control[t]['scales'])
+                    easy_result=OUT/'runs'/'DEV'/t/f'easy_{s}'/'result.json'
+                    if resuming and easy_result.is_file():
+                        r=read(easy_result)
+                    else:
+                        r=process(t,scope[t],'easy_'+s,one,S,T,control[t]['scales'])
                     stock,_=select(r,s,policy)
                     truth=[G.Plant(v['key'],G.Event(str(v['sector']),v['center'],v['width_h']),v['amplitude']) for v in r['truth']]
                     credit=G.credit(stock,truth,t,s)
