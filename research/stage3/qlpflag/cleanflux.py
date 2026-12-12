@@ -1,6 +1,6 @@
 """Clean-flux check (T202), advisory vet line. Claude, 13 Dec 2026.
 depth_kept(path, center, dur_h, sign=+1): fraction of an event's depth that survives in QLP's SYS_RM_FLUX (sectors 56 on).
-Returns (fraction, note). Real transits keep about 1.0 (2 of 360 under 0.5 in RESULT-2026-12-13.md); camera dips should not.
+Returns (fraction, note). Real transits keep about 1.0 (4 of 455 under 0.5 in RESULT-2026-12-13.md); camera dips should not.
 sign=-1 measures a bump (upside-down arm), same code. Never removes an event."""
 import numpy as np
 from astropy.io import fits
