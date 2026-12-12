@@ -1,0 +1,60 @@
+"""Score T197 on the saved T156 bench (event-level emulation). Claude, 13 Dec 2026.
+A new window removes cadences. To first order, a planted dip or a background alarm whose centre falls in a NEW window
+(not already inside a Petrova 1.0 window) is lost; everything else is unchanged. This ignores second-order changes
+(flattening and repeat-lane shifts after more cadences are cut), so it is an estimate; a raw-light rerun is needed
+before a freeze. Inputs: data/t197/secondary.csv, Codex 033 saved baseline (T156 trials and planets-bench background).
+Usage: python score_t197.py [secondary.csv]"""
+import sys, json, pathlib
+import numpy as np, pandas as pd
+ROOT = pathlib.Path(r"D:\second-sun")
+sys.path.insert(0, str(ROOT / "pipeline")); sys.path.insert(0, str(pathlib.Path(__file__).parent))
+import petrova_mask as PM
+import secfind as S
+
+A = ROOT / "data" / "astra" / "033"
+sec = pd.read_csv(sys.argv[1] if len(sys.argv) > 1 else ROOT / "data" / "t197" / "secondary.csv")
+cats = {c: PM.load_catalogue(c, ROOT / "targets" / "r1_targets.csv") for c in ("g2", "g3")}
+found = {(r.list, int(r.tic)): dict(found=True, phs=r.phs, ws=r.ws) for r in sec.itertuples() if str(r.found) == "True"}
+
+
+def lost(campaign, tic, times):
+    key = (campaign, int(tic))
+    if key not in found or int(tic) not in cats[campaign]:
+        return np.zeros(len(times), bool)
+    c = cats[campaign][int(tic)]; t = np.asarray(times, float)
+    old, _ = PM.windows(t, c)
+    return S.extra_windows(t, c, found[key]) & ~old
+
+
+out = {}
+rows_all, alarms = [], []
+for camp in ("g2", "g3"):
+    base = json.load(open(A / f"baseline-T156-{camp}-V0.json"))
+    rec = {r["trial"]: r for r in json.load(open(A / "records" / f"T156_new-{camp}.json"))}
+    miss = 0
+    for r in base["rows"]:
+        d = rec.get(r["trial"])
+        if d is None or d["star"] != r["star"]:
+            miss += 1; continue
+        gone = bool(lost(camp, r["star"], [d["time"]])[0])
+        rows_all.append(dict(camp=camp, bin=r["bin"], real=r["real"][0], flip=r["flip"][0], gone=gone, star=r["star"]))
+    out[f"{camp}_trial_id_mismatch"] = miss
+    bg = json.load(open(A / f"baseline-planets-{camp}-V0.json"))["background"]
+    for e in bg:
+        if e["options"][0]:
+            alarms.append(dict(camp=camp, kind=e["kind"], tic=e["tic"], gone=bool(lost(camp, e["tic"], [e["center"]])[0])))
+
+R = pd.DataFrame(rows_all); B = pd.DataFrame(alarms)
+def rate(df, col):
+    return 20 * sum(df[df.bin == b][col].mean() for b in range(5))
+R["real_new"] = R.real & ~R.gone; R["flip_new"] = R.flip & ~R.gone
+out.update(
+    trials=len(R), plants_in_new_windows=int(R.gone.sum()), caught_plants_lost=int((R.real & R.gone).sum()),
+    R_baseline=round(rate(R, "real"), 2), R_t197=round(rate(R, "real_new"), 2),
+    flip_caught_baseline=int(R.flip.sum()), flip_caught_t197=int(R.flip_new.sum()),
+    bg_real_baseline=int((B.kind == "real").sum()), bg_real_t197=int(((B.kind == "real") & ~B.gone).sum()),
+    bg_flip_baseline=int((B.kind == "flip").sum()), bg_flip_t197=int(((B.kind == "flip") & ~B.gone).sum()),
+    stars_with_new_window=len(found),
+    stars_losing_alarms=int(B[B.gone].tic.nunique()) if len(B) else 0)
+print(json.dumps(out, indent=1))
+(ROOT / "data" / "t197" / "score.json").write_text(json.dumps(out, indent=1))
