@@ -1,3 +1,10 @@
+## LATEST 10d (12 Dec 2026, 11:45 pm): two deep dives filed on Ahmed's word
+- Ahmed, as second key: two-dip engine and eclipse timing were shelved after too little effort; Donnie 047's planted test was blind, so the setup failed, not the idea. He wants each to get its own day and task number, and wants to read, learn and present first himself.
+- Filed: T199 "two-dip round 2" (node 1.3) and T200 "clock wobble round 2" (node 1.5) in BUILD-QUEUE, TREE, NICKNAMES. tree_check PASSED. Nothing started.
+- Zhang ISEF 2026 = eclipse timing (nested-sampled eclipse times, light-time fit, chi-squared plus FAP, N-body stability), Kepler only, 2 candidates, no ML. Her 2025 project BLSiNet was the ML one.
+- ExoClock Unlocked (Donnie told Ahmed): apply by 15/12/2026 (no time zone given), free to apply, 300 EUR to join, 2 waivers for "under-represented countries" (list not stated), max 30, no telescope needed. Ahmed decides; Claude does not apply.
+- Next: Ahmed's reading for T199/T200 (list given in chat); Census Phase 1 still waits for his go.
+
 ## LATEST 10c (10 Dec 2026, 11:12 pm): Donnie 054 audited, G1 closed
 - research/DONNIE-AUDIT-054-2026-12-10.md: all 48 of Donnie's B events (15 hosts) are binary eclipses (30 primaries, 13 repeating secondaries, 5 deep singles off catalogue phase, fold confirms). 0 overlap with Petrova's 16. G1 found nothing in either search. Answered Ahmed: the earlier 15 were unsearched hosts (9 Dec), engines 047 to 050 fates, Zhang BLSiNet ML (T196 parked; vetting is the better ML target). Duet: Ahmed said leave it. Next: Census Phase 1 (clock builder) on his go.
 
