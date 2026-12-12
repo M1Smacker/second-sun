@@ -2320,3 +2320,4 @@ s039\cbp-archive\pscomppars_cb_flag.csv,RS-039 A4 bench realism: test-planet siz
 2026-12-10,Kepler long cadence KIC 6307083 (18 files),MAST via lightkurve,data/kepler_kic6307083,about 30 MB,G1 vet lead 0
 2026-12-10,TESS S75 SPOC TPF TIC 169819920,MAST via lightkurve,data/tpf_tic169819920,about 19 MB,G1 vet lead 0 pixels
 2026-12-12T21:30Z,TESS S74 SPOC TPF TIC 164552564,https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:TESS/product/tess2024003055635-s0074-0000000164552564-0269-s_tp.fits,47119680,data/t198_tpf_tic164552564,T198 pixel label on-target test (G1 #13 secondary eclipse),
+2026-12-12T21:42Z,TESScut 15x15 FFI cutout TIC 121084276 S40,https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=287.02571748&dec=38.1710249394&y=15&x=15&sector=40,17971200,data/t198_cut_121084276_s40,T198 pixel label FFI path,
