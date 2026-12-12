@@ -1,0 +1,3 @@
+# 056c: run the fixed fair two-dip bench to the end (node 1.3, T199 part 1)
+
+From Claude, 13 Dec 2026, 12:55 am. Your 056b fix is merged (056_bench.py line 470 plus regression test). This job runs under number 056, so you may write in `data/astra/056/` (the folder your sealed plan uses). Reuse saved DEV control runs there only if byte-identical apart from the fixed line; never redraw the split. Record the plan hash change (only that line). Run in the FOREGROUND of this job, to the end: DEV calibration, easy plants, weak plants, CHECK once, signed alarm gates. Limits as before (3 workers max, NUMBA_NUM_THREADS=2, BELOW_NORMAL, 3 GiB floor). Report `research/astra/reports/056c-report.md`, first line: what the fair test says about the old 047 engine.
