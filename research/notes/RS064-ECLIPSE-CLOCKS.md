@@ -36,5 +36,45 @@ What it changes for us:
 3. Per-eclipse Gaussian fits with a test for non-linear timing is the right core; same as Donnie 049's timer.
 4. Sectors with heavy scattered light (list above) should be down-weighted or excluded from clock fits.
 
-## Paper 3: IJspeert et al. 2024 (A&A, doi 10.1051/0004-6361/202450507): NOT READ
-Publisher page returned 403 to the reading helper; no arXiv id found in Donnie's notes (only 2506.05631, which is the TTC). Left UNCERTAIN; Donnie's notes cite it as the source of the 203-star reserve.
+## Paper 3: IJspeert et al. 2024, A&A 691, A242 (arXiv:2409.20540), "Statistical view of orbital circularisation with 14 000 characterised TESS eclipsing binaries"
+**Read:** verbatim Abstract, Sections 1, 2 (2.1 to 2.5), 3, 3.1, 3.2, 4, 5 and the start of 6; rest of 6, 7 and appendices only by the helper's summary. arXiv id found by web search (publisher page 403). This is the source of the 203-star reserve.
+
+What it did:
+- FFI light (SPOC and QLP), sectors 1 to 55; analysed **per observing cycle, not stitched**, "to avoid alias problems from year-long gaps"; periods across cycles averaged after a consistency check, else the model with the lowest residual scatter wins.
+- 69,057 EBs found, 37,741 checked by eye, 19,198 correct; 14,573 in the final sample (about 39% of those checked).
+- Period from periodogram plus phase dispersion plus harmonics (method in the companion STAR SHADOW paper, code public: github.com/LucIJspeert/star_shadow). No automatic alias rule in this paper.
+- Known failure: their method "regularly puts the eclipse edges too far away from the eclipse centre" (widths too wide). No precision for period or epoch; |e cos w| used as an eccentricity proxy.
+
+What it changes for us:
+1. Fit each TESS year (cycle) separately first, then check the periods agree before combining: a built-in alias and drift check, cheap to add.
+2. Even the best automated pipeline needed eyes on 37,741 stars and kept about half: our builder must have a hard REFUSE outcome, and the design test must count refusals, not hide them.
+3. Their widths run wide: if we borrow reserve-star widths, treat them as an upper bound.
+
+## Paper 4: IJspeert et al. 2024, STAR SHADOW, A&A 685, A62 (arXiv:2402.06084), "Automated eccentricity measurement from raw eclipsing binary light curves with intrinsic variability"
+**Read:** verbatim Abstract, Sections 1 to 5, Appendix A, Appendix B captions, Appendix C (C.0.1 to C.0.5); Appendix D only captions; Appendix E (eqs 68 to 70) only by summary, not relied on. Code: github.com/LucIJspeert/star_shadow v1.1.7a (not read).
+
+The method (the most complete automated eclipse clock method found):
+- Prewhiten with Lomb-Scargle, keep sinusoids by BIC; snap frequencies within 1.5/T of a harmonic onto exact multiples of f_orb.
+- Period score = PDM x LS amplitude statistic x harmonic-series length x filling factor; then test multiples 1/2, 2, 3, 4, 5; switch only if the harmonic score is over 1.1 times the original AND the filling factor at least 0.85 times. Thresholds "empirically tuned".
+- **Period error from a straight-line fit to the eclipse times**, timestamp error = half the exposure.
+- Eclipse edges from the model's derivatives: steepest |f'| = ingress and egress; contacts between the zero of f' and the minimum of f''; **eclipse minimum = middle between the inner tangency points, not the model minimum** (robust to asymmetric shapes). Timing error eq. 2: noise over slope, plus a detection term.
+- Eclipse acceptance: depth over 1 sigma and over 0.5 x residual SD; duration over 3 sigma.
+- e sin w ~ (d2 - d1)/(d2 + d1) from the two durations; e cos w from the time between eclipses (Kepler's second law).
+
+Measured accuracy:
+- Synthetic TESS-like (100 light curves): period right to better than 0.34% when 2 or more cycles and visible eclipses; median error 0.0009%, with more than 10 cycles median 0.00048%.
+- Kepler (2,920 EBs): 80.5% within 1% of the catalogue period, **7.9% at HALF the period**, 1.3% other multiples, 10.3% failed (62% low S/N, 36% near-sinusoidal).
+- Errors are underestimated (pull distribution wider than 1).
+- Failure: shallow or narrow secondaries misidentified; ellipsoidal variability taken as eclipses; one-cycle data gives poor periods; no time-varying parameters, so they advise analysing data in parts.
+
+What it changes for us:
+1. Half-period aliasing is the biggest single error (7.9% on Kepler): the builder must test P versus 2P explicitly (odd and even eclipse depths differ? a secondary at 0.5?), and our design test must count alias outcomes.
+2. Take eclipse time as the middle of the ingress and egress, not the deepest point: cheap and robust; I use a symmetric fit whose centre is set by both edges (equivalent for symmetric eclipses).
+3. Inflate timing errors: scale by sqrt(reduced chi-square) of the linear fit (their pull widths are over 1), so windows widen honestly.
+4. Linear-ephemeris check by halves (per TESS year), as both IJspeert papers advise.
+
+## Precision we need (our own arithmetic, CONFIRMED by algebra)
+Prediction error at cycle n from the reference: sigma_T(n) = sqrt(eT0^2 + n^2 eP^2). Petrova 1.0 window half-width = 0.75 x width + drift. For a 4-hour eclipse the pad beyond the eclipse is 0.25 x 4 h = 1 h each side; a clock must stay inside 1 h (3 sigma) to sector 100. With P = 10 d and a 5-year gap (n about 180), eP must be under about 20 s (0.00023 d) per cycle. Catalogue clocks from sectors 1 to 26 alone rarely give that; a refit including late sectors does. This sets Donnie 056's pass line (within max(3 sigma, 15 min)) as stricter than needed for the mask, which is fine.
+
+## Stint close (2:06 am)
+Papers read: Prsa 2022 (full verbatim), TTC 2025 (partial verbatim), IJspeert 2024 A242 (mostly verbatim), STAR SHADOW 2024 (mostly verbatim). About 10 tool calls of the 25 cap. Design of clock builder v0 follows from rules 1 to 5 above: refit on all sectors, explicit 2P test, mid-edge timing, inflated errors, per-year consistency check, full-phase secondary search, a hard REFUSE outcome.
