@@ -467,7 +467,7 @@ def main():
                     truth=[G.Plant(v['key'],G.Event(str(v['sector']),v['center'],v['width_h']),v['amplitude']) for v in r['truth']]
                     credit=G.credit(stock,truth,t,s)
                     actual=max((a.score for a in stock if G.attribute(a,truth)),default=0.)
-                    easy.append(dict(host=t,sign=s,matching_score=actual,**credit))
+                    easy.append({**credit,'host':t,'sign':s,'matching_score':actual})
             new(OUT/'easy-checks.json',easy)
             if not easy or not all(r.get('events',0)>0 and r.get('matching_score',0)>=12 for r in easy):
                 progress.update(state='unqualified',phase='easy plant sensitivity gate failed; CHECK not opened')
