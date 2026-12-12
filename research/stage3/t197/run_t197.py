@@ -16,6 +16,9 @@ FENCED = {1883519478}
 
 def design():
     t = pd.read_csv(ROOT / "targets" / "r1_targets.csv", comment="#")
+    if os.environ.get("T197_LIST") == "g1":      # G1 is closed and vetted (G1-AMENDMENT-2026-12-10): out-of-sample check only
+        t = t[(t.list == "g1") & ~t.tic.isin(FENCED | {299096355, 158316612, 170348142, 164457525, 170344769, 122446960})]   # known CB hosts left out
+        return t.drop_duplicates(["tic", "list"])
     t = t[(t.design_seen == 1) & t.list.isin(["g2", "g3"]) & ~t.tic.isin(FENCED)]
     return t.drop_duplicates(["tic", "list"])
 
@@ -86,7 +89,7 @@ def main():
     o = a.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     d = design()
-    cats = {"g2": PM.load_catalogue("g2", ROOT / "targets" / "r1_targets.csv"), "g3": PM.load_catalogue("g3", ROOT / "targets" / "r1_targets.csv")}
+    cats = {c: PM.load_catalogue(c, ROOT / "targets" / "r1_targets.csv") for c in ("g1", "g2", "g3")}
     jobs = [(int(r.tic), r.list, cats[r.list][int(r.tic)]) for r in d.itertuples() if int(r.tic) in cats[r.list]]
     nocat = len(d) - len(jobs)
     if o.limit:
