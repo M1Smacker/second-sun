@@ -9,6 +9,8 @@ sys.path.insert(0, str(ROOT / "pipeline")); sys.path.insert(0, str(HERE)); sys.p
 import pandas as pd
 import petrova_mask as PM            # frozen, read-only use (catalogue and windows)
 import clockbuild as C
+import clockbuild1 as C1
+V1 = os.environ.get('CLOCK_V') == '1'
 import run_t197 as L                 # loaders (pick_files, load)
 
 OUT = ROOT / "data" / "clocks"
@@ -76,7 +78,8 @@ def _one(args):
     row["eligible"] = True
     ho = secs[-1]
     t = np.concatenate([data[s][0] for s in secs[:-1]]); f = np.concatenate([data[s][1] for s in secs[:-1]])
-    b = C.build(t, f, dict(P=c["P"], T0=c["T0"], wp=c["wp"]))
+    b = (C1.build(t, f, dict(P=c["P"], T0=c["T0"], wp=c["wp"], phs=c["phs"], ws=c["ws"])) if V1
+         else C.build(t, f, dict(P=c["P"], T0=c["T0"], wp=c["wp"])))
     row.update(status=b["status"], reason=b["reason"], n_timed=b["n_timed"], span_cyc=b["span_cyc"], chi2r=b["chi2r"],
                flags=" | ".join(b["flags"]), P_new=b["P"], eP_new=b["eP"], eT0_new_min=b["eT0"] * 1440 if np.isfinite(b["eT0"]) else np.nan,
                wp_new_h=b["wp"] * 24, phs_new=b["phs"], prior_offset_h=b.get("prior_offset_h"), heldout_sector=ho)
@@ -102,6 +105,9 @@ def main():
         if c and np.isfinite(c["P"]) and np.isfinite(c["T0"]) and np.isfinite(c["wp"]) and 0.5 <= c["P"] <= 40:
             jobs.append((int(r.tic), r.list, c))
     jobs.sort(key=lambda j: hashlib.sha256(str(j[0]).encode()).hexdigest())
+    if os.environ.get("CLOCK_SET"):
+        keep = set(int(x) for x in open(os.environ["CLOCK_SET"]).read().split())
+        jobs = [j for j in jobs if j[0] in keep]
     if o.limit:
         jobs = jobs[:o.limit]
     print(f"design stars {len(d)}, with usable catalogue clock {len(jobs)}", flush=True)
@@ -113,7 +119,7 @@ def main():
             if i % 25 == 0:
                 pd.DataFrame(rows).to_csv(OUT / "design.csv.partial", index=False)
                 print(f"{i}/{len(jobs)}", flush=True)
-    pd.DataFrame(rows).to_csv(OUT / "design.csv", index=False)
+    pd.DataFrame(rows).to_csv(OUT / os.environ.get("CLOCK_OUT", "design.csv"), index=False)
     print(f"DONE {len(rows)}", flush=True)
 
 
