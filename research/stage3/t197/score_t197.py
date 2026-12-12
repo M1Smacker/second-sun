@@ -30,7 +30,7 @@ out = {}
 rows_all, alarms = [], []
 for camp in ("g2", "g3"):
     base = json.load(open(A / f"baseline-T156-{camp}-V0.json"))
-    rec = {r["trial"]: r for r in json.load(open(A / "records" / f"T156_new-{camp}.json"))}
+    rec = {r["trial"]: r for r in json.load(open(A / "records" / f"T156_old-{camp}.json"))}
     miss = 0
     for r in base["rows"]:
         d = rec.get(r["trial"])
@@ -56,5 +56,20 @@ out.update(
     bg_flip_baseline=int((B.kind == "flip").sum()), bg_flip_t197=int(((B.kind == "flip") & ~B.gone).sum()),
     stars_with_new_window=len(found),
     stars_losing_alarms=int(B[B.gone].tic.nunique()) if len(B) else 0)
+
+# planets bench (official P): a planet is caught if any of its observed transits reached tier 1; which one is not saved,
+# so report bounds: lower = lost if ANY observed transit is in a new window, upper = lost only if ALL are.
+P_rows = []
+for camp in ("g2", "g3"):
+    base = json.load(open(A / f"baseline-planets-{camp}-V0.json"))["rows"]
+    rec = {r["trial"]: r for r in json.load(open(A / "records" / f"choosing-{camp}.json"))}
+    for r in base:
+        d = rec[r["trial"]]; assert d["star"] == r["star"]
+        g = lost(camp, r["star"], [o[0] for o in d["observed"]]) if d["observed"] else np.zeros(0, bool)
+        P_rows.append(dict(bin=r["bin"], real=r["real"][0], any_gone=bool(g.any()), all_gone=bool(len(g) and g.all()), frac=float(g.mean()) if len(g) else 0.0))
+PR = pd.DataFrame(P_rows)
+PR["low"] = PR.real & ~PR.any_gone; PR["high"] = PR.real & ~PR.all_gone
+PR["mid"] = PR.real * (1 - PR.frac)      # expected value if the detected transit is any one of the observed ones at random
+out.update(P_trials=len(PR), P_baseline=round(rate(PR, "real"), 2), P_t197_worst=round(rate(PR, "low"), 2), P_t197_best=round(rate(PR, "high"), 2), P_t197_expected=round(rate(PR, "mid"), 2), P_caught_with_any_transit_masked=int((PR.real & PR.any_gone).sum()))
 print(json.dumps(out, indent=1))
 (ROOT / "data" / "t197" / "score.json").write_text(json.dumps(out, indent=1))

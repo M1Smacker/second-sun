@@ -48,11 +48,11 @@ for name, w in (("W01", 0.1), ("W05", 0.5)):
     rows, nocam = [], 0
     for camp in ("g2", "g3"):
         base = json.load(open(A / f"baseline-T156-{camp}-V0.json"))
-        rec = {r["trial"]: r for r in json.load(open(A / "records" / f"T156_new-{camp}.json"))}
+        rec = {r["trial"]: r for r in json.load(open(A / "records" / f"T156_old-{camp}.json"))}
         for r in base["rows"]:
             d = rec.get(r["trial"])
-            if d is None:
-                continue
+            if d is None or d["star"] != r["star"]:
+                raise SystemExit("trial mismatch " + str(r["trial"]))
             cm = cam.get((camp, int(d["star"]), int(d["sector"])))
             if cm is None:
                 nocam += 1
@@ -67,6 +67,28 @@ for name, w in (("W01", 0.1), ("W05", 0.5)):
                      R_baseline=round(rate(R, "real"), 2), R_fix124=round(rate(R, "rn"), 2),
                      bg_real=int((B.kind == "real").sum()), bg_real_fix124=int(((B.kind == "real") & ~B.gone).sum()),
                      bg_flip=int((B.kind == "flip").sum()), bg_flip_fix124=int(((B.kind == "flip") & ~B.gone).sum()))
+
+    P_rows = []
+    for camp in ("g2", "g3"):
+        base = json.load(open(A / f"baseline-planets-{camp}-V0.json"))["rows"]
+        rec = {r["trial"]: r for r in json.load(open(A / "records" / f"choosing-{camp}.json"))}
+        for r in base:
+            d = rec[r["trial"]]; assert d["star"] == r["star"]
+            g = []
+            for (tt, _w) in d["observed"]:
+                sec = next((s for s in d["sectors"] if cam.get((camp, int(d["star"]), int(s))) is not None), None)
+                hit = False
+                for s in d["sectors"]:
+                    cm = cam.get((camp, int(d["star"]), int(s)))
+                    rn = count(camp, s, cm, "real", tt, d["star"], w); fn = count(camp, s, cm, "flip", tt, d["star"], w)
+                    old = count(camp, s, cm, "flip", tt, d["star"], 0.1) >= MIN
+                    hit |= (max(rn, fn) >= MIN) and not old
+                g.append(hit)
+            g = np.array(g, bool)
+            P_rows.append(dict(bin=r["bin"], real=r["real"][0], any_gone=bool(g.any()), all_gone=bool(len(g) and g.all())))
+    PR = pd.DataFrame(P_rows); PR["low"] = PR.real & ~PR.any_gone; PR["high"] = PR.real & ~PR.all_gone
+    out[name].update(P_baseline=round(rate(PR, "real"), 2), P_worst=round(rate(PR, "low"), 2), P_best=round(rate(PR, "high"), 2))
+pass
 print(json.dumps(out, indent=1))
 (ROOT / "data" / "t197").mkdir(exist_ok=True)
 (ROOT / "data" / "t197" / "fix124-score.json").write_text(json.dumps(out, indent=1))
