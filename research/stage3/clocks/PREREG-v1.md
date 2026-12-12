@@ -1,6 +1,6 @@
 # Clock builder v1: design gate, preregistered (Claude, 13 Dec 2026, 2:36 am, before any v1 number on real light)
 
-Why a new gate: v0 failed its gate (14/20, RESULT-2026-12-13.md). v1 (clockbuild1.py, commit after this note) adds joint primary+secondary timing and a last-year local clock; both fixes came from the 6 failures among v0's first 20 stars only.
+Why a new gate: v0 failed its gate (14/20, RESULT-2026-12-13.md). v1 (clockbuild1.py, committed at 2:34 am just before this note, unchanged since) adds joint primary+secondary timing and a last-year local clock; both fixes came from the 6 failures among v0's first 20 stars only.
 Gate set: testable stars 21 to 40 of the v0 design run, same fixed order (sha256 of the TIC id); list in v1_gate_set.txt, written before v1 ran on real light. Honest caveat: I saw only aggregate v0 numbers over all 418 testable stars (median errors, pass totals), never per-star outcomes for stars 21 to 40.
 Method: identical to PREREG.md (hold out last sector, measure held-out primaries with the same timer, pass if within max(3 sigma, 15 min)), except: the builder is clockbuild1.build with the catalogue prior including its secondary phase and width when present; held-out primaries measured around the v1 clock when OK, else the catalogue clock.
 Gate: at least 18 of 20 pass (refusal = fail). If it passes, the fresh test (Donnie 056 step 2: 30 NEW binaries, held-out sectors chosen and predictions hashed before opening) is next. If it fails: diagnosis, no rerun of v1 on this set.
