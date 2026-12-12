@@ -55,11 +55,15 @@ def read_meter(sdir=None, files=4, span=600_000):
                 d = json.loads(line)
                 at = dt.datetime.fromisoformat(d["timestamp"].replace("Z", "+00:00")).timestamp()
                 w = {v["window_minutes"]: (float(v["used_percent"]), v.get("resets_at")) for v in d["payload"]["rate_limits"].values()
-                     if isinstance(v, dict) and v.get("window_minutes") in (300, 10080) and v.get("used_percent") is not None}
+                     if isinstance(v, dict) and v.get("window_minutes") in (300, 10080, 43200) and v.get("used_percent") is not None}
             except (ValueError, KeyError, TypeError, AttributeError):
                 continue
             if 300 in w and 10080 in w and (best is None or at > best["at"]):
                 best = {"at": at, "five": w[300], "week": w[10080]}
+            elif 43200 in w and 300 not in w and (best is None or at > best["at"]):
+                # 13 Dec 2026: Ahmed's account is now on the free plan, with ONE 30-day window and no 5-hour or weekly window.
+                # Guard on that window in both slots: --max5h is then the monthly stop line and --week-points the job's monthly points.
+                best = {"at": at, "five": w[43200], "week": w[43200], "month": True}
     return best
 
 
