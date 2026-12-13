@@ -16,3 +16,7 @@ What it means:
 
 ## 056e follow-up (3:48 am)
 Codex 056e reran the fair bench with v1 clock windows added (498 of 633 hosts). Claude checked: the windows DID apply: native control stock alarms 236 -> 205 (-31). But both cuts are unchanged (native 53.4, flipped 13.3) because the cut is the 32nd-highest alarm and the TOP of the native list is untouched: the strongest real-arm alarms are NOT clock-window leaks. Native easy plants still 0/6, flipped 6/6. Open question (NOT TESTED): what makes the top 32 native control alarms (stars without a v1 clock? deep eclipses of other periods? real variability)? Next step for T199: list the hosts and kinds of the top 32 native control alarms (counts only, design stars), then decide the fair-cut design (for example a cut from the flipped arm applied to both, as Petrova does). Codex usage: free plan, about 11% of the month before 056e.
+
+## Top-32 profile (3:50 am, Claude, from 056e saved controls, counts only)
+205 native control stock alarms; the top 32 (scores 56.6 to 632.1) come from only **12 hosts** (up to 7 alarms on one host), and **26 of the 32 are on hosts WITHOUT an OK v1 clock**. So a dozen stars with unmasked deep eclipses set the real arm's cut for the whole bench.
+Fair-cut options for the next T199 brief (Claude and Ahmed choose; not run): (a) bench only hosts with an OK clock (both arms); (b) cap alarms per host before calibration; (c) the flipped arm's cut applied to both arms (Petrova's own design). Preregister one before any rerun.
