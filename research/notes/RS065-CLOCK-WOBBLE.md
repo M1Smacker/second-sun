@@ -29,3 +29,18 @@ So for short outer periods the dynamical term is about 100 times the light-time 
 2. Signal = the COMMON part (primary + secondary)/2; fakes from spots and apsidal motion sit in the DIFFERENCE (primary - secondary). Test: the planet model must fit both with the same phase and amplitude.
 3. Fakes first on our data: measure common and difference scatter against formal errors on design binaries.
 4. False alarms calibrated by shuffled and phase-scrambled series (no paper gives one).
+
+## Papers 3 and 4: Pulley et al. 2022, MNRAS (arXiv:2206.06919) and Pulley et al. 2025 (arXiv:2507.06748v2), ETVs in post-common-envelope binaries
+**Read:** both verbatim from abstract through Section 5 (two offsets each); appendix tables only by summary.
+- 2022: over thirty circumbinary-planet models for 7 PCEBs "fail within a year to accurately predict eclipse times". 2025: 355 new minima; of 18 recent models, 15 "clearly fail", 3 show deviations (NY Vir eclipses about 17 s early), none passes. Conclusion: the hidden-planet hypothesis "looks more and more unlikely"; "ETV modelling based on circumbinary planets alone has yet to succeed."
+- Why: multi-planet fits unstable; extra companions improve fits but not forecasts; baselines too short; unexplained quadratic terms. "Confidence in a model comes from observing at least two circumbinary orbits."
+- Fakes they weigh: apsidal motion (dismissed for PCEBs only because they are circular; NOT dismissible for our 5 to 40 d main-sequence binaries, which can be eccentric); Applegate magnetic cycles (energy ratio over 1 rules it out for faint M-dwarf companions; Claude's inference: a brighter main-sequence secondary has MORE energy available, so for our stars magnetic timing changes are harder to rule out, not easier); spots.
+- Timing: Kwee-van Woerden, ground precision 0.9 to 10 s. **They exclude TESS minima as "highly scattered" (about 300 s spread in one set), blaming 2-min sampling of short eclipses.** Our binaries have long eclipses (hours), so TESS timing should be far better; we measure it ourselves (fakes-first step).
+
+## Design rules added
+5. Forecast test is the only judge: a timing model must predict held-out later visits (the 058 brief already says so; Pulley shows fits without forecasts mean nothing).
+6. Require at least two outer cycles inside the data before calling a periodic residual; with TESS gaps this caps outer periods at about half the covered span.
+7. Fakes to model for main-sequence detached binaries: apsidal motion (difference series), spots (difference series, plus correlation with brightness), magnetic cycles (common series, slow, quasi-periodic: only the forecast test separates them).
+
+## Stint close (3:05 am)
+4 papers read (Getley 2021 full; Borkovits 2016 Secs 2 to 5 start; Pulley 2022 and 2025 through Section 5). 8 tool calls of the 25 cap. Not read: Tran et al. 2013 (spots), Orosz; Borkovits Secs 5.1 to 7. Next: fakes-first measurement on design binaries (common and difference O-C scatter against formal errors).
