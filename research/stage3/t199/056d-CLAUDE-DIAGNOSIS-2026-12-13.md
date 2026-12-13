@@ -13,3 +13,6 @@ What it means:
 2. A fair two-dip test needs the leaks masked first. With a common cut (13.3) the real arm would pass the gate but drown in leak alarms in CHECK.
 3. The Census clock builder (research/stage3/clocks/, building now) is the fix that unblocks T199: rerun the fair bench with clock-builder windows, cut preregistered from the upside-down arm and applied to both arms.
 4. No Codex rerun now (Codex on the free plan; Ahmed 1:52 am: be mindful). Next Codex step for T199 waits for clock-builder windows.
+
+## 056e follow-up (3:48 am)
+Codex 056e reran the fair bench with v1 clock windows added (498 of 633 hosts). Claude checked: the windows DID apply: native control stock alarms 236 -> 205 (-31). But both cuts are unchanged (native 53.4, flipped 13.3) because the cut is the 32nd-highest alarm and the TOP of the native list is untouched: the strongest real-arm alarms are NOT clock-window leaks. Native easy plants still 0/6, flipped 6/6. Open question (NOT TESTED): what makes the top 32 native control alarms (stars without a v1 clock? deep eclipses of other periods? real variability)? Next step for T199: list the hosts and kinds of the top 32 native control alarms (counts only, design stars), then decide the fair-cut design (for example a cut from the flipped arm applied to both, as Petrova does). Codex usage: free plan, about 11% of the month before 056e.
