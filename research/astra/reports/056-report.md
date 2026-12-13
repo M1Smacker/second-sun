@@ -1,4 +1,75 @@
-Fair test verdict for the old 047 engine: NOT QUALIFIED. Native easy recovery was 0/6, so weak plants and CHECK were not run.
+056e calibrated cuts, old to clock-window: native 53.443 to 53.443, flipped 13.336 to 13.336. Easy gate FAILED, 6/12 passed.
+
+# 056e fair bench with clock windows (Codex, runtime model and effort not exposed, 13 Dec 2026 3:44 Kuwait)
+
+**Plain verdict:** the added v1 clock windows did not change either DEV stock cut. The fixed easy gate failed, so weak plants and CHECK were not run.
+**Branch:** astra/056e-fair-bench-clock-windows (no Git writes)
+
+## Findings
+
+1. **CONFIRMED, cuts unchanged:** under the same separate per-sign calibration and budget of 32, the native stock cut was 53.443 before and 53.443 after; the flipped cut was 13.336 before and 13.336 after. Evidence: `data/astra/056/calibration.json` and `data/astra/056/e/calibration.json`. This shows no measured change in these cut order statistics on DEV controls.
+
+2. **CONFIRMED, easy gate failed:** 6 of 12 fixed easy trials passed at score 12 or higher. All 6 flipped trials passed; 0 of 6 native trials passed. Evidence: `data/astra/056/e/easy-checks.json` and `progress.json`. The frozen protocol therefore stopped before weak plants and CHECK.
+
+3. **CONFIRMED, same run inputs:** the existing split, 378 DEV controls, six saved easy placements, and saved DEV plant geometries were reused. The added mask was selected from status-OK v1 clock rows for 498 of the 633 scoped hosts. New controls and outcomes were written under `data/astra/056/e/`; the earlier `data/astra/056/` outputs were read only.
+
+4. **CONFIRMED, limits:** this is the scoped 047 stock comparison with the fixed automatic vetter, not the full production Tier 1 pipeline or official P. The windows were unioned into the common prepared arrays before either sign was inverted. The separate-arm calibration remains as specified in 056e.
+
+5. **UNCERTAIN, why the cuts stayed identical:** the run did not record how many cadences the added windows removed for each file. Identical cuts show no change in the cut values, but do not prove the clock windows were inactive or scientifically ineffective. No post-gate diagnostic light pass was run.
+
+6. **CONFIRMED, runner recovery history:** three harness faults occurred and are disclosed. The first path assertion expected the old output directory. The next continuation tried to read a control that did not exist. The following attempt processed all 378 DEV controls, then tried to read a calibration file that this new run had not created. Each failure and plan receipt is preserved under the private `e/` folder. The corrected continuation reused those 378 controls and recalculated calibration. The final run exited normally with state `unqualified`; no CHECK results exist.
+
+7. **CONFIRMED, static source check:** the generated runner compiled with the project Python 3.12 interpreter, its saved source hash matches the run plan, its output assertion targets `056/e`, and its guard explicitly admits the v1 clock table as a metadata input. This checks the declared setup, not whether every clock window removed the intended cadence.
+
+## What I did NOT check
+
+- Weak-plant recovery, CHECK controls, CHECK plants, or either alarm gate.
+- How many cadences the added windows removed, or a per-star mask-difference audit.
+- Manual or pixel vetting, official Tier 1, official P, or performance beyond this scoped comparison.
+- The 63 hosts outside the scoped comparison, known systems, G1, Fence B, or any private lead.
+- Actual usage panel values. The runtime model and effort were not exposed.
+
+## STOP SIGNS hit
+
+- The easy gate failed, so the preregistered stop was followed. No weak plants or CHECK were run.
+- Two pre-scoring runner failures are disclosed above and preserved under `data/astra/056/e/`. The final run used the corrected code and saved controls; no result was deleted or overwritten.
+- No Git write, frozen production edit, fenced-light access, or external write occurred.
+
+## QUEUE PROPOSALS
+
+- BUILD, Tree node 1.3, T199: review this unchanged-cut and failed native easy-gate result before deciding whether to diagnose the clock-window application. Any follow-up should record per-file additional-mask cadence counts before it opens light, and should not continue to weak plants or CHECK without a newly authorized protocol.
+
+## IDEAS
+
+- Add a counts-only mask-difference receipt for each allowed design file. Cost: a small runner revision and one rerun of DEV controls. It would distinguish a window that removes no new cadences from one that removes cadences without changing the cut. This needs Claude's review and a new brief.
+
+## Disagreements with Claude
+
+None.
+
+## Questions for Ahmed
+
+None. The result is unqualified under the preregistered easy gate.
+
+## Usage
+
+Predicted 25% of the five-hour bar and up to 4 weekly points, bounded by 65 calls. Actual usage is NOT VERIFIED because the usage panel was unavailable. Lesson: a passing guard and completed controls are not enough; continuation state must also distinguish absent outputs from saved outputs before recalibration.
+
+Next: Claude reviews the saved run and decides whether to issue a diagnostic brief, because unchanged cuts do not reveal how many new cadences the windows masked. Cost is a short review with no light processing. Claude must start any follow-up.
+
+---
+
+# Previous 056 report, fair bench without clock windows
+
+## 056e preregistration, fair bench with v1 clock windows
+
+**Change fixed before the run:** the only science change is to add `petrova_mask.windows(t, v1_clock)` for hosts whose v1 clock row has status `OK`, as a union with the existing mask. It is applied to the shared prepared cadence arrays before either sign is inverted. No event cut, threshold, timing, plant placement, split, calibration budget, or grader rule changes. The existing 056 split, the 378 DEV roster, six saved easy placements, and saved plant geometries are reused. New DEV controls are processed under the added mask, and native and flipped cuts are recalibrated separately with the unchanged budget of 32 per sign. All 12 easy trials must pass at score 12 or higher. Weak plants and CHECK run only if that gate passes.
+
+**Output boundary:** all machine output is under `data/astra/056/e/`. The earlier `056/` run is read only. The isolated runner is a copy, with no frozen production files changed. Workload is one foreground process, two Numba threads, BELOW_NORMAL priority, 3 GiB free-memory floor. No concurrent worker is started.
+
+**Predicted use:** 25% of five-hour usage and up to 4 weekly points, bounded by a 65-call cap. Actual usage will be marked NOT VERIFIED if the usage panel is unavailable.
+
+**Run result:** pending.
 
 # 056 fair two-dip bench, node 1.3, T199 part 1
 
