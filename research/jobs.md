@@ -170,3 +170,6 @@ abtsevich_zenodo | zenodo.org | RS-007 research; each logged in research/downloa
 2026-12-14 23:12 Census batches 4 then 5 on Petrova 1.1 (p11), 6 workers (Claude)
 2026-12-14 23:27 Census batches 6 then 7 (fetch + search, Petrova 1.1) (Claude)
 2026-12-14 23:55 Census batches 8 and 9 light prefetch (84 binaries, data/census/lc) (Claude)
+2026-12-15 01:58 Census batches 1, 3, 4 re-run on final Petrova 1.1 (Claude)
+2026-12-15 02:19 Census batches 2 and 5 rerun on Petrova 1.1 after summary fix (Claude)
+2026-12-15 02:28 Census 2 TIC rows for 5,236 Gaia DR4 binaries (MAST, ~1 MB, data/census2_tic_2026-12-15) (Claude)

@@ -2477,3 +2477,4 @@ s039\cbp-archive\pscomppars_cb_flag.csv,RS-039 A4 bench realism: test-planet siz
 2026-12-14,Fresh test 3 training light (30 TTC binaries; SPOC/TESS-SPOC/QLP),MAST via lightkurve,59 MB (143 files),data/clocks/fresh3/lc,T206 fresh test 3
 2026-12-14,Fresh test 3 held-out sectors (30 TTC binaries; QLP/TESS-SPOC/SPOC; retried after MAST connection errors),MAST via lightkurve,~26 MB,data/clocks/fresh3/lc,T206 fresh test 3
 2026-12-14,Census batches 1 to 3 light (SPOC 2-min/TESS-SPOC/QLP; 131 binaries; batch 2-3 still running),MAST via lightkurve,789 MB so far,data/census/lc,Census hunt (Ahmed 8:59 pm)
+2026-12-15T02:29+03,TIC v8 rows for Census 2 pool (5236 stars),MAST Catalogs.query_criteria,~1000000,data/census2_tic_2026-12-15/,Census 2 vetting (Ahmed both 2:08 am),stage3
