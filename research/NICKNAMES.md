@@ -46,3 +46,4 @@ Rule: in chat and on the book, every item is called by its nickname. The number 
 | pair-rescue lane | D6-2 |
 | eye-review pre-check | FIX 106 |
 | Census Gaia join fixes | FIX 105, FIX 107 |
+| T204 | phase seed | secondary phase seed for the joint clock (14 Dec 2026) |

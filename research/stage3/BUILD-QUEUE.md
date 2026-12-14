@@ -195,3 +195,6 @@ QLP sectors 56 on carry SYS_RM_FLUX; real transits keep their depth there (4 of 
 
 ## T203 (node 1.5; filed 14 Dec 2:27 pm by Claude): triple flag (timing third body) for the Census list
 From the 19 timing-oddity binaries (research/stage3/t200/ODD19-RESULT-2026-12-14.md): ~7 show third-star timing swings. Rule in research/stage3/t200/triple_flag.py (fixed before the full run, shaped after seeing the 19): 9 of 204 design binaries flagged 'timing third body', 2 'timing apsidal'. Use: a Census column (a third star moves the clock, can crowd a planet's stable zone, and needs per-year clocks). Next: run on Census stars once their eclipses are timed; Gaia NSS orbits cross-check when the Gaia archive is back. Status: built, not yet in the Census table.
+
+## T204 (node 3.3; filed 14 Dec 4:27 pm by Claude): secondary phase seed for the joint clock
+The builder's joint fit searches for the secondary near the prior phase (0.5 when unknown); an eccentric secondary at 0.44 on a 31.7 d binary is missed and the star is refused. Seed phase from T197 secondary.csv (or a wide fold search) before the joint fit; measure how many of the 9 fresh-test refusals and the design refusals become OK clocks; rerun the mutation check and the fresh predictions are NOT re-scored (that test is spent).

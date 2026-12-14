@@ -38,6 +38,20 @@ def test_long_period_needs_secondaries():
     assert abs(r1["phs"] - 0.5) < 0.01, r1["phs"]
 
 
+def test_joint_is_precise_not_just_wide():
+    """Added 14 Dec 2026 after a mutation check: a wrong period passed the old test because the error bars
+    inflated (scatter 2.5 -> 52 min, window 108 min). On clean made-up light the joint clock must be TIGHT."""
+    P, T0 = 31.7, 1403.0
+    t, f = light(P, T0, [1400, 1750, 2100, 2450], phs=0.44, d2=0.006)
+    r = C1.build(t, f, dict(P=P, T0=T0 + 0.05, wp=0.2, phs=0.44, ws=0.2))   # prior knows the secondary phase (T197 or catalogue)
+    assert r["status"] == "OK" and "joint" in r["flags"][0], r
+    ok, err, sig = pred_ok(r, P, T0, 3150)
+    assert ok and abs(err) < 15 and sig < 20, (err, sig)
+    assert r["rms_min"] < 10, r["rms_min"]
+    assert abs(r["phs"] - 0.44) < 0.01, r["phs"]
+    assert 0 < r["eT0"] < 0.01 and 0 < r["eP"] < 1e-3, (r["eT0"], r["eP"])
+
+
 def test_nonlinear_timing_local_clock():
     P, T0, q = 7.3, 1410.2, 7.2e-7          # about 1 h of curvature across the span
     sec = [1400, 1750, 2100, 2450]
