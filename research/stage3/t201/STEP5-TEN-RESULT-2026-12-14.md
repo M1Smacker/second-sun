@@ -1,0 +1,8 @@
+# T201 other ten fresh binaries: search result (Claude, 14 Dec 2026, 7:23 pm)
+**Plain verdict: found nothing.** Real tier-1 events: 0. Upside-down tier-1: 1 (a 3 h, SNR 7.9 bump in TESS-SPOC light; a false-alarm control, not a candidate).
+Run: pinned Petrova 1.0 copy (T205, PINNED-HASH 835ee253db32bf1d), set c_t201b, `research/stage3/t201/run_ten.sh` under LOCK REVISION 1. Download 155 files, 125 MB (logged).
+Clocks (fresh_run FRESH=t201g, predictions committed before timing): 9 OK, 1 REFUSE; held-out testable 6, PASS 6 (gate 6), untestable 3; median |error| 1.7 min (catalogue 3.0). One local clock erred -188.5 min (catalogue +2.9) but stayed inside its 607 min window: the same pattern as T206 (fresh test 2); v1c would use the all-years period.
+Search: 70 groups (38 SAP twins), 67 manifest star-sectors; FIX 118 guard clean (0 problems). Primary events: real tier 2 78, tier 3 1; upside-down tier 1A 1, tier 2 29.
+Sensitivity (Petrova audit, best product per star-sector): injected dip found in 56 of 67 star-sectors, 9 of 10 stars (TIC 6926230: 0 of 6, noise too high, median 7-sigma radius 19.9 R_earth). A 6 Earth-radius planet is visible (rmin7 <= 6) in only 9 of 67 star-sectors; median rmin7 9.2 R_earth (the first five: 22 of 44). These ten are less sensitive than the first five.
+Tier 2 real 78 vs upside-down 29 repeats the first five's asymmetry (37 vs 15); same reading expected (uncorrected light, LIKELY), not re-binned here.
+All fifteen T201 binaries: 0 real tier-1 survivors after vetting (first five: one closed as off-target). Label: CONFIRMED (counts). Event rows: data/t201/tier1_events_c_t201b_PRIVATE.csv (not committed).
