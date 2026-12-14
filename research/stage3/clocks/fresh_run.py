@@ -1,5 +1,6 @@
 """Fresh 30-star clock test (PREREG-fresh.md). Modes: fetch-train | predict | fetch-heldout | measure. Claude, 14 Dec 2026."""
-import sys, os, pathlib, shutil, hashlib, glob
+import sys, os, pathlib, shutil, hashlib, glob, socket
+socket.setdefaulttimeout(120)      # 7:07 pm: a MAST socket hung another fetch for 15 min
 import numpy as np, pandas as pd
 ROOT = pathlib.Path(r"D:\second-sun"); sys.path[:0] = [str(ROOT / "research/stage3/clocks"), str(ROOT / "research/stage3/t197"), str(ROOT / "pipeline")]
 import petrova_mask as PM, clockbuild as C, clockbuild1 as C1, run_t197 as L
