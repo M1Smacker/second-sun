@@ -1,3 +1,6 @@
+## LATEST 15 Dec 2026, 2:46 am
+- Census 2 vetting: 3,439 eligible new DR4 binaries (2,213 with P >= 7 d; 1,154 where a 6 R_earth planet shows >= 500 ppm), ~23 GB. Draft ranked list data/census2_tic_2026-12-15/c2_draft.csv. Next: TESS sector counts, lock file, first fetch batch. Lead TIC 286779918 next: orbit plausibility, third-transit search. Re-hunt running (set 1).
+
 ## LATEST 15 Dec 2026, 2:44 am
 - CENSUS 1 COMPLETE: batches 8 (0 real, 5 upside-down) and 9 (0, 0) done, guards 0 problems. File research/stage3/census/CENSUS1-COMPLETE-2026-12-15.md. Lead TIC 286779918: Gaia RUWE 1.045, no multi-peak: clean. Open: orbit plausibility, third-transit search, batch 2 traces (71300039, 358543427), batch 8 upside-down mining, Census 2 ranking (TIC rows done). Re-hunt chain (b61efqkyk) now starting set 1.
 
