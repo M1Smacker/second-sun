@@ -120,7 +120,18 @@ TESS's four cameras watch a 24 by 96 degree strip of sky, a sector, for about 27
 </details>
 </div>
 
+<div class="tw-prob" data-answer="1|one" data-tol="0.01" data-hints='{"3":"That is how many 10-minute steps fit in 30 minutes. One picture every 30 minutes: how many can land inside one 10-minute step?"}' data-why="With one picture every 30 minutes, a 10-minute step holds at most 1 point, so a rule that needs 2 points per step throws the whole sector away." markdown>
+**5.** Our research code once averaged light into 10-minute steps and kept a step only if it held at least 2 points. In first-year light with one picture every 30 minutes, at most how many points can one 10-minute step hold?
+
+<details class="tw-sol" markdown><summary>Worked solution</summary>
+
+At most 1, because pictures are 30 minutes apart. So no step reached 2 points, and every 30-minute sector was silently dropped: 2,482 of 9,729 sectors on our design stars until the bug was found on 14 Dec 2026. Count every skip.
+
+</details>
+</div>
+
 ## Sources
 
 - The cameras, strip, pixel size, colours and data sending: NASA HEASARC, "TESS Telescope Information" ([page](https://heasarc.gsfc.nasa.gov/docs/tess/telescope_information.html), read 24 Nov 2026): four cameras, "a combined field-of-view (FOV) of 24x96 degrees (known as an observing sector)"; 21 arcsecond pixels; bandpass 600 to 1000 nm; data "downlinked every 13.7 days at orbit perigee", in 4-hour sessions.
 - Our own files (`book/tools/lesson_plots_u5b.py`, 24 Nov 2026): sector 46 of TIC 172900988 (SPOC 2-minute light, MAST): 120 s cadence, raw gap 1.39 days, usable gap 2.74 days, usable span 25.98 days. The TESS Science Office 2-minute target lists for sectors 1 to 111 (tess.mit.edu, downloaded 4 Nov 2026): targets per sector, hemispheres, 601,177 distinct stars. Full-frame cadence eras from our own downloads (`research/stage3/Q5-LOST-READS-2026-11-04.md`).
+- Problem 5: FIX 126 loader bug, 14 Dec 2026 (`research/stage3/t197/test_loader_cadence.py`; counts from the T197 rerun).
