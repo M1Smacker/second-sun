@@ -125,8 +125,19 @@ A circumbinary planet circles both stars of a pair, far outside their own orbit,
 </details>
 </div>
 
+<div class="tw-prob" data-answer="none|0|zero|no|none of them" data-hints='{"all":"Think about how faint each planted dip was: far below what one transit can show."}' data-why="Adding two transits only helps when each one is already close to visible; our planted dips were too faint and the fair cut kept false alarms out, so none got through." markdown>
+**5.** On 14 Dec 2026 we planted 846 faint circumbinary transits into real binary light and tried adding pairs of dips together, with the same cut for real and upside-down light. How many did it find?
+
+<details class="tw-sol" markdown><summary>Worked solution</summary>
+
+**None.** The two-dip search raised no false alarms on held-back stars, but it also caught none of the faint plants, so it was not added to the search. A fair test that says no is still a result.
+
+</details>
+</div>
+
 ## Sources
 
 - The two dips: TESS sector 21, QLP full-frame light of TIC 172900988 (30-minute points), MAST; the same plots and measurements as lesson 1.4 (`book/tools/lesson_plots.py`). Our 30-minute points stay below half depth for about 7.5 and 6.0 hours.
 - The system and the dips: Kostov et al. 2021, AJ 162, 234 ([arXiv 2105.08614](https://arxiv.org/abs/2105.08614), read 23 Nov 2026): the planet "transited the primary star and then 5 days later it transited the secondary star"; dip depths "about 3,000 ppm" and lengths "about 0.4 days and about 0.27 days" (section 2.1); planet radius 11.25 Earth radii (abstract); orbit about 189 to 204 days (abstract); star radii 1.384 and 1.312 Suns (Table 5).
 - The Sun's radius 696,000 km and 1 AU = 149.6 million km: IAU nominal values (the IAU 2015 resolution B3 gives 695,700 km; we round). Circumbinary transits that change in timing and length, and an orbit whose tilt slowly turns: Doyle et al. 2011, "Kepler-16: A Transiting Circumbinary Planet", Science 333, 1602 ([abstract](https://ui.adsabs.harvard.edu/abs/2011Sci...333.1602D/abstract)), in our own words.
+- Problem 5: Codex 058b two-dip weak-plant test, 14 Dec 2026 (`research/astra/reports/058b-report.md`; counts rechecked by Claude from `data/astra/058/weak-check/DEV-plants.json`).
