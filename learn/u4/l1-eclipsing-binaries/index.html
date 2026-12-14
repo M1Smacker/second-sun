@@ -1963,6 +1963,13 @@
 <p><strong>Yes.</strong> Both eclipses moved the same way by the same amount: the whole pair is being carried around by something else. Apsidal motion (the oval orbit slowly turning) moves them in opposite directions, and starspots shift them in opposite directions too. On 14 December 2026, 7 of 19 binaries with odd eclipse times showed exactly this same-direction swing, and <a href="../../../glossary/#gaia">Gaia</a> saw 3 of them drift on a curve across the sky (field note of 14 Dec 2026).</p>
 </details>
 </div>
+<div class="tw-prob" data-answer="1.89|1.9" data-hints="{&quot;0.17&quot;:&quot;That is the distance to the halfway point, where the filter wrongly expects the eclipse. Use 0.605.&quot;,&quot;0.096&quot;:&quot;That is in orbit fractions. Multiply by the 19.66-day period.&quot;}" data-tol="0.03" data-unit="days" data-why="(0.605 - 0.509) x 19.66 = 1.89 days.">
+<p><strong>7.</strong> A binary's period is 19.66 days and its second eclipse sits at 0.605 of the orbit. A planet's dip falls at 0.509. How many days is the dip from the real second eclipse?</p>
+<details class="tw-sol">
+<summary>Worked solution</summary>
+<p><span class="arithmatex">\((0.605 - 0.509) \times 19.66 = 0.096 \times 19.66 \approx 1.89\)</span> days. Far from any eclipse. But a filter that assumes the second eclipse is at 0.5 sees the dip only <span class="arithmatex">\(0.009 \times 19.66 = 0.17\)</span> days away and <a href="../../../glossary/#flag">flags</a> it. This happened to a real planet, TIC 172900988 b.</p>
+</details>
+</div>
 <h2 id="sources">Sources<a class="headerlink" href="#sources" title="Permanent link">&para;</a></h2>
 <ul>
 <li>The light: TESS sectors 44 to 47, SPOC 2-minute light curves of TIC 172900988 (PDCSAP flux, quality flags removed), from MAST, as in lessons 1.1 and 2.1.</li>
@@ -1972,6 +1979,7 @@
 <li>The first-order timing rule (the secondary's shift from half an orbit is about (2/pi) e cos(omega) for a nearly edge-on orbit): the standard result found in eclipsing-binary texts, for example Kallrath and Milone, "Eclipsing Binary Stars: Modeling and Analysis" (Springer). Eclipses, primary and secondary, and Kepler's second law: OpenStax Astronomy 2e, chapters 3 and 18 (<a href="https://openstax.org/details/books/astronomy-2e">the book</a>, CC BY-NC-SA 4.0), in our own words.</li>
 <li>Earth's eccentricity 0.0167: NASA Earth fact sheet (<a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html">nssdc.gsfc.nasa.gov</a>).</li>
 <li>Third-star timing check (problem 6): Claude's study of 19 design binaries, 14 Dec 2026 (<code>research/stage3/t200/ODD19-RESULT-2026-12-14.md</code>); same-direction versus opposite-direction shifts from Borkovits et al. 2016, MNRAS 455, 4136, section 2 (read 13 Dec 2026).</li>
+<li>TIC 172900988 b's transit flagged by the phase-0.5 assumption: our own census-runner control, <code>research/stage3/census_runner/KNOWN-CONTROL-2026-12-14.md</code> (14 Dec 2026); binary from Kostov et al. 2021 (arXiv 2105.08614).</li>
 </ul>
 <nav aria-label="Lessons" class="tw-pn">
 <p><a class="tw-prev" href="../../u3/l4-doppler/" rel="prev"><small>Previous</small> 3.4 Doppler: weighing stars, finding planets by their wobble</a></p>
@@ -2017,7 +2025,7 @@
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Book 3.18.2 · Text CC BY 4.0, code MIT. Work in progress, not announced.
+      Book 3.18.3 · Text CC BY 4.0, code MIT. Work in progress, not announced.
     </div>
   
   
