@@ -9,6 +9,19 @@ run = {"g2": "r1dev_g2_seen_bcd29c7aabb0", "g3": "r1dev_g3_seen_bcd29c7aabb0"}[S
 r1 = pd.read_csv(ROOT / "targets/r1_targets.csv", comment="#"); seen = r1[(r1["list"] == S) & (r1.design_seen == 1)].set_index("tic")
 ev, _ = R.load(str(C.DS.RUNS / run / "groups"))
 E = ev[ev.primary & ev.tic.isin(seen.index) & (ev.snr >= 7)].copy()
+if os.environ.get("TRUE_PHASE") == "1":            # 7:59 pm: c5 from the measured secondary phase (FIX 114), as the D6-2 prereg must use
+    import petrova_mask as PM
+    phs = {}
+    for c in ("g2", "g3"):
+        phs.update({int(t): r["phs"] for t, r in PM.load_catalogue(c, ROOT / "targets/r1_targets.csv").items() if np.isfinite(r.get("phs", np.nan))})
+    eph = C.Ephem(pd.read_csv(C.TARGETS, comment="#"), C.eb_widths())
+    def d_true(tic, c):
+        best = np.inf
+        for t0, P, _ in eph.by.get(int(tic), []):
+            ph = ((c - t0) / P) % 1.0; s2 = phs.get(int(tic), 0.5)
+            best = min(best, min(ph, 1 - ph) * P, abs(((ph - s2 + 0.5) % 1.0) - 0.5) * P)
+        return best
+    E["c5"] = [d_true(t, c) < C.PH_D for t, c in zip(E.tic, E.center)]
 E["veto"] = E.flipmatch | E.burst | E.c5 | E.repeater | E.ecl_overlap | E["flags"].astype(str).str.contains("momentum dump")
 out = []
 for k in ("real", "flip"):
