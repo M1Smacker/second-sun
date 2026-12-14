@@ -1,3 +1,6 @@
+## LATEST 15 Dec 2026, 2:51 am (Ahmed 2:49 am: "investigate it, keep me in the loop completely"; he is very excited, knows 100 checks remain)
+- Lead TIC 286779918 deep checks: TESS sectors 19, 59, 73, 86 (all in hand). Dips: 3.6 to 4.0 h, 6,400 to 7,000 ppm, same in both; V-like shape (grazing; UNCERTAIN at 30-min cadence). 24 linear periods 37 to 1,112 d fit with no transit in 73/86. Next: binary eclipse timing across 4 sectors (third-body mass), which star is crossed, then two keys. Notes data/census/LEAD-286779918-2026-12-15.md.
+
 ## LATEST 15 Dec 2026, 2:46 am
 - Census 2 vetting: 3,439 eligible new DR4 binaries (2,213 with P >= 7 d; 1,154 where a 6 R_earth planet shows >= 500 ppm), ~23 GB. Draft ranked list data/census2_tic_2026-12-15/c2_draft.csv. Next: TESS sector counts, lock file, first fetch batch. Lead TIC 286779918 next: orbit plausibility, third-transit search. Re-hunt running (set 1).
 
