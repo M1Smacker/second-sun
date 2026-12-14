@@ -360,3 +360,4 @@ Reading: porting and re-using existing scripts ran 0.2 to 0.4 of the estimate ag
 | 14 Dec 2026 2:35 pm | 95% day blocks 1, 5, 6, 7 + RS-066 + T203 + combo emulation + field note | build+research | weekly 64% -> 67% (1:48 to 2:32 pm) | Opus 5.5 |
 | 2026-12-14 3:00 pm | Opus 5.5 | 057b audit+merge, 058 merge, 058b brief (cache copy 1.1 GB), combo arms, book 3.18.0 publish, fresh_run MJD fix | weekly 67% -> 69% | fence report read late on 057b (benign); MJD bug caught before predict |
 | 2026-12-14 6:15 pm | Claude Opus 5.5 | FIX 127 filed + study arm launched; T197 rerun scored; arm A run 2 read; T204 v1b built + tested; T205 census runner built + gate 9/9; T201 lock + download | build+runs | weekly 73 -> 75 (5h 85) | after Ahmed 6:02 pm 'never idle' |
+| 2026-12-14 6:59 pm | Claude Opus 5.5 | fresh2 result, T206 v1c (not blind), FIX 124 null, T192 prereg, D6-4 start, fresh3 prereg, field note + l4 problem | weekly 77 -> 79 |
