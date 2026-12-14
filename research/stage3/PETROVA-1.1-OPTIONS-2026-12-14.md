@@ -14,3 +14,9 @@ Claude's lean: use A as a Census vetting aid (fewer alarms to check by eye), kee
 
 ## Option C measured (7:02 pm): FIX 127 study arm (059f, patch confirmed in the copy: bin = max(wp/3, 0.5 h, 3 x cadence))
 T156: 888 -> 887 (g2 789 -> 788, g3 99 -> 99; lost 1, gained 0; the lost plant is an 11 h, 8,489 ppm single crossing on TIC 233120979, trial 475). No gain: the dead repeat lane is real but the bench planets do not sit where it matters. Under the Tree rule (more planets, not more alarms) C is NOT adopted for 1.1; FIX 127 stays open as a correctness fix to fold into any later version that changes petrova_mask anyway. Option D (v1b) was also neutral; FIX 123 arm running (059g).
+
+## FIX 123 measured (7:33 pm; 059g arm, Donnie's finite-score-first patch in detect_v2 and stage2_search)
+T156: 888 -> 888 (g2 789, g3 99; lost 0, gained 0). Identical: no bench planet's box score was infinite. Correctness fix with no measured effect; not a 1.1 reason on its own; keep for the next version.
+
+## FIX 114 arm launched (7:33 pm; 059h, true secondary phase in c5 and eclipse overlap)
+Reason: the census-runner control showed the frozen c5 flagging TIC 172900988 b's best transit (phase 0.509, true secondary 0.605); 194 of 537 design clocks have the c5 zone on empty orbit. Patch unit-checked (0 changes on 4,000 points where the secondary is at 0.5).
