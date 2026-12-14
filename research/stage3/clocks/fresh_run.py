@@ -3,7 +3,7 @@ import sys, os, pathlib, shutil, hashlib, glob
 import numpy as np, pandas as pd
 ROOT = pathlib.Path(r"D:\second-sun"); sys.path[:0] = [str(ROOT / "research/stage3/clocks"), str(ROOT / "research/stage3/t197"), str(ROOT / "pipeline")]
 import petrova_mask as PM, clockbuild as C, clockbuild1 as C1, run_t197 as L
-F = ROOT / "data/clocks/fresh"; LC = F / "lc"; sel = pd.read_csv(F / "selection.csv")
+FRESH = os.environ.get("FRESH", "fresh"); F = ROOT / "data/clocks" / FRESH; LC = F / "lc"; sel = pd.read_csv(F / "selection.csv")
 AUTH = ("SPOC", "TESS-SPOC", "QLP")
 
 
@@ -69,12 +69,12 @@ def predict():
         print(r.tic, b.get("status"), flush=True)
     p = pd.DataFrame(rows); p.to_csv(F / "predictions.csv", index=False)
     h = hashlib.sha256(open(F / "predictions.csv", "rb").read()).hexdigest()
-    open(ROOT / "research/stage3/clocks/PREDICTIONS-HASH.txt", "w").write(f"sha256 of data/clocks/fresh/predictions.csv: {h}\n"); print("hash", h)
+    open(ROOT / f"research/stage3/clocks/PREDICTIONS-HASH{'' if FRESH == 'fresh' else '-' + FRESH}.txt", "w").write(f"sha256 of data/clocks/{FRESH}/predictions.csv: {h}\n"); print("hash", h)
 
 
 def measure():
     p = pd.read_csv(F / "predictions.csv"); out = []
-    assert hashlib.sha256(open(F / "predictions.csv", "rb").read()).hexdigest() in open(ROOT / "research/stage3/clocks/PREDICTIONS-HASH.txt").read()
+    assert hashlib.sha256(open(F / "predictions.csv", "rb").read()).hexdigest() in open(ROOT / f"research/stage3/clocks/PREDICTIONS-HASH{'' if FRESH == 'fresh' else '-' + FRESH}.txt").read()
     for tic, g in p.groupby("tic"):
         t, f = load(tic, only=int(g.heldout.iloc[0])); row = dict(tic=tic, clock=g.clock.iloc[0], status=g.status.iloc[0])
         if t is None:
