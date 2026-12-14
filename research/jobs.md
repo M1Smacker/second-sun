@@ -164,3 +164,8 @@ abtsevich_zenodo | zenodo.org | RS-007 research; each logged in research/downloa
 2026-12-14 20:37 design clocks v1d (seed + all-years period), data/clocks/clocks_all_v1d.csv (Claude)
 2026-12-14 20:40 T192 short-dip arms 059j/059k/059l (T156 harness, 3 runs) (Claude)
 2026-12-14 21:01 Census batch 1 (31 strongest binaries): MAST light download (~400 MB expected, data/census/lc), v1c clocks, frozen Petrova 1.0 search (Claude)
+2026-12-14 21:03 Census batch 2 light prefetch (50 binaries, ~600 MB expected, data/census/lc) (Claude)
+2026-12-14 21:26 Census batch 3 light prefetch (50 binaries, data/census/lc) (Claude)
+2026-12-14 21:50 Census batches 4 and 5 light prefetch (100 binaries, data/census/lc) (Claude)
+2026-12-14 23:12 Census batches 4 then 5 on Petrova 1.1 (p11), 6 workers (Claude)
+2026-12-14 23:27 Census batches 6 then 7 (fetch + search, Petrova 1.1) (Claude)

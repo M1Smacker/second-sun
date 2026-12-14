@@ -40,7 +40,7 @@ best["tbin"] = pd.cut(best.tmag, [0, 11, 12, 13, 14], labels=["<11", "11-12", "1
 g = best.groupby("tbin", observed=True)
 print("\nby brightness (best product): star-sectors, median noise at 6.5 h (ppm), median noise factor beta, median min planet R_earth, % injected recovered")
 print(pd.DataFrame({"n": g.size(), "noise_ppm": g["noise_6.5h_ppm"].median().round(0), "beta": g.beta.median().round(2),
-                    "rmin": g.rmin7_rearth.median().round(1), "inj%": (g.inj_found.mean() * 100).round(0)}).to_string())
+                    "rmin": g.rmin7_rearth.median().round(1), "inj%": (g.inj_found.apply(lambda v: pd.to_numeric(v, errors="coerce")).astype(float).mean() * 100).round(0)}).to_string())
 print(f"overall beta median {best.beta.median():.2f} (quartiles {best.beta.quantile(.25):.2f} to {best.beta.quantile(.75):.2f})")
 
 print("\nproduct noise ratios on the SAME star-sector (median of QLP or TESS-SPOC noise / SPOC noise):")
