@@ -1,0 +1,6 @@
+# T201 first five, step 3: clock forward test (Claude, 14 Dec 2026, 6:28 pm)
+Predictions locked first: commit "T201 first five: held-out eclipse predictions locked" (sha256 ac2a8d31...), then timed.
+- Builder clocks 3 of 5 (263931812, 395182898, 262126225): all PASS on the held-out sector (errors -1.9, +2.3, -3.0 min; catalogue-style clock errors -29.8, +1.8, -9.5 min).
+- Refused 2 (451596415, 160268701): the T0 seed from the training fold was wrong. 451596415: 0 primaries and 9 'secondaries' timed, so the deepest fold bin was not the primary (e = 0.34, the true primary sits elsewhere in phase). 160268701: 0 and 0, so seed and/or period drift over ~1,600 d (about 145 cycles) missed both eclipses. Held-out untestable for both.
+- Summary line printed 'centre inside 1/3' but the table shows True for all 3 (aggregation bug in fresh_run's print on object dtype; the table is right). Filed as a small fix to make.
+Readiness reading: where the builder makes a clock it holds (3/3); the weak link is the starting clock for stars without a published epoch (2/3 of those failed). Planned revision (lock BEFORE the other ten): seed by a box search over phase and a small period grid (+-3 catalogue sigma) on the training light, primary = deeper of the two strongest eclipses. The first five are then NOT blind validation of that revision.
