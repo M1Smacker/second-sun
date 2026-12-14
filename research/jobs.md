@@ -157,3 +157,5 @@ abtsevich_zenodo | zenodo.org | RS-007 research; each logged in research/downloa
 2026-12-14 18:36 T201 other ten: MAST light download (SPOC 2-min, TESS-SPOC, QLP), data/t201/lc (Claude)
 2026-12-14 18:47 D6-4 TIC metadata for Census union (24,902 TICs, MAST catalog query, few MB) -> data/census_depth (Claude)
 2026-12-14 18:57 FIX 123 study arm (finite-score-first) T156 1,986 plants, harness 059g, output data/astra/059g (Claude)
+2026-12-14 19:05 Fresh test 3 training light (30 TTC binaries, SPOC/TESS-SPOC/QLP, MAST, ~100 MB) -> data/clocks/fresh3 (Claude)
+2026-12-14 19:17 T201 other ten: run_ten.sh (BLS seed, clocks, prep, pinned Petrova search, FIX 118 guard) (Claude)
