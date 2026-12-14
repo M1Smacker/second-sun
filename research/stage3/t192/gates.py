@@ -37,3 +37,4 @@ print(f"short plants found: A {na} B {nb} of {len(k)} (gain {100*gain:.1f}%; B-A
 print(f"standard T156 found: frozen {nf}, short-box grid {nl} -> gate 2 {'PASS' if g2 else 'FAIL'}")
 print(f"upside-down tier-1 background events: A {fa} B {fb} -> gate 3 {'PASS' if g3 else 'FAIL'}")
 print("VERDICT:", "ADOPT for 1.1" if (g1 and g2 and g3) else "NOT ADOPTED")
+# Self-test 8:53 pm on finished arms: found('059g') = 888 of 1,986 (matches compare_arm_a); flip_tier1 059g 158, 059h 157 (FIX 114 alarm-neutral, agrees).
