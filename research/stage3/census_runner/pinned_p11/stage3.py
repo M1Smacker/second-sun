@@ -121,7 +121,7 @@ def add_pdc(a):
     `pdc_snr`; NaN where the PDCSAP curve has no score there (PDC dropped those cadences): then the check says nothing."""
     p, paths, best = a
     g = json.load(open(p))
-    if g.get("pdc_check") == "v7u":
+    if g.get("pdc_check") == "v7w":
         return p
     prods = {}
     for q in paths:
@@ -136,8 +136,10 @@ def add_pdc(a):
         P = {1: S2.Prod(d["t"], d["f"]), -1: S2.Prod(d["t"], d["f"], -1)}
         for e in g["events"]:
             if e["product"] == best + "-SAP":
-                e["pdc_snr"] = P[1 if e["kind"] == "real" else -1].snr_near(e["center"], e["dur_h"])
-    g["pdc_check"] = "v7u"
+                cc, sn, _ = P[1 if e["kind"] == "real" else -1].scores(e["dur_h"])      # FIX 130 (Census Petrova 1.1, 15 Dec 2026): match the PDCSAP dip within
+                sel = (np.abs(cc - e["center"]) < max(1 / 24, e["dur_h"] / 96)) & np.isfinite(sn)   # +-max(1 h, dur/4), not +-(dur/2 + 0.1 d): a feature 4.8 h away had 'confirmed' two SAP-only leads
+                e["pdc_snr"] = float(np.max(sn[sel])) if sel.any() else np.nan
+    g["pdc_check"] = "v7w"
     json.dump(g, open(p, "w"), default=lambda o: None if o != o else float(o))
     return p
 

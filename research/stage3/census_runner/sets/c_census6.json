@@ -1,0 +1,1 @@
+{"DATA": "data/census/b6/lc", "TARGETS": "data/census/b6/chain_targets.csv", "AUDIT": "data/census/b6/audit", "RUNS": "data/census/b6/runs", "PREP": "data/census/b6/prep", "TIC_LIST": "data/census/b6/stars.csv"}

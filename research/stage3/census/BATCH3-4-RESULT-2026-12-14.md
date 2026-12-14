@@ -23,3 +23,8 @@ Cost: 4.1% of clean observing time (2.6% at 0.25 d), 400 G2 files. Decisive: the
 ## FIX 129 (momentum-dump zone 0.5 d -> 0.6 or 0.75 d) tested: NO GAIN, not adopted (15 Dec, 12:09 am)
 Motivated by both SAP leads sitting 12.1 h and 12.3 h before a dump (zone ends at 12 h). Seen G2+G3 tier-1: 0.5 to 0.6 d before a dump real 2 of 123, upside-down 2 of 70; 0.5 to 0.75 d real 6 of 123, upside-down 3 of 70 (same rate). Known planet transits are 37 to 194 h from a dump (unaffected either way). `dump_edge.py`. CONFIRMED (counts).
 Note: pdc_snr passed both SAP leads (9.1 and 6.2) although the hourly PDCSAP shows no dip; why the PDC check measures a dip there is NOT TESTED yet (filed as a question).
+
+## FIX 130 ADOPTED into Census Petrova 1.1 (15 Dec, 12:11 am; label p11_fix114_d65_ramp05_pdc1h)
+Defect: the v7 PDC check (a SAP-only dip must show in the PDCSAP flux of the same file) took the best PDCSAP SNR within +-(dur/2 + 0.1 d). For both batch 3 SAP leads it matched a different feature 4.8 h away (SNR 9.13 and 6.17); at the dip itself PDCSAP read -3.05 and -7.80 (brighter). Fix: match within +-max(1 h, dur/4); tag v7w.
+Test (seen G2+G3 tier-1 SAP-product events, `pdc_window.py`): drops real 2 of 7, upside-down 0 of 2. Known planet unaffected (its transit is a QLP PDC event, not SAP-only). T156 bench NOT rerun (hunt mode).
+Batch 3 after re-running the PDC pass: real tier-1 0, upside-down 1. Batch 6 ran with the old check (re-run its PDC pass); batches 7 on use FIX 130.
