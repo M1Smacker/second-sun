@@ -139,6 +139,16 @@ Same radius, so \(T^4 = 16\), and \(T = 2\): twice as hot, about 11,500 K. A blu
 </details>
 </div>
 
+<div class="tw-prob" data-answer="500|0.0005" data-tol="0.03" data-unit="ppm" data-hints='{"1230":"Divide by 2.46 twice: the dip follows the area, which goes as the radius squared.","7444":"A bigger star makes a smaller dip, not a bigger one."}' data-why="3,026 / 2.46 squared = 3,026 / 6.05 = 500 ppm." markdown>
+**5.** A planet 6 times Earth's width dims a Sun-sized star by 3,026 ppm. Among our 1,000 brightest new binaries the typical star is 2.46 times the Sun's width. How deep is the same planet's dip there, in ppm?
+
+<details class="tw-sol" markdown><summary>Worked solution</summary>
+
+\(3{,}026 / 2.46^2 = 3{,}026 / 6.05 \approx 500\) ppm. Bright stars are often bright because they are big, and big stars hide small planets. That is why the Census ranks stars by dip size against noise, not by brightness: the 1,000 brightest and the 1,000 with the deepest dips share only 10 stars.
+
+</details>
+</div>
+
 ## Sources
 
 - Star radii and temperatures: Kostov et al. 2021, the discovery paper ([arXiv 2105.08614](https://arxiv.org/abs/2105.08614)); radii from its abstract, temperatures \(6050 \pm 100\) K and \(5983 \pm 100\) K from its stellar properties table (read 15 Nov 2026).
@@ -146,3 +156,4 @@ Same radius, so \(T^4 = 16\), and \(T = 2\): twice as hot, about 11,500 K. A blu
 - Proxima Centauri is a red dwarf at visual magnitude about 11, far below the naked-eye limit of about 6 (to be confirmed by the fact-check).
 - \(L \propto R^2 T^4\) (the Stefan-Boltzmann law): any introductory text, for example OpenStax Astronomy 2e, chapter 5 "Radiation and Spectra" ([the book](https://openstax.org/details/books/astronomy-2e), CC BY-NC-SA 4.0).
 - Different overlap at the two eclipses of an oval orbit: Winn 2010, "Transits and Occultations" ([arXiv 1001.2010](https://arxiv.org/abs/1001.2010)), where the crossing offsets of the two eclipses differ by the orbit's shape. That this, and not temperature, explains most of the depth difference here is our own reasoning from the paper's numbers (15 Nov 2026).
+- Brightest 1,000 union binaries (median radius 2.46 Suns) and deepest-dip 1,000 overlapping in 10: our own count, `research/stage3/census_union/D6-4-RESULT-2026-12-14.md` (14 Dec 2026).
