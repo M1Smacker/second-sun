@@ -52,6 +52,20 @@ def test_joint_is_precise_not_just_wide():
     assert 0 < r["eT0"] < 0.01 and 0 < r["eP"] < 1e-3, (r["eT0"], r["eP"])
 
 
+def test_joint_refuses_messy_timing():
+    """FIX 125 (14 Dec 2026): the joint path must refuse when timing scatter is over a quarter of the width.
+    Long-period binary, 72 min random timing jitter per eclipse (width 0.2 d = 288 min, gate 72 min)."""
+    P, T0 = 31.7, 1403.0
+    rng = np.random.default_rng(7)
+    t = np.concatenate([np.arange(s, s + 27, 10 / 1440) for s in (1400, 1750, 2100, 2450)]); f = np.ones_like(t)
+    for n in range(int((t.min() - T0) / P) - 2, int((t.max() - T0) / P) + 3):
+        c = T0 + n * P + rng.normal(0, 0.05)
+        f -= ecl(t, c, 0.01, 0.2); f -= ecl(t, c + 0.44 * P + rng.normal(0, 0.05), 0.006, 0.2)
+    f += rng.normal(0, 8e-4, len(t))
+    r = C1.build(t, f, dict(P=P, T0=T0 + 0.05, wp=0.2, phs=0.44, ws=0.2))
+    assert r["status"] == "REFUSE" and "joint: timing RMS" in r["reason"], r["reason"]
+
+
 def test_nonlinear_timing_local_clock():
     P, T0, q = 7.3, 1410.2, 7.2e-7          # about 1 h of curvature across the span
     sec = [1400, 1750, 2100, 2450]
