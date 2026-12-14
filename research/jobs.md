@@ -162,3 +162,4 @@ abtsevich_zenodo | zenodo.org | RS-007 research; each logged in research/downloa
 2026-12-14 19:33 FIX 114 study arm (true secondary phase) T156 1,986 plants, harness 059h, output data/astra/059h (Claude)
 2026-12-14 20:07 Arm A run 3 (T206 v1c builder windows) T156, data/astra/059 (Claude)
 2026-12-14 20:37 design clocks v1d (seed + all-years period), data/clocks/clocks_all_v1d.csv (Claude)
+2026-12-14 20:40 T192 short-dip arms 059j/059k/059l (T156 harness, 3 runs) (Claude)
