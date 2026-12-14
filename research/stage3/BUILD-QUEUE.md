@@ -198,3 +198,6 @@ From the 19 timing-oddity binaries (research/stage3/t200/ODD19-RESULT-2026-12-14
 
 ## T204 (node 3.3; filed 14 Dec 4:27 pm by Claude): secondary phase seed for the joint clock
 The builder's joint fit searches for the secondary near the prior phase (0.5 when unknown); an eccentric secondary at 0.44 on a 31.7 d binary is missed and the star is refused. Seed phase from T197 secondary.csv (or a wide fold search) before the joint fit; measure how many of the 9 fresh-test refusals and the design refusals become OK clocks; rerun the mutation check and the fresh predictions are NOT re-scored (that test is spent).
+
+## T205 (node 2; filed 14 Dec 6:08 pm by Claude, for T201 and the Census): Census runner, pinned Petrova on a NEW star set
+Frozen dataset.py knows only g1/g2/g3. Build a copy of the frozen pipeline under research/stage3/census_runner/pinned/ whose ONLY change is a data-path entry for a named new set (paths from a small JSON), plus the chain-target table built from builder clocks. Gate before use: the copy reproduces frozen Petrova event-for-event on 3 design stars. First use: T201 first five (research/stage3/t201/T201-LOCK-2026-12-14.md).
