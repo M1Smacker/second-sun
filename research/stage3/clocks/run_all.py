@@ -27,7 +27,7 @@ def one(args):
             return dict(tic=tic, list=lst, status="REFUSE", reason="no light", n_sec=0)
         pr = dict(P=c["P"], T0=c["T0"], wp=c["wp"], phs=c["phs"], ws=c["ws"])
         CV = os.environ.get('CLOCK_V')                   # 1, 1b, 1c (T206: v1 + all-years period for local clocks)
-        mod = {'1b': 'clockbuild1b', '1c': 'clockbuild1c'}.get(CV)
+        mod = {'1b': 'clockbuild1b', '1c': 'clockbuild1c', '1d': 'clockbuild1d'}.get(CV)
         b = (__import__(mod).build if mod else C1.build)(np.concatenate(T), np.concatenate(F), pr) if (V1 or mod) else C.build(np.concatenate(T), np.concatenate(F), dict(P=c["P"], T0=c["T0"], wp=c["wp"]))
         return dict(tic=tic, list=lst, n_sec=len(T), status=b["status"], reason=b["reason"], P=b["P"], T0=b["T0"], eT0=b["eT0"],
                     eP=b["eP"], wp=b["wp"], ws=b["ws"], phs=b["phs"], n_timed=b["n_timed"], chi2r=b["chi2r"], flags=" | ".join(b["flags"]),
