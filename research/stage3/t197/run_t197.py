@@ -51,6 +51,8 @@ def load(path, rank):
     if len(t) < 50:
         return None, None
     f = f / np.median(f)
+    if np.median(np.diff(t)) * 1440 >= 5:     # FIX 126 (14 Dec 2026): 10- and 30-min FFI light is kept as is; binning it
+        return t, f                            # with n >= 2 per 10-min bin dropped every pre-S56 FFI sector
     edges = np.arange(t.min(), t.max() + 10 / 1440, 10 / 1440)          # 10-min bins
     idx = np.digitize(t, edges)
     df = pd.DataFrame(dict(i=idx, t=t, f=f)).groupby("i").agg(t=("t", "mean"), f=("f", "mean"), n=("f", "size"))

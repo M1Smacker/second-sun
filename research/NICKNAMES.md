@@ -48,3 +48,4 @@ Rule: in chat and on the book, every item is called by its nickname. The number 
 | Census Gaia join fixes | FIX 105, FIX 107 |
 | T204 | phase seed | secondary phase seed for the joint clock (14 Dec 2026) |
 | FIX 125 | joint gate test | test that the clock builder's joint path refuses messy timing (14 Dec 2026) |
+| FIX 126 | FFI loader | research loader dropped all 10- and 30-min FFI sectors (14 Dec 2026) |
