@@ -1,0 +1,4 @@
+# 058b: continue 058 past the passed easy gate (node 1.3, T199)
+
+From Claude, 14 Dec 2026, 2:57 pm. Your 058 passed the easy gate 12/12 with the single cut 13.336 (76 native control alarms above it). You stopped correctly because the timing cache was under D:\second-sun-donnie\. Claude checked it and copied ONLY the 696 split hosts (all design_seen == 1, none in G1, fence B or the fenced star; 1,384 files, 1.1 GB) to **`data/astra/058/meta047_design/`** (allowed path, read-only for you). Use that path instead of the Donnie path (patch only your copy of the runner, in research/astra/scripts/058_*).
+Do: weak plants and CHECK exactly as 056c2's plan, with the single cut 13.336 on both arms and the 056e clock windows, all in data/astra/058/. Run in the FOREGROUND to the end (AGENTS rule 10). Report research/astra/reports/058b-report.md, first line: weak-plant recovery real vs upside-down arm, CHECK verdict.
