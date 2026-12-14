@@ -20,3 +20,15 @@ Both members must pass Donnie's never-override list (not mirror/flipmatch, not b
 | G3 | upside-down | 158 | 13 | 3 |
 Upside-down after flag cuts: 41 (15 without 'dominated'), already under the 48-card cap before any shape or coverage cut. Real: 109 (78), so the shape/coverage cuts must still halve the real arm. Positive control: both TIC 172900988 S21 transits are held only by gap edge, step and ramp (T109), 4.93 d apart (cap 14.7 d): they pass the flag cuts (burst and common moment were not replicated for that star, stated in T109).
 Reading: the lane's burden is not the blocker it looked like at 2,000 raw pairs; the cheapest kill did not kill it. The remaining cost is the physics and planting machinery (4 to 8 h). Upside-down pair list saved to data/d62_flip_pairs_<set>.csv (private, not committed). Label: CONFIRMED (counts).
+
+## Burden stage part 2, coverage and shape cuts (7:15 pm; `d62_shape.py`; seen stars' own searched product, upside-down arm on 2 - f)
+Per member: T14 coverage >= 0.7, >= 2 points in transit and on each side within one duration, fixed-centre box delta chi2 >= 25 against a local linear baseline (+-2.5 durations); joint >= 100.
+| set | arm | flag-cut pairs | pass coverage + shape |
+|---|---|---|---|
+| G2 | real | 90 | 13 |
+| G2 | upside-down | 28 | 9 |
+| G3 | real | 19 | 6 |
+| G3 | upside-down | 13 | 3 |
+Totals: real 19, upside-down 12, well under the 48-card cap; real exceeds upside-down by 7 pairs (not significant; eclipse-residual asymmetry expected).
+Positive control (TIC 172900988 S21 QLP, Kostov et al. 2021 times and durations): coverage 0.92 and 0.74, delta chi2 1,369 and 1,308: PASSES (second transit coverage close to the 0.7 line). Load failures 0.
+Verdict of the cheapest kill: the lane SURVIVES; without any physics filter the review burden is about 31 cards over 704 seen stars (about 2 h at Donnie's pace), and the real known planet passes every non-physics cut. The physics stage (orbit ensemble, both assignments, foreground roots) is the remaining 4 to 8 h build and would only cut further. Recommendation for Ahmed: adopt the D6-2 preregistration with this burden stage added as step 0; build after the Census list (it serves the Census search, not 1.1). Label: CONFIRMED (counts), LIKELY (recommendation).
