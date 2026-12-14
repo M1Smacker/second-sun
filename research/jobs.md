@@ -150,3 +150,4 @@ abtsevich_zenodo | zenodo.org | RS-007 research; each logged in research/downloa
 2026-12-14 14:56,copy,D:/second-sun-donnie/work/047/meta047 (local),Donnie 047 timing cache for the 696 design split hosts,data/astra/058/meta047_design,1.1 GB
 - 2026-12-14 3:17 pm: fresh clock test held-out download started (30 stars, one sector each, MAST via lightkurve, into data/clocks/fresh/heldout; then measure). Predictions locked at 99e8e73f.
 - 2026-12-14 4:51 pm: rebuild of v1 design clocks with the FIX 126 loader -> data/clocks/clocks_all_v1_loaderfix.csv (3 workers, BELOW_NORMAL; old clocks_all_v1.csv untouched for Codex 059d). Log data/clocks/run_all_loaderfix.log.
+- 2026-12-14 5:01 pm: 059 arm A raw-light T156 run (Claude, Codex harness), 4 slots, logs data/astra/059/armA-*.log.
