@@ -147,3 +147,4 @@ abtsevich_zenodo | zenodo.org | RS-007 research; each logged in research/downloa
 - Codex 048n3 (K, worktree astra) and Codex 055 (G1 recount, worktree astra2).
 - Book publish 3.17.1 (fast mode), log `data/publish_book_log_2026-12-10.txt`.
 2026-12-14 14:07,clocks-fresh-train,MAST via lightkurve,TESS light curves (SPOC/TESS-SPOC/QLP) for 30 fresh TTC binaries, training sectors only,data/clocks/fresh/lc,est 100-300 MB
+2026-12-14 14:56,copy,D:/second-sun-donnie/work/047/meta047 (local),Donnie 047 timing cache for the 696 design split hosts,data/astra/058/meta047_design,1.1 GB
