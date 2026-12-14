@@ -9,7 +9,7 @@ os.environ.setdefault("NUMBA_NUM_THREADS", "2")
 ROOT = pathlib.Path(r"D:\second-sun"); sys.path.insert(0, str(ROOT / "research/stage3/clocks"))
 import run_design as R
 import clockbuild as C
-OUT = ROOT / "data" / "t200"; (OUT / "etv_times").mkdir(parents=True, exist_ok=True)
+OUT = ROOT / "data" / os.environ.get("T200_OUT", "t200"); (OUT / "etv_times").mkdir(parents=True, exist_ok=True)
 
 
 def one(row):
@@ -57,7 +57,7 @@ if __name__ == "__main__":
         import psutil; psutil.Process().nice(psutil.BELOW_NORMAL_PRIORITY_CLASS)
     except Exception:
         pass
-    c = pd.read_csv(ROOT / "data" / "clocks" / "clocks_all_v1.csv")
+    c = pd.read_csv(ROOT / "data" / "clocks" / os.environ.get("T200_CLOCKS", "clocks_all_v1.csv"))
     c = c[(c.status == "OK") & c.phs.notna() & c.ws.notna()]
     print("stars with OK v1 clock and a secondary:", len(c), flush=True)
     from multiprocessing import Pool
