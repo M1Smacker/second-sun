@@ -1,0 +1,8 @@
+# T192 short-dip lane: gain test preregistration DRAFT (Claude, 14 Dec 2026, 6:49 pm; written before any short plant exists)
+Question (decision: does Petrova 1.1 get a 0.75 to 2.5 h box lane?): on fence-cleared design stars, does adding boxes of 0.75, 1, 1.5, 2 and 2.5 h to the frozen grid recover more short planted transits at no more than a fixed upside-down alarm cost?
+Stars and light: the same T156 design star-sectors the 033/059 harness already uses (seen stars only; FENCE A and B unchanged); no new light.
+Plants: 1,000 per set (g2 and g3 in the T156 proportion), durations uniform in 0.75 to 2.5 h, depths drawn exactly as T156 (same draw code, new seed fixed in this file before generation: 20261214), one transit per plant, injected into raw loaded flux before the mask (auditor rule 1), both arms planted the same way.
+Arms: A = Petrova 1.0 grid (control); B = grid + (0.75, 1, 1.5, 2, 2.5) h. Same harness copy otherwise (zero-change gate on 20 rows before use).
+Counts (T156 rule 1, counts only): short plants found A vs B; standard T156 plants found A vs B (cost); upside-down tier-1 on the saved planets-bench background A vs B.
+Adopt for 1.1 only if: B finds at least 20% more short plants than A with a host-cluster 90% lower bound above +5 points, AND standard T156 found does not fall by more than 0.5%, AND upside-down tier-1 rises by no more than 10%. Otherwise not adopted; a clean no is filed as a result.
+Machine: about 3 harness runs of 30 to 40 min each; starts after the FIX 127 and FIX 123 arms (CPU). Status: DRAFT until the seed and plant records are generated and committed (their sha256 goes here) before any scoring.
