@@ -19,4 +19,4 @@ for tic in TEN:
     t, f = S.train(d, secs[-1]); Pb, T0, dur = S.seed(t, f, P, sg)
     rows.append(dict(tic=tic, sectors=" ".join(map(str, secs)), heldout=secs[-1], P=Pb, T0=T0, dur_h=dur * 24, t0_src="seed2 BLS"))
     print(tic, rows[-1]["sectors"], "heldout", secs[-1], f"P {Pb:.6f} (cat {P:.6f}) dur {dur*24:.1f} h", flush=True)
-pd.DataFrame(rows).to_csv(F / "selection.csv", index=False)
+d = pd.DataFrame(rows); d[d.heldout > 0].to_csv(F / "selection.csv", index=False); d[d.heldout <= 0].to_csv(F / "untestable.csv", index=False)
