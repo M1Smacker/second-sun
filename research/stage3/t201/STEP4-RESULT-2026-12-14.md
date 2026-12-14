@@ -11,3 +11,6 @@ The one tier-1 event (TIC 160268701, sector 20, BTJD 1847.88, 3 h, SNR 7.7, 1,00
 - **Pixels (T198, TESScut 15x15, sector 20): OFF TARGET**, difference-image centre 4.1 px (87 arcsec) from the star, SNR 7.9; nearest catalogued star to the dip TIC 950798516 (Tmag 19.9, 2.1 px).
 Closed: off-target systematics or neighbour. Not a planet candidate.
 Note for the Census: tier 2 is real 37 vs upside-down 15 on these five; worth binning before the other ten (eclipse leftovers on the long, eccentric binaries are the likely source).
+
+## Tier-2 excess binned (6:36 pm)
+Real 37 vs upside-down 15. NOT eclipse leftovers: within 0.03 phase of a primary or secondary 3 real and 3 upside-down. The excess sits in uncorrected light: SAP twins (SPOC-SAP 9 vs 1, TESS-SPOC-SAP 11 vs 4) and QLP 12 vs 5; corrected PDCSAP is even (SPOC 3 vs 4, TESS-SPOC 2 vs 1). By star 395182898 carries 14 vs 4. Reading: flux LOSSES (pointing, scattered light, aperture) make dips, not bumps, in uncorrected light, which is the same one-sided effect as FIX 124. Tier 2 is not a lead tier, so no action for the other ten; label LIKELY (n small).
