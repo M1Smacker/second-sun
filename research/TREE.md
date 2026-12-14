@@ -21,7 +21,7 @@ Planet level (Codex 006, two keys, 14 Nov): **P = 0.48 (0.44 to 0.52), FIX FIRST
 ## ACTIVE path now
 **Backbone (Ahmed, 1 Dec 2026): make it better, find better stars, then go big. Long-term target: P of at least 85 (no known route yet). `research/PETROVA-BACKBONE.md`.**
 
-1. **10 Dec 2026, 3:05 am: the G1 hunt is running. Frozen Petrova 1.0.0 searches the 549 Kepler-field binaries (lead hunt, blind); Donnie searches them on his own, blind, and vets every candidate. K and Donnie's long-dip test feed the next hunt (Census). Next: counts first, then leads to vet.**
+1. **14 Dec 2026, 2:40 pm: G1 closed (no planet). Eclipse-timing route closed for planets; its 19 oddities are mostly third stars (Gaia backs 3), now a Census triple flag. Clock builder: fresh 30-star mask test running today; Petrova 1.1 package costs about 1 P point for 32 fewer real alarms. Next: fresh test result, Codex re-time and benches.**
 2. **Active: Book 3.0 and the learning rebuild (node 4.1).** The Tree page, the learning app and the first lessons; plan `research/stage3/BOOK3-BUILD-PLAN-2026-11-15.md`, decisions `research/stage3/REDESIGN-DECISIONS-2026-11-15.md`.
 
 **Bench so far:** Petrova 1.0.0 R 27.5% [20.7, 33.7]. **Baseline now (repeater rule b plus FIX 91, adopted, not frozen): R 33.3% [25.9, 40.1]**, background real 176, upside-down 83 (Codex 005 part 0, all three gates PASS). **Update 14 Nov 2026, 10:18 pm: adopted set (not frozen) = repeater rule b + FIX 91 + OAE (Codex 009) + known spacecraft events flag FIX 95 (Ahmed's yes, two keys: RS-029, Codex 013). On it: P 48.11%, T156 reference R 34.21%, background 174 real / 79 upside-down. DS held for Fable (frees mostly pre-dump real events the upside-down meter cannot see).**
