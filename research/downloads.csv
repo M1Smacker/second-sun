@@ -2479,3 +2479,4 @@ s039\cbp-archive\pscomppars_cb_flag.csv,RS-039 A4 bench realism: test-planet siz
 2026-12-14,Census batches 1 to 3 light (SPOC 2-min/TESS-SPOC/QLP; 131 binaries; batch 2-3 still running),MAST via lightkurve,789 MB so far,data/census/lc,Census hunt (Ahmed 8:59 pm)
 2026-12-15T02:29+03,TIC v8 rows for Census 2 pool (5236 stars),MAST Catalogs.query_criteria,~1000000,data/census2_tic_2026-12-15/,Census 2 vetting (Ahmed both 2:08 am),stage3
 2026-12-15T02:40+03,ExoFOP TOI table (csv),https://exofop.ipac.caltech.edu/tess/download_toi.php,~3840582,data/exofop_toi_2026-12-15/,lead check TIC 286779918,stage3
+2026-12-15T02:41+03,TESScut 11x11 cutouts S19 and S59 for TIC 286779918,MAST Tesscut,30651840,data/lead_286779918_cutouts/,lead difference image,stage3
