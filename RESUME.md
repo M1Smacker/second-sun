@@ -1,3 +1,9 @@
+## LATEST 15 Dec 2026, 2:23 am
+- Ahmed 2:00 am: today's cap 10% weekly (new week). 2:08 am: "Both" (re-hunt seen G2+G3 on Petrova 1.1 AND grow the Census list); storage no issue (4 TB drives, but this PC sees only C: 26 GB free and D: 320 GB free).
+- Census status: batches 1, 3, 4, 6, 7 found nothing (final Petrova 1.1). Batches 2, 5 running via chain_25; 8, 9 via chain_89 after.
+- Re-hunt: research/stage3/census/rehunt_prep.py (running, bkyzep760) writes data/rehunt/clocks_r{k}.csv + sets r_rehunt{k}.json (686 seen stars with v1c clocks; FENCE B asserted). Next: for each k run prep_set.py r_rehunt{k} data/{list}/... NOTE prep_set takes ONE src dir; stars come from data/g2 and data/g3 -> run prep per list or copy; then run_set.py r_rehunt{k} 6, check_run, readout, periodic_vet (needs SS_SET; periodic_vet reads data/census/clocks_b{k}.csv: adapt for re-hunt), lead checks.
+- List-building research (RS stint): Gaia DR4 eclipsing-binary tables, bright TESS overlap, size; estimate 0.5 to 2 TB for the scan step (UNCERTAIN until DR4 docs read).
+
 ## LATEST 15 Dec 2026, 1:58 am
 - Ahmed 12:14 am: ever-standing rule saved (CLAUDE.md + memory feedback_always_hunt_tuning_material): mine every lead and fix for Petrova tuning, test, adopt, report unasked.
 - Batch 6 DONE: found nothing (real tier-1 3 -> 0 after FIX 131b; upside-down 2). research/stage3/census/BATCH6-RESULT-2026-12-15.md.
