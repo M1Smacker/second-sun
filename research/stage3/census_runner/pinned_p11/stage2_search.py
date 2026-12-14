@@ -79,6 +79,16 @@ class Prod:
         sel = (np.abs(c - center) < 0.5 * dur_h / 24 + 0.1) & np.isfinite(snr)
         return float(np.max(snr[sel])) if sel.any() else np.nan
 
+    def exp_snr(self, depth_ppm, dur_h):
+        """D6-5 (Census Petrova 1.1, 14 Dec 2026): the SNR this product would give a dip of `depth_ppm` at this box length = depth / its own box noise
+        (box noise from the cached scores: (median - box mean) / SNR, median over the curve)."""
+        c, snr, m = self.scores(dur_h)
+        ok = np.isfinite(snr) & (np.abs(snr) > 0.5)
+        if not ok.any():
+            return np.nan
+        sig = np.nanmedian(np.abs((self.meds.get(dur_h, self.med) - m[ok]) / snr[ok]))
+        return float(depth_ppm * 1e-6 / sig) if sig > 0 else np.nan
+
     def snr_near_any(self, center):
         v = [self.snr_near(center, d) for d in DURS_H]
         return float(np.nanmax(v)) if np.isfinite(v).any() else np.nan
@@ -198,6 +208,7 @@ def do_group(args):
                 others = [o for n2, o in prods.items() if n2 != name]
                 c8 = [o[key].snr_near(e["center"], e["dur_h"]) for o in others]
                 c8 = [x for x in c8 if np.isfinite(x)]
+                c8x = [o[key].exp_snr(abs(e["depth_ppm"]), e["dur_h"]) for o in others]; c8x = [x for x in c8x if np.isfinite(x)]
                 ed, ew = ecl_dist(e["center"], d["runs"])
                 p1x = {}
                 if "p1" in V.ON and m.get("p1"):                 # keys exist only with the switch on, so a default run writes exactly what it always wrote
@@ -207,7 +218,7 @@ def do_group(args):
                 res["events"].append(dict(kind=kind, tic=tic, sector=sector, camera=m["camera"], ccd=m["ccd"], product=name,
                                           column=m["column"], center=round(e["center"], 4), dur_h=e["dur_h"], snr=round(e["snr"], 2),
                                           depth_ppm=round(e["depth_ppm"]), flags="; ".join(e["flags"]),
-                                          ecl_d=ed, ecl_w=ew, c8_best=max(c8) if c8 else None, c8_n=len(c8),
+                                          ecl_d=ed, ecl_w=ew, c8_best=max(c8) if c8 else None, c8_n=len(c8), c8_exp=(max(c8x) if c8x else None),
                                           burst_n=burst_n(sector, m["camera"], e["center"], tic), **p1x))
     # injection: the SAME dip in every product at the same time (what a real astrophysical dip would do)
     if prods:

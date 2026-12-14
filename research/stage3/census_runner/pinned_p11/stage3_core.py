@@ -71,7 +71,7 @@ def flags_of(e):
     return dict(gap_dump=("gap edge" in fl) or ("momentum dump" in fl), flipmatch="flipped" in fl, burst=(e.get("burst_n") or 0) >= BURST_MIN)
 
 
-RAMP_D = 1.0                        # v4: an event within 1 day after data resumes (orbit start, gap, sector start) sits in the thermal and scattered light ramp
+RAMP_D = 0.5                        # v4: an event within 1 day after data resumes (orbit start, gap, sector start) sits in the thermal and scattered light ramp  [Census Petrova 1.1, 14 Dec 2026: 1.0 -> 0.5 d; the 0.5 to 1 d band held real and upside-down at the overall mix (16 vs 10 on seen G2+G3) and hid TIC 172900988 b]
 EBS = ROOT / "data" / "xmatch" / "ebs.csv"
 GRID_V4 = (3, 4, 5, 6.5, 8, 10, 12, 15)    # box lengths in hours, Stage 2 to v4 (equal to detect_v2.DURS_H)
 GRID_V5 = GRID_V4 + (20,)           # v5: long circumbinary transits were never searched; a 2 d window is 2.4 x 20 h (it still absorbs part of such a dip, learnings section 13)
@@ -263,6 +263,9 @@ def tier_of(e):
     if not (e.get("c8_n") or 0) > 0 or e.get("c8_best") is None:
         return "1B"
     b = e["c8_best"]
+    x = e.get("c8_exp")                     # D6-5 (Census Petrova 1.1): a second product that could not have seen the dip (expected SNR < 3) abstains
+    if b < C8_LENIENT and x is not None and x == x and x < 3:
+        return "1B"
     return "1A" if b >= C8_STRICT else ("1L" if b >= C8_LENIENT else "3")
 
 

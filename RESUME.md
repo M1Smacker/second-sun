@@ -1,3 +1,10 @@
+## LATEST 14 Dec 2026, 10:08 pm (usage limit hit; resume here)
+- Census Petrova 1.1 (pinned_p11, label p11_fix114_d65_ramp05; run_set default): FIX 114 (measured secondary phase), D6-5 (second product that could not see the dip abstains, c8_exp), ramp zone 1.0 -> 0.5 d (0.5 to 1 d band held real 16 vs upside-down 10 on seen G2+G3, same mix). Known planet TIC 172900988 b best transit now tier 1B (was 2). NOT yet T156-benched (hunt mode, Ahmed 9:56 pm).
+- Batch 1 re-tier p11: real tier-1 9, upside-down 10; 8 periodic eclipses; new lead TIC 219807735 S60 2939.535 = FIRM: scattered-light ramp (starts 1.4 h after 400 flagged points, bits 4096/32768; light 3,000 ppm low at first good cadence, climbs back over 9 h; another dip after next restart; no dip at that phase in 29 other sectors). Batch 1 verdict unchanged: found nothing.
+- In progress: FIX 128 test, ramp clock from end of scattered-light flags (research/stage3/census/straylight_ramp.py, unfinished; needs a file map per event, then real vs upside-down counts on seen G2+G3 tier-1, then known-planet check).
+- Running: batches 2 then 3 (old pin, bwtwv6t9h; logs data/census/run_b2.log, run_b3.log); prefetch b4/b5. After each: retier_p11.py, periodic_vet real+flip, investigate every real tier-1 to a firm answer, BATCH<k>-RESULT, plain verdict to Ahmed. Batches 4 to 9 on p11.
+- Pending: book publish (u1/l4 problem 6), ledger row + meter, Donnie outbox check.
+
 ## LATEST 11 (13 Dec 2026, 12:45 am): NIGHT RUN UNDER WAY (Ahmed approved the plan at 12:00 am)
 
 ## LATEST 14 Dec 2026, 2:20 pm (Claude): 95% day (Ahmed 1:56 pm: weekly cap 95% to hit TODAY before the 1:00 am reset; Codex month cap 50%; plan approved 2:00 pm)
