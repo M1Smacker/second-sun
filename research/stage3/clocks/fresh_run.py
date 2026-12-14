@@ -95,7 +95,7 @@ def measure():
     o = pd.DataFrame(out); o.to_csv(F / "fresh_result.csv", index=False)
     te = o[o.result != "UNTESTABLE"]; k = int((te.result == "PASS").sum()); n = len(te)
     print(f"testable {n}, PASS {k}, gate {'PASSED' if k >= np.ceil(0.9 * n) else 'FAILED'} (needs {int(np.ceil(0.9*n))}); catalogue clock would pass {int(te.cat_pass.sum())}; untestable {len(o)-n}")
-    print(f"median |error| builder-or-fallback {te.err_min.abs().median():.1f} min, catalogue {te.cat_err_min.abs().median():.1f} min; centre inside {int(te.centre_inside.sum())}/{n}")
+    print(f"median |error| builder-or-fallback {te.err_min.abs().median():.1f} min, catalogue {te.cat_err_min.abs().median():.1f} min; centre inside {int(te.centre_inside.astype(bool).sum())}/{n}")
     print(o.drop(columns=["tic"]).round(1).to_string(index=False))
 
 
