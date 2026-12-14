@@ -146,3 +146,4 @@ abtsevich_zenodo | zenodo.org | RS-007 research; each logged in research/downloa
 - Blind G1 deck for Donnie 054: `research/stage3/g1deck/build_g1_deck.py`, 543 stars, about 10,000 npz files into `D:\second-sun-donnie\work\054\deck\`; key `data/g1_deck_key/`; log `data/g1_deck_build_log.txt`.
 - Codex 048n3 (K, worktree astra) and Codex 055 (G1 recount, worktree astra2).
 - Book publish 3.17.1 (fast mode), log `data/publish_book_log_2026-12-10.txt`.
+2026-12-14 14:07,clocks-fresh-train,MAST via lightkurve,TESS light curves (SPOC/TESS-SPOC/QLP) for 30 fresh TTC binaries, training sectors only,data/clocks/fresh/lc,est 100-300 MB

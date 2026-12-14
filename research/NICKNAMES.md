@@ -9,7 +9,8 @@ Rule: in chat and on the book, every item is called by its nickname. The number 
 | two-dip round 2 | T199 | deep dive on the two-dip engine; Ahmed reads first, then a long Donnie pass with a fair planted test | Ahmed's reading and his go |
 | clock wobble round 2 | T200 | deep dive on eclipse timing (planets that never cross); never counts toward P | Ahmed's reading and his go |
 | fifteen fresh binaries | T201 | Donnie's 15 unsearched post-G1 binaries as the first end-to-end Census run | Ahmed's approval of the 13 Dec plan; after Donnie 056 |
-| clean-flux check | T202 | QLP SYS_RM depth-kept line on the vet sheet (camera dips vanish, real transits stay) | built as a study 13 Dec; vet line not built |
+| clean-flux check | T202 | QLP SYS_RM depth-kept line on the vet sheet (camera dips vanish, real transits stay) | DONE 14 Dec: research/stage3/vet/vet_sheet.py, plus a detrended-kept line |
+| triple flag | T203 | timing third-body flag for Census binaries (common primary+secondary timing swings) | built 14 Dec: 9 of 204 design binaries flagged |
 | clock builder | T189 | Census clock builder (refit eclipse clocks on a star's own light) | v0, v1 built 13 Dec; gates failed; fork for Ahmed |
 | second-eclipse fix | T190 | mask the binary's real second eclipse, not the halfway point | not tested on real light yet (041b); needs a sealed two-step Codex job (043) |
 | Kepler-47 check | T184 | known planets as a test of Petrova; Kepler-47 2027 to 2028 windows | FROZEN 3 Dec; scored when the 2027 light arrives |
