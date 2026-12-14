@@ -26,3 +26,20 @@ def run(S, run, files, seen=None, rd=0.5):
     E["sl_d"] = out
     hit = E[(E.sl_d.notna()) & (E.sl_d < rd)]
     return E, hit
+
+def file_for(DATA, tic, sector, product):
+    p = product.replace("-SAP", "")
+    pats = {"QLP": f"hlsp_qlp*s{sector:04d}-*", "TESS-SPOC": f"hlsp_tess-spoc*-s{sector:04d}_*", "SPOC": f"tess*-s{sector:04d}-*"}
+    g = sorted(pathlib.Path(DATA, str(tic)).glob(pats.get(p, "none")))
+    return str(g[0]) if g else None
+
+if __name__ == "__main__":
+    S = C.DS.NAME; runn = {"g2": "r1dev_g2_seen_bcd29c7aabb0", "g3": "r1dev_g3_seen_bcd29c7aabb0"}[S]
+    r1 = pd.read_csv(r"D:\second-sun\targets\r1_targets.csv", comment="#"); seen = set(r1[(r1["list"] == S) & (r1.design_seen == 1)].tic)
+    ev, _ = R.load(str(C.DS.RUNS / runn / "groups"))
+    E = ev[ev.primary & (ev.snr >= 7) & ev.tic.isin(seen) & ev.tier.isin(["1A", "1L", "1B"])].copy()
+    E["sl_d"] = [ (lambda fn: sl_end_before(fn, c) if fn else np.nan)(file_for(C.DS.DATA, int(t), int(s), p)) for t, s, p, c in zip(E.tic, E.sector, E["product"], E.center)]
+    print(S, "tier-1 events", len(E), "| no file found", int(E.sl_d.isna().sum() - (E.sl_d.isna() & False).sum()))
+    for rd in (0.25, 0.5, 1.0):
+        h = E[E.sl_d.notna() & (E.sl_d < rd)]
+        print(f"  held if within {rd} d after scattered-light flags end: real {int((h.kind=='real').sum())} of {int((E.kind=='real').sum())}, upside-down {int((h.kind=='flip').sum())} of {int((E.kind=='flip').sum())}")

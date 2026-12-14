@@ -1,3 +1,10 @@
+## LATEST 14 Dec 2026, 11:54 pm
+- Ahmed 11:48 pm: why no auto-restart after the 5-hour reset? Answer: I set no CronCreate wake (second miss of the 2 Dec rule) and kept saying "waits on reset" without calling get_usage (5-hour meter was 0%). Lesson added to feedback_wake_after_limit.md; sync_kit run.
+- Batches 3 and 4 (Petrova 1.1): found nothing; 11 real tier-1 all firm (research/stage3/census/BATCH3-4-RESULT-2026-12-14.md). Tools lead_check.py, lead_local.py.
+- FIX 128 (scattered-light ramp) REJECTED: known planet's transits sit 0.09 and 0.10 d after QLP scattered-light flags.
+- Batches 2 and 5 failed at audit_all_summary (object dtype); fixed in pinned and pinned_p11; chain data/census/chain_25.sh reruns them on 1.1 after batches 6 and 7 (running, b8yvdo5k8). Then 8 and 9.
+- Weekly 91% at 11:48 pm, cap 95%, resets 1:00 am Kuwait.
+
 ## LATEST 14 Dec 2026, 10:08 pm (usage limit hit; resume here)
 - Census Petrova 1.1 (pinned_p11, label p11_fix114_d65_ramp05; run_set default): FIX 114 (measured secondary phase), D6-5 (second product that could not see the dip abstains, c8_exp), ramp zone 1.0 -> 0.5 d (0.5 to 1 d band held real 16 vs upside-down 10 on seen G2+G3, same mix). Known planet TIC 172900988 b best transit now tier 1B (was 2). NOT yet T156-benched (hunt mode, Ahmed 9:56 pm).
 - Batch 1 re-tier p11: real tier-1 9, upside-down 10; 8 periodic eclipses; new lead TIC 219807735 S60 2939.535 = FIRM: scattered-light ramp (starts 1.4 h after 400 flagged points, bits 4096/32768; light 3,000 ppm low at first good cadence, climbs back over 9 h; another dip after next restart; no dip at that phase in 29 other sectors). Batch 1 verdict unchanged: found nothing.

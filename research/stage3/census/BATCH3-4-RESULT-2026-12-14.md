@@ -14,3 +14,8 @@ Tools: `periodic_vet.py` (eclipse repeat), `lead_check.py` (binary phase, fold, 
 
 Upside-down: batch 3 TIC 144766817 (1 event, not periodic), batch 4 TIC 237957506 (periodic, eclipse-like). Labels: CONFIRMED (counts and light values above).
 Plan change: none new; the wrong-catalogue-period leak (134902657) is the same one vet 1 already catches. FIX 128 (ramp clock from the end of scattered-light flags) still motivated by batch 1's TIC 219807735 only.
+
+## FIX 128 tested and REJECTED (11:54 pm)
+Rule tested: hold a tier-1 event within 0.5 d after a TESS scattered-light flag (quality bits 2048, 4096, 32768) ends (`straylight_ramp.py`).
+Seen G2+G3 tier-1 (Petrova 1.0 dev runs): held real 15 of 123, upside-down 5 of 70 (12% against 7%), so it does remove false alarms.
+Cost: 4.1% of clean observing time (2.6% at 0.25 d), 400 G2 files. Decisive: the known planet TIC 172900988 b's two Sector 21 transits sit 0.09 d and 0.10 d after QLP scattered-light flags end, so the rule would hide the only real planet we have. REJECTED. Batch 1's TIC 219807735 stays handled by lead checks (its light shape: starts low at the first clean point and climbs for 9 h, no ingress). CONFIRMED (counts).
