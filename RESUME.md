@@ -1,3 +1,8 @@
+## LATEST 15 Dec 2026, 12:12 am
+- FIX 130 ADOPTED in Census Petrova 1.1 (label p11_fix114_d65_ramp05_pdc1h): PDC check matches within +-max(1 h, dur/4) (stage3.add_pdc, tag v7w). Batch 3 re-checked: real tier-1 0. Batches 1 and 4 have no SAP-product events (no change). Batch 6 ran with old check: after it finishes run `S3.pdc_pass(run, DS.TIC_LIST, 4)` from pinned_p11 with SS_SET=c_census6, then readout.
+- FIX 129 (dump zone) no gain; FIX 128 rejected. Two lead causes corrected in BATCH3-4-RESULT (SAP-only, not data edge).
+- Running: batches 6 then 7 (b8yvdo5k8), prefetch 8 and 9 (b3o6d5g6c), chain_25.sh reruns 2 and 5 after 6/7 (bynjmuaam). Wake cron 4:43 am. T156 bench not rerun for 1.1 fixes.
+
 ## LATEST 14 Dec 2026, 11:54 pm
 - Ahmed 11:48 pm: why no auto-restart after the 5-hour reset? Answer: I set no CronCreate wake (second miss of the 2 Dec rule) and kept saying "waits on reset" without calling get_usage (5-hour meter was 0%). Lesson added to feedback_wake_after_limit.md; sync_kit run.
 - Batches 3 and 4 (Petrova 1.1): found nothing; 11 real tier-1 all firm (research/stage3/census/BATCH3-4-RESULT-2026-12-14.md). Tools lead_check.py, lead_local.py.
