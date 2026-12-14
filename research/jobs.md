@@ -152,3 +152,4 @@ abtsevich_zenodo | zenodo.org | RS-007 research; each logged in research/downloa
 - 2026-12-14 4:51 pm: rebuild of v1 design clocks with the FIX 126 loader -> data/clocks/clocks_all_v1_loaderfix.csv (3 workers, BELOW_NORMAL; old clocks_all_v1.csv untouched for Codex 059d). Log data/clocks/run_all_loaderfix.log.
 - 2026-12-14 5:01 pm: 059 arm A raw-light T156 run (Claude, Codex harness), 4 slots, logs data/astra/059/armA-*.log.
 - 2026-12-14 5:04 pm: fresh test 2 training download (30 TTC binaries, MAST via lightkurve, into data/clocks/fresh2/lc; expected about 100 MB).
+2026-12-14 18:14 FIX 127 study arm (dead repeat lane fix) T156 1,986 plants, harness 059f, ~35 min machine, output data/astra/059f (Claude)
