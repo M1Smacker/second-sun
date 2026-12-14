@@ -2470,3 +2470,4 @@ s039\cbp-archive\pscomppars_cb_flag.csv,RS-039 A4 bench realism: test-planet siz
 2026-12-14,MAST via lightkurve (SPOC 120 s / TESS-SPOC / QLP),training sectors for 30 fresh TTC binaries (clock mask test),data/clocks/fresh/lc,85 MB,176 files
 2026-12-14,MAST via lightkurve,held-out sector per star for the 30 fresh TTC binaries (fetched after predictions lock 99e8e73f),data/clocks/fresh/_cache,about 108 MB cache total,60 files
 2026-12-14T15:24Z,T201 first five fresh binaries light curves (SPOC 2-min + TESS-SPOC + QLP; 113 files),https://mast.stsci.edu (lightkurve),98566144,data/t201/lc,T201 fifteen-fresh readiness (first five),T201
+2026-12-14T15:34Z,TESScut 15x15 FFI cutout TIC 160268701 S20,https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=182.539366128&dec=77.352245666&y=15&x=15&sector=20,5466240,data/t198_cut_160268701_s20,T198 pixel label FFI path,
