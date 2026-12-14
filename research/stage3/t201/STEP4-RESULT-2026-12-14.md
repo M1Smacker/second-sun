@@ -14,3 +14,7 @@ Note for the Census: tier 2 is real 37 vs upside-down 15 on these five; worth bi
 
 ## Tier-2 excess binned (6:36 pm)
 Real 37 vs upside-down 15. NOT eclipse leftovers: within 0.03 phase of a primary or secondary 3 real and 3 upside-down. The excess sits in uncorrected light: SAP twins (SPOC-SAP 9 vs 1, TESS-SPOC-SAP 11 vs 4) and QLP 12 vs 5; corrected PDCSAP is even (SPOC 3 vs 4, TESS-SPOC 2 vs 1). By star 395182898 carries 14 vs 4. Reading: flux LOSSES (pointing, scattered light, aperture) make dips, not bumps, in uncorrected light, which is the same one-sided effect as FIX 124. Tier 2 is not a lead tier, so no action for the other ten; label LIKELY (n small).
+
+
+## Vet sheet rerun after FIX 128 (6:46 pm)
+TESS-SPOC sector 20: SAP 1,109 ppm (SNR 8.5), PDCSAP 333 ppm (SNR 5.1), detrended kept 0.3; quality bits 164 in the box. Same-chip line abstains (only 4 other set stars). Verdict unchanged: closed.

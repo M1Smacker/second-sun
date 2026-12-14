@@ -6,7 +6,7 @@ Output: <out>.csv. Usage: python vet_sheet.py events.csv out_prefix"""
 import sys, glob, re, pathlib
 import numpy as np, pandas as pd
 from astropy.io import fits
-ROOT = pathlib.Path(r"D:\second-sun"); sys.path.insert(0, str(ROOT / "research/stage3/qlpflag"))
+ROOT = pathlib.Path(r"D:\second-sun"); sys.path.insert(0, str(ROOT / "research/stage3/qlpflag")); sys.path.insert(0, str(ROOT / "research/stage3/vet"))
 from cleanflux import depth_kept
 
 
@@ -20,7 +20,7 @@ def fenced():
 
 
 def sector_of(n):
-    m = re.search(r"-s0*(\d{1,4})-", n) or re.search(r"_s0*(\d{1,4})[-_]", n)
+    m = re.search(r"[-_]s0*(\d{1,4})[-_]", n)     # 14 Dec 2026: the old pair missed TESS-SPOC names (...-s0020_tess...), silently
     return int(m.group(1)) if m else -1
 
 
@@ -34,6 +34,24 @@ def box(t, f, c, dur_d, sign):
     a, b = np.polyfit(t[near] - c, f[near], 1); r = f / (b + a * (t - c)) - 1
     sd = 1.4826 * np.median(np.abs(r[near] - np.median(r[near]))); dep = -np.mean(r[inb])
     return dep * 1e6, dep / (sd / np.sqrt(inb.sum()))
+
+
+def same_chip_line(e, bad):
+    import same_chip as SC
+    b = pd.read_csv(ROOT / e.best); me = b[(b.tic == e.tic) & (b.sector == e.sector)]
+    if me.empty:
+        return "same-chip: no best-product row for the star"
+    cam, ccd = int(me.camera.iloc[0]), int(me.ccd.iloc[0])
+    pe = b[(b.sector == e.sector) & (b.camera == cam) & (b.ccd == ccd) & (b.tic != e.tic) & ~b.tic.isin(bad)]
+    sys.path.insert(0, str(ROOT / "pipeline")); import detect_v2 as D
+    peers = []
+    for r in pe.itertuples():
+        try:
+            t, f = D.load(str(ROOT / "data" / e.folder / str(int(r.tic)) / r.file))[:2]
+            ok = np.isfinite(t) & np.isfinite(f); peers.append((t[ok], f[ok] / np.nanmedian(f[ok])))
+        except Exception as x:
+            print("same-chip: peer load failed", int(r.tic), repr(x)[:60])
+    return SC.line(peers, e.center, e.dur_h, e.sign)[1]
 
 
 def main(inp, out):
@@ -61,6 +79,8 @@ def main(inp, out):
             if prod == "QLP":
                 fr, note = depth_kept(p, e.center, e.dur_h, e.sign)
                 info["clean_flux_kept"] = None if not np.isfinite(fr) else round(fr, 2); info["clean_flux_line"] = note
+        if "best" in E.columns and isinstance(getattr(e, "best", None), str):     # T187 same-chip line (evidence only), peers from the set's best-product table
+            info["same_chip"] = same_chip_line(e, bad)
         rows.append(info)
     D = pd.DataFrame(rows); D.to_csv(f"{out}.csv", index=False); print(D.T.to_string())
 
