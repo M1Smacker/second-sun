@@ -106,8 +106,19 @@ A TESS light curve hides a busy spacecraft: it points at Earth to send data, it 
 </details>
 </div>
 
+<div class="tw-prob" data-answer="2" data-tol="0.01" data-unit="points" data-hints='{"56":"That is the rate at real alarms alone. Subtract the rate at ordinary moments."}' data-why="56% - 54% = 2 points: shared dips are barely more common at real alarms than at ordinary moments." markdown>
+**4.** At 56% of real alarms, three or more neighbouring stars dim at the same time. At ordinary moments two days away, 54% do. By how many percentage points does a real alarm raise the chance of a shared dip?
+
+<details class="tw-sol" markdown><summary>Worked solution</summary>
+
+\(56 - 54 = 2\) points. Almost nothing: a "shared dip" flag would throw away about half of all real planets while telling us almost nothing about alarms. A rate means something only next to its ordinary-moment twin.
+
+</details>
+</div>
+
 ## Sources
 
 - Our file (`book/tools/lesson_plots_u5d.py`, 24 Nov 2026): TESS sector 46 SPOC 2-minute light curve of TIC 172900988 from MAST: QUALITY and SAP_BKG columns read directly; flag names from the installed lightkurve 2.6 (TessQualityFlags). On 30 Nov 2026 we checked them against MAST's [TESS data product overview](https://outerspace.stsci.edu/display/TESS/2.0+-+Data+Product+Overview), which also says some flags only note a correction. The 2,648 are the measurements removed by lightkurve's "hard" setting, which Petrova uses. In this file, MAST's suggested starting list of flags removes 2,648 too. The script stops unless the flagged share is 5% to 30%, the Earth-point measurements hold no light, and the background's peak sits on a scattered-light flag.
 - Scattered light from Earth and the Moon, and the hoods that reduce it: NASA HEASARC, TESS Telescope Information (read 24 Nov 2026). Argabrightenings among the errors a pipeline must handle: Stumpe et al. 2012 ([arXiv 1203.1382](https://arxiv.org/abs/1203.1382)).
 - Fake dips next to gaps, dumps and steps outnumbering fake bumps: our own measurement, `research/stage3/rs041/P75-REESTIMATE-2026-11-22.md`.
+- Shared dips at real alarms (56%) and at ordinary moments (54%), G2 seen stars: our own measurement, `research/stage3/fix124/RESULT-2026-12-14.md` (14 Dec 2026).
