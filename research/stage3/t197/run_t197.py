@@ -38,7 +38,17 @@ def pick_files(folder):
     return best
 
 
+QLP_BAD = re.compile(r"hlsp_qlp_tess_ffi_s0*(99|10[0-4])-\d+_tess_v01_llc", re.I)   # FIX 119: barycentric timing error, MAST says S99 to S104 v01
+
+
+def refuse_qlp_v01(path):
+    """FIX 119 guard (14 Dec 2026), OFF unless CLOCK_REFUSE_QLP119=1 (Census clock runs): QLP v01 files of S99 to S104 carry wrong times."""
+    return os.environ.get("CLOCK_REFUSE_QLP119") == "1" and bool(QLP_BAD.search(os.path.basename(str(path))))
+
+
 def load(path, rank):
+    if refuse_qlp_v01(path):
+        return None, None
     from astropy.io import fits
     with fits.open(path, memmap=False) as h:
         d = h[1].data
@@ -66,6 +76,8 @@ def one(args):
     files = pick_files(folder)
     T, F, used = [], [], []
     for sec, (rank, p) in sorted(files.items()):
+        if refuse_qlp_v01(p):                        # FIX 119, counted
+            used.append(f"s{sec}:QLP119"); continue
         try:
             t, f = load(p, rank)
         except Exception as e:                       # counted, never silent
