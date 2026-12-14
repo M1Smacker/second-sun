@@ -53,7 +53,7 @@ for r in cand.itertuples():
     secs = {}
     for o in obs:
         s = int(o["sequence_number"]) if o["sequence_number"] else None
-        if s:
+        if s and s <= 200:      # 7:03 pm fix before any light: a TESS-SPOC product carries sequence 1751 (not a sector)
             secs.setdefault(s, (float(o["t_min"]), float(o["t_max"])))
     if not secs or max(secs) <= 26:
         continue
