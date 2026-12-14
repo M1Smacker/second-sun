@@ -11,7 +11,8 @@ for k in ("DATA", "AUDIT", "RUNS", "PREP"):
 man = []
 for r in clk.itertuples():
     d = cfg["DATA"] / str(int(r.tic)); d.mkdir(exist_ok=True)
-    for p in sorted((src / str(int(r.tic))).glob("*.fits")):
+    sd = (ROOT / "data" / r.list / str(int(r.tic))) if str(src) == "bylist" else (src / str(int(r.tic)))   # re-hunt (15 Dec): light stays in data/g2 or data/g3
+    for p in sorted(sd.glob("*.fits")):
         shutil.copy2(p, d / p.name)
         a = "QLP" if "_qlp_" in p.name else "TESS-SPOC" if "tess-spoc" in p.name else "SPOC"
         man.append(dict(tic=int(r.tic), author=a, file=p.name, bytes=p.stat().st_size, path=str(d / p.name)))
