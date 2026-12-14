@@ -24,8 +24,15 @@ for tic in L:
             except Exception as e:
                 if attempt == 2:
                     log.append((tic, author, "ERROR " + repr(e)[:100]))
+    bad = 0
     for f in glob.glob(str(CACHE / "**" / f"*{tic:016d}*.fits"), recursive=True):
+        try:                                     # 15 Dec 2026: a cut-short download (TIC 167526485 S96, 0.59 of 1.87 MB) broke a whole star-sector; check every file
+            from astropy.io import fits as _F
+            with _F.open(f, memmap=False) as _h: _h[1].data["TIME"][:1]
+        except Exception:
+            bad += 1; pathlib.Path(f).unlink(missing_ok=True); (d / pathlib.Path(f).name).unlink(missing_ok=True); continue
         shutil.copy2(f, d / pathlib.Path(f).name)
+    if bad: log.append((tic, "check", f"ERROR {bad} truncated file(s) deleted; run fetch again"))
     if not any(str(x[2]).startswith("ERROR") for x in log if x[0] == tic):
         (d / "_fetched").write_text("ok")
     print(tic, "files", len(list(d.glob("*.fits"))), flush=True)
