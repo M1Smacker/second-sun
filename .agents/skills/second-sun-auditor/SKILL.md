@@ -81,6 +81,8 @@ Where bugs hide, and what to check:
 | Treating "equal to the last version" as "correct" | Zero-difference proofs carry old bugs forward. |
 | Pooled statistics hiding a split | Always bin by binary period, brightness, product, era. |
 | Old numbers left standing in RESUME after a correction | Mark the old line "superseded by" in the same commit. |
+| A "wait until the log says X" loop matching a word that also appears in passing lines (14 Dec 2026: "published" matched a test line, so a heavy run started during a publish) | Match the exact final line (`^Published`) or the process end, never a bare word. |
+| Counting "under 3 h" by eye and dropping a 2.99 (14 Dec 2026: Kepler-47 d, wrote 4 of 6, true 5 of 6) | Count with a one-line script. |
 | Commit messages or labels that describe the intent, not the content | Check the payload. |
 | Writing a "LIKELY" mechanism into the queue before testing it (14 Nov 2026: "dominated holds bumps because of eclipse leftovers" was refuted by a 12-minute run, `research/stage3/006-check/p_competitor.py`) | Run the cheap test first, or file it as "idea, untested". |
 
