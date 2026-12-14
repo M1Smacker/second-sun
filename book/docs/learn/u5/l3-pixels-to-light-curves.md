@@ -110,9 +110,21 @@ TESS sends pixels; a light curve is the sum of the aperture pixels minus the sky
 </details>
 </div>
 
+<div class="tw-prob" data-answer="4.1|4.14|4" data-tol="0.05" data-unit="pixels" data-hints='{"1827":"That multiplies instead of divides. 87 arcseconds over 21 arcseconds per pixel."}' data-why="87 / 21 = 4.1 pixels: the dip came from a different spot on the stamp, not from our star." markdown>
+**5.** On 14 Dec 2026 a dip in a fresh binary's light came from a spot 87 arcseconds from the star. Each pixel is 21 arcseconds. How many pixels away is that?
+
+<details class="tw-sol" markdown><summary>Worked solution</summary>
+
+\(87 / 21 = 4.1\) pixels. A star's light spreads over about one or two pixels, so a dip centred four pixels away belongs to something else on the stamp. We closed that event as off target: look at the pixels before you believe a dip.
+
+</details>
+</div>
+
 ## Sources
 
 - Our file (`book/tools/lesson_plots_u5c.py`, 24 Nov 2026): TESS sector 46 SPOC 2-minute light curve of TIC 172900988 from MAST. Header and columns read directly: 11 by 11 stamp, 20 aperture and 29 background pixels, CROWDSAP 0.99878 ("Ratio of target flux to total flux in op. ap."), FLFRCSAP 0.93508 ("Frac. of target flux w/in the op. aperture"), PDCMETHD MAP, median SAP 21,209.7 and PDCSAP 22,654.8 electrons per second, background 2,479.7. The script stops unless the PDCSAP to SAP ratio equals CROWDSAP / FLFRCSAP within 0.5% (they agree to 0.001%).
 - The corrections and their purpose: Stumpe et al. 2012, "Kepler Presearch Data Conditioning I" ([arXiv 1203.1382](https://arxiv.org/abs/1203.1382), read 24 Nov 2026): corrections "for incompletely captured target flux (the flux fraction ...), and for excess light from neighboring stars into the aperture (crowding metric)", while "preserving planet-transits". The MAP method: Smith et al. 2012, "Kepler Presearch Data Conditioning II" ([arXiv 1203.1383](https://arxiv.org/abs/1203.1383), abstract read 30 Nov 2026): it builds the shared trends from a set of "highly correlated and quiet stars". Our TESS file names the same MAP method.
 - Which pixels are which: MAST's [TESS data product overview](https://outerspace.stsci.edu/display/TESS/2.0+-+Data+Product+Overview) (read 30 Nov 2026). In the aperture image, value 2 marks pixels summed for SAP and value 4 marks background pixels, the two values our script counts.
 - Pixel size: NASA HEASARC TESS Telescope Information (lesson 5.2).
+
+- Problem 5: T201 first five, 14 Dec 2026 (`research/stage3/t201/STEP4-RESULT-2026-12-14.md`; TESScut sector 20 difference image, `research/stage3/t198/run_label.py`).
