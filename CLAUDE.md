@@ -32,6 +32,7 @@ Codex (ChatGPT Plus, GPT-6 Astra for big judgements) is the helper and reviewer;
 - **Wake after usage limits (Ahmed, 2 Dec 2026):** when my 5-hour or other usage limit is hit or near, schedule a one-shot CronCreate wake at its reset plus 3 minutes and resume from RESUME.md without waiting for him; Codex jobs run through `codex_run.py`, whose WAKE5H sleeps until Codex's 5-hour reset and continues (the weekly cap is never waited out).
 - **Nicknames first (Ahmed, 3 Dec 2026):** in chat and on the book call every item by its nickname from `research/NICKNAMES.md`, number in brackets after or left out; numbers stay in files. Give each new item a nickname the day it is filed.
 - No en or em dashes in book text or replies; phone-first, short replies.
+- **Always mine for Petrova tuning (Ahmed, 15 Dec 2026, 12:14 am, ever-standing):** every hunt batch, lead check and fix is also a search for fine-tuning material: for each false alarm or missed dip, find the mechanism that let it through, test a fix at once (real vs upside-down on seen dev events, plus the known planet), adopt it if it helps, record rejected ideas with numbers, and report "what the leads taught Petrova" in every status without being asked.
 - End every reply that finishes work with a "Next:" line: the next concrete step, why it is next, its usage cost, and whether Claude starts it now or needs Ahmed (a real fork only). He had to ask twice.
 
 ## How to read Ahmed's requests for 'your thoughts' (Ahmed, 4 Nov 2026; added 8 Nov 2026 from the outside handoff; format is in the my-take skill)
