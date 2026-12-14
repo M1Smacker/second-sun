@@ -53,3 +53,4 @@ Rule: in chat and on the book, every item is called by its nickname. The number 
 | T205 | census runner | pinned Petrova copy that runs on a new star set (14 Dec 2026) |
 | FIX 128 | blind vet regex | vet sheet skipped every TESS-SPOC file (14 Dec 2026, fixed) |
 | T187 | same-chip line | vet-sheet evidence line: how many same-CCD stars move the same way (built 14 Dec 2026) |
+| T206 | local-clock horizon | builder's last-year clock drifts far from its year (14 Dec 2026) |
