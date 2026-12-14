@@ -1,3 +1,8 @@
+## LATEST 15 Dec 2026, 2:38 am (LEAD UNDER CHECK, not checked yet)
+- Batches 2 and 5 done. Batch 5 lead: TIC 286779918 (binary P 14.2962 d, 23% eclipses, no secondary): two ~4,100 ppm dips, S19 1818.067 (SNR 17.0, 1A, QLP; scattered-light flag ends 0.05 d before) and S59 2929.586 (SNR 13.3, 1B), at DIFFERENT binary phases 0.863 and 0.613; nothing at those phases in other light. Next: local light in every product for both, shape/duration, neighbours, pixel centroid, upside-down nearby, other sectors at CBP-plausible times. Private, two keys before any claim.
+- Other batch 2/5 leads: TIC 358543427 S2 (2,251 ppm, scattered-light flag 0.01 d before), TIC 71300039 S63 (27% deep, SNR 478; light fold at P 22.44 only 20,153 ppm: P wrong, an eclipse) and S100 (4,105 ppm): to finish.
+- Census 2: TIC rows fetch running (b16v9rtku); 5,236 new DR4 binaries. Re-hunt chain queued (b61efqkyk). Census chain_89 (8, 9) running.
+
 ## LATEST 15 Dec 2026, 2:26 am
 - RS-067 DONE: Gaia DR4 (our copy, 2,392,500 EB rows) gives 5,457 NEW bright slow binaries never searched (P > 5 d, G < 13, with TIC; 3,629 with P > 7 d); ~37 GB light; fits D:. File research/stage3/census/RS067-DR4-POOL-2026-12-15.md. Next for Census 2: vet (luminosity class, contamination, TESS sector count), rank by reach, write a lock file, fetch in batches, run on Petrova 1.1. Tell Ahmed every download.
 - Re-hunt prep still running (bkyzep760, rehunt_prep.py). Census chains running (2, 5 then 8, 9). Weekly 3% of today's 10% cap at 2:25 am.
