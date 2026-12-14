@@ -1,3 +1,6 @@
+## LATEST 15 Dec 2026, 2:44 am
+- CENSUS 1 COMPLETE: batches 8 (0 real, 5 upside-down) and 9 (0, 0) done, guards 0 problems. File research/stage3/census/CENSUS1-COMPLETE-2026-12-15.md. Lead TIC 286779918: Gaia RUWE 1.045, no multi-peak: clean. Open: orbit plausibility, third-transit search, batch 2 traces (71300039, 358543427), batch 8 upside-down mining, Census 2 ranking (TIC rows done). Re-hunt chain (b61efqkyk) now starting set 1.
+
 ## LATEST 15 Dec 2026, 2:42 am (lead TIC 286779918, not checked yet)
 - More checks passed: not a TOI (ExoFOP table, 8,183 rows); 76 neighbours in 126 arcsec, only TIC 286779915 (Tmag 16.5, 23 arcsec) could fake it alone (needs ~60% eclipse); difference-image centroid 0.09 and 0.13 px from target vs 1.0 to 1.1 px from the only bright-enough neighbour: CONFIRMED on target (all faint stars within 5 arcsec too faint to fake it). Gaia RUWE NOT TESTED (VizieR 404). Next on lead: PSF-fit centroid of difference image, RUWE via Gaia archive, neighbour 286779915 light at both times, orbit plausibility. Notes data/census/LEAD-286779918-2026-12-15.md.
 
