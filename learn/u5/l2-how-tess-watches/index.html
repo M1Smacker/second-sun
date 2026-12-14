@@ -1946,10 +1946,18 @@
 <p><span class="arithmatex">\(60 / 2 = 30\)</span> per hour, <span class="arithmatex">\(30 \times 24 = 720\)</span> per day: about 18,000 in a sector.</p>
 </details>
 </div>
+<div class="tw-prob" data-answer="1|one" data-hints="{&quot;3&quot;:&quot;That is how many 10-minute steps fit in 30 minutes. One picture every 30 minutes: how many can land inside one 10-minute step?&quot;}" data-tol="0.01" data-why="With one picture every 30 minutes, a 10-minute step holds at most 1 point, so a rule that needs 2 points per step throws the whole sector away.">
+<p><strong>5.</strong> Our research code once averaged light into 10-minute steps and kept a step only if it held at least 2 points. In first-year light with one picture every 30 minutes, at most how many points can one 10-minute step hold?</p>
+<details class="tw-sol">
+<summary>Worked solution</summary>
+<p>At most 1, because pictures are 30 minutes apart. So no step reached 2 points, and every 30-minute sector was silently dropped: 2,482 of 9,729 sectors on our design stars until the bug was found on 14 Dec 2026. Count every skip.</p>
+</details>
+</div>
 <h2 id="sources">Sources<a class="headerlink" href="#sources" title="Permanent link">&para;</a></h2>
 <ul>
 <li>The cameras, strip, pixel size, colours and data sending: NASA HEASARC, "TESS Telescope Information" (<a href="https://heasarc.gsfc.nasa.gov/docs/tess/telescope_information.html">page</a>, read 24 Nov 2026): four cameras, "a combined field-of-view (FOV) of 24x96 degrees (known as an observing sector)"; 21 arcsecond pixels; bandpass 600 to 1000 nm; data "downlinked every 13.7 days at orbit perigee", in 4-hour sessions.</li>
 <li>Our own files (<code>book/tools/lesson_plots_u5b.py</code>, 24 Nov 2026): sector 46 of TIC 172900988 (SPOC 2-minute light, MAST): 120 s cadence, raw gap 1.39 days, usable gap 2.74 days, usable span 25.98 days. The TESS Science Office 2-minute target lists for sectors 1 to 111 (tess.mit.edu, downloaded 4 Nov 2026): targets per sector, hemispheres, 601,177 distinct stars. Full-frame cadence eras from our own downloads (<code>research/stage3/Q5-LOST-READS-2026-11-04.md</code>).</li>
+<li>Problem 5: FIX 126 loader bug, 14 Dec 2026 (<code>research/stage3/t197/test_loader_cadence.py</code>; counts from the T197 rerun).</li>
 </ul>
 <nav aria-label="Lessons" class="tw-pn">
 <p><a class="tw-prev" href="../l1-telescopes-collecting-light/" rel="prev"><small>Previous</small> 5.1 Telescopes: collecting light</a></p>
@@ -1995,7 +2003,7 @@
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Book 3.18.0 · Text CC BY 4.0, code MIT. Work in progress, not announced.
+      Book 3.18.1 · Text CC BY 4.0, code MIT. Work in progress, not announced.
     </div>
   
   

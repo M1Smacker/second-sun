@@ -751,6 +751,39 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#later-the-same-day-the-clock-passed-a-fair-test" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Later the same day: the clock passed a fair test
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#and-one-idea-that-did-not-work" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        And one idea that did not work
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#evening-a-bug-that-hid-2482-sectors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Evening: a bug that hid 2,482 sectors
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1859,6 +1892,39 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#later-the-same-day-the-clock-passed-a-fair-test" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Later the same day: the clock passed a fair test
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#and-one-idea-that-did-not-work" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        And one idea that did not work
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#evening-a-bug-that-hid-2482-sectors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Evening: a bug that hid 2,482 sectors
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1993,6 +2059,14 @@
 <h2 id="why-a-third-star-matters-for-planet-hunting">Why a third star matters for planet hunting<a class="headerlink" href="#why-a-third-star-matters-for-planet-hunting" title="Permanent link">&para;</a></h2>
 <p>A paper by Martin, Mazeh and Fabrycky (2015) offers one explanation for why no circumbinary planet was found around the tightest binaries: a third star can slowly squeeze the inner pair closer and throw nearby planets out. So binaries with a strong third star are worse places to look, but not hopeless. The new <strong>triple flag</strong> (9 of 204 binaries) will lower a star's rank in the Census, never remove it.</p>
 <p><strong>The lesson:</strong> a strange signal is usually physics you did not plan for, not the thing you hoped for. Check it two independent ways before deciding what it is.</p>
+<h2 id="later-the-same-day-the-clock-passed-a-fair-test">Later the same day: the clock passed a fair test<a class="headerlink" href="#later-the-same-day-the-clock-passed-a-fair-test" title="Permanent link">&para;</a></h2>
+<p>We gave the new clock builder 30 binaries it had never seen, let it predict when the eclipses would fall in a sector it had not looked at, and locked those predictions before downloading that sector. 29 of 30 eclipses landed inside the predicted window (the bar was 27). Every clock the builder made held; the one miss was a star where it refused and the old catalogue clock stood in. Lesson: a fair test is written down and locked before the answer exists.</p>
+<h2 id="and-one-idea-that-did-not-work">And one idea that did not work<a class="headerlink" href="#and-one-idea-that-did-not-work" title="Permanent link">&para;</a></h2>
+<p>The two-dip idea was: a planet too faint to see in one transit might show up if we add two transits together. We planted 846 faint transits into real binary light and ran the two-dip search with a fair rule (the same cut for real and upside-down light). It found none of them. It also raised no false alarms on a held-back set. So it is safe, but it does not help, and we will not add it to Petrova. A clean no is still an answer.</p>
+<h2 id="evening-a-bug-that-hid-2482-sectors">Evening: a bug that hid 2,482 sectors<a class="headerlink" href="#evening-a-bug-that-hid-2482-sectors" title="Permanent link">&para;</a></h2>
+<p>Our research loader averaged the light into 10-minute steps and kept a step only if at least two points fell in it. Older full-frame light comes every 10 or 30 minutes, so each step held one point and the whole sector was thrown away without a word: 2,482 of 9,729 sectors on our design stars. After the fix only 7 are dropped, and the clock builder made 599 good clocks instead of 539. With the new clocks, the real alarms on our saved bench fell from 174 to 148 while the upside-down alarms stayed at 79.</p>
+<p>The honest part: in a full planted-planet test, the new clocks caught 883 planets where the old filter caught 888. So the new clocks make less work to check, but they do not find more planets. That is a choice for Ahmed, not a win to claim.</p>
+<p><strong>The lesson:</strong> a filter that skips data silently is the most dangerous kind. Count every skip.</p>
 
 
 
@@ -2028,7 +2102,7 @@
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Book 3.18.0 · Text CC BY 4.0, code MIT. Work in progress, not announced.
+      Book 3.18.1 · Text CC BY 4.0, code MIT. Work in progress, not announced.
     </div>
   
   
