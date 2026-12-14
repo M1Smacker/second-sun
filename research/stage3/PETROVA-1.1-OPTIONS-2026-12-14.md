@@ -23,3 +23,6 @@ Reason: the census-runner control showed the frozen c5 flagging TIC 172900988 b'
 
 ## FIX 114 measured (8:18 pm; 059h vs 059g, same plants)
 T156 plant level: 888 -> 888 (lost 0, gained 0). Event level (11,411 events): c5 changed on 510. Planted-transit events (recovered): real light 65 up to 1A / 5 to 1B, 6 down, 3 to tier 3 (net +61 promoted); upside-down light 16 up, 8 down (+8). Background events (not planted): real +1 up / 1 down, upside-down +1 up / 2 down: alarm-neutral. Why no plant gain: every plant whose transit was promoted was already found by another transit or still fails the plant-level holds. Verdict: correct physics, alarm-neutral, more planted transits at top tier, no measured plant gain on T156. Keep for the next version (with FIX 123); not a 1.1 reason on its own. Matters most for single-transit Census stars, where one transit is the whole planet (TIC 172900988 b control). Table: research/stage3/fix114_tier_changes_2026-12-14.txt.
+
+## Arm A run 3 (8:34 pm; clock mask with v1c clocks)
+T156 887 (frozen 888; run 2 with v1 clocks 883). v1c wins back 4 of run 2's 5 lost plants, loses none. Mask cost now about 1 plant. research/stage3/clocks/ARM-A-RUN3-2026-12-14.md
