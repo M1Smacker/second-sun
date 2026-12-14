@@ -1,5 +1,6 @@
 """T201 other ten: download every SPOC 2-min, TESS-SPOC and QLP light-curve file (MAST via lightkurve). Claude, 14 Dec 2026."""
-import pathlib, shutil, glob
+import pathlib, shutil, glob, socket
+socket.setdefaulttimeout(120)      # 7:07 pm: first run hung on a dead MAST socket
 import pandas as pd, lightkurve as lk
 ROOT = pathlib.Path(r"D:\second-sun"); OUT = ROOT / "data" / "t201" / "lc"; OUT.mkdir(parents=True, exist_ok=True)
 log = []
