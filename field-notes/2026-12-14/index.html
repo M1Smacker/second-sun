@@ -784,6 +784,28 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#night-five-fresh-binaries-searched-for-the-first-time" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Night: five fresh binaries, searched for the first time
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#late-evening-a-test-that-passed-and-a-fix-that-did-not" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Late evening: a test that passed, and a fix that did not
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1925,6 +1947,28 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#night-five-fresh-binaries-searched-for-the-first-time" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Night: five fresh binaries, searched for the first time
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#late-evening-a-test-that-passed-and-a-fix-that-did-not" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Late evening: a test that passed, and a fix that did not
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -2067,6 +2111,14 @@
 <p>Our research loader averaged the light into 10-minute steps and kept a step only if at least two points fell in it. Older full-frame light comes every 10 or 30 minutes, so each step held one point and the whole sector was thrown away without a word: 2,482 of 9,729 sectors on our design stars. After the fix only 7 are dropped, and the clock builder made 599 good clocks instead of 539. With the new clocks, the real alarms on our saved bench fell from 174 to 148 while the upside-down alarms stayed at 79.</p>
 <p>The honest part: in a full planted-planet test, the new clocks caught 883 planets where the old filter caught 888. So the new clocks make less work to check, but they do not find more planets. That is a choice for Ahmed, not a win to claim.</p>
 <p><strong>The lesson:</strong> a filter that skips data silently is the most dangerous kind. Count every skip.</p>
+<h2 id="night-five-fresh-binaries-searched-for-the-first-time">Night: five fresh binaries, searched for the first time<a class="headerlink" href="#night-five-fresh-binaries-searched-for-the-first-time" title="Permanent link">&para;</a></h2>
+<p>We took five published binaries no one in this project had searched before, built their eclipse clocks, tested the clocks on a sector held back until the forecasts were locked, and then ran Petrova on them through a new copy that matches the frozen filter exactly. Three clocks passed the held-back test within 2 to 3 minutes. The other two failed because our starting guess for the eclipse width was too narrow; we fixed the method and locked it before opening the next ten stars.</p>
+<p>Petrova raised one strong dip. The pixel picture showed the dip came from a spot about 87 arcseconds away from our star, not from the star itself, and the corrected light mostly removed it. So: found nothing, and the check that ruled it out took minutes.</p>
+<p><strong>The lesson:</strong> look at the pixels before you believe a dip. A dip in a star's light curve can belong to a neighbour.</p>
+<h2 id="late-evening-a-test-that-passed-and-a-fix-that-did-not">Late evening: a test that passed, and a fix that did not<a class="headerlink" href="#late-evening-a-test-that-passed-and-a-fix-that-did-not" title="Permanent link">&para;</a></h2>
+<p><strong>Second clock test.</strong> Thirty more fresh binaries, forecasts locked first, then the held-back sector opened. Every one of the 28 we could test landed inside its window (the gate was 26). But four of them passed only because their windows were very wide: their clock came from the last year of light alone, so its period was loose, and three hours of error a year later was "allowed". Using the same phase with the period from all years cut those four errors to under half an hour on both test sets and made those windows about a quarter narrower. That is a result on stars we had already timed, so it counts for nothing yet; a third blind test is written down first.</p>
+<p><strong>Shared dips.</strong> One idea for cutting false alarms: if many neighbouring stars dim at the same moment, the dip is the spacecraft, not a planet. On G2, 56% of real alarms had at least three dimming neighbours. But when we asked the same question at ordinary moments two days away, 54% had it too. The flag would throw away half of all real planets and catch nothing special. Not adopted.</p>
+<p><strong>The lesson:</strong> every rate needs its "ordinary moment" twin. A number that looks high means nothing until you know how high it is when nothing is happening.</p>
 
 
 
@@ -2102,7 +2154,7 @@
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Book 3.18.1 · Text CC BY 4.0, code MIT. Work in progress, not announced.
+      Book 3.18.2 · Text CC BY 4.0, code MIT. Work in progress, not announced.
     </div>
   
   

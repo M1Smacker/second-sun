@@ -1966,11 +1966,19 @@
 <p><strong>A bump</strong>, which a search for dips ignores. So the upside-down copy cannot show how many fake dips the holes make.</p>
 </details>
 </div>
+<div class="tw-prob" data-answer="2" data-hints="{&quot;56&quot;:&quot;That is the rate at real alarms alone. Subtract the rate at ordinary moments.&quot;}" data-tol="0.01" data-unit="points" data-why="56% - 54% = 2 points: shared dips are barely more common at real alarms than at ordinary moments.">
+<p><strong>4.</strong> At 56% of real alarms, three or more neighbouring stars dim at the same time. At ordinary moments two days away, 54% do. By how many percentage points does a real alarm raise the chance of a shared dip?</p>
+<details class="tw-sol">
+<summary>Worked solution</summary>
+<p><span class="arithmatex">\(56 - 54 = 2\)</span> points. Almost nothing: a "shared dip" flag would throw away about half of all real planets while telling us almost nothing about alarms. A rate means something only next to its ordinary-moment twin.</p>
+</details>
+</div>
 <h2 id="sources">Sources<a class="headerlink" href="#sources" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Our file (<code>book/tools/lesson_plots_u5d.py</code>, 24 Nov 2026): TESS sector 46 SPOC 2-minute light curve of TIC 172900988 from MAST: QUALITY and SAP_BKG columns read directly; flag names from the installed lightkurve 2.6 (TessQualityFlags). On 30 Nov 2026 we checked them against MAST's <a href="https://outerspace.stsci.edu/display/TESS/2.0+-+Data+Product+Overview">TESS data product overview</a>, which also says some flags only note a correction. The 2,648 are the measurements removed by lightkurve's "hard" setting, which Petrova uses. In this file, MAST's suggested starting list of flags removes 2,648 too. The script stops unless the flagged share is 5% to 30%, the Earth-point measurements hold no light, and the background's peak sits on a scattered-light flag.</li>
 <li>Scattered light from Earth and the Moon, and the hoods that reduce it: NASA HEASARC, TESS Telescope Information (read 24 Nov 2026). Argabrightenings among the errors a pipeline must handle: Stumpe et al. 2012 (<a href="https://arxiv.org/abs/1203.1382">arXiv 1203.1382</a>).</li>
 <li>Fake dips next to gaps, dumps and steps outnumbering fake bumps: our own measurement, <code>research/stage3/rs041/P75-REESTIMATE-2026-11-22.md</code>.</li>
+<li>Shared dips at real alarms (56%) and at ordinary moments (54%), G2 seen stars: our own measurement, <code>research/stage3/fix124/RESULT-2026-12-14.md</code> (14 Dec 2026).</li>
 </ul>
 <nav aria-label="Lessons" class="tw-pn">
 <p><a class="tw-prev" href="../l3-pixels-to-light-curves/" rel="prev"><small>Previous</small> 5.3 From pixels to light curves</a></p>
@@ -2016,7 +2024,7 @@
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Book 3.18.1 · Text CC BY 4.0, code MIT. Work in progress, not announced.
+      Book 3.18.2 · Text CC BY 4.0, code MIT. Work in progress, not announced.
     </div>
   
   
