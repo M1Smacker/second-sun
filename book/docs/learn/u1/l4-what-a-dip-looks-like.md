@@ -151,8 +151,19 @@ Run lesson 1.2 backwards. Depth as a fraction: \(2{,}500 / 1{,}000{,}000 = 0.002
 </details>
 </div>
 
+<div class="tw-prob" data-answer="0.71|71" data-tol="0.02" data-hints='{"0.5":"That is the depth the box sees. The longer box also averages more points, so its noise is smaller: by the square root of 2.","50":"That is the depth the box sees. The longer box also averages more points, so its noise is smaller: by the square root of 2."}' data-why="Depth seen: 1.5/3 = half. Noise: 1/sqrt(2) as much. SNR kept: 0.5 x sqrt(2) = 0.71." markdown>
+**6.** A planet's dip lasts 1.5 hours, but the search only tries boxes of 3 hours or longer. What fraction of the dip's best possible SNR does the 3-hour box keep?
+
+<details class="tw-sol" markdown><summary>Worked solution</summary>
+
+The 3-hour box averages the dip together with 1.5 hours of normal light, so it sees only half the depth. But it averages twice as many points, so its noise is \(1/\sqrt{2}\) as large. SNR kept: \(0.5 \times \sqrt{2} \approx 0.71\), so 29% of the signal is lost. This is real: four of the six measured transits of the circumbinary planet Kepler-47 d last under 3 hours (1.12 to 1.86 h), because the planet's path across its moving star changes from crossing to crossing. Our filter's shortest box is 3 hours; a test of shorter boxes is running.
+
+</details>
+</div>
+
 ## Sources
 
 - The planet's dips: TESS sector 21, QLP full-frame light curve of TIC 172900988 (30-minute points), from MAST; times, depths and noise measured by our scripts on 15 Nov 2026 (`book/tools/lesson_plots.py` and a check script): dips at day 1883.39 and 1888.31 on the TESS clock, 4.9 days apart; 305 ppm per point outside the second dip. The depths depend on how the slow changes are taken out: with a straight line instead of our running median, the first crossing's depth changes by about 16% and the second's by under 1% (Codex 018). They are illustrations, not a full fit.
 - The system: Kostov et al. 2021 ([arXiv 2105.08614](https://arxiv.org/abs/2105.08614)): "During Sector 21, the planet TIC 172900988b transited the primary star and then 5 days later it transited the secondary star."
 - Transit shape (ingress, egress, flat bottom, darker star edges): Winn 2010, "Transits and Occultations" ([arXiv 1001.2010](https://arxiv.org/abs/1001.2010)).
+- Kepler-47 d transit durations: Orosz et al. 2019, Table 2 (arXiv 1904.07255), read 14 Dec 2026.
