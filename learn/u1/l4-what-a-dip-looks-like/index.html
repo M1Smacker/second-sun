@@ -1937,11 +1937,19 @@
 <p><strong>Ingress</strong>, while the planet's disc moves onto the star. The slope up at the end is <strong>egress</strong>.</p>
 </details>
 </div>
+<div class="tw-prob" data-answer="0.71|71" data-hints="{&quot;0.5&quot;:&quot;That is the depth the box sees. The longer box also averages more points, so its noise is smaller: by the square root of 2.&quot;,&quot;50&quot;:&quot;That is the depth the box sees. The longer box also averages more points, so its noise is smaller: by the square root of 2.&quot;}" data-tol="0.02" data-why="Depth seen: 1.5/3 = half. Noise: 1/sqrt(2) as much. SNR kept: 0.5 x sqrt(2) = 0.71.">
+<p><strong>6.</strong> A planet's dip lasts 1.5 hours, but the search only tries boxes of 3 hours or longer. What fraction of the dip's best possible SNR does the 3-hour box keep?</p>
+<details class="tw-sol">
+<summary>Worked solution</summary>
+<p>The 3-hour box averages the dip together with 1.5 hours of normal light, so it sees only half the depth. But it averages twice as many points, so its noise is <span class="arithmatex">\(1/\sqrt{2}\)</span> as large. SNR kept: <span class="arithmatex">\(0.5 \times \sqrt{2} \approx 0.71\)</span>, so 29% of the signal is lost. This is real: five of the six measured <a href="../../../glossary/#transit">transits</a> of the <a href="../../../glossary/#circumbinary-planet">circumbinary planet</a> Kepler-47 d last under 3 hours (1.12 to 2.99 h), because the planet's path across its moving star changes from crossing to crossing. Our filter's shortest box is 3 hours; a test of shorter boxes is running.</p>
+</details>
+</div>
 <h2 id="sources">Sources<a class="headerlink" href="#sources" title="Permanent link">&para;</a></h2>
 <ul>
 <li>The planet's dips: TESS sector 21, QLP full-frame light curve of TIC 172900988 (30-minute points), from MAST; times, depths and noise measured by our scripts on 15 Nov 2026 (<code>book/tools/lesson_plots.py</code> and a check script): dips at day 1883.39 and 1888.31 on the TESS clock, 4.9 days apart; 305 ppm per point outside the second dip. The depths depend on how the slow changes are taken out: with a straight line instead of our running median, the first crossing's depth changes by about 16% and the second's by under 1% (Codex 018). They are illustrations, not a full fit.</li>
 <li>The system: Kostov et al. 2021 (<a href="https://arxiv.org/abs/2105.08614">arXiv 2105.08614</a>): "During Sector 21, the planet TIC 172900988b transited the primary star and then 5 days later it transited the secondary star."</li>
 <li>Transit shape (ingress, egress, flat bottom, darker star edges): Winn 2010, "Transits and Occultations" (<a href="https://arxiv.org/abs/1001.2010">arXiv 1001.2010</a>).</li>
+<li>Kepler-47 d transit durations: Orosz et al. 2019, Table 2 (arXiv 1904.07255), read 14 Dec 2026.</li>
 </ul>
 <nav aria-label="Lessons" class="tw-pn">
 <p><a class="tw-prev" href="../l3-noise/" rel="prev"><small>Previous</small> 1.3 Noise: the spread of the points</a></p>
@@ -1987,7 +1995,7 @@
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Book 3.18.3 · Text CC BY 4.0, code MIT. Work in progress, not announced.
+      Book 3.18.4 · Text CC BY 4.0, code MIT. Work in progress, not announced.
     </div>
   
   
