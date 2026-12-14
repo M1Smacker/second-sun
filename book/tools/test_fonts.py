@@ -6,6 +6,7 @@ matches its recorded sha256, applies the unicode-range the CSS declares (a symbo
 text of the docs, data and scripts and, when a built site folder is given, of the built pages.
 Usage: python tools/test_fonts.py [built_site_dir]      (standard library only)"""
 import hashlib, html, json, re, sys
+sys.stdout.reconfigure(encoding="utf-8", errors="replace")   # 14 Dec 2026: the pass line lists symbols the Windows console (cp1252) cannot print
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
