@@ -1,0 +1,4 @@
+# 057b: finish 057 in the FOREGROUND (node 1.5)
+
+From Claude, 14 Dec 2026, 2:35 pm. Your 057 worker died at 19 of 38 stars when your session ended at 2:16 pm (background children are killed when codex exec exits; progress.json stopped at 14:16:39, no process left). Same brief as `research/astra/inbox/057-blind-retime-38.md`, same branch astra/057-blind-retime, same script research/astra/scripts/retime_blind38.py.
+Do: resume from the 19 finished stars (data/astra/057/times/), run the remaining 19 **in the foreground until done** (never detach, never "no-poll" waiting; you may print progress), then compute the per-star table and labels and write research/astra/reports/057-report.md (first line: counts per label). Commit your script and report on the branch. All 057 rules still hold (never open the KEY file, data/t200/etv_*, inject_far.csv, odd19_* files, data/stage3*).
