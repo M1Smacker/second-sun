@@ -1,3 +1,10 @@
+## LATEST 15 Dec 2026, 1:58 am
+- Ahmed 12:14 am: ever-standing rule saved (CLAUDE.md + memory feedback_always_hunt_tuning_material): mine every lead and fix for Petrova tuning, test, adopt, report unasked.
+- Batch 6 DONE: found nothing (real tier-1 3 -> 0 after FIX 131b; upside-down 2). research/stage3/census/BATCH6-RESULT-2026-12-15.md.
+- FIX 131b (census/fallback_clock.py, wired in clocks.py): coverage switch, 11 of 30 refused clocks fall back to the light clock. Fetch now verifies files (check_files.py scan: all clean).
+- Running: batch 7 (fetching, then clocks with FIX 131b, search); chain_25.sh then reruns 2 and 5. Batches 8, 9 downloaded, not started.
+- Open: re-search FIX 131b stars in batches 1, 3, 4 (verdicts unchanged expected); weekly reset happened 1:00 am (new week 2%), new weekly cap not yet set by Ahmed.
+
 ## LATEST 15 Dec 2026, 12:12 am
 - FIX 130 ADOPTED in Census Petrova 1.1 (label p11_fix114_d65_ramp05_pdc1h): PDC check matches within +-max(1 h, dur/4) (stage3.add_pdc, tag v7w). Batch 3 re-checked: real tier-1 0. Batches 1 and 4 have no SAP-product events (no change). Batch 6 ran with old check: after it finishes run `S3.pdc_pass(run, DS.TIC_LIST, 4)` from pinned_p11 with SS_SET=c_census6, then readout.
 - FIX 129 (dump zone) no gain; FIX 128 rejected. Two lead causes corrected in BATCH3-4-RESULT (SAP-only, not data edge).
