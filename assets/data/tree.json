@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-10T03:17",
+ "generated": "2026-12-14T14:36",
  "goal": {
   "title": "Find a planet around two suns",
   "plain": "The whole project in one line. We search NASA's TESS light for a planet that circles two stars at once. Finding one is a win, and so is proving, with measured numbers, that none was there to find.",
@@ -29,6 +29,42 @@
    "id": "T195",
    "line": "one app for Ahmed, Claude, Codex and Donnie with our rules inside it",
    "waiting": "planning only; Donnie's start kit, then Ahmed's word to build"
+  },
+  {
+   "name": "two-dip round 2",
+   "id": "T199",
+   "line": "deep dive on the two-dip engine; Ahmed reads first, then a long Donnie pass with a fair planted test",
+   "waiting": "Ahmed's reading and his go"
+  },
+  {
+   "name": "clock wobble round 2",
+   "id": "T200",
+   "line": "deep dive on eclipse timing (planets that never cross); never counts toward P",
+   "waiting": "Ahmed's reading and his go"
+  },
+  {
+   "name": "fifteen fresh binaries",
+   "id": "T201",
+   "line": "Donnie's 15 unsearched post-G1 binaries as the first end-to-end Census run",
+   "waiting": "Ahmed's approval of the 13 Dec plan; after Donnie 056"
+  },
+  {
+   "name": "clean-flux check",
+   "id": "T202",
+   "line": "QLP SYS_RM depth-kept line on the vet sheet (camera dips vanish, real transits stay)",
+   "waiting": "DONE 14 Dec: research/stage3/vet/vet_sheet.py, plus a detrended-kept line"
+  },
+  {
+   "name": "triple flag",
+   "id": "T203",
+   "line": "timing third-body flag for Census binaries (common primary+secondary timing swings)",
+   "waiting": "built 14 Dec: 9 of 204 design binaries flagged"
+  },
+  {
+   "name": "clock builder",
+   "id": "T189",
+   "line": "Census clock builder (refit eclipse clocks on a star's own light)",
+   "waiting": "v0, v1 built 13 Dec; gates failed; fork for Ahmed"
   },
   {
    "name": "second-eclipse fix",
@@ -3858,6 +3894,11 @@
     "l:1",
     "l:2"
    ]
+  },
+  {
+   "date": "2026-12-14",
+   "diary": "field-notes/2026-12-14/",
+   "leaves": []
   }
  ],
  "phases": [

@@ -1,8 +1,8 @@
 {
  "label": "G1 HUNT: Petrova 1.0.0 on the 549 Kepler-field stars (lead hunt, blind, counts only)",
  "blind": true,
- "phase": "search",
- "updated": "2026-12-10T00:05:33+00:00",
+ "phase": "finished",
+ "updated": "2026-12-10T00:45:33+00:00",
  "loop_s": 60,
  "run": {
   "folder": "r1_g1_unseen_bcd29c7aabb0",
@@ -36,114 +36,118 @@
   }
  },
  "machine": {
-  "workers": 8,
-  "cpu": 20
+  "workers": 2,
+  "cpu": 4
  },
  "started": "2026-12-10T00:01:54+00:00",
  "progress": {
   "search": [
-   801,
+   5082,
    5082
   ],
   "sap": [
-   0,
+   1420,
    1420
   ],
   "pdc": [
-   0,
+   1420,
    1420
   ],
   "stars": 549,
-  "per_min": 80.1,
-  "eta_min": 53
+  "per_min": 0.0,
+  "eta_min": null
  },
  "files": {
-  "read_ok": 1382,
+  "read_ok": 10566,
   "skipped": {
-   "no safe windows": 3
+   "no safe windows": 21,
+   "too little data after masking": 34
   },
   "products": {
-   "QLP": 798,
-   "SPOC": 263,
-   "TESS-SPOC": 321
+   "QLP": 5052,
+   "SPOC": 1298,
+   "TESS-SPOC": 1708,
+   "SPOC-SAP": 1095,
+   "TESS-SPOC-SAP": 1413
   }
  },
  "events": {
-  "found": 1153,
+  "found": 12115,
   "stopped_by": [
    {
     "flag": "gap_dump",
     "text": "Near a data gap or a spacecraft momentum dump",
-    "n": 479
+    "n": 5535
    },
    {
     "flag": "flipmatch",
     "text": "The upside-down copy has the same wiggle",
-    "n": 7
+    "n": 102
    },
    {
     "flag": "c5",
     "text": "Sits at a catalogue eclipse phase",
-    "n": 356
+    "n": 3082
    },
    {
     "flag": "ecl_overlap",
     "text": "Overlaps a predicted eclipse",
-    "n": 56
+    "n": 654
    },
    {
     "flag": "repeater",
     "text": "Many similar dips in the same light curve",
-    "n": 167
+    "n": 1838
    },
    {
     "flag": "step",
     "text": "The baseline jumps across the dip",
-    "n": 32
+    "n": 438
    },
    {
     "flag": "ramp",
     "text": "Sits on a slow ramp after data resumes",
-    "n": 2
+    "n": 51
    },
    {
     "flag": "dominated",
     "text": "A stronger event of the other kind in the same curve",
-    "n": 6
+    "n": 85
    },
    {
     "flag": "clean",
     "text": "No flag fired",
-    "n": 48
+    "n": 330
    }
   ],
   "tiers": {
-   "2": 1111,
-   "1B": 26,
-   "1A": 12,
-   "3": 4
+   "2": 11874,
+   "1B": 90,
+   "1A": 133,
+   "3": 13,
+   "1L": 5
   },
   "boxes": {
-   "3": 495,
-   "4": 154,
-   "5": 119,
-   "6.5": 96,
-   "8": 67,
-   "10": 40,
-   "12": 51,
-   "15": 50,
-   "20": 81
+   "3": 4096,
+   "4": 1338,
+   "5": 1025,
+   "6.5": 859,
+   "8": 809,
+   "10": 813,
+   "12": 773,
+   "15": 883,
+   "20": 1519
   },
   "bands": {
-   "7 to 8": 157,
-   "8 to 10": 203,
-   "10 to 12": 103,
-   "12 and up": 690
+   "7 to 8": 1965,
+   "8 to 10": 2405,
+   "10 to 12": 1361,
+   "12 and up": 6384
   }
  },
  "selftest": {
-  "fakes": 1694,
-  "second_product_sees": 1556
+  "fakes": 10782,
+  "second_product_sees": 10009
  },
  "history": [
   {
@@ -151,6 +155,216 @@
    "done": 801,
    "events": 1153,
    "per_min": 80.1
+  },
+  {
+   "t": 1796861206,
+   "done": 1032,
+   "events": 1461,
+   "per_min": 103.2
+  },
+  {
+   "t": 1796861273,
+   "done": 1281,
+   "events": 1890,
+   "per_min": 128.1
+  },
+  {
+   "t": 1796861342,
+   "done": 1578,
+   "events": 2141,
+   "per_min": 157.8
+  },
+  {
+   "t": 1796861409,
+   "done": 1760,
+   "events": 2464,
+   "per_min": 176.0
+  },
+  {
+   "t": 1796861482,
+   "done": 1938,
+   "events": 2705,
+   "per_min": 193.8
+  },
+  {
+   "t": 1796861572,
+   "done": 2349,
+   "events": 3271,
+   "per_min": 218.6
+  },
+  {
+   "t": 1796861638,
+   "done": 2565,
+   "events": 3617,
+   "per_min": 218.1
+  },
+  {
+   "t": 1796861705,
+   "done": 2724,
+   "events": 3894,
+   "per_min": 203.4
+  },
+  {
+   "t": 1796861775,
+   "done": 2913,
+   "events": 4422,
+   "per_min": 198.8
+  },
+  {
+   "t": 1796861845,
+   "done": 3177,
+   "events": 4877,
+   "per_min": 201.4
+  },
+  {
+   "t": 1796861916,
+   "done": 3426,
+   "events": 5219,
+   "per_min": 191.9
+  },
+  {
+   "t": 1796861986,
+   "done": 3516,
+   "events": 5462,
+   "per_min": 180.3
+  },
+  {
+   "t": 1796862059,
+   "done": 3726,
+   "events": 5703,
+   "per_min": 185.9
+  },
+  {
+   "t": 1796862125,
+   "done": 4037,
+   "events": 6055,
+   "per_min": 191.9
+  },
+  {
+   "t": 1796862192,
+   "done": 4365,
+   "events": 6606,
+   "per_min": 194.7
+  },
+  {
+   "t": 1796862259,
+   "done": 4659,
+   "events": 7112,
+   "per_min": 205.4
+  },
+  {
+   "t": 1796862324,
+   "done": 5003,
+   "events": 7790,
+   "per_min": 225.1
+  },
+  {
+   "t": 1796862390,
+   "done": 5082,
+   "events": 7970,
+   "per_min": 212.9
+  },
+  {
+   "t": 1796862457,
+   "done": 5082,
+   "events": 7970,
+   "per_min": 185.2
+  },
+  {
+   "t": 1796862524,
+   "done": 5082,
+   "events": 8159,
+   "per_min": 164.7
+  },
+  {
+   "t": 1796862590,
+   "done": 5082,
+   "events": 8762,
+   "per_min": 155.3
+  },
+  {
+   "t": 1796862656,
+   "done": 5082,
+   "events": 9670,
+   "per_min": 137.3
+  },
+  {
+   "t": 1796862722,
+   "done": 5082,
+   "events": 10494,
+   "per_min": 105.9
+  },
+  {
+   "t": 1796862790,
+   "done": 5082,
+   "events": 11067,
+   "per_min": 73.1
+  },
+  {
+   "t": 1796862857,
+   "done": 5082,
+   "events": 11521,
+   "per_min": 42.6
+  },
+  {
+   "t": 1796862923,
+   "done": 5082,
+   "events": 12010,
+   "per_min": 8.2
+  },
+  {
+   "t": 1796862989,
+   "done": 5082,
+   "events": 12115,
+   "per_min": 0.0
+  },
+  {
+   "t": 1796863056,
+   "done": 5082,
+   "events": 12115,
+   "per_min": 0.0
+  },
+  {
+   "t": 1796863122,
+   "done": 5082,
+   "events": 12115,
+   "per_min": 0.0
+  },
+  {
+   "t": 1796863194,
+   "done": 5082,
+   "events": 12115,
+   "per_min": 0.0
+  },
+  {
+   "t": 1796863263,
+   "done": 5082,
+   "events": 12115,
+   "per_min": 0.0
+  },
+  {
+   "t": 1796863333,
+   "done": 5082,
+   "events": 12115,
+   "per_min": 0.0
+  },
+  {
+   "t": 1796863399,
+   "done": 5082,
+   "events": 12115,
+   "per_min": 0.0
+  },
+  {
+   "t": 1796863470,
+   "done": 5082,
+   "events": 12115,
+   "per_min": 0.0
+  },
+  {
+   "t": 1796863536,
+   "done": 5082,
+   "events": 12115,
+   "per_min": 0.0
   }
  ],
  "notes": [
@@ -178,16 +392,16 @@
  "leads": {
   "schema": 1,
   "blind": true,
-  "final": false,
-  "verdict": "Not finished. No verdict yet.",
+  "final": true,
+  "verdict": "Finished. Counts only on this page; the scoring is filed (see the notes and the 4 Nov field note).",
   "stages": [
    {
     "label": "Dips found (signal-to-noise 7 or more)",
-    "both": 422
+    "both": 4965
    },
    {
     "label": "Kept: no safety check fired",
-    "both": 34
+    "both": 25
    },
    {
     "label": "Confirmed: a second light curve agrees",
@@ -195,7 +409,7 @@
    },
    {
     "label": "Leads: stars with a confirmed real dip, no known planet",
-    "both": 5
+    "both": 7
    }
   ],
   "known": null,
