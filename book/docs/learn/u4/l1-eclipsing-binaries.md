@@ -149,6 +149,16 @@ Shift \(= 0.604 - 0.5 = 0.104\); \(e\cos\omega \approx 0.104 \times \pi / 2 = 0.
 </details>
 </div>
 
+<div class="tw-prob" data-answer="1.89|1.9" data-tol="0.03" data-unit="days" data-hints='{"0.17":"That is the distance to the halfway point, where the filter wrongly expects the eclipse. Use 0.605.","0.096":"That is in orbit fractions. Multiply by the 19.66-day period."}' data-why="(0.605 - 0.509) x 19.66 = 1.89 days." markdown>
+**7.** A binary's period is 19.66 days and its second eclipse sits at 0.605 of the orbit. A planet's dip falls at 0.509. How many days is the dip from the real second eclipse?
+
+<details class="tw-sol" markdown><summary>Worked solution</summary>
+
+\((0.605 - 0.509) \times 19.66 = 0.096 \times 19.66 \approx 1.89\) days. Far from any eclipse. But a filter that assumes the second eclipse is at 0.5 sees the dip only \(0.009 \times 19.66 = 0.17\) days away and flags it. This happened to a real planet, TIC 172900988 b.
+
+</details>
+</div>
+
 ## Sources
 
 - The light: TESS sectors 44 to 47, SPOC 2-minute light curves of TIC 172900988 (PDCSAP flux, quality flags removed), from MAST, as in lessons 1.1 and 2.1.
@@ -158,3 +168,4 @@ Shift \(= 0.604 - 0.5 = 0.104\); \(e\cos\omega \approx 0.104 \times \pi / 2 = 0.
 - The first-order timing rule (the secondary's shift from half an orbit is about (2/pi) e cos(omega) for a nearly edge-on orbit): the standard result found in eclipsing-binary texts, for example Kallrath and Milone, "Eclipsing Binary Stars: Modeling and Analysis" (Springer). Eclipses, primary and secondary, and Kepler's second law: OpenStax Astronomy 2e, chapters 3 and 18 ([the book](https://openstax.org/details/books/astronomy-2e), CC BY-NC-SA 4.0), in our own words.
 - Earth's eccentricity 0.0167: NASA Earth fact sheet ([nssdc.gsfc.nasa.gov](https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html)).
 - Third-star timing check (problem 6): Claude's study of 19 design binaries, 14 Dec 2026 (`research/stage3/t200/ODD19-RESULT-2026-12-14.md`); same-direction versus opposite-direction shifts from Borkovits et al. 2016, MNRAS 455, 4136, section 2 (read 13 Dec 2026).
+- TIC 172900988 b's transit flagged by the phase-0.5 assumption: our own census-runner control, `research/stage3/census_runner/KNOWN-CONTROL-2026-12-14.md` (14 Dec 2026); binary from Kostov et al. 2021 (arXiv 2105.08614).
