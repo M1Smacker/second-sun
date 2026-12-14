@@ -139,6 +139,16 @@ Shift \(= 0.604 - 0.5 = 0.104\); \(e\cos\omega \approx 0.104 \times \pi / 2 = 0.
 </details>
 </div>
 
+<div class="tw-prob" data-answer="yes" data-hints='{"no":"Apsidal motion pulls the two eclipses in OPPOSITE directions. Here both moved the same way."}' data-why="A third star swings the whole pair toward and away from us, so the main and the second eclipse shift together; a turning oval orbit shifts them apart." markdown>
+**6.** Over one year, a pair's main eclipses arrive 6 minutes early, and its second eclipses also arrive 6 minutes early. Is this the pattern of a third star around the pair? (Yes or no.)
+
+<details class="tw-sol" markdown><summary>Worked solution</summary>
+
+**Yes.** Both eclipses moved the same way by the same amount: the whole pair is being carried around by something else. Apsidal motion (the oval orbit slowly turning) moves them in opposite directions, and starspots shift them in opposite directions too. On 14 December 2026, 7 of 19 binaries with odd eclipse times showed exactly this same-direction swing, and Gaia saw 3 of them drift on a curve across the sky (field note of 14 Dec 2026).
+
+</details>
+</div>
+
 ## Sources
 
 - The light: TESS sectors 44 to 47, SPOC 2-minute light curves of TIC 172900988 (PDCSAP flux, quality flags removed), from MAST, as in lessons 1.1 and 2.1.
@@ -147,3 +157,4 @@ Shift \(= 0.604 - 0.5 = 0.104\); \(e\cos\omega \approx 0.104 \times \pi / 2 = 0.
 - Our checks, `book/tools/lesson_plots_u4.py` (23 Nov 2026): 5 primary and 4 secondary eclipses; median depths 43.5% and 35.8%; secondary at 0.6043 of the orbit (11.879 d); with e = 0.4479 the exact edge-on timing (Kepler's equation) reproduces that separation at e cos(omega) = 0.149, the first-order rule gives 0.164. A failure of the depth or timing check stops the plot.
 - The first-order timing rule (the secondary's shift from half an orbit is about (2/pi) e cos(omega) for a nearly edge-on orbit): the standard result found in eclipsing-binary texts, for example Kallrath and Milone, "Eclipsing Binary Stars: Modeling and Analysis" (Springer). Eclipses, primary and secondary, and Kepler's second law: OpenStax Astronomy 2e, chapters 3 and 18 ([the book](https://openstax.org/details/books/astronomy-2e), CC BY-NC-SA 4.0), in our own words.
 - Earth's eccentricity 0.0167: NASA Earth fact sheet ([nssdc.gsfc.nasa.gov](https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html)).
+- Third-star timing check (problem 6): Claude's study of 19 design binaries, 14 Dec 2026 (`research/stage3/t200/ODD19-RESULT-2026-12-14.md`); same-direction versus opposite-direction shifts from Borkovits et al. 2016, MNRAS 455, 4136, section 2 (read 13 Dec 2026).
