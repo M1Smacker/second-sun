@@ -155,3 +155,4 @@ abtsevich_zenodo | zenodo.org | RS-007 research; each logged in research/downloa
 2026-12-14 18:14 FIX 127 study arm (dead repeat lane fix) T156 1,986 plants, harness 059f, ~35 min machine, output data/astra/059f (Claude)
 2026-12-14 18:30 T201 first five: pinned Petrova (T205 runner) audit + search, 5 stars, data/t201/chain (Claude)
 2026-12-14 18:36 T201 other ten: MAST light download (SPOC 2-min, TESS-SPOC, QLP), data/t201/lc (Claude)
+2026-12-14 18:47 D6-4 TIC metadata for Census union (24,902 TICs, MAST catalog query, few MB) -> data/census_depth (Claude)
