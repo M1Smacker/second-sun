@@ -7,8 +7,8 @@ Tools: `periodic_vet.py` (eclipse repeat), `lead_check.py` (binary phase, fold, 
 |---|---|---|---|
 | TIC 134902657 | 5 events, 3 to 4% deep | eclipses | all repeat on 12.3745 d (light period 24.75 d; catalogue 18.11 d is wrong, so they were never masked) |
 | TIC 319011942 | 2 events, 15% deep, SNR 206 and 208 | eclipses | 13.021 d apart = 2 x 6.51 d (catalogue 6.5136 d) |
-| TIC 219701656 | S64 3054.794, 5,470 ppm | data-edge artifact | QLP data stops at the dip; TESS-SPOC of the same moment shows +479 to +1,900 ppm, no dip |
-| TIC 270369846 | S71 3253.076, 8,224 ppm | gap edge on a variable star | QLP has no data from -3 h to +3 h; TESS-SPOC shows the star 1.4% BRIGHTER at that time; star swings about 1% in hours |
+| TIC 219701656 | S64 3054.794, 5,470 ppm (TESS-SPOC SAP) | SAP-only systematic | CORRECTED 15 Dec 12:09 am: QLP was never searched ('no safe windows'); the dip is in the TESS-SPOC SAP flux only; the corrected PDCSAP of the same pixels reads +0.23% at that time (flat from -18 h to 0 h); 12.1 h before a momentum dump; sky background 1.5x normal and falling until 3 h before |
+| TIC 270369846 | S71 3253.076, 8,224 ppm (TESS-SPOC SAP) | SAP-only systematic on a variable star | QLP not searched ('no safe windows'); corrected PDCSAP shows the star 1.2% BRIGHTER at that time; star swings about 1% in hours; 12.3 h before a momentum dump |
 | TIC 160602429 | S55 2818.363, 13,532 ppm, SNR 7.0 | stellar variability | light swings -1.5% to +2.4% within hours; a deeper trough 10 h earlier |
 | TIC 437037262 | S34 2247.460, 2,248 ppm (SAP only) | ordinary fluctuation | sky background flat (1,058 to 1,061); with eclipses removed the same sector has 3 other 6 h dips as deep; PDC shows only 925 ppm |
 
@@ -19,3 +19,7 @@ Plan change: none new; the wrong-catalogue-period leak (134902657) is the same o
 Rule tested: hold a tier-1 event within 0.5 d after a TESS scattered-light flag (quality bits 2048, 4096, 32768) ends (`straylight_ramp.py`).
 Seen G2+G3 tier-1 (Petrova 1.0 dev runs): held real 15 of 123, upside-down 5 of 70 (12% against 7%), so it does remove false alarms.
 Cost: 4.1% of clean observing time (2.6% at 0.25 d), 400 G2 files. Decisive: the known planet TIC 172900988 b's two Sector 21 transits sit 0.09 d and 0.10 d after QLP scattered-light flags end, so the rule would hide the only real planet we have. REJECTED. Batch 1's TIC 219807735 stays handled by lead checks (its light shape: starts low at the first clean point and climbs for 9 h, no ingress). CONFIRMED (counts).
+
+## FIX 129 (momentum-dump zone 0.5 d -> 0.6 or 0.75 d) tested: NO GAIN, not adopted (15 Dec, 12:09 am)
+Motivated by both SAP leads sitting 12.1 h and 12.3 h before a dump (zone ends at 12 h). Seen G2+G3 tier-1: 0.5 to 0.6 d before a dump real 2 of 123, upside-down 2 of 70; 0.5 to 0.75 d real 6 of 123, upside-down 3 of 70 (same rate). Known planet transits are 37 to 194 h from a dump (unaffected either way). `dump_edge.py`. CONFIRMED (counts).
+Note: pdc_snr passed both SAP leads (9.1 and 6.2) although the hourly PDCSAP shows no dip; why the PDC check measures a dip there is NOT TESTED yet (filed as a question).
