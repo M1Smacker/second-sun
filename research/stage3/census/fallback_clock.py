@@ -54,7 +54,14 @@ def build(t, f, seedP, seedT0):
     m = PC.measure(t.copy(), f.copy()); w = max(m["dur"] / 2, 0.04)
     m = best_of_peaks(t, f, m, w)                                       # BLS's top peak can be a wrong long period; keep the deepest-folding candidate
     dl, ds = fold_depth(t, f, m["P"], m["T0"], w), fold_depth(t, f, seedP, seedT0, w)
-    if not (dl > 2000 and not (ds >= 0.3 * dl)):
+    if not dl > 2000:
+        return None
+    base = np.median(f); deep = f < base * (1 - 0.5 * dl * 1e-6)                 # coverage test (1:51 am): a seed near a multiple of the true period folds deep
+    cs, _ = coverage(t, f, deep, seedP, seedT0, w, secondary(t, f, seedP, seedT0, w)[0])   # but catches few eclipses; compare the share of eclipsed points caught
+    if not (cs < 0.5 or ds < 0.3 * dl):
         return None
     phs, dsec = secondary(t, f, m["P"], m["T0"], w)
-    return dict(P=m["P"], T0=m["T0"], w=2 * w, phs=phs, light_fold=dl, seed_fold=ds, sec_depth=dsec)
+    cl, _ = coverage(t, f, deep, m["P"], m["T0"], w, phs)
+    if not cl >= max(2 * cs, 0.5):
+        return None
+    return dict(seed_cov=cs, light_cov=cl, P=m["P"], T0=m["T0"], w=2 * w, phs=phs, light_fold=dl, seed_fold=ds, sec_depth=dsec)
