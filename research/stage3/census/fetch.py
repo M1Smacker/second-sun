@@ -5,7 +5,10 @@ import pandas as pd, lightkurve as lk
 sys.path.insert(0, str(pathlib.Path(__file__).parent)); import batch as B
 k = int(sys.argv[1]); ROOT = pathlib.Path(r"D:\second-sun"); OUT = ROOT / "data" / "census" / "lc"; CACHE = ROOT / "data" / "census" / "_cache"
 OUT.mkdir(parents=True, exist_ok=True); log = []
-for tic in B.stars(k).tic.astype(int):
+L = list(B.stars(k).tic.astype(int))
+if len(sys.argv) > 3:                       # helper downloader i of n (9:05 pm): every n-th star from the END, so it meets the main downloader late
+    i, n = int(sys.argv[2]), int(sys.argv[3]); L = L[::-1][i::n]
+for tic in L:
     d = OUT / str(tic); d.mkdir(exist_ok=True)
     if (d / "_fetched").exists():
         continue
@@ -26,4 +29,4 @@ for tic in B.stars(k).tic.astype(int):
     if not any(str(x[2]).startswith("ERROR") for x in log if x[0] == tic):
         (d / "_fetched").write_text("ok")
     print(tic, "files", len(list(d.glob("*.fits"))), flush=True)
-pd.DataFrame(log, columns=["tic", "author", "n"]).to_csv(ROOT / "data" / "census" / f"fetch_log_b{k}.csv", index=False)
+pd.DataFrame(log, columns=["tic", "author", "n"]).to_csv(ROOT / "data" / "census" / (f"fetch_log_b{k}.csv" if len(sys.argv) <= 3 else f"fetch_log_b{k}_h{sys.argv[2]}.csv"), index=False)
