@@ -11,3 +11,6 @@ Baseline Petrova 1.0 (frozen, bcd29c7aabb0): T156 planted planets found 888 of 1
 
 Tree rule: a Petrova change counts only if T156 shows more planets caught without more upside-down alarms. A fails the first half (883 < 888): it is a vetting-load trade, not a gain.
 Claude's lean: use A as a Census vetting aid (fewer alarms to check by eye), keep 1.0 as the counted filter until C and D are measured; freeze 1.1 only if C or D adds planets.
+
+## Option C measured (7:02 pm): FIX 127 study arm (059f, patch confirmed in the copy: bin = max(wp/3, 0.5 h, 3 x cadence))
+T156: 888 -> 887 (g2 789 -> 788, g3 99 -> 99; lost 1, gained 0; the lost plant is an 11 h, 8,489 ppm single crossing on TIC 233120979, trial 475). No gain: the dead repeat lane is real but the bench planets do not sit where it matters. Under the Tree rule (more planets, not more alarms) C is NOT adopted for 1.1; FIX 127 stays open as a correctness fix to fold into any later version that changes petrova_mask anyway. Option D (v1b) was also neutral; FIX 123 arm running (059g).
