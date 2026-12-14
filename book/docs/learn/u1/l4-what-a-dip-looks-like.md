@@ -156,7 +156,7 @@ Run lesson 1.2 backwards. Depth as a fraction: \(2{,}500 / 1{,}000{,}000 = 0.002
 
 <details class="tw-sol" markdown><summary>Worked solution</summary>
 
-The 3-hour box averages the dip together with 1.5 hours of normal light, so it sees only half the depth. But it averages twice as many points, so its noise is \(1/\sqrt{2}\) as large. SNR kept: \(0.5 \times \sqrt{2} \approx 0.71\), so 29% of the signal is lost. This is real: four of the six measured transits of the circumbinary planet Kepler-47 d last under 3 hours (1.12 to 1.86 h), because the planet's path across its moving star changes from crossing to crossing. Our filter's shortest box is 3 hours; a test of shorter boxes is running.
+The 3-hour box averages the dip together with 1.5 hours of normal light, so it sees only half the depth. But it averages twice as many points, so its noise is \(1/\sqrt{2}\) as large. SNR kept: \(0.5 \times \sqrt{2} \approx 0.71\), so 29% of the signal is lost. This is real: five of the six measured transits of the circumbinary planet Kepler-47 d last under 3 hours (1.12 to 2.99 h), because the planet's path across its moving star changes from crossing to crossing. Our filter's shortest box is 3 hours; a test of shorter boxes is running.
 
 </details>
 </div>
