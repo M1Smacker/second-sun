@@ -9,7 +9,8 @@ after Claude saw the 19 O-C plots, so its agreement with those 19 is NOT an inde
 Output data/t200/triple_flag.csv (private ids)."""
 import glob, pathlib, numpy as np, pandas as pd
 ROOT = pathlib.Path(r"D:\second-sun"); rows = []
-for p in glob.glob(str(ROOT / "data/t200/etv_times/*.csv")):
+T200 = __import__("os").environ.get("T200_OUT", "t200")
+for p in glob.glob(str(ROOT / "data" / T200 / "etv_times" / "*.csv")):
     if "_sector" in p:
         continue
     x = pd.read_csv(p); a = x[x.sec == 0].set_index("n"); b = x[x.sec == 1].set_index("n"); both = a.index.intersection(b.index)
@@ -25,7 +26,7 @@ for p in glob.glob(str(ROOT / "data/t200/etv_times/*.csv")):
     cc, cs, d0, d1 = chi(c, 0), chi(c, 3), chi(d, 0), chi(d, 1)
     rows.append(dict(tic=int(pathlib.Path(p).stem), pairs=len(both), chi_com=round(cc, 1), chi_smooth=round(cs, 1), chi_dif=round(d0, 1), chi_dif_line=round(d1, 1),
                      third=bool(cc >= 10 and cs <= 0.3 * cc and d1 <= 4), apsidal=bool(d0 >= 10 and d1 <= 0.3 * d0)))
-D = pd.DataFrame(rows); D.to_csv(ROOT / "data/t200/triple_flag.csv", index=False)
+D = pd.DataFrame(rows); D.to_csv(ROOT / "data" / T200 / "triple_flag.csv", index=False)
 print("binaries scored", len(D), "| timing third body", int(D.third.sum()), "| timing apsidal", int(D.apsidal.sum()), "| both", int((D.third & D.apsidal).sum()))
 v = pd.read_csv(ROOT / "data/t200/odd19_final_private.csv", index_col=0)[["tic", "visual"]].merge(D, on="tic", how="left")
 print(v[["visual", "third", "apsidal", "chi_com", "chi_smooth", "chi_dif_line"]].to_string(index=False))
