@@ -19,8 +19,12 @@ for fr in ("fresh", "fresh2"):
         ecl, _ = FR.C.time_eclipses(t[ok], res[ok], g0.P, g0.T0, g0.wp, max(g0.wp / 2, 2 / 24))
         for e in ecl:
             m = e[1]; n = round((m - r["T0"]) / r["P"])
-            rows.append(dict(fresh=fr, tic=tic, local="P_global" in r, b=(m - (r["T0"] + n * r["P"])) * 1440, v=(m - V.predict(r, n)) * 1440))
-d = pd.DataFrame(rows); s = d.groupby(["fresh", "tic", "local"])[["b", "v"]].median().abs().reset_index()
+            eT0 = r["eT0"] if np.isfinite(r["eT0"]) else 0.0; ePv = r.get("eP_global", r["eP"]); ePv = ePv if np.isfinite(ePv) else 0.0; ePb = r["eP"] if np.isfinite(r["eP"]) else 0.0
+            hb = FR.PM.PADF * r["wp"] / 2 + 3 * np.hypot(eT0, n * ePb); hv = FR.PM.PADF * r["wp"] / 2 + 3 * np.hypot(eT0, n * ePv)
+            eb = m - (r["T0"] + n * r["P"]); ev = m - V.predict(r, n)
+            rows.append(dict(fresh=fr, tic=tic, local="P_global" in r, b=eb * 1440, v=ev * 1440, hb=hb * 1440, hv=hv * 1440, pb=abs(eb) + r["wp"] / 2 <= hb, pv=abs(ev) + r["wp"] / 2 <= hv))
+d = pd.DataFrame(rows); s = d.groupby(["fresh", "tic", "local"]).agg(b=("b", lambda x: abs(x.median())), v=("v", lambda x: abs(x.median())), hb=("hb", "median"), hv=("hv", "median"), pb=("pb", "all"), pv=("pv", "all")).reset_index()
+print("all eclipses inside window: v1", int(s.pb.sum()), "v1c", int(s.pv.sum()), "of", len(s), "| median half-window min: v1", round(s.hb.median(), 1), "v1c", round(s.hv.median(), 1), "; local only v1", round(s[s.local].hb.median(), 1), "v1c", round(s[s.local].hv.median(), 1))
 print("stars", len(s), "local with global period", int(s.local.sum()))
 print("median |error|: v1", round(s.b.median(), 1), "v1c", round(s.v.median(), 1), "| over 60 min: v1", int((s.b > 60).sum()), "v1c", int((s.v > 60).sum()))
 print(s[s.local].round(1).to_string(index=False))

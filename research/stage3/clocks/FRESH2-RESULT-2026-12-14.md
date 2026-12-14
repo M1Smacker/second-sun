@@ -15,3 +15,4 @@ Hybrid repairs the four local-clock misses (188 to 222 min -> 9 to 19 min) but i
 
 ## T206 v1c (6:53 pm; NOT blind; `clockbuild1c.py`, `t206_v1c.py`)
 v1c keeps the local phase but predicts with the builder's own all-years period when v1 chose a local clock. 47 builder stars (15 local): median |error| v1 2.0, v1c 2.0 min; stars over 60 min v1 4, v1c 0 (the four: 61 -> 6, 188 -> 8, 221 -> 29, 222 -> 7 min). Small losses on a few (one 6 -> 23 min). LIKELY better; must be confirmed on a third fresh set with predictions locked before adoption. Window width for v1c not yet derived (needs eP_global propagation).
+v1c window = PADF x wp / 2 + 3 hypot(eT0_local, n x eP_global): all eclipses inside the window for 47 of 47 stars (v1 also 47); median half-window 184 min (v1 187); for the 15 local clocks 200 min (v1 272, about 26% narrower, so less light masked). Still NOT blind.
