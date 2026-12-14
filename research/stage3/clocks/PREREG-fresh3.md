@@ -1,0 +1,6 @@
+# Clock builder v1c (T206): THIRD fresh 30-star test (preregistered by Claude, 14 Dec 2026, 6:58 pm, before any fresh3 star is chosen or any light downloaded)
+
+Why: on fresh tests 1 and 2 (already timed, so NOT blind) v1c (local last-year phase + the builder's own all-years period, `clockbuild1c.py`) cut held-out misses over 60 min from 4 to 0 and narrowed local-clock half-windows from 272 to 200 min (FRESH2-RESULT-2026-12-14.md). This test is the blind check.
+Stars: data/clocks/fresh3/selection.csv from `fresh/select3.py`: the SAME rules and sha256 order, fresh and fresh2 (60 stars) excluded, next 30 qualifying; metadata only.
+Protocol: `fresh_run.py` with FRESH=fresh3 CLOCK_V=1c: fetch-train; predict writes BOTH the v1c prediction and window (columns pred, half) and the v1 prediction and window from the same fit (pred_v1, half_v1); commit predictions.csv and PREDICTIONS-HASH-fresh3.txt BEFORE fetch-heldout; measure (asserts the hash).
+**Gate (all three): (1) v1c PASS on at least 90% of testable stars; (2) stars with |error| over 60 min: v1c no more than v1; (3) median half-window over local clocks: v1c no wider than v1.** If it passes, v1c replaces v1 as the Census clock source. If not: v1 stays; diagnosis only; no rerun on these 30.
