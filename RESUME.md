@@ -1,3 +1,6 @@
+## LATEST 15 Dec 2026, 2:54 am
+- Lead TIC 286779918 transit model: best fit grazing (b 0.95, Rp/Rs 0.15) -> ~2.6 R_Jup on a 1.77 Rsun twin: too big for a planet; central planet-size fit (~1.7 R_Jup) 2.4 sigma worse, not excluded. Now LIKELY a grazing third star, planet not excluded. Remaining decisive tests: twin light ratio from the eclipse model (sets the host size), then two keys. Told Ahmed honestly.
+
 ## LATEST 15 Dec 2026, 2:51 am (Ahmed 2:49 am: "investigate it, keep me in the loop completely"; he is very excited, knows 100 checks remain)
 - Lead TIC 286779918 deep checks: TESS sectors 19, 59, 73, 86 (all in hand). Dips: 3.6 to 4.0 h, 6,400 to 7,000 ppm, same in both; V-like shape (grazing; UNCERTAIN at 30-min cadence). 24 linear periods 37 to 1,112 d fit with no transit in 73/86. CORRECTION 2:52 am: binary has a secondary at phase 0.46 (eccentric twins); dips still 2 d from eclipses. Eclipse timing flat (0.7 and 6.7 min scatter): weak, does not exclude a small star. Size UNCERTAIN (grazing; up to ~40 R_E if central on one twin). Next: proper grazing-transit model, two keys (Codex parked; Donnie as reviewer?), Ahmed's yes before anything outward. Notes data/census/LEAD-286779918-2026-12-15.md.
 
