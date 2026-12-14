@@ -59,7 +59,7 @@ def predict():
         b = C1.build(t, f, dict(P=r.P, T0=r.T0, wp=r.dur_h / 24, phs=np.nan, ws=np.nan)) if t is not None else dict(status="REFUSE", reason="no training light")
         use = b if b.get("status") == "OK" else cat
         res = lk.search_lightcurve(f"TIC {r.tic}", sector=int(r.heldout)); tab = res.table
-        t0, t1 = float(np.min(tab["t_min"])) - 2400000.5 - 57000 + 0.0, float(np.max(tab["t_max"])) - 2400000.5 - 57000 + 0.0  # MJD -> BTJD
+        t0, t1 = float(np.min(tab["t_min"])) - 56999.5, float(np.max(tab["t_max"])) - 56999.5  # lightkurve t_min/t_max are MJD; BTJD = MJD + 2400000.5 - 2457000 (checked 14 Dec: Sector 14 t_min 58682.85 -> BTJD 1683.35)
         eT0 = use["eT0"] if np.isfinite(use.get("eT0", np.nan)) else 0.0; eP = use["eP"] if np.isfinite(use.get("eP", np.nan)) else 0.0
         for n in range(int(np.ceil((t0 - use["T0"]) / use["P"])), int(np.floor((t1 - use["T0"]) / use["P"])) + 1):
             half = PM.PADF * use["wp"] / 2 + 3 * np.hypot(eT0, n * eP)
