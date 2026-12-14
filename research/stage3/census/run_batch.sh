@@ -8,4 +8,6 @@ $PY -W ignore research/stage3/census/clocks.py $k
 $PY research/stage3/census_runner/prep_set.py $S data/census/lc data/census/clocks_b$k.csv
 $PY research/stage3/census_runner/run_set.py $S 4
 $PY research/stage3/census_runner/check_run.py $(ls -d data/census/b$k/runs/${S}_pinned_* | head -1) data/census/b$k/audit/best_per_star_sector.csv || { echo "FIX 118 GUARD REFUSED"; exit 1; }
+(cd research/stage3/census_runner/pinned && SS_SET=$S VESPER_OPTS=c6,p1 ../../../../$PY -W ignore ../../census/readout.py) > data/census/readout_b$k.txt 2>&1
+head -1 data/census/readout_b$k.txt
 echo CENSUS_BATCH_${k}_DONE
