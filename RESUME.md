@@ -1,3 +1,7 @@
+## LATEST 15 Dec 2026, 2:26 am
+- RS-067 DONE: Gaia DR4 (our copy, 2,392,500 EB rows) gives 5,457 NEW bright slow binaries never searched (P > 5 d, G < 13, with TIC; 3,629 with P > 7 d); ~37 GB light; fits D:. File research/stage3/census/RS067-DR4-POOL-2026-12-15.md. Next for Census 2: vet (luminosity class, contamination, TESS sector count), rank by reach, write a lock file, fetch in batches, run on Petrova 1.1. Tell Ahmed every download.
+- Re-hunt prep still running (bkyzep760, rehunt_prep.py). Census chains running (2, 5 then 8, 9). Weekly 3% of today's 10% cap at 2:25 am.
+
 ## LATEST 15 Dec 2026, 2:23 am
 - Ahmed 2:00 am: today's cap 10% weekly (new week). 2:08 am: "Both" (re-hunt seen G2+G3 on Petrova 1.1 AND grow the Census list); storage no issue (4 TB drives, but this PC sees only C: 26 GB free and D: 320 GB free).
 - Census status: batches 1, 3, 4, 6, 7 found nothing (final Petrova 1.1). Batches 2, 5 running via chain_25; 8, 9 via chain_89 after.
