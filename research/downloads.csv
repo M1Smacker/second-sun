@@ -2475,3 +2475,4 @@ s039\cbp-archive\pscomppars_cb_flag.csv,RS-039 A4 bench realism: test-planet siz
 2026-12-14,TIC v8 metadata (rad, Teff, contratio, Tmag, lumclass) for 24902 Census union TICs,MAST Catalogs.query_criteria,~3 MB,data/census_depth,D6-4
 2026-12-14,T201 other ten binaries: every SPOC 2-min / TESS-SPOC / QLP light curve (155 files),MAST via lightkurve,125 MB,data/t201/lc/<tic>,T201
 2026-12-14,Fresh test 3 training light (30 TTC binaries; SPOC/TESS-SPOC/QLP),MAST via lightkurve,59 MB (143 files),data/clocks/fresh3/lc,T206 fresh test 3
+2026-12-14,Fresh test 3 held-out sectors (30 TTC binaries; QLP/TESS-SPOC/SPOC; retried after MAST connection errors),MAST via lightkurve,~26 MB,data/clocks/fresh3/lc,T206 fresh test 3
