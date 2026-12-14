@@ -1,0 +1,9 @@
+# Census batch 1 (31 strongest binaries): found nothing (Claude, 14 Dec 2026, 9:50 pm)
+**Plain verdict: found nothing. 8 real top-tier events on 3 stars, all eclipses repeating on a period measured from the star's own light; 9 upside-down top-tier events (no excess).**
+Run: frozen Petrova 1.0 (pinned 835ee253db32bf1d), 31 stars, 245 star-sector groups, 240 usable star-sectors; FIX 118 guard: 0 problems. Clocks: 18 OK, 13 refused (catalogue-seed fallback, as locked). Exposure: a 6 R_earth planet visible in 110 of 240 star-sectors, 10 R_earth in 196.
+Tiers (primary events): real 1A 7, 1L 1, 2 152, 3 3; upside-down 1A 8, 1B 1, 2 70, 3 1.
+Vet 1 (strict period; `periodic_vet.py`, written after batch 1, before batch 2 results; version 3 after two versions that could not fail): 6 candidate periods per star, all measured before looking at events (box-search period of the light and catalogue period, x0.5, 1, 2); a top-tier event with at least 3 same-depth events (factor 1.5) on one ephemeris within 1 h in at least 2 sectors is eclipse-like. Null control: upside-down top-tier 0 of 9 periodic. Real: 8 of 8 periodic.
+- TIC 380783252: 5 events 0.8 to 1.3% deep, all on 9.4496 d (13 matching dips over 7 years); catalogue 9.9653 d. A second eclipsing pair or a wrong catalogue period; the light also carries a 9.96 d signal. Not a planet.
+- TIC 165725822: 2 events of about 1,100 ppm, exactly one 10.47 d orbit apart; the light shows alternating 2,000 and 1,100 ppm eclipses 4.74 and 5.73 d apart (eccentric binary, true period 10.47 d; catalogue 11.69 d). Not a planet.
+- TIC 219807735: 1 event of 1,432 ppm on a 5.44 d ephemeris (half the light's 10.87 d; catalogue 21.73 d), 3 matching dips in 3 sectors. Weakest of the three; eclipse-like by the rule.
+Lesson: wrong catalogue periods are the main leak (3 of 3 lead stars). Vet 1 now runs on every batch.
