@@ -1,3 +1,6 @@
+## LATEST 15 Dec 2026, 3:00 am
+- Lead TIC 286779918 binary model: twins ~1.4 and ~1.9 Rsun (grazing eclipses; ratio poorly constrained). Object: best ~2.5 R_Jup (LIKELY small star), central ~1.7 R_Jup (planet-size, 2.4 sigma worse). Photometry cannot settle it; mass needs spectra (professional RV). Next: second key (Donnie brief), Ahmed decides any outward step (e.g. TFOP/Planet Hunters). Ahmed asked 2:56 am "why are you idle": I had stopped after reporting; must chain straight on.
+
 ## LATEST 15 Dec 2026, 2:54 am
 - Lead TIC 286779918 transit model: best fit grazing (b 0.95, Rp/Rs 0.15) -> ~2.6 R_Jup on a 1.77 Rsun twin: too big for a planet; central planet-size fit (~1.7 R_Jup) 2.4 sigma worse, not excluded. Now LIKELY a grazing third star, planet not excluded. Remaining decisive tests: twin light ratio from the eclipse model (sets the host size), then two keys. Told Ahmed honestly.
 
