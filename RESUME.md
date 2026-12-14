@@ -1,4 +1,15 @@
 ## LATEST 11 (13 Dec 2026, 12:45 am): NIGHT RUN UNDER WAY (Ahmed approved the plan at 12:00 am)
+
+## LATEST 14 Dec 2026, 2:20 pm (Claude): 95% day (Ahmed 1:56 pm: weekly cap 95% to hit TODAY before the 1:00 am reset; Codex month cap 50%; plan approved 2:00 pm)
+Ahmed's choices (question round 2:00 pm): clock fresh test = MASK gate; two-dip rerun = ONE cut from the upside-down arm on both arms; plan approved, Block 1 first.
+DONE today:
+- Block 1, the 19 timing-oddity binaries: research/stage3/t200/ODD19-RESULT-2026-12-14.md. No planet. Fences clean (all design stars). Petrova 1.0 frozen dev runs: 2 real tier-1 (expected ~7.7), both ARTIFACTS by eye (QLP step after gap; faint-twin scattered-light sag). O-C plots data/t200/plots/odd19_oc.png: ~7 third-star-like (smooth 10 to 75 min swings, both eclipses together), product switches explain nothing. Gaia DR3 via Harvard VizieR mirror (CDS and Gaia archive were DOWN): 2 astrometric-binary flags support a third body; group split weak. Private tables data/t200/odd19_final_private.csv, data/t200/xmatch/.
+- Block 6 = T202 DONE: research/stage3/vet/vet_sheet.py (refuses fenced stars), clean-flux + detrended-kept lines; tested 3 planets (1.00) and 2 artifacts (clean line MISSED the step; detrended 0.01 caught it).
+RUNNING:
+- Codex 057 blind re-time of 38 (19 odd + 19 controls; key data/t200/blind38_KEY_claude_only.csv) on branch astra/057-blind-retime; started 2:03 pm; Codex meter 18% month at start. Then audit with fence_check, merge, compare labels with the key.
+- Fresh clock test: PREREG-fresh.md committed; fresh_run.py fetch-train running (background, slow ~1 h, data/clocks/fresh/lc). NEXT: predict (hash + commit BEFORE fetch-heldout), then fetch-heldout, measure. Gate: 90% of testable fully masked.
+QUEUED Codex (after 057, one at a time, stop at 50% month): 058 two-dip one-cut (brief written), 059 builder raw-light bench, 060 clock-builder code audit (briefs to write).
+Weekly Claude 66% at 2:16 pm.
 Plan: `research/stage3/WORK-PLAN-2026-12-13.md`. Cap: Claude weekly 73% (55% at 12:41 am; resets Tue 15 Dec 1:00 am).
 - **Donnie:** briefs written in `D:\second-sun-donnie\inbox\`: 056 Census clock builder (FIRST; told Ahmed at 12:02 am to start it), then 059 fifteen fresh binaries (T201), 057 two-dip round 2 (T199), 058 clock wobble round 2 (T200). 055 renamed RETIRED-055. 053 waits until after 058. Audit each report on arrival (outbox).
 - **Codex 056** fair two-dip bench: runner DONE 12:24 am (commit d1383817 on astra/056-two-dip-fair-bench, report PARTIAL); its detached real-light bench runs (data/astra/056/progress.json, DEV controls 177/378 at 12:29 am, planned finish about 3:22 am). Then: fence_check, read, merge; Codex 057 Census list draft next.
