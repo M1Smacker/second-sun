@@ -169,3 +169,4 @@ abtsevich_zenodo | zenodo.org | RS-007 research; each logged in research/downloa
 2026-12-14 21:50 Census batches 4 and 5 light prefetch (100 binaries, data/census/lc) (Claude)
 2026-12-14 23:12 Census batches 4 then 5 on Petrova 1.1 (p11), 6 workers (Claude)
 2026-12-14 23:27 Census batches 6 then 7 (fetch + search, Petrova 1.1) (Claude)
+2026-12-14 23:55 Census batches 8 and 9 light prefetch (84 binaries, data/census/lc) (Claude)

@@ -363,3 +363,4 @@ Reading: porting and re-using existing scripts ran 0.2 to 0.4 of the estimate ag
 | 2026-12-14 6:59 pm | Claude Opus 5.5 | fresh2 result, T206 v1c (not blind), FIX 124 null, T192 prereg, D6-4 start, fresh3 prereg, field note + l4 problem | weekly 77 -> 79 |
 | 2026-12-14 7:34 pm | Claude Opus 5.5 | T201 ten (found nothing), FIX 123 arm (888=888), FIX 127 arm (887), FIX 124 null, D6-2/D6-4/D6-5/D6-6, FIX 118 guard, FIX 119 check+guard, census known-planet control (FIX 114 real case), FIX 114 arm launched, fresh3 prereg, book 3.18.2 live | weekly 79 -> 83 |
 | 2026-12-14 8:34 pm | Claude Opus 5.5 | FIX 114 arm verdict, fresh test 3 PASS, arm A run 3 (887), D6-2 recount, Tree, field note+2 problems, publish 3.18.3 | weekly 83 -> 85 |
+| 2026-12-14 11:55 pm | Claude Opus 5.5 | Census hunt mode: Petrova 1.1 (FIX 114, D6-5, ramp 0.5 d), batches 1/3/4 leads all firm (found nothing), FIX 128 rejected, summary fix, wake lesson | weekly 85 -> 91 |
