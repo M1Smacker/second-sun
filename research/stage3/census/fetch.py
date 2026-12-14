@@ -1,0 +1,29 @@
+"""Census: download every SPOC 2-min, TESS-SPOC and QLP light-curve file for one batch (MAST via lightkurve). Usage: fetch.py <batch>. Claude, 14 Dec 2026."""
+import sys, pathlib, shutil, glob, socket
+socket.setdefaulttimeout(120)
+import pandas as pd, lightkurve as lk
+sys.path.insert(0, str(pathlib.Path(__file__).parent)); import batch as B
+k = int(sys.argv[1]); ROOT = pathlib.Path(r"D:\second-sun"); OUT = ROOT / "data" / "census" / "lc"; CACHE = ROOT / "data" / "census" / "_cache"
+OUT.mkdir(parents=True, exist_ok=True); log = []
+for tic in B.stars(k).tic.astype(int):
+    d = OUT / str(tic); d.mkdir(exist_ok=True)
+    if (d / "_fetched").exists():
+        continue
+    for author in ("SPOC", "TESS-SPOC", "QLP"):
+        for attempt in range(3):
+            try:
+                r = lk.search_lightcurve(f"TIC {tic}", author=author)
+                if author == "SPOC":
+                    r = r[[e == 120 for e in r.exptime.value]] if len(r) else r
+                if len(r):
+                    r.download_all(download_dir=str(CACHE))
+                log.append((tic, author, len(r))); break
+            except Exception as e:
+                if attempt == 2:
+                    log.append((tic, author, "ERROR " + repr(e)[:100]))
+    for f in glob.glob(str(CACHE / "**" / f"*{tic:016d}*.fits"), recursive=True):
+        shutil.copy2(f, d / pathlib.Path(f).name)
+    if not any(str(x[2]).startswith("ERROR") for x in log if x[0] == tic):
+        (d / "_fetched").write_text("ok")
+    print(tic, "files", len(list(d.glob("*.fits"))), flush=True)
+pd.DataFrame(log, columns=["tic", "author", "n"]).to_csv(ROOT / "data" / "census" / f"fetch_log_b{k}.csv", index=False)

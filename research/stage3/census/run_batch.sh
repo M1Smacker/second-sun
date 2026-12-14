@@ -1,0 +1,11 @@
+#!/bin/bash
+# Census batch k end to end (lock: research/stage3/census/CENSUS-LOCK-2026-12-14.md). Stops at the first failure. Claude, 14 Dec 2026.
+set -e
+k=$1; cd /d/second-sun; PY=.venv/Scripts/python.exe; S=c_census$k
+echo "{\"DATA\": \"data/census/b$k/lc\", \"TARGETS\": \"data/census/b$k/chain_targets.csv\", \"AUDIT\": \"data/census/b$k/audit\", \"RUNS\": \"data/census/b$k/runs\", \"PREP\": \"data/census/b$k/prep\", \"TIC_LIST\": \"data/census/b$k/stars.csv\"}" > research/stage3/census_runner/sets/$S.json
+$PY -W ignore research/stage3/census/fetch.py $k
+$PY -W ignore research/stage3/census/clocks.py $k
+$PY research/stage3/census_runner/prep_set.py $S data/census/lc data/census/clocks_b$k.csv
+$PY research/stage3/census_runner/run_set.py $S 4
+$PY research/stage3/census_runner/check_run.py $(ls -d data/census/b$k/runs/${S}_pinned_* | head -1) data/census/b$k/audit/best_per_star_sector.csv || { echo "FIX 118 GUARD REFUSED"; exit 1; }
+echo CENSUS_BATCH_${k}_DONE
