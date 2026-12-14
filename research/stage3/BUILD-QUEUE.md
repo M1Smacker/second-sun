@@ -205,6 +205,7 @@ The builder's joint fit searches for the secondary near the prior phase (0.5 whe
 
 ## T205 (node 2; filed 14 Dec 6:08 pm by Claude, for T201 and the Census): Census runner, pinned Petrova on a NEW star set
 Frozen dataset.py knows only g1/g2/g3. Build a copy of the frozen pipeline under research/stage3/census_runner/pinned/ whose ONLY change is a data-path entry for a named new set (paths from a small JSON), plus the chain-target table built from builder clocks. Gate before use: the copy reproduces frozen Petrova event-for-event on 3 design stars. First use: T201 first five (research/stage3/t201/T201-LOCK-2026-12-14.md).
+- **Open sub-item (15 Dec 12:19 am, Claude): stable fallback clock for REFUSED stars.** 7 of 25 refused clocks (batches 1, 3, 4) use a seed ephemeris that misses the eclipses; the BLS fallback (FIX 131) was unstable and rejected. Next try: the periodic_vet repeat period plus an eccentric secondary, tested on TIC 134902657 (five leaked eclipses) and TIC 299377596 before adoption. Record: `research/stage3/census/BATCH3-4-RESULT-2026-12-14.md`.
 
 ## T206 (node 3.3; filed 14 Dec 6:50 pm by Claude from fresh test 2): local-clock horizon
 **DONE 14 Dec 8:12 pm: blind fresh test 3 PASSED all three gates (28/28; over 60 min v1c 0 vs v1 1; local windows 175 vs 212 min). v1c (`clockbuild1c.py`) is the Census clock source. Planted-planet effect: arm A run 3. research/stage3/clocks/FRESH3-RESULT-2026-12-14.md**
