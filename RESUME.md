@@ -1,3 +1,11 @@
+## LATEST (15 Dec 2026, 2:16 pm): survivor triage done, found nothing
+- Ahmed raised the weekly ceiling to 16% at 1:32 pm ("Check the survivors. I'm ready to be disappointed").
+- research/stage3/RS2-G1-SURVIVORS-2026-12-15.md: 73 survivors. 11 published ephemerides (HD 191939 c caught 6/6 = positive control), 12 repeat on published clocks, 31 deep eclipse-like, 18 noise or ramps, 1 clean dip (TIC 138638780) killed by 4 years of Kepler. NO LEAD.
+- New tools in research/stage3/lead: lit_check.py (works, Harvard mirrors; replaces novelty.py draft), ephem_match.py, survivor_fold.py, survivor_sheet.py, kepler_check.py, near_eclipse.py; census/survivors.py.
+- Download: Kepler long cadence KIC 6292925, 7.5 MB, data/kepler_6292925 (downloads.csv).
+- Petrova lessons: own-phase eclipse check into the vet; eclipse-edge spillover (10/50) needs a detrending fix, not a veto.
+- Next: Census 2 batches 108 to 130 (chain running), the same triage pipeline per batch; build item for the vet phase check.
+
 ## LATEST (15 Dec 2026, 12:20 pm): unpaused; Re-search 2 and G1 read out
 - Ahmed unpaused at 12:15 pm. Weekly meter 12% (13% ceiling from 5:25 am still respected).
 - Re-search 2 (803 Fence B, prereg 9fb2a766): all 17 sets done (set 17 crashed in a summary printout, fixed in run_set.py, rerun: 0 tier-1). Real tier-1 vs upside-down per SNR bar 7/8/10/12: 66/49 (p 0.0118), 58/40 (0.0044), 45/32 (0.0173), 40/23 (0.0008). Prereg rule needs p < 0.01 at bar 7: NO EXCESS, borderline, real-heavy at every bar (same lean as the re-hunt 128/81, expected from leaked eclipses). Tool research/stage3/census/excess_test.py, counts in data/rs2/excess_counts.txt.

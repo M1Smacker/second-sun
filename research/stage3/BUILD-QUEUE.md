@@ -218,3 +218,5 @@ The builder's local last-year clock (140 of 608 design clocks) has a loose perio
 - Lead review shows every tier on the star (tier 2 at 2913.48 was ignored), coverage and masked flanks.
 - periodic_vet: add a two-family (second stellar clock) test beside main-period harmonics; locked holdout, both arms.
 - Novelty gate draft: research/stage3/lead/novelty.py (fails safe; needs working mirror, verified catalogue ids, test on 286779918 = known host and a clean control).
+
+- 15 Dec 2026, 2:16 pm (survivor triage lessons): (a) put the trace's own-phase eclipse check (OTHER light >= 1,000 ppm at the event phase) into periodic_vet; it removed 38 of 122 real tier-1 events. (b) Eclipse-edge spillover: 10 of 50 unexplained events sit within 1.5 d of a deep dip; test a detrending fix next to eclipses on the bench (a plain veto is rejected: it kills transits on short binaries). (c) Run lit_check plus ephem_match automatically on every batch's survivors.

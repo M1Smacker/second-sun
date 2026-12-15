@@ -1,0 +1,51 @@
+"""Match survivor events against published ephemerides (Claude, 15 Dec 2026, 1:45 pm; literature-first step 2).
+Sources: NASA Exoplanet Archive TOI table (by TIC) and KOI cumulative table (KIC from SIMBAD ids); Kepler EB catalogue Kirk+2016 (J/AJ/151/68, primary,
+BJD0 checked for BJD-2400000 vs BKJD); TESS EB catalogue Prsa+2022 (J/ApJS/258/16, primary and pf secondary phase); Kostov+2026 (J/AJ/171/29, listed eclipse
+times, period from them is NOT inferred). A match = event centre within max(1.5 h, 0.6 x duration) of a predicted transit/eclipse. Times in BTJD.
+Usage: ephem_match.py <survivors csv> <out csv>"""
+import sys, io, requests, numpy as np, pandas as pd
+SIM = "https://simbad.harvard.edu/simbad/sim-tap/sync"; VIZ = "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv"; EA = "https://exoplanetarchive.ipac.caltech.edu/TAP/sync"
+def csv(url, **p): r = requests.get(url, params=p, timeout=90); r.raise_for_status(); return pd.read_csv(io.StringIO(r.text))
+def viz(cat, ra, de, rs=10):
+    r = requests.get(VIZ, params={"-source": cat, "-c": f"{ra} {de:+}", "-c.rs": rs, "-out": "*", "-out.max": 50}, timeout=90); r.raise_for_status()
+    L = [l for l in r.text.splitlines() if l and not l.startswith("#")]
+    if len(L) < 4: return pd.DataFrame()
+    return pd.DataFrame([x.split("\t") for x in L[3:]], columns=L[0].split("\t"))
+def near(c, T0, P, tol):
+    if not (np.isfinite(T0) and np.isfinite(P) and P > 0): return None
+    n = np.round((c - T0) / P); d = (c - (T0 + n * P)) * 24
+    return d if abs(d) <= tol * 24 else None
+S = pd.read_csv(sys.argv[1]); out = []
+for tic, g in S.groupby("tic"):
+    preds = []   # (label, T0_btjd, P)
+    b = csv(SIM, REQUEST="doQuery", LANG="ADQL", FORMAT="csv", QUERY=f"select ra, dec, oid from basic join ident on oid=oidref where id='TIC {tic}'")
+    ra, de, oid = b.iloc[0]
+    ids = csv(SIM, REQUEST="doQuery", LANG="ADQL", FORMAT="csv", QUERY=f"select id from ident where oidref={oid}").id.tolist()
+    kic = [i.split()[-1] for i in ids if i.startswith("KIC ")]
+    t = csv(EA, query=f"select toi,tfopwg_disp,pl_orbper,pl_tranmid from toi where tid={tic}", format="csv")
+    preds += [(f"TOI {r.toi} {r.tfopwg_disp}", r.pl_tranmid - 2457000, r.pl_orbper) for r in t.itertuples()]
+    if kic:
+        k = csv(EA, query=f"select kepoi_name,koi_disposition,koi_period,koi_time0bk from cumulative where kepid={int(kic[0])}", format="csv")
+        preds += [(f"{r.kepoi_name} {r.koi_disposition}", r.koi_time0bk - 2167, r.koi_period) for r in k.itertuples()]
+    for cat, tcol, pcol, lab in (("J/AJ/151/68", "BJD0", "Per", "KeplerEB"), ("J/ApJS/258/16", "BJD0", "Per", "TESS-EB")):
+        v = viz(cat, ra, de)
+        for r in v.itertuples():
+            try: T0, P = float(getattr(r, tcol) or "nan"), float(getattr(r, pcol) or "nan")
+            except ValueError: continue   # repeated header row of a multi-table answer
+            T0 = T0 - 57000 if T0 > 50000 else (T0 - 2167 if T0 < 1400 and lab == "KeplerEB" else T0)
+            preds.append((f"{lab} primary", T0, P))
+            if lab == "TESS-EB":
+                try: preds.append((f"{lab} secondary", T0 + float(r._asdict().get("Phis_pf") or r._asdict().get("Phis-pf") or "nan") * P, P))
+                except Exception: pass
+    kv = viz("J/AJ/171/29", ra, de); ktimes = [float(x) for x in kv.get("Time", pd.Series(dtype=str)) if str(x).strip().replace(".", "", 1).isdigit()]
+    for r in g.itertuples():
+        tol = max(1.5, 0.6 * r.dur) / 24; hit = []
+        for lab, T0, P in preds:
+            d = near(r.center, T0, P, tol)
+            if d is not None: hit.append(f"{lab} ({d:+.1f} h)")
+        for kt in ktimes:
+            if abs(kt - r.center) <= tol: hit.append(f"Kostov2026 listed eclipse ({(r.center-kt)*24:+.1f} h)")
+        out.append(dict(tic=tic, center=r.center, depth=r.depth, dur=r.dur, product=r.product, n_ephem=len(preds) + (1 if ktimes else 0),
+                        ephems="; ".join(f"{l} P={P:.4f}" for l, T0, P in preds)[:300] + (f"; Kostov2026 {len(ktimes)} listed eclipses" if ktimes else ""), match="; ".join(hit) or "NO MATCH"))
+    print(tic, [o["match"] for o in out if o["tic"] == tic], flush=True)
+pd.DataFrame(out).to_csv(sys.argv[2], index=False)
