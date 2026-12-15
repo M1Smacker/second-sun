@@ -1,3 +1,7 @@
+## LATEST 15 Dec 2026, 5:26 am: PAUSED for today (Ahmed: token conservation, weekly ceiling 13%)
+- Machine jobs keep running unattended: Re-search 2 chain (b3867fzvx), Census 2 102-110 (br6210071), Codex 061 (bivfv0v2y), re-hunt trace (data/rehunt/trace_all_PRIVATE.txt), watch byez04ud2.
+- Re-hunt done: 128 real vs 81 upside-down tier-1 (seen stars, not a test); 83 non-periodic events being traced. Resume with: read trace, literature first on survivors, Re-search 2 readout, Codex 061 review + fence_check, Donnie 062 when Ahmed starts it.
+
 ## LATEST 15 Dec 2026, 5:01 am
 - Ahmed's yes (4:55 am) to: Re-search 2 on the 803 Fence B stars, then G1, both by Claude under preregistration; Donnie free hunt; Codex FIX 131c.
 - Re-search 2: prereg committed 9fb2a766 (sha d8eb2771...) BEFORE light; rs2_prep.py builds clocks now; chain data/rs2_chain.sh (b3867fzvx) waits for re-hunt readout_r14 then runs sets c_rs2_k with 2 workers; log data/rs2_chain.log. Then: literature first on every real tier-1, excess rule p<0.01 vs upside-down.
