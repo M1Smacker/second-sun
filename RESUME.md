@@ -1,3 +1,8 @@
+## LATEST 15 Dec 2026, 3:39 am
+- Re-hunt sets 1-3 traced: nothing (data/rehunt/REHUNT-SETS1-3-2026-12-15.md, private). Re-hunt resumed sets 4-14 with 2 workers (bwntfiteu) to leave Donnie > 4 GiB.
+- FIX 132 (seed clock wrong T0): strict raw-light rule flags 5 stars; adoption test running (bkdzdybhc): sets c_fix132base vs c_fix132 (extra mask at the flagged phase), compare real/upside-down tier-1. Then decide adopt (hunt mode) and apply to seed clocks in remaining sets/Census 2.
+- Census 2 batch 101 download running (bo3x475tv). Donnie 060 running (fit was waiting for RAM; freed). Weekly ~8% of today's 10%.
+
 ## LATEST 15 Dec 2026, 3:24 am
 - Re-hunt PAUSED by Claude at set 4 (task bsmdypqdx and set-4 workers stopped) to free RAM for Donnie's 060 fit (needs > 4 GiB free; now 5.5). Sets 1-3 done: real tier-1 8/5/6, upside-down 4/5/0, guards 0 problems. Resume later: chain_rehunt.sh from k=4 (edit seq), after Donnie's fit.
 - periodic_vet.py got REHUNT=1 support (clocks_r, rehunt lc, output data/rehunt); run was interrupted by Ahmed before output.
