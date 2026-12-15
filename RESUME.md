@@ -1,3 +1,7 @@
+## LATEST (15 Dec 2026, 3:03 pm): Donnie 064 brief written
+- Ahmed asked for a refined prompt for Donnie's plan on why Petrova caught or missed the TIC 286779918 dips. Written to D:\second-sun-donnie\inbox\064-why-petrova-caught-and-missed-286779918.md (7 rows incl. 3294.473 and the overlap 1834.16; fixed cause list; blind vs hindsight by injection; fix test = more real, no more upside-down on re-hunt sets, keep HD 191939 c which Claude runs). Order: Donnie's current work, then 064 (own report), then 063.
+- Waiting: Donnie 064 and 063 reports; Census 2 batches 110 to 130 (auto triage now in run_batch.sh).
+
 ## LATEST (15 Dec 2026, 2:22 pm): Census 2 batches 102 to 109 triaged
 - Same pipeline (survivors.py census, lit_check with a TIC-position fallback for stars not in SIMBAD, ephem_match, survivor_fold, near_eclipse, survivor_sheet with SURV=survivors_census2 SURVOUT=census2).
 - 16 survivors on 10 stars: 1 repeats on a published clock, about 9 deep eclipse-like (27462643: three 10% dips; 184504303 WRAY 15-222 EB), 5 noise or ramps or an eclipse edge. 1 odd: TIC 92872537 (not in SIMBAD, no catalogue; Gaia DR4 P 7.752 d is wrong; deep eclipses on no single period, 5 shallow 2,400 to 4,800 ppm dips incl. the tier-1 event at 3158.994). NOT CHECKED YET; Donnie brief D:\second-sun-donnie\inbox\063-tic92872537-eclipse-families.md (Ahmed must say "Do task 063 in your inbox").
