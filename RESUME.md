@@ -1,3 +1,8 @@
+## LATEST 15 Dec 2026, 3:02 am
+- CENSUS 2 LOCKED: 3,438 new Gaia DR4 binaries, batches 101 to 170 (batch.py; 101 = 35 stars snr >= 7). Lock research/stage3/census/CENSUS2-LOCK-2026-12-15.md. Batch 101 download running (bo3x475tv). Then: clocks (clocks.py for batch 101), prep, run, readout, as Census 1.
+- Re-hunt FIRST RUN FAILED (set names must start c_): nothing searched. Renamed to c_rehunt1..14, chain restarted (bsmdypqdx), set 1 running.
+- Lead TIC 286779918: camera-glitch test passed; Donnie brief inbox 060 written (second key). LIKELY small star, planet not excluded.
+
 ## LATEST 15 Dec 2026, 3:00 am
 - Lead TIC 286779918 binary model: twins ~1.4 and ~1.9 Rsun (grazing eclipses; ratio poorly constrained). Object: best ~2.5 R_Jup (LIKELY small star), central ~1.7 R_Jup (planet-size, 2.4 sigma worse). Photometry cannot settle it; mass needs spectra (professional RV). Next: second key (Donnie brief), Ahmed decides any outward step (e.g. TFOP/Planet Hunters). Ahmed asked 2:56 am "why are you idle": I had stopped after reporting; must chain straight on.
 
