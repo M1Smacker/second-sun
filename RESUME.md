@@ -1,3 +1,8 @@
+## LATEST 15 Dec 2026, 3:46 am
+- DONNIE 060 second key DONE: "PLANET STILL POSSIBLE; stellar companion plausible, not confirmed". Audit research/DONNIE-AUDIT-060-2026-12-15.md (his numbers verified; my S19 "0.76 d" data-start claim was wrong: 47.1 h). Donnie found Newtonian CBP orbits fitting both dips (e.g. P ~114 d, e ~0.24, 1.8 to 2.0 R_Jup). Both keys in. Outward route is Ahmed's call (ExoFOP needs refereed paper; realistic = professional team with spectra). Nothing outward without his yes.
+- FIX 131c root cause: TIC 71300039 true P 67.32 d (3x 22.44); picker lacks x3 and > 40 d. Build first on tomorrow's cap.
+- Running: FIX 132 5-star test (bkdzdybhc), re-hunt sets 4-14 (bwntfiteu, 2 workers), Census 2 batch 101 download (bo3x475tv). Weekly ~9% of today's 10%.
+
 ## LATEST 15 Dec 2026, 3:39 am
 - Re-hunt sets 1-3 traced: nothing (data/rehunt/REHUNT-SETS1-3-2026-12-15.md, private). Re-hunt resumed sets 4-14 with 2 workers (bwntfiteu) to leave Donnie > 4 GiB.
 - FIX 132 (seed clock wrong T0): strict raw-light rule flags 5 stars; adoption test running (bkdzdybhc): sets c_fix132base vs c_fix132 (extra mask at the flagged phase), compare real/upside-down tier-1. Then decide adopt (hunt mode) and apply to seed clocks in remaining sets/Census 2.
