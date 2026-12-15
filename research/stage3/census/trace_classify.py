@@ -14,4 +14,4 @@ for fn in sys.argv[1:]:
 for k, v in out.items():
     print(k, len(v), "events,", len({x[0] for x in v}), "stars")
 for x in out.get("survivor", []) + out.get("no trace", []):
-    print("  ", *x)
+    print("  ", *(f or "nan" for f in x))  # empty field -> nan, so 5 columns always (FIX 16 Dec 2026: 4-column no-trace rows crashed survivors.py, triage failed b110 on)
