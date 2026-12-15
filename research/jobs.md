@@ -179,3 +179,4 @@ abtsevich_zenodo | zenodo.org | RS-007 research; each logged in research/downloa
 2026-12-15 03:01 Re-hunt of 686 seen G2+G3 binaries on Census Petrova 1.1, 14 sets (Claude)
 2026-12-15 03:31 Re-hunt of 686 seen G2+G3 binaries on Census Petrova 1.1, 14 sets (Claude)
 2026-12-15 04:13 Census 2 batch 101 clocks + search (35 stars, Petrova 1.1, 2 workers) (Claude)
+2026-12-15 04:20 Census 2 batches 102-110 download + search (450 stars, ~3 GB light from MAST into data/census/lc, 2 workers) (Claude)
