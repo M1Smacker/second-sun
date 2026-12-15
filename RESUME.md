@@ -1,3 +1,7 @@
+## LATEST (15 Dec 2026, 3:36 pm): pool count for Ahmed
+- Searched about 2,400 stars (Census 1 416, G1 549, Re-search 2 803, Census 2 635 = batches 101 to 113). Census 2 left: 2,803 stars, 57 batches (~2.5 days machine).
+- Gaia DR4 EB catalogue (data/gaia_dr4_cdn_2026-12-03, 2,392,500 rows), P > 5 d: G<13 5,965 (Census 2 is drawn from these), G<14 12,116, G<15 24,687, G<16 46,269. About 66% survive the Census 2 cuts (5,236 TIC-matched to 3,438 ranked). The next pool G 13 to 15 is about 18,700 raw, about 12,000 after cuts, about 80 GB, about 11 days of machine (estimate).
+
 ## LATEST (15 Dec 2026, 3:22 pm): lessons register + rule; L1 eclipse vet tested and adopted
 - Ahmed angry: lessons are filed, never tested or adopted. New research/PETROVA-LESSONS-REGISTER.md (L1 to L10), CLAUDE.md rule "Lessons must reach Petrova", memory feedback_lessons_must_reach_petrova.md, sync_kit run.
 - L1 own-phase eclipse vet: harm test vet_harm_test.py (146 seen dev stars, 6,400 random clean times): 7.9% wrongly vetoed; removes 31% of real tier-1 (all eclipses). ADOPTED as a demote label in the auto triage.
