@@ -3,7 +3,7 @@
 - Re-search 2: prereg committed 9fb2a766 (sha d8eb2771...) BEFORE light; rs2_prep.py builds clocks now; chain data/rs2_chain.sh (b3867fzvx) waits for re-hunt readout_r14 then runs sets c_rs2_k with 2 workers; log data/rs2_chain.log. Then: literature first on every real tier-1, excess rule p<0.01 vs upside-down.
 - Donnie: inbox 062 free hunt, own copy at D:/second-sun-donnie/work/062/petrova11; Ahmed must tell him "Do task 062 in your inbox."
 - Codex: job 061 FIX 131c raw-light clock in NEW worktree D:/second-sun-astra5 (data junction; main-only data diffs set assume-unchanged), branch astra/061-fix131c-raw-clock, runner bivfv0v2y. Run fence_check before merge. Old worktree D:/second-sun-astra left untouched (uncommitted 059d edits).
-- G1 next: freeze its preregistration (draft research/stage3/G1-PREREGISTRATION.md, carry G3 sec 5; planet-bar gate superseded by hunt mode + Ahmed's yes) after Re-search 2.
+- G1 preregistration FROZEN 806fd03c (sha a7a33fe9...); runs after Re-search 2 readout (552 rows, 550 light folders: check the 2 before the run, by count only).
 - Also running: Census 2 102-110 (br6210071), re-hunt 4-14 (bwntfiteu).
 
 ## LATEST 15 Dec 2026, 4:44 am
