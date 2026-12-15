@@ -190,3 +190,5 @@ STUDY 14 Dec 2026, 7:02 pm (059f arm): T156 888 -> 887 (lost 1, gained 0). No me
 
 - 15 Dec 2026 12:19 pm, FIX 131c (raw-light fallback clock): Codex job 061 report says NOT READY TO ADOPT (reference binary returned no clock; 24 of 56 switched clocks change period, 16 still UNCERTAIN; synthetic recovery fine). Not merged; 131b stays. Branch astra/061-fix131c-raw-clock in D:\second-sun-astra5, uncommitted scripts. Next: Codex fixes the reference failure, then re-review.
 - 15 Dec 2026 12:16 pm, run_set.py: audit_all_summary.py (printout only) crashed on a set with no TESS-SPOC product (Re-search 2 set 17, 2 stars), killing the search. Fixed: summary failure now non-fatal. Set 17 rerun: 0 tier-1 both arms.
+
+- **ephem_match silent no-match on Kostov host rows (15 Dec 2026, from Donnie 064):** J/AJ/171/29 rows with no `Time` column give NO MATCH; must report `KNOWN HOST, event needs human check`, and any failed lookup must report INCOMPLETE. Node: lead tools.
