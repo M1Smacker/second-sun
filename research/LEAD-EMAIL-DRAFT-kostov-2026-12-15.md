@@ -1,3 +1,5 @@
+# RETIRED, NEVER SENT (15 Dec 2026, 4:38 am): the events are already in Kostov et al. 2026 (AJ 171, 29).
+
 # DRAFT ONLY (not sent). Email from Ahmed to Veselin Kostov's team. Send only after Donnie's 061 final check and Ahmed's yes; the address is taken from the team's official page at send time.
 
 **Subject:** Two transit-like events in TESS eclipsing binary TIC 286779918 (in the TESS Ten Thousand Catalog)

@@ -1,3 +1,6 @@
+## LATEST 15 Dec 2026, 4:38 am
+- LEAD TIC 286779918 CLOSED, not novel: Donnie 061 found both dips (plus 4) published by Kostov et al. 2026 AJ 171 29 as second EB (47.627 d) in candidate quadruple TGV-232; Claude verified clock (cycle -23.000, phase 0.338), our own light (S73 dips), our own tier-2 event 2913.48. Email never sent. Audit research/DONNIE-AUDIT-061-2026-12-15.md; 3 lessons in BUILD-QUEUE. Orbit fit stopped. Ahmed disappointed: I went idle without checking Donnie's outbox.
+
 ## LATEST 15 Dec 2026, 4:36 am
 - Claude orbit check (random Keplerian): 8,100 fit dip 1, 0 also dip 2: inconclusive (sampling), Donnie's targeted fits NOT reproduced yet; next = targeted optimiser fit. FIX 131c build tried and reverted (root: S.train light; fix = raw light). Today's 10% spent. Running: Census 2 102-110, re-hunt 4-14. Waiting: Ahmed starts Donnie 061; email after 061 + yes.
 

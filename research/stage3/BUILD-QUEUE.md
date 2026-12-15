@@ -212,3 +212,8 @@ Frozen dataset.py knows only g1/g2/g3. Build a copy of the frozen pipeline under
 The builder's local last-year clock (140 of 608 design clocks) has a loose period; 100 cycles out its 3-sigma spread is median 0.9 h, 21 clocks over 6 h, and on 4 fresh binaries it erred 194 to 231 min where the catalogue clock erred 9 to 17 (all inside their wide windows). Study: for prediction beyond the local year, use the global period with the local phase, or cap the window and fall back to the catalogue clock when it is sharper; score on fresh test 1 and 2 held-out sectors (already timed, so NOT blind) and then on a new fresh set. Record: research/stage3/clocks/FRESH2-RESULT-2026-12-14.md. First look 6:51 pm: hybrid repairs local misses but must use the builder global period, not the catalogue (one catalogue period 3,920 min off).
 
 - [ ] T205 tuning: quadrature-hump guard for close binaries (wp > 0.15): batch 8 upside-down tier-1 (5 of 5) are close-binary humps at phase 0.18 to 0.32; test on dev bench real vs upside-down plus known planet before adoption (Claude, 15 Dec 2026, 2:45 am). Source: research/stage3/census/CENSUS1-COMPLETE-2026-12-15.md
+
+## Lead lessons from TIC 286779918 (15 Dec 2026, Donnie 061)
+- Novelty gate before any lead modelling: TIC + Gaia id crossmatch, SIMBAD bibcodes resolved, TGV/quadruple VizieR tables, exact-id full-text search; label known-exact / host-only / incomplete. Test on fixtures in research/DONNIE-AUDIT-061.
+- Lead review shows every tier on the star (tier 2 at 2913.48 was ignored), coverage and masked flanks.
+- periodic_vet: add a two-family (second stellar clock) test beside main-period harmonics; locked holdout, both arms.
