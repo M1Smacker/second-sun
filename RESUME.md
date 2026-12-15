@@ -6,6 +6,7 @@
 - Codex 061 (FIX 131c): its own verdict NOT READY (reference binary fails). Not merged; FIX-QUEUE row.
 - Donnie 062 audited: research/DONNIE-AUDIT-062-2026-12-15.md. 10 real 1B vs 0 upside-down on batch 111, all explained, no lead; fences CONFIRMED by script.
 - Census 2 batches 102 to 107 read: real 53 vs upside-down 7 (the same leaked-eclipse lean as 101); chain continues.
+- 12:46 pm vet and trace done. Re-search 2 real tier-1 66: 3 strict-periodic, 26 eclipse at their own phase (trace), 37 survivors on 21 stars; upside-down 49, none periodic. G1 real 56: 8 periodic, 12 eclipse at own phase, 36 survivors on 31 stars; upside-down 50. After removing eclipses the real lean is gone (37 vs 49, 36 vs 50). Survivors need literature first plus pictures before any word "lead"; list via research/stage3/census/trace_classify.py on data/{rs2,g1run}/trace_s*_PRIVATE.txt. Multi-event stars (307084249 x7, 269701147 x6, OTHER-light ~0) look like systematics.
 - Next: read the vet/trace results, literature first on any non-periodic survivor, then the Census 2 vets.
 
 ## LATEST 15 Dec 2026, 5:26 am: PAUSED for today (Ahmed: token conservation, weekly ceiling 13%)
