@@ -1,3 +1,8 @@
+## LATEST 15 Dec 2026, 4:16 am
+- Lead pack: figure data/lead_286779918_pack/lead_figure.png (sent to Ahmed); email draft research/LEAD-EMAIL-DRAFT-kostov-2026-12-15.md (NOT sent; after Donnie 061 + Ahmed's yes; address from official page at send time).
+- Independent orbit check running (btun2ppdy, research/stage3/lead/orbit_check.py, constructive tp solve). Census 2 batch 101 running (bya3f1tkd; batch.py maps Gaia phases/durations to clocks columns). Re-hunt 4-14 running (bwntfiteu). Donnie 061 to be started by Ahmed.
+- Over today's 10% by Ahmed's crucial flex.
+
 ## LATEST 15 Dec 2026, 3:59 am (Ahmed decided)
 - Route chosen by Ahmed: Kostov team FIRST (private email from Ahmed; the binary is in their TESS Ten Thousand Catalog, ttc_t4), Planet Hunters TESS Talk LATER if no reply in ~2 weeks. Plan research/LEAD-PLAN-286779918-2026-12-15.md.
 - Ahmed: final "go ballistic" kill attempt by DONNIE: brief inbox 061 (Gaia DR4 epoch photometry third dip, eclipse depth drift = third-body precession, duration physics, archival RVs, same-CCD stars, PRF fit, 200 s shape, ground surveys, literature). Read-only star lookups cleared by Ahmed.
