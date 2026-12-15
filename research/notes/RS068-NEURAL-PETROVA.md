@@ -1,0 +1,52 @@
+# RS-068: a neural network for Petrova (T196 "Owl"), 15 Dec 2026, 5:26 pm to 5:50 pm
+
+**Question (written first):** what must a neural network for Petrova look like, be trained on and be tested against, so that it can raise our chance of finding a circumbinary planet, and what does the published record actually show?
+**Decision it serves:** the T196 build plan (renamed Owl, T151 dataset merged in). **Cap (written first):** 45 tool calls, about 2.5 weekly points (weekly 15% at start, Ahmed's cap 20%).
+**Reading done:** nine papers. Seven were fetched from arXiv HTML or ar5iv pages by reading-only page fetchers in this stint (sonnet), one page each, with every report saying which sections were verbatim. Two were already read in full on file (RS-063: TransitNet, DELOS, GPFC, Salinas; RS-050: Davies 2026 mono-cbp). Where a fetch was truncated, the parts read only as summary are named below and nothing in this note rests on them unless marked.
+
+## 1. Our own data first (CONFIRMED from our files)
+- **Detection losses are small; tiering losses are bigger.** Codex 049c/049d waterfall, 458 planted planets per sign: lost at detection 120 / 122, at tiering 70 / 67, support 37, mask 12 / 13. The 120 detection losses split: below noise 52 / 55, near the bar 26 / 26, clearly above 5 / 3, no valid box 37 / 38. So a better FINDER can reach about 31 / 29 of 458 (near + above) plus part of the 37 no-box: **about 7% to 14% of planted planets at most.** A better JUDGE (tiering) reaches up to 70 / 67 (15%). (`research/notes/RS063-LEARNED-DIP-FINDER-PAPERS.md`, correction section.)
+- **The step flag pool:** freeing every planet behind it gains at most 2.4 points of P (23 planets) and adds 113 upside-down alarms (F4). A learned judge must keep at least 95% of those 113 out to be worth it.
+- **Our earlier ML attempts:** RS-040 S0 (simple learned score, no shapes): NO-GO. Donnie T52 neural proposer: 7 to 29 weak matches on its own mock field, but on a shifted field 11 to 43 matches with blank warnings 36 to 71 (it does not travel). Donnie's own verdict: "a substantially different input measurement, not just a different network" is what could help.
+- **Training light we already own:** Census light on disk, `data/census/lc`: 1,510 stars, 13,835 FITS files (5:31 pm count), plus Re-search 2 and G1 light (2,400 searched stars in all). Labelled real false alarms: every upside-down tier-1 event of Census 1, Census 2, Re-search 2, G1 and the bench, plus real tier-1 events vetted as own-phase eclipses (L1), the 73 + 16 survivors triaged today, and closed leads (TIC 286779918, TIC 92872537).
+- **Planting tools exist:** STANLEY N-body circumbinary transit times (`pipeline/stanley/inject_cbp.py`, irregular, physical), read through the same chain by `recover_cbp.py`; `paired_recovery.py` re-injects identical plants in both signs (dip and mirror bump). T156 bench = 2,000 planted planets in raw light.
+- **Hardware:** i7-8700K (12 threads), 16 GB, RX 6800 XT. In `.venv`: no torch, no xgboost; sklearn and numba yes (checked 5:27 pm). A small 1D network (tens to hundreds of thousands of weights) trains on the CPU; GPU route (torch-directml on the RX 6800 XT) is UNCERTAIN until tested.
+
+## 2. What the literature shows (labels per claim)
+1. **No published neural network searches for circumbinary transits.** CONFIRMED as far as this stint's searches reach: Kostov 2021 (TIC 172900988) says the transits were found "through visual examination of the baseline"; Kostov 2025 (TESS Ten Thousand) says "all the known transiting circumbinary planets have been identified by visual inspection". mono-cbp (Davies 2026) is not a network. **This is a real gap, and the reason a network is worth building at all.**
+2. **What a circumbinary signal looks like (TIC 172900988, Kostov 2021, read verbatim through section 3.1):** two transits 5 days apart in one sector, one across each star, both about 3,000 ppm, durations about 0.4 d and 0.27 d; "they are neither periodic, nor have the same depth and duration". Binary P 19.66 d. Planet R 11.25 Earth. Training plants must have unequal durations and spacing, and pairs across both stars.
+3. **Folding networks do not fit us.** AstroNet-style vetters (Tey 2023 QLP Triage-v2, CASCADE-USP 2026, TransitNet, DELOS, GPFC) all fold on a period. Tey: E class lumps "planetary transits and non-contact eclipsing binaries", so even the best TESS triage network does not separate planets from EBs (CONFIRMED, read in full).
+4. **Non-folded networks exist but give one score per light curve.** Olmschenk 2021 (1,000 points, flux only, sections 1 to 4.2 read verbatim), Kostov 2025 EB network (1D ResNet, 5.5 million weights, "no concept of repeated features or periodicity", read through section 4.3 start), Salinas 2025. One score per sector does not say WHERE the dip is; we need a time.
+5. **Window networks give a time.** Hansen and Dittmann 2024 (Kepler, read in full): 500-point (10.5 d) windows, sliding one cadence; 25-network ensemble; flux plus 5 spacecraft diagnostics lifted window accuracy 77.5% to 81.0%. Single-transit sensitivity about 3 Earth radii on one star. ExoVeil 2026 (read through Conclusions item 3): learns the star's normal behaviour, flags residuals; 32% (FP-corrected) single-transit recovery at 1,000 ppm on 200 Kepler stars.
+6. **No paper reports false alarms per star at a fixed threshold against a box search at the same false-alarm rate.** Hansen: NOT STATED. ExoVeil: "does not measure the false-positive rate" (TESS test). Olmschenk: evaluation deferred. Zucker and Giryes 2018 is the only matched one (FPR 0.01, TPR 0.94) and it is simulated noise only. **So every headline number in this field is unproven for our use. Our upside-down arm is exactly the missing measurement.** CONFIRMED (all read).
+7. **Synthetic-to-real shortcut is the main danger.** CASCADE-USP (read in full): trained on synthetic curves, AUC 0.99, recall under 25% on real data; the network learned "narrow, sharp V equals eclipsing binary". Fix: negatives that match positives in shape, and fine-tuning on real labels (AUC 0.61 to 0.80). DELOS (RS-063): false alarms 1 of 3,493 on white noise, 73 of 3,493 on real-noise shuffles. **Train only on real light with plants, never on simulated noise.**
+8. **Extra channels help.** Hansen (spacecraft diagnostics +3.5 points accuracy), Salinas (background matters more than centroid). We have background and quality per cadence in SPOC and QLP files.
+9. **Eclipsing binaries are the negative class in every published network; for us they are the host.** Olmschenk, Hansen, Tey, CASCADE all treat EBs as "not planet". Our network must learn "planet dip in EB light", with eclipses as context, not as the target.
+
+## 3. Sharp design rules for Owl (from 1 and 2; each is a plan change)
+1. **Two networks, judge first.** Owl-J (judge): scores each Petrova event window (planet-like dip vs eclipse edge, step, ramp, scattered light, neighbour). Owl-F (finder): per-time dip score on sliding windows, for the near-bar and no-box losses. Judge first because its pool (tiering 70 / 67) is bigger than the finder's (31 / 29) and its input is fixed by Petrova's own events.
+2. **Real light only.** Plants go into the RAW loaded flux before mask, windows and detrending (auditor core rule), using STANLEY N-body circumbinary times (unequal durations, both stars, near eclipses).
+3. **Both signs, always.** Every training and test step runs on real and upside-down light the same way, so the upside-down arm still measures Owl's own false alarms.
+4. **Star-disjoint.** Train on half the stars, judge the other half (two-fold by star, then swap). Never train on a star the same model judges. Fenced and blind sets never enter.
+5. **Shape-matched negatives** (CASCADE lesson): eclipse edges and ingress-shaped steps as negatives with the same width and depth range as planet plants.
+6. **Channels:** flux, background, quality bits, eclipse-phase mask, time to nearest eclipse. Product label (SPOC, TESS-SPOC, QLP era).
+7. **The one gate:** T156 bench, more planted planets to tier 1 at no more upside-down alarms. Plus positive controls on real light: TOI-1338 b, TIC 172900988 b (excluded from hunts, used only as controls), HD 191939 c (Claude runs it).
+8. **Ceiling before training:** run the oracle ceiling (Codex brief 051, written 9 Dec, never launched): if no finder could reach 15 planted planets per sign at the same false-alarm rate, Owl-F is dropped and only Owl-J goes on.
+
+## 4. Important flags
+- FLAG: **Honest size of the win.** From our own waterfall, a perfect judge plus a perfect finder could add about 15% to 25% of planted planets; a real network will get part of that. My estimate for a working Owl: **+3 to +8 points of P, UNCERTAIN, NOT TESTED.** It will not by itself make a planet appear; it raises the odds per star searched.
+- FLAG: **The real gap is ours to fill.** No one has published a circumbinary transit network, and no one has measured a transit network's false alarms with an upside-down control. Doing both properly is new work.
+- FLAG: **ExoVeil reports two incompatible recovery numbers** (32% vs 98.4% at 1,000 ppm, different tables, gap unexplained). Do not quote ExoVeil's numbers to anyone.
+- FLAG: **Hansen 2608.23425 (update) returned 404**; not read. Olmschenk's arXiv id is 2101.10919 (a search snippet gave a wrong one).
+- LEARNING: a network judged on white noise or on synthetic curves looks far better than it is (DELOS 73x, CASCADE 0.99 to under 25%). Our own T52 neural proposer failed the same way.
+
+## 5. Sources (arXiv pages; section coverage as reported)
+- Kostov et al. 2021, TIC 172900988, https://arxiv.org/abs/2105.08614 (sections 1, 2, start of 3.1 verbatim; rest summary)
+- Kostov et al. 2025, TESS Ten Thousand, https://arxiv.org/abs/2506.05631 (to start of 4.3 verbatim; 4.3 to 6 summary)
+- Olmschenk et al. 2021, https://arxiv.org/abs/2101.10919 (1 to 4.2 verbatim; 4.3, 5 not read)
+- Hansen and Dittmann 2024, https://arxiv.org/abs/2403.03427 (all main text verbatim)
+- ExoVeil 2026, https://arxiv.org/abs/2606.02778 (1 to 6 and Conclusions 1 to 3 verbatim)
+- CASCADE-USP 2026, https://arxiv.org/abs/2610.42009 (all main text verbatim)
+- Zucker and Giryes 2018, https://arxiv.org/abs/1711.03163 (all verbatim, simulated data only)
+- Tey et al. 2023, https://arxiv.org/abs/2301.01371 (all main text verbatim)
+- On file: RS-063 (TransitNet, DELOS, GPFC, Salinas), RS-050 (Davies 2026 mono-cbp), Donnie T52 findings.

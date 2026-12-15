@@ -1,4 +1,11 @@
-## LATEST (15 Dec 2026, 3:36 pm): pool count for Ahmed
+## LATEST (15 Dec 2026, 5:37 pm): Owl (T196) research and plan; Census chain fixed
+- Ahmed 5:23 pm: slow down; main focus machine learning; weekly cap now **20%**; research stint at least 20 min; rename the ML task (he said T197; it is T196, T197 is the secondary-eclipse search) and merge the ML dataset (T151); bench the ephem_match fix and the L3 clock test; let Donnie work; start Census.
+- **Census:** batches 121, 122 crashed (my parallel fetch loop raced run_batch's own fetch on one cache file). Loop stopped. chain_c2b still running (on 123, to 130). Queued `data/census/chain_c2c.sh 170` (bg bzhzp0j7u): waits for C2B_DONE, reruns 121, 122, then 131 to 170 (last batch is 170). Logged in research/jobs.md.
+- **RS-068** done: `research/notes/RS068-NEURAL-PETROVA.md` (9 papers; no published circumbinary transit network; no paper measures false alarms at a matched rate; synthetic shortcuts). **Plan:** `research/stage3/t196/OWL-PLAN-2026-12-15.md` (Owl-J judge, Owl-F finder; phases 0 ceiling + PyTorch, 1 dataset, 2 judge, 3 finder, 4 freeze Petrova 1.2; gate T156 at no more upside-down alarms; about 4.5 to 5.5 Claude points). Tree, NICKNAMES, BUILD-QUEUE updated; tree_check PASSED.
+- Donnie: 064 audited (`research/DONNIE-AUDIT-064-2026-12-15.md`); review-lane task only at STATE.md (5:17 pm); audit its report when it lands.
+- Weekly 17% at 5:35 pm (cap 20%). Next: Ahmed's go on Owl phase 0 (Codex ceiling brief 051 relaunch + PyTorch CPU install in a new venv, about 0.5 points).
+
+## EARLIER (15 Dec 2026, 3:36 pm): pool count for Ahmed
 - Searched about 2,400 stars (Census 1 416, G1 549, Re-search 2 803, Census 2 635 = batches 101 to 113). Census 2 left: 2,803 stars, 57 batches (~2.5 days machine).
 - Gaia DR4 EB catalogue (data/gaia_dr4_cdn_2026-12-03, 2,392,500 rows), P > 5 d: G<13 5,965 (Census 2 is drawn from these), G<14 12,116, G<15 24,687, G<16 46,269. About 66% survive the Census 2 cuts (5,236 TIC-matched to 3,438 ranked). The next pool G 13 to 15 is about 18,700 raw, about 12,000 after cuts, about 80 GB, about 11 days of machine (estimate).
 

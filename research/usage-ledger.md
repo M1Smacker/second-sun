@@ -367,3 +367,4 @@ Reading: porting and re-using existing scripts ran 0.2 to 0.4 of the estimate ag
 | 15 Dec 2026 3:05 am | Census 1 finish, lead TIC 286779918 deep checks, Census 2 lock, re-hunt restart, batch 2 traces | Opus 5.5 | weekly 2 -> 6 (today cap 10) | real hunt + lead work |
 | 15 Dec 2026 4:22 am | lead deep checks, Donnie 060 audit, lead plan + email draft + figure, FIX 132 test (rejected), Census 2 lock + batch 101, re-hunt 1-3 | Opus 5.5 | weekly 6 -> 9 (cap 10, crucial flex allowed) | lead + hunt |
 | 2026-12-15 12:15 pm to 2:16 pm | Re-search 2 + G1 readouts, vet, survivor triage (literature, ephemerides, Kepler) | Opus 5.5 | weekly 12% -> 13%+ | found nothing; HD 191939 c positive control |
+| 15 Dec 2026 5:16 to 5:37 pm | Donnie 064 audit; Census chain fix; RS-068 Owl research (9 papers via reading fetches) and plan | research + plan | about 2.5 weekly points (15% to 17%, plus ~0.5 before 5:24) | Opus 5.5 |

@@ -217,7 +217,8 @@ Dropped 12 (T37b, T36, T50, T101, T117, T118, T121, T122, T123, T124, T140, T148
 - NEXT: T192 short dips lane (Donnie side dice, recount CONFIRMED: 107 to 225 of 781 short planted dips, scorer only); T193 orbit-linked weak dips after it.
 - IDEA, PARKED (10 Dec, Donnie 036, node 1.3): long transits lose depth to the 2-day flattening (20 h dip keeps 59%, 12 h 76%); test a longer window on the T156 bench. Not started.
 - IDEA, PARKED (10 Dec, Donnie 039, node 1.1): REPEAT_N = 3 sent a SNR 45.7 planted dip to Tier 2; test a clock-aware repeat rule on the T156 bench. Not started.
-- IDEA, PARKED: T196 learned dip finder (a CNN beside Petrova, as in Zhang's BLSiNet abstract; filed 9 Dec, Ahmed's interest). Not started. Ahmed's go for research only (9 Dec, 2:47 am): Donnie 051. It counts only if the T156 bench shows more planets without more upside-down alarms. RS-040 S0 (a simple learned score) was NO-GO, but it did not look at light shapes. RS-063 (9 Dec): WAIT; gate = split the 049c detection losses into floor, near and clear before any training. **Ahmed, 9 Dec, 5:03 am: we should build it** (synthetic dips in real light; long aim: Roman public data, circumbinary planets, stars and more). Direction decided, nothing started; next is a written design. Adoption into Petrova still needs the T156 gate.
+- 15 Dec (node 1.3): RS-067 Census 2 pool from Gaia DR4. RS-068 neural network for Petrova (Owl, below). Codex 061 (FIX 131c raw clock): NOT READY, not merged. Fix queue items 111 (FIX 131c), 112 (FIX 132), 113 (ephem_match silent no-match, benched) filed on node 1.3.
+- **BUILD, ACTIVE: Owl (T196), a neural network for Petrova** (renamed 15 Dec 2026, 5:23 pm, Ahmed: "our main focus should be machine learning"; T151 dataset merged in as phase 1). Owl-J judges Petrova's events, Owl-F finds dips the box search misses; real light only, both signs, star-disjoint, T156 gate at no more upside-down alarms. Research: RS-068 `research/notes/RS068-NEURAL-PETROVA.md`. Plan: `research/stage3/t196/OWL-PLAN-2026-12-15.md`. History: filed 9 Dec as an idea; RS-063 WAIT; Ahmed 9 Dec 5:03 am "we should build it".
 - PARKED: FIX 11 longer detrending window; FIX 14 mask-before-detrend; FIX 16 B-lite follow-ups.
 
 **1.4 The eclipse mask eats the transit.** *Weight 5.* Loss: 15 of 222 on T156; **planet bench: up to about 64 of 408 never-found planets (RS-025)**. *Status: ACTIVE (FIX 94, Codex 010).* FIX 24 G2 ephemeris for the eclipse flags; FIX 94 timing padding blanks light curves.
@@ -267,7 +268,7 @@ esearch/stage3/census_union/T139-UNION-RESULT-2026-11-24.md.
 
 **2.2 G1: the last unseen list (552 rows, one shot).** *Weight 5.* **4 Dec 2026 (Ahmed): AI eye first (T194), then frozen Petrova 1.1; target about 19 to 23 Dec; Fence A wording change waits for his yes.** *Status: WAITS: FIX FIRST verdict, then Amendment 4 and a frozen Petrova version that passes the bar.* T37b (a fresh-set test) folds into this.
 
-**2.3 Data and downloads.** *Weight 2.* *Status: PARKED.* FIX 25 "sector 1751" files; FIX 72 MAST timeouts; T150 the Annex index; T151 machine-learning dataset (T150 gets a by-catch extension: IDEA, 14 Nov).
+**2.3 Data and downloads.** *Weight 2.* *Status: PARKED.* FIX 25 "sector 1751" files; FIX 72 MAST timeouts; T150 the Annex index; T151 machine-learning dataset, MERGED into Owl (T196) phase 1 on 15 Dec 2026 (T150 gets a by-catch extension: IDEA, 14 Nov).
 
 **2.4 Parked new systems.** *Weight 1.* *Status: PARKED (three-weeks rule of 3 Nov).* T119 Horizon, T120 Vigil, T121 Witness (no-go), T122 research, T123 OMS (deferred), T124 evidence index. T163 eclipse-timing lane, feasibility first (IDEA, 14 Nov; parked until after G1).
 
