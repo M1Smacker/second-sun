@@ -1,3 +1,7 @@
+## LATEST (15 Dec 2026, 3:10 pm): TIC 92872537 closed, eccentric EB
+- Ahmed let Claude do it instead of Donnie (063 marked SUPERSEDED in his inbox). Literature: nothing anywhere (SIMBAD, ADS full text, five catalogues). Gaia DR4 P 7.752 d is wrong; the coverage solve gives P 32.8165 d from 3 deep eclipses; the tier-1 event (3158.994) is the secondary at phase 0.6115, forecast and confirmed at 2076.056 in S28 in three products. NOT A PLANET. Notes: data/lead_92872537/NOTES-PRIVATE.md. New tools: whole_light.py, period_by_coverage.py. Build item filed.
+- Census 2 batches 101 to 109: no leads left. Waiting: batches 110 to 130 (auto triage), Donnie 064.
+
 ## LATEST (15 Dec 2026, 3:03 pm): Donnie 064 brief written
 - Ahmed asked for a refined prompt for Donnie's plan on why Petrova caught or missed the TIC 286779918 dips. Written to D:\second-sun-donnie\inbox\064-why-petrova-caught-and-missed-286779918.md (7 rows incl. 3294.473 and the overlap 1834.16; fixed cause list; blind vs hindsight by injection; fix test = more real, no more upside-down on re-hunt sets, keep HD 191939 c which Claude runs). Order: Donnie's current work, then 064 (own report), then 063.
 - Waiting: Donnie 064 and 063 reports; Census 2 batches 110 to 130 (auto triage now in run_batch.sh).
