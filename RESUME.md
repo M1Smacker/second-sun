@@ -1,3 +1,6 @@
+## LATEST 15 Dec 2026, 4:36 am
+- Claude orbit check (random Keplerian): 8,100 fit dip 1, 0 also dip 2: inconclusive (sampling), Donnie's targeted fits NOT reproduced yet; next = targeted optimiser fit. FIX 131c build tried and reverted (root: S.train light; fix = raw light). Today's 10% spent. Running: Census 2 102-110, re-hunt 4-14. Waiting: Ahmed starts Donnie 061; email after 061 + yes.
+
 ## LATEST 15 Dec 2026, 4:22 am
 - Census 2 batch 101: nothing (eclipses via wrong Gaia periods; 25/35 clocks refused, FIX131b rescued 17). Batches 102-110 running unattended (br6210071, W=2). Re-hunt 4-14 running (bwntfiteu). Orbit check running (btun2ppdy; prints at end).
 - Now: FIX 131c build (fallback_clock best_of_peaks: x3/x4 candidates, BLS to 100 d, per-cycle eclipse check); test TIC 71300039 (true P 67.32 d) + the 11 switched stars + real vs upside-down before adoption. Backup of 131b at data/census/fallback_clock_131b.py.
