@@ -1,3 +1,10 @@
+## LATEST (15 Dec 2026, 3:22 pm): lessons register + rule; L1 eclipse vet tested and adopted
+- Ahmed angry: lessons are filed, never tested or adopted. New research/PETROVA-LESSONS-REGISTER.md (L1 to L10), CLAUDE.md rule "Lessons must reach Petrova", memory feedback_lessons_must_reach_petrova.md, sync_kit run.
+- L1 own-phase eclipse vet: harm test vet_harm_test.py (146 seen dev stars, 6,400 random clean times): 7.9% wrongly vetoed; removes 31% of real tier-1 (all eclipses). ADOPTED as a demote label in the auto triage.
+- Why TIC 92872537 passed: refused clock (2 primaries timed, builder needs 4), so no eclipse knowledge (ecl_d empty); the secondary looks like a transit. Refused clocks: 310 of 535 Census 2 stars, 57 of 106 real tier-1.
+- Census 2: 3,438 stars, batches 101 to 170 (70); 10 done (101 to 110).
+- Next: test L3 (coverage solver as a clock for refused stars) on the 310 refused Census 2 stars; L2 on the bench.
+
 ## LATEST (15 Dec 2026, 3:10 pm): TIC 92872537 closed, eccentric EB
 - Ahmed let Claude do it instead of Donnie (063 marked SUPERSEDED in his inbox). Literature: nothing anywhere (SIMBAD, ADS full text, five catalogues). Gaia DR4 P 7.752 d is wrong; the coverage solve gives P 32.8165 d from 3 deep eclipses; the tier-1 event (3158.994) is the secondary at phase 0.6115, forecast and confirmed at 2076.056 in S28 in three products. NOT A PLANET. Notes: data/lead_92872537/NOTES-PRIVATE.md. New tools: whole_light.py, period_by_coverage.py. Build item filed.
 - Census 2 batches 101 to 109: no leads left. Waiting: batches 110 to 130 (auto triage), Donnie 064.
