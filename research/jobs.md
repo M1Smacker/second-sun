@@ -182,3 +182,4 @@ abtsevich_zenodo | zenodo.org | RS-007 research; each logged in research/downloa
 2026-12-15 04:20 Census 2 batches 102-110 download + search (450 stars, ~3 GB light from MAST into data/census/lc, 2 workers) (Claude)
 2026-12-15 04:58 Re-search 2: Petrova 1.1 on 803 Fence B stars (Claude)
 2026-12-15 05:28 queued: G1 one-shot after Re-search 2 (data/g1_chain.sh); Census 2 batches 111-130 after 110 (~1,000 stars light, ~6 GB from MAST into data/census/lc) (Claude)
+2026-12-15 05:31 parallel download of Census 2 batches 111-130 started (b16ytw3ss); run_batch now auto-runs eclipse check both arms + traces (Claude)

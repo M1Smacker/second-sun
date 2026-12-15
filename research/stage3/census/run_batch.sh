@@ -11,3 +11,9 @@ $PY research/stage3/census_runner/check_run.py $(ls -d data/census/b$k/runs/${S}
 (cd research/stage3/census_runner/pinned_p11 && SS_SET=$S VESPER_OPTS=c6,p1 ../../../../$PY -W ignore ../../census/readout.py) > data/census/readout_b$k.txt 2>&1
 head -1 data/census/readout_b$k.txt
 echo CENSUS_BATCH_${k}_DONE
+# auto readout (15 Dec 2026, 5:31 am; Ahmed: results ready without Claude tokens): eclipse check both arms, trace every non-periodic real tier-1
+(cd research/stage3/census_runner/pinned_p11 && for A in real flip; do SS_SET=$S VESPER_OPTS=c6,p1 ../../../../$PY -W ignore ../../census/periodic_vet.py $k $A 2>&1 | grep "^{" | sed "s/^/$A /"; done) > data/census/vet_b$k.txt 2>&1 || true
+$PY -c "
+import pandas as pd, glob
+for f in glob.glob('data/census/periodic_vet_b${k}_real*PRIVATE.csv'):
+    d=pd.read_csv(f); [print(int(r.tic), r.center) for r in d[d.label.str.startswith('not periodic')].itertuples()]" 2>/dev/null | while read tic c; do echo "=== $tic $c"; $PY -W ignore research/stage3/census/lead_check.py $tic $c 2>&1 | grep -v -i warn | head -3; done > data/census/trace_b${k}_PRIVATE.txt 2>&1 || true
