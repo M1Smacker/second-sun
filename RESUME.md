@@ -1,3 +1,9 @@
+## LATEST 15 Dec 2026, 3:59 am (Ahmed decided)
+- Route chosen by Ahmed: Kostov team FIRST (private email from Ahmed; the binary is in their TESS Ten Thousand Catalog, ttc_t4), Planet Hunters TESS Talk LATER if no reply in ~2 weeks. Plan research/LEAD-PLAN-286779918-2026-12-15.md.
+- Ahmed: final "go ballistic" kill attempt by DONNIE: brief inbox 061 (Gaia DR4 epoch photometry third dip, eclipse depth drift = third-body precession, duration physics, archival RVs, same-CCD stars, PRF fit, 200 s shape, ground surveys, literature). Read-only star lookups cleared by Ahmed.
+- Ahmed: Claude reproduces Donnie's orbit fit and builds the one-page figure+summary, OVER today's cap (crucial flex ~2 points).
+- FIX 132 rejected (2 removed, 2 added). Running: re-hunt 4-14, batch 101 download.
+
 ## LATEST 15 Dec 2026, 3:46 am
 - DONNIE 060 second key DONE: "PLANET STILL POSSIBLE; stellar companion plausible, not confirmed". Audit research/DONNIE-AUDIT-060-2026-12-15.md (his numbers verified; my S19 "0.76 d" data-start claim was wrong: 47.1 h). Donnie found Newtonian CBP orbits fitting both dips (e.g. P ~114 d, e ~0.24, 1.8 to 2.0 R_Jup). Both keys in. Outward route is Ahmed's call (ExoFOP needs refereed paper; realistic = professional team with spectra). Nothing outward without his yes.
 - FIX 131c root cause: TIC 71300039 true P 67.32 d (3x 22.44); picker lacks x3 and > 40 d. Build first on tomorrow's cap.
