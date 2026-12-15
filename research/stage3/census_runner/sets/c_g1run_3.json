@@ -1,0 +1,1 @@
+{"DATA": "data/g1run/s3/lc", "TARGETS": "data/g1run/s3/chain_targets.csv", "AUDIT": "data/g1run/s3/audit", "RUNS": "data/g1run/s3/runs", "PREP": "data/g1run/s3/prep", "TIC_LIST": "data/g1run/s3/stars.csv"}

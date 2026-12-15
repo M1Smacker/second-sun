@@ -1,3 +1,13 @@
+## LATEST (15 Dec 2026, 12:20 pm): unpaused; Re-search 2 and G1 read out
+- Ahmed unpaused at 12:15 pm. Weekly meter 12% (13% ceiling from 5:25 am still respected).
+- Re-search 2 (803 Fence B, prereg 9fb2a766): all 17 sets done (set 17 crashed in a summary printout, fixed in run_set.py, rerun: 0 tier-1). Real tier-1 vs upside-down per SNR bar 7/8/10/12: 66/49 (p 0.0118), 58/40 (0.0044), 45/32 (0.0173), 40/23 (0.0008). Prereg rule needs p < 0.01 at bar 7: NO EXCESS, borderline, real-heavy at every bar (same lean as the re-hunt 128/81, expected from leaked eclipses). Tool research/stage3/census/excess_test.py, counts in data/rs2/excess_counts.txt.
+- G1 one-shot (prereg a7a33fe9): 549 unique stars (552 rows = 3 duplicate tics, all clocked), 11 sets, guard 0 problems. 56/50 (p 0.22), 40/35, 25/21, 18/12 (0.063): NO EXCESS. G1 is now spent.
+- periodic_vet (new VETBASE mode) plus lead_check trace running on both: data/vet_rs2_g1.sh, log data/vet_rs2_g1.log, outputs data/{rs2,g1run}/vet_s*.txt and trace_s*_PRIVATE.txt.
+- Codex 061 (FIX 131c): its own verdict NOT READY (reference binary fails). Not merged; FIX-QUEUE row.
+- Donnie 062 audited: research/DONNIE-AUDIT-062-2026-12-15.md. 10 real 1B vs 0 upside-down on batch 111, all explained, no lead; fences CONFIRMED by script.
+- Census 2 batches 102 to 107 read: real 53 vs upside-down 7 (the same leaked-eclipse lean as 101); chain continues.
+- Next: read the vet/trace results, literature first on any non-periodic survivor, then the Census 2 vets.
+
 ## LATEST 15 Dec 2026, 5:26 am: PAUSED for today (Ahmed: token conservation, weekly ceiling 13%)
 - Machine jobs keep running unattended: Re-search 2 chain (b3867fzvx), Census 2 102-110 (br6210071), Codex 061 (bivfv0v2y), re-hunt trace (data/rehunt/trace_all_PRIVATE.txt), watch byez04ud2.
 - Re-hunt done: 128 real vs 81 upside-down tier-1 (seen stars, not a test); 83 non-periodic events being traced. Resume with: read trace, literature first on survivors, Re-search 2 readout, Codex 061 review + fence_check, Donnie 062 when Ahmed starts it.

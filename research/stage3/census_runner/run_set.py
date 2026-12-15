@@ -14,7 +14,8 @@ db = pickle.load(open(cfg["AUDIT"] / "spoc_windows.pkl", "rb")); un = pickle.loa
 for k, v in un.items():
     db.setdefault(k, {}).update({t: w for t, w in v.items() if t not in db.get(k, {})})
 pickle.dump(db, open(cfg["AUDIT"] / "spoc_windows.pkl", "wb")); print("windows table: own + G3 union,", len(db), "groups", flush=True)
-step("audit_all.py", "run", str(n)); step("audit_all_summary.py")
+step("audit_all.py", "run", str(n))
+if subprocess.run([PY, "-W", "ignore", "audit_all_summary.py"], cwd=str(PIN), env=env).returncode: print("summary printout failed (report only, search continues)", flush=True)   # FIX 15 Dec: set with no TESS-SPOC crashed here
 code = f"""
 import sys, json, pathlib, datetime
 sys.path.insert(0, r'{PIN}')

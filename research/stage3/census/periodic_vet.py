@@ -14,7 +14,8 @@ L = E[(E.kind == kind) & E.tier.isin(["1A", "1L", "1B", "2"]) & (E.snr >= 7)]
 sys.path[:0] = [r"D:\second-sun\research\stage3\t201", r"D:\second-sun\research\stage3\t197", r"D:\second-sun\research\stage3\clocks", r"D:\second-sun\research\stage3\census"]
 import pathlib, seed2 as S, periodcheck as PC
 import os; RH = os.environ.get("REHUNT") == "1"   # re-hunt of seen G2+G3 (15 Dec): clocks, light and output under data/rehunt
-_c = pd.read_csv(rf"D:\second-sun\data\rehunt\clocks_r{k}.csv" if RH else rf"D:\second-sun\data\census\clocks_b{k}.csv").set_index("tic")
+VB = os.environ.get("VETBASE")   # 15 Dec: Re-search 2 / G1 layout (VETBASE=D:/second-sun/data/rs2 or g1run: clocks_s<k>.csv, s<k>/lc, output there)
+_c = pd.read_csv(f"{VB}/clocks_s{k}.csv" if VB else rf"D:\second-sun\data\rehunt\clocks_r{k}.csv" if RH else rf"D:\second-sun\data\census\clocks_b{k}.csv").set_index("tic")
 cat = _c["cat_P"] if "cat_P" in _c else _c["P"]
 TOL = 1 / 24; out = []
 # 9:52 pm, version 3 (version 2 could still fit any 3 dips with some period out of 300,000): only 6 candidate periods per star, all measured
@@ -23,7 +24,7 @@ for tic, g in L.groupby("tic"):
     t1 = g[g.tier != "2"]
     if t1.empty:
         continue
-    tt, ff = S.train((pathlib.Path(rf"D:\second-sun\data\rehunt\r{k}\lc") if RH else pathlib.Path(r"D:\second-sun\data\census\lc")) / str(int(tic)), heldout=-1)
+    tt, ff = S.train((pathlib.Path(f"{VB}/s{k}/lc") if VB else pathlib.Path(rf"D:\second-sun\data\rehunt\r{k}\lc") if RH else pathlib.Path(r"D:\second-sun\data\census\lc")) / str(int(tic)), heldout=-1)
     m = PC.measure(tt, ff); cands = [x * q for x in ([m["P"]] if m["ok"] else []) + [float(cat[tic])] for q in (0.5, 1, 2) if x * q >= 1.0]
     for r in t1.itertuples():
         gg = g[(g.depth_ppm > r.depth_ppm / 1.5) & (g.depth_ppm < r.depth_ppm * 1.5)]; t = gg.center.values; sec = gg.sector.values
@@ -36,5 +37,5 @@ for tic, g in L.groupby("tic"):
         lab = "periodic: eclipse-like" if n >= 3 and ns >= 2 else "not periodic: keep for pictures"
         out.append(dict(tic=tic, sector=r.sector, center=round(r.center, 3), snr=round(r.snr, 1), depth_ppm=int(r.depth_ppm), tier=r.tier, n_on=n, P_on=round(p, 4), n_sectors=ns,
                         P_light=round(m.get("P", np.nan), 4), P_cat=round(float(cat[tic]), 4), label=lab))
-o = pd.DataFrame(out); o.to_csv(rf"D:\second-sun\data\{'rehunt' if RH else 'census'}\periodic_vet_{'r' if RH else 'b'}{k}_{kind}_PRIVATE.csv", index=False)
+o = pd.DataFrame(out); o.to_csv(f"{VB}/periodic_vet_s" + f"{k}_{kind}_PRIVATE.csv" if VB else rf"D:\second-sun\data\{'rehunt' if RH else 'census'}\periodic_vet_{'r' if RH else 'b'}{k}_{kind}_PRIVATE.csv", index=False)
 print(o.groupby("label").size().to_dict()); print(o.to_string(index=False))
