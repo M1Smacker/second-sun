@@ -2482,3 +2482,4 @@ s039\cbp-archive\pscomppars_cb_flag.csv,RS-039 A4 bench realism: test-planet siz
 2026-12-15T02:41+03,TESScut 11x11 cutouts S19 and S59 for TIC 286779918,MAST Tesscut,30651840,data/lead_286779918_cutouts/,lead difference image,stage3
 2026-12-15T03:01+03,Census 2 batch 101 light curves (35 stars),MAST via lightkurve (SPOC/TESS-SPOC/QLP),~240000000,data/census/lc/,Census 2 hunt (Ahmed both 2:08 am),stage3
 2026-12-15T04:21+03,Census 2 batches 102-110 light curves (450 stars),MAST via lightkurve (SPOC/TESS-SPOC/QLP),~3000000000,data/census/lc/,Census 2 hunt,stage3
+2026-12-15T05:29+03,Census 2 batches 111-130 light curves (1000 stars; queued),MAST via lightkurve,~6000000000,data/census/lc/,Census 2 hunt,stage3
