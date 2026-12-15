@@ -19,8 +19,11 @@ S = pd.read_csv(sys.argv[1]); out = []
 for tic, g in S.groupby("tic"):
     preds = []   # (label, T0_btjd, P)
     b = csv(SIM, REQUEST="doQuery", LANG="ADQL", FORMAT="csv", QUERY=f"select ra, dec, oid from basic join ident on oid=oidref where id='TIC {tic}'")
-    ra, de, oid = b.iloc[0]
-    ids = csv(SIM, REQUEST="doQuery", LANG="ADQL", FORMAT="csv", QUERY=f"select id from ident where oidref={oid}").id.tolist()
+    if len(b):
+        ra, de, oid = b.iloc[0]; ids = csv(SIM, REQUEST="doQuery", LANG="ADQL", FORMAT="csv", QUERY=f"select id from ident where oidref={oid}").id.tolist()
+    else:
+        from astroquery.mast import Catalogs
+        tt = Catalogs.query_criteria(catalog="Tic", ID=int(tic)); ra, de = float(tt["ra"][0]), float(tt["dec"][0]); ids = [f"KIC {tt['KIC'][0]}"] if str(tt["KIC"][0]).isdigit() else []
     kic = [i.split()[-1] for i in ids if i.startswith("KIC ")]
     t = csv(EA, query=f"select toi,tfopwg_disp,pl_orbper,pl_tranmid from toi where tid={tic}", format="csv")
     preds += [(f"TOI {r.toi} {r.tfopwg_disp}", r.pl_tranmid - 2457000, r.pl_orbper) for r in t.itertuples()]

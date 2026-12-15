@@ -1,3 +1,8 @@
+## LATEST (15 Dec 2026, 2:22 pm): Census 2 batches 102 to 109 triaged
+- Same pipeline (survivors.py census, lit_check with a TIC-position fallback for stars not in SIMBAD, ephem_match, survivor_fold, near_eclipse, survivor_sheet with SURV=survivors_census2 SURVOUT=census2).
+- 16 survivors on 10 stars: 1 repeats on a published clock, about 9 deep eclipse-like (27462643: three 10% dips; 184504303 WRAY 15-222 EB), 5 noise or ramps or an eclipse edge. 1 odd: TIC 92872537 (not in SIMBAD, no catalogue; Gaia DR4 P 7.752 d is wrong; deep eclipses on no single period, 5 shallow 2,400 to 4,800 ppm dips incl. the tier-1 event at 3158.994). NOT CHECKED YET; Donnie brief D:\second-sun-donnie\inbox\063-tic92872537-eclipse-families.md (Ahmed must say "Do task 063 in your inbox").
+- Next: batches 110 to 130 as the chain finishes, the same pipeline; Donnie 063 audit when it lands.
+
 ## LATEST (15 Dec 2026, 2:16 pm): survivor triage done, found nothing
 - Ahmed raised the weekly ceiling to 16% at 1:32 pm ("Check the survivors. I'm ready to be disappointed").
 - research/stage3/RS2-G1-SURVIVORS-2026-12-15.md: 73 survivors. 11 published ephemerides (HD 191939 c caught 6/6 = positive control), 12 repeat on published clocks, 31 deep eclipse-like, 18 noise or ramps, 1 clean dip (TIC 138638780) killed by 4 years of Kepler. NO LEAD.

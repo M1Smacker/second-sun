@@ -10,22 +10,22 @@ def viz(cat, ra, de):
     r = requests.get(VIZ, params={"-source": cat, "-c": f"{ra} {de:+}", "-c.rs": 10, "-out.max": 5, "-out": "*"}, timeout=60); r.raise_for_status()
     rows = [l for l in r.text.splitlines() if l and not l.startswith("#")]
     return max(0, len(rows) - 3) if any(set(l) <= set("- \t") for l in rows) else 0   # header, units, dashes, then data
+def ticpos(tic):   # TIC v8.2 position from MAST when SIMBAD has no entry
+    from astroquery.mast import Catalogs
+    t = Catalogs.query_criteria(catalog="Tic", ID=int(tic)); return float(t["ra"][0]), float(t["dec"][0])
 tics = pd.read_csv(sys.argv[1]).tic.drop_duplicates().astype(int); out = []
 for tic in tics:
     rec = dict(tic=tic, status="ok")
     try:
         b = tap(f"select main_id, otype, nbref, ra, dec from basic join ident on oid=oidref where id='TIC {tic}'")
         if len(b) == 0:
-            rec.update(simbad="not in SIMBAD"); ra = de = None
+            rec.update(simbad="not in SIMBAD (no references)"); ra, de = ticpos(tic)
         else:
             r0 = b.iloc[0]; ra, de = r0.ra, r0.dec; rec.update(simbad=r0.main_id, otype=r0.otype, nbref=int(r0.nbref))
             if r0.nbref > 0:
                 t = tap(f"select r.bibcode, r.title from ref r join has_ref h on h.oidbibref=r.oidbib join ident i on i.oidref=h.oidref where i.id='TIC {tic}'")
                 rec["titles"] = " || ".join(f"{x.bibcode}: {str(x.title)[:90]}" for x in t.itertuples())
-        if ra is None:
-            mast = requests.get("https://exo.mast.stsci.edu/api/v0.1/exoplanets/identifiers/", params={"tic": tic}, timeout=30)
-            rec["note"] = "no SIMBAD position; VizieR cone skipped"; rec["status"] = "INCOMPLETE"
-        else:
+        if True:
             for c, name in CATS.items():
                 rec[name] = viz(c, ra, de)
     except Exception as e:
