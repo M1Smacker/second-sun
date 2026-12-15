@@ -20,7 +20,11 @@ def stars(k):
     if k < 101:
         return _stars1(k)
     d = pd.read_csv(r"D:\second-sun\data\census2_tic_2026-12-15\c2_ranked.csv").sort_values("snr1_6Re", ascending=False, kind="stable")
-    d = d[~d.tic.isin(EXCLUDE)]
+    d = d[~d.tic.isin(EXCLUDE)].copy()
+    # clocks.py columns from Gaia DR4 (durations are phase fractions): no period error published in our subset
+    d["p_bin_d"] = d.P; d["p_err_d"] = float("nan"); d["tic_rad"] = d.rad; d["tic_tmag"] = d.Tmag_tic
+    d["phase_sec"] = (d.derived_secondary_ecl_phase - d.derived_primary_ecl_phase) % 1
+    d["w_sec_d"] = d.derived_secondary_ecl_duration * d.P
     if k == 101:
         return d[d.snr1_6Re >= 7]
     rest = d[~(d.snr1_6Re >= 7)]
