@@ -217,3 +217,4 @@ The builder's local last-year clock (140 of 608 design clocks) has a loose perio
 - Novelty gate before any lead modelling: TIC + Gaia id crossmatch, SIMBAD bibcodes resolved, TGV/quadruple VizieR tables, exact-id full-text search; label known-exact / host-only / incomplete. Test on fixtures in research/DONNIE-AUDIT-061.
 - Lead review shows every tier on the star (tier 2 at 2913.48 was ignored), coverage and masked flanks.
 - periodic_vet: add a two-family (second stellar clock) test beside main-period harmonics; locked holdout, both arms.
+- Novelty gate draft: research/stage3/lead/novelty.py (fails safe; needs working mirror, verified catalogue ids, test on 286779918 = known host and a clean control).
