@@ -365,3 +365,4 @@ Reading: porting and re-using existing scripts ran 0.2 to 0.4 of the estimate ag
 | 2026-12-14 8:34 pm | Claude Opus 5.5 | FIX 114 arm verdict, fresh test 3 PASS, arm A run 3 (887), D6-2 recount, Tree, field note+2 problems, publish 3.18.3 | weekly 83 -> 85 |
 | 2026-12-14 11:55 pm | Claude Opus 5.5 | Census hunt mode: Petrova 1.1 (FIX 114, D6-5, ramp 0.5 d), batches 1/3/4 leads all firm (found nothing), FIX 128 rejected, summary fix, wake lesson | weekly 85 -> 91 |
 | 15 Dec 2026 3:05 am | Census 1 finish, lead TIC 286779918 deep checks, Census 2 lock, re-hunt restart, batch 2 traces | Opus 5.5 | weekly 2 -> 6 (today cap 10) | real hunt + lead work |
+| 15 Dec 2026 4:22 am | lead deep checks, Donnie 060 audit, lead plan + email draft + figure, FIX 132 test (rejected), Census 2 lock + batch 101, re-hunt 1-3 | Opus 5.5 | weekly 6 -> 9 (cap 10, crucial flex allowed) | lead + hunt |

@@ -1,3 +1,8 @@
+## LATEST 15 Dec 2026, 4:22 am
+- Census 2 batch 101: nothing (eclipses via wrong Gaia periods; 25/35 clocks refused, FIX131b rescued 17). Batches 102-110 running unattended (br6210071, W=2). Re-hunt 4-14 running (bwntfiteu). Orbit check running (btun2ppdy; prints at end).
+- Now: FIX 131c build (fallback_clock best_of_peaks: x3/x4 candidates, BLS to 100 d, per-cycle eclipse check); test TIC 71300039 (true P 67.32 d) + the 11 switched stars + real vs upside-down before adoption. Backup of 131b at data/census/fallback_clock_131b.py.
+- Waiting on Ahmed: start Donnie 061; email to Kostov after 061 + his yes. Weekly 9% at 4:21 am (cap 10%).
+
 ## LATEST 15 Dec 2026, 4:16 am
 - Lead pack: figure data/lead_286779918_pack/lead_figure.png (sent to Ahmed); email draft research/LEAD-EMAIL-DRAFT-kostov-2026-12-15.md (NOT sent; after Donnie 061 + Ahmed's yes; address from official page at send time).
 - Independent orbit check running (btun2ppdy, research/stage3/lead/orbit_check.py, constructive tp solve). Census 2 batch 101 running (bya3f1tkd; batch.py maps Gaia phases/durations to clocks columns). Re-hunt 4-14 running (bwntfiteu). Donnie 061 to be started by Ahmed.
