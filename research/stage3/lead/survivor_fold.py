@@ -12,7 +12,8 @@ def lcdir(r):
 sv = pd.read_csv(f"data/{PRE}_PRIVATE.csv"); em = pd.read_csv(f"data/{POST}_ephem_PRIVATE.csv")
 sv = sv.merge(em[["tic", "center", "match", "ephems"]], on=["tic", "center"]); out = []; cache = {}
 for r in sv.itertuples():
-    if r.match != "NO MATCH":
+    inc = str(r.match).startswith("INCOMPLETE")   # FIX 139: fold anyway, tag the verdict
+    if r.match != "NO MATCH" and not inc:
         out.append(dict(tic=r.tic, center=r.center, depth=r.depth, verdict="published ephemeris: " + r.match)); continue
     base = "rs2" if r.set.startswith("c_rs2") else "g1run"; k = r.set.split("_")[-1]
     if r.tic not in cache:
@@ -28,7 +29,7 @@ for r in sv.itertuples():
             d = (base_f - np.nanmedian(f[sel])) * 1e6
             if d > best[0]: best = (d, P, int(sel.sum()))
     rep = best[0] >= 0.3 * r.depth
-    v = (f"repeats on P={best[1]} ({best[0]:.0f} ppm over {best[2]} pts)" if rep else "no repeat on any published clock") + (" | eclipse-sized" if r.depth >= 30000 else "")
+    v = (f"repeats on P={best[1]} ({best[0]:.0f} ppm over {best[2]} pts)" if rep else "no repeat on any published clock") + (" | eclipse-sized" if r.depth >= 30000 else "") + (" | ephemeris lookup INCOMPLETE" if inc else "")
     out.append(dict(tic=r.tic, center=r.center, depth=r.depth, verdict=v))
 O = pd.DataFrame(out); O.to_csv(f"data/{POST}_fold_PRIVATE.csv", index=False)
 O["cls"] = O.verdict.str.split(":| \\(| on", regex=True).str[0]

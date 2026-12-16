@@ -3,11 +3,18 @@ Sources: NASA Exoplanet Archive TOI table (by TIC) and KOI cumulative table (KIC
 BJD0 checked for BJD-2400000 vs BKJD); TESS EB catalogue Prsa+2022 (J/ApJS/258/16, primary and pf secondary phase); Kostov+2026 (J/AJ/171/29, listed eclipse
 times, period from them is NOT inferred). A match = event centre within max(1.5 h, 0.6 x duration) of a predicted transit/eclipse. Times in BTJD.
 Usage: ephem_match.py <survivors csv> <out csv>"""
-import sys, io, requests, numpy as np, pandas as pd
+import sys, io, time, requests, numpy as np, pandas as pd
+def get(url, params):   # FIX 139 (16 Dec 2026): retry server timeouts (SIMBAD 504 crashed the whole Census triage on b132, b133, b137-139)
+    for wait in (0, 15, 45):
+        time.sleep(wait)
+        try:
+            r = requests.get(url, params=params, timeout=90); r.raise_for_status(); return r
+        except requests.RequestException as e: err = e
+    raise err
 SIM = "https://simbad.harvard.edu/simbad/sim-tap/sync"; VIZ = "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv"; EA = "https://exoplanetarchive.ipac.caltech.edu/TAP/sync"
-def csv(url, **p): r = requests.get(url, params=p, timeout=90); r.raise_for_status(); return pd.read_csv(io.StringIO(r.text))
+def csv(url, **p): r = get(url, p); return pd.read_csv(io.StringIO(r.text))
 def viz(cat, ra, de, rs=10):
-    r = requests.get(VIZ, params={"-source": cat, "-c": f"{ra} {de:+}", "-c.rs": rs, "-out": "*", "-out.max": 50}, timeout=90); r.raise_for_status()
+    r = get(VIZ, {"-source": cat, "-c": f"{ra} {de:+}", "-c.rs": rs, "-out": "*", "-out.max": 50})
     L = [l for l in r.text.splitlines() if l and not l.startswith("#")]
     if len(L) < 4: return pd.DataFrame()
     return pd.DataFrame([x.split("\t") for x in L[3:]], columns=L[0].split("\t"))
@@ -16,7 +23,7 @@ def near(c, T0, P, tol):
     n = np.round((c - T0) / P); d = (c - (T0 + n * P)) * 24
     return d if abs(d) <= tol * 24 else None
 S = pd.read_csv(sys.argv[1]); out = []
-for tic, g in S.groupby("tic"):
+def one(tic, g):
     preds = []   # (label, T0_btjd, P)
     b = csv(SIM, REQUEST="doQuery", LANG="ADQL", FORMAT="csv", QUERY=f"select ra, dec, oid from basic join ident on oid=oidref where id='TIC {tic}'")
     if len(b):
@@ -50,5 +57,10 @@ for tic, g in S.groupby("tic"):
             if abs(kt - r.center) <= tol: hit.append(f"Kostov2026 listed eclipse ({(r.center-kt)*24:+.1f} h)")
         out.append(dict(tic=tic, center=r.center, depth=r.depth, dur=r.dur, product=r.product, n_ephem=len(preds) + (1 if ktimes else 0),
                         ephems="; ".join(f"{l} P={P:.4f}" for l, T0, P in preds)[:300] + (f"; Kostov2026 {len(ktimes)} listed eclipses" if ktimes else ""), match="; ".join(hit) or "NO MATCH"))
+for tic, g in S.groupby("tic"):
+    try: one(tic, g)
+    except Exception as e:   # a lookup that still fails is INCOMPLETE, never NO MATCH (and never crashes the batch)
+        out[:] = [o for o in out if o["tic"] != tic]
+        for r in g.itertuples(): out.append(dict(tic=tic, center=r.center, depth=r.depth, dur=r.dur, product=r.product, n_ephem=0, ephems="", match=f"INCOMPLETE lookup ({type(e).__name__})"))
     print(tic, [o["match"] for o in out if o["tic"] == tic], flush=True)
 pd.DataFrame(out).to_csv(sys.argv[2], index=False)
