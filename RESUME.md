@@ -1,4 +1,10 @@
-## LATEST (17 Dec 2026, 12:15 am): lessons tested, Petrova 1.2 built, Kostov fix and GPU install running
+## LATEST (17 Dec 2026, 12:33 am): lessons, bugs and GPU step done; Census watch next
+- GPU: research/stage3/t196/GPU-SETUP-RESULT-2026-12-17.md, fully successful (RX 6800 XT, torch 2.11.0+rocm7.13.0 in .venv-rocm, 3.9 GB; check 3/3 PASS, matmul 965x CPU).
+- Bugs: research/stage3/census/p12/P12-RESULT-2026-12-17.md. Petrova 1.2 = pinned_p12 (FIX 134b, 135, 136, 138); batch 101 identity: tier-1 unchanged 9/2, tier-2 26 gone 10 new. FIX 137 no mask (label). FIX 140 Kostov B times 7/7. FIX 141 SIMBAD oid float bug (all SIMBAD-known stars were INCOMPLETE). Census chain stays on 1.1.
+- Full survivor triage rerun with FIX 140/141 running (bg bb7n91fis; data/census/fix141_*.txt/log).
+- Waiting on Ahmed: T156 bench on 1.2 then switch Census? T196 dataset needs his scoreboard and retrain-cadence answers.
+
+## EARLIER (17 Dec 2026, 12:15 am): lessons tested, Petrova 1.2 built, Kostov fix and GPU install running
 Ahmed (11:54 pm, question round): "First, overdue lesson test, then fix bugs, all of the bugs, then set up the neural network GPU setup, and then watch census. Just give me status update on them and come back to me." Cap 30%; meter 26% at 12:00 am.
 - Lessons (register): L9 quadrature hump label ADOPTED (P<7 d + phase 0.15-0.35/0.65-0.85: real 6.7%, upside-down 13.0%, bench harm 0.6%); L6 similar-dip echo label ADOPTED; L11 label now automatic; all three in research/stage3/lead/survivor_fold.py (dumps each batch's events itself). L2, L4, L10 REJECTED with numbers. Scripts research/stage3/census/l9/.
 - Bugs: Petrova 1.2 = research/stage3/census_runner/pinned_p12 (1.1 + Donnie's patches for FIX 134, 135, 136, 138); red/green test research/stage3/census/p12/test_p12_fixes.py ALL OK. FIX 137 decided: no mask, review label (bit on 14.6% of S94+ cadences, 1 of 19 real tier-1). The running Census chain stays on 1.1 (pinned_p11 untouched).

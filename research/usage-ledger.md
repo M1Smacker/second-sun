@@ -370,3 +370,4 @@ Reading: porting and re-using existing scripts ran 0.2 to 0.4 of the estimate ag
 | 15 Dec 2026 5:16 to 5:37 pm | Donnie 064 audit; Census chain fix; RS-068 Owl research (9 papers via reading fetches) and plan | research + plan | about 2.5 weekly points (15% to 17%, plus ~0.5 before 5:24) | Opus 5.5 |
 | 2026-12-16 4:01-4:15 pm | Claude Opus | Check 29 Census 2 lead stars + L11 test | weekly ~21% -> 24% (shared meter) | over the 20% cap; stopped |
 | 2026-12-16 11:10-11:35 pm | Claude Opus | 5 open Census 2 leads (literature, light, pixels) + L13/L14/L15 tests + recap | weekly 24% -> 25% | cap now 30% |
+| 2026-12-16 11:54 pm-17 Dec 12:33 am | Claude Opus | Lesson tests L2/L4/L6/L9/L10, Petrova 1.2 bugs + FIX 140/141, GPU setup | weekly 25% -> ~27% | cap 30% |
