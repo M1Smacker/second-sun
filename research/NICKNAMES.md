@@ -1,3 +1,5 @@
+> RETIRED 16 Dec 2026, 3:15 pm (Ahmed: plain names only, no nicknames). Kept for history; do not use these names in chat or on the book.
+
 # Nicknames (Ahmed, 3 Dec 2026): name first, number second
 
 Rule: in chat and on the book, every item is called by its nickname. The number goes in brackets after it, or is left out. Numbers stay in files, queues, the Tree and Codex/Donnie briefs. New items get a nickname the day they are filed (add a row here).
