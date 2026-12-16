@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-14T23:56",
+ "generated": "2026-12-16T23:32",
  "goal": {
   "title": "Find a planet around two suns",
   "plain": "The whole project in one line. We search NASA's TESS light for a planet that circles two stars at once. Finding one is a win, and so is proving, with measured numbers, that none was there to find.",
@@ -121,10 +121,10 @@
    "waiting": "Donnie 050 (last of the chain)"
   },
   {
-   "name": "learned dip finder",
+   "name": "Owl",
    "id": "T196",
-   "line": "a neural network that looks for dip shapes, run beside Petrova",
-   "waiting": "Donnie 051 researching (sent 9 Dec)"
+   "line": "Petrova's neural network: Owl-J judges events, Owl-F finds missed dips (renamed 15 Dec 2026 from \"learned dip finder\"; T151 dataset merged in)",
+   "waiting": "ACTIVE build, plan research/stage3/t196/OWL-PLAN-2026-12-15.md"
   },
   {
    "name": "AI eye test",
@@ -485,7 +485,7 @@
    "weight": 2,
    "status": "PARKED",
    "status_text": "PARKED.",
-   "detail": "FIX 25 \"sector 1751\" files; FIX 72 MAST timeouts; T150 the Annex index; T151 machine-learning dataset (T150 gets a by-catch extension: IDEA, 14 Nov).",
+   "detail": "FIX 25 \"sector 1751\" files; FIX 72 MAST timeouts; T150 the Annex index; T151 machine-learning dataset, MERGED into T196 (neural network for Petrova) phase 1 on 15 Dec 2026 (T150 gets a by-catch extension: IDEA, 14 Nov).",
    "history": [
     "d:2026-11-15-0013-fix84-closed"
    ]
