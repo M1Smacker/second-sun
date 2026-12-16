@@ -185,3 +185,4 @@ abtsevich_zenodo | zenodo.org | RS-007 research; each logged in research/downloa
 2026-12-15 05:31 parallel download of Census 2 batches 111-130 started (b16ytw3ss); run_batch now auto-runs eclipse check both arms + traces (Claude)
 2026-12-15 06:53 G1 one-shot: Petrova 1.1 on 552 G1 rows (Claude)
 - 15 Dec 2026 5:25 pm: Census 2 chain_c2c (bg bzhzp0j7u): after chain_c2b (batches 111-130, now on 123) finishes, reruns 121-122 (crashed: duplicate parallel fetch loop raced run_batch fetch; loop stopped) then 131-170. Log data/census/chain_c2c.log. Downloads: QLP/TESS-SPOC light into data/census/lc (about 1 to 1.5 GB per batch from MAST).
+| 17 Dec 2026 12:13 am | Petrova 1.2 identity run on Census batch 101 (CENSUS_PIN=pinned_p12, set c_p12id101, 2 workers) | local, no download | compare events with the 1.1 run before any switch | data/census/p12/b101 |

@@ -1,4 +1,13 @@
-## LATEST (16 Dec 2026, 11:35 pm): the 5 open Census 2 lead stars closed; L13, L14, L15 tested and REJECTED
+## LATEST (17 Dec 2026, 12:15 am): lessons tested, Petrova 1.2 built, Kostov fix and GPU install running
+Ahmed (11:54 pm, question round): "First, overdue lesson test, then fix bugs, all of the bugs, then set up the neural network GPU setup, and then watch census. Just give me status update on them and come back to me." Cap 30%; meter 26% at 12:00 am.
+- Lessons (register): L9 quadrature hump label ADOPTED (P<7 d + phase 0.15-0.35/0.65-0.85: real 6.7%, upside-down 13.0%, bench harm 0.6%); L6 similar-dip echo label ADOPTED; L11 label now automatic; all three in research/stage3/lead/survivor_fold.py (dumps each batch's events itself). L2, L4, L10 REJECTED with numbers. Scripts research/stage3/census/l9/.
+- Bugs: Petrova 1.2 = research/stage3/census_runner/pinned_p12 (1.1 + Donnie's patches for FIX 134, 135, 136, 138); red/green test research/stage3/census/p12/test_p12_fixes.py ALL OK. FIX 137 decided: no mask, review label (bit on 14.6% of S94+ cadences, 1 of 19 real tier-1). The running Census chain stays on 1.1 (pinned_p11 untouched).
+- Identity run of 1.2 on batch 101 (bg bb5t5vao2, set c_p12id101, output data/census/p12/b101): compare with the 1.1 events, then ask Ahmed whether 1.2 takes over from a batch boundary (T156 bench still needed for it to 'count').
+- FIX 140 (Kostov binary-B times, the 'FIX 113' of L12): ephem_match.py patched; old-vs-new test bg b9jqmoyq4 (data/census/fix140) slow on servers.
+- GPU: .venv-rocm (Python 3.12) installing torch 2.11.0+rocm7.13.0 from repo.amd.com gfx103X-all (bg bvt0rx6zo; cache data/rocm_pip); test script research/stage3/t196/gpu_check.py ready.
+- Next: read the three results, report to Ahmed, then watch Census (chain bzhzp0j7u, batch 143 on).
+
+## EARLIER (16 Dec 2026, 11:35 pm): the 5 open Census 2 lead stars closed; L13, L14, L15 tested and REJECTED
 Ahmed (11:10 pm): "New weekly cap 30%. Investigate the 5 still open and then present me things we could work on next." Weekly meter 24% at start, 25% at 11:29 pm.
 - Result file research/stage3/census/OPEN5-CHECK-2026-12-16.md: found nothing. 418306523 = scattered-light surge (own TESScut S84 cutout, 26 MB in data/census/open5_px; pixel map no dip on star); 283950549 = post-gap ramp in crowded field; 257620045 = PDC artefact before eclipse, same moment as new survivor 408267839 (S55 2803.16); 415400513 and 64705855 = noise (64705855 is visual double ADS 14082 AB). All 29 lead stars now closed.
 - Literature: open5/lit_wide.py (SIMBAD cone, 9 catalogues, TOI list, Gaia neighbours) and cat_detail.py; output data/census2_open5_lit_PRIVATE.txt. No TOI, no TESS EB catalogue, no paper with event times.

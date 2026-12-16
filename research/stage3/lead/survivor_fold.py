@@ -32,6 +32,11 @@ def labels(r):
     if _E is not None:   # L6 (17 Dec 2026): show what the tier-1 view hides - real-arm dips of any tier on the same star at a similar depth
         o = _E[(_E.tic == r.tic) & (_E.kind == "real") & (np.abs(_E.center - r.center) > 0.5) & (_E.depth_ppm > 0.5 * r.depth) & (_E.depth_ppm < 2 * r.depth)]
         if len(o): lab += f" | {len(o)} similar dips elsewhere on star, any tier (L6)"
+    if str(r.set).startswith("c_census") and str(r.product) == "QLP" and int(r.sector) >= 94:   # FIX 137 (17 Dec 2026): review label, no mask
+        from astropy.io import fits as _fits
+        for _f in _g.glob(f"D:/second-sun/data/census/lc/{r.tic}/hlsp_qlp*s{int(r.sector):04d}*.fits")[:1]:
+            with _fits.open(_f) as _h: _t = np.asarray(_h[1].data["TIME"], float); _q = np.asarray(_h[1].data["QUALITY"]).astype(np.int64)
+            if (((_q & (1 << 29)) != 0) & (np.abs(_t - r.center) < 0.1)).any(): lab += " | QLP high-background bit in event (FIX 137)"
     return lab
 for r in sv.itertuples():
     inc = str(r.match).startswith("INCOMPLETE")   # FIX 139: fold anyway, tag the verdict

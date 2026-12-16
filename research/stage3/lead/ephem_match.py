@@ -13,8 +13,9 @@ def get(url, params):   # FIX 139 (16 Dec 2026): retry server timeouts (SIMBAD 5
     raise err
 SIM = "https://simbad.harvard.edu/simbad/sim-tap/sync"; VIZ = "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv"; EA = "https://exoplanetarchive.ipac.caltech.edu/TAP/sync"
 def csv(url, **p): r = get(url, p); return pd.read_csv(io.StringIO(r.text))
-def viz(cat, ra, de, rs=10):
-    r = get(VIZ, {"-source": cat, "-c": f"{ra} {de:+}", "-c.rs": rs, "-out": "*", "-out.max": 50})
+def viz(cat, ra, de, rs=10, extra=None):
+    q = {"-source": cat, "-out": "*", "-out.max": 50, **({"-c": f"{ra} {de:+}", "-c.rs": rs} if ra is not None else {}), **(extra or {})}
+    r = get(VIZ, q)
     L = [l for l in r.text.splitlines() if l and not l.startswith("#")]
     if len(L) < 4: return pd.DataFrame()
     return pd.DataFrame([x.split("\t") for x in L[3:]], columns=L[0].split("\t"))
@@ -47,7 +48,18 @@ def one(tic, g):
             if lab == "TESS-EB":
                 try: preds.append((f"{lab} secondary", T0 + float(r._asdict().get("Phis_pf") or r._asdict().get("Phis-pf") or "nan") * P, P))
                 except Exception: pass
-    kv = viz("J/AJ/171/29", ra, de); ktimes = [float(x) for x in kv.get("Time", pd.Series(dtype=str)) if str(x).strip().replace(".", "", 1).isdigit()]
+    # FIX 140 (17 Dec 2026; was mislabelled 'FIX 113' in the lessons register, L12): the old cone on J/AJ/171/29 hit only table2 (Necl, no times),
+    # so Kostov's binary-B eclipses never matched (TIC 466310009: 7 false survivors). Read table2 ephemerides of BOTH binaries, and table B1 times by TIC.
+    def fnum(x):
+        try: return float(str(x).strip())
+        except ValueError: return np.nan
+    k2 = viz("J/AJ/171/29/table2", ra, de, extra={"-out": "TIC,PerA,T0A1,T0A2,PerB,T0B1,T0B2"})
+    for r in k2.itertuples():
+        PA, PB = fnum(r.PerA), fnum(r.PerB)
+        if not np.isfinite(PA): continue   # repeated header row
+        preds += [("Kostov2026 A primary", fnum(r.T0A1), PA), ("Kostov2026 A secondary", fnum(r.T0A2), PA), ("Kostov2026 B primary", fnum(r.T0B1), PB), ("Kostov2026 B secondary", fnum(r.T0B2), PB)]
+    kv = viz("J/AJ/171/29/tableb1", None, None, extra={"TIC": str(int(tic)), "-out": "TIC,Bin,Time"})
+    ktimes = [fnum(x) for x in kv.get("Time", pd.Series(dtype=str))]; ktimes = [x for x in ktimes if np.isfinite(x)]
     for r in g.itertuples():
         tol = max(1.5, 0.6 * r.dur) / 24; hit = []
         for lab, T0, P in preds:
