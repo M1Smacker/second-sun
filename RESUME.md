@@ -1,4 +1,14 @@
-## LATEST (16 Dec 2026, 4:15 pm): 29 lead stars checked, STOPPED at weekly 24% (cap 20%)
+## LATEST (16 Dec 2026, 11:35 pm): the 5 open Census 2 lead stars closed; L13, L14, L15 tested and REJECTED
+Ahmed (11:10 pm): "New weekly cap 30%. Investigate the 5 still open and then present me things we could work on next." Weekly meter 24% at start, 25% at 11:29 pm.
+- Result file research/stage3/census/OPEN5-CHECK-2026-12-16.md: found nothing. 418306523 = scattered-light surge (own TESScut S84 cutout, 26 MB in data/census/open5_px; pixel map no dip on star); 283950549 = post-gap ramp in crowded field; 257620045 = PDC artefact before eclipse, same moment as new survivor 408267839 (S55 2803.16); 415400513 and 64705855 = noise (64705855 is visual double ADS 14082 AB). All 29 lead stars now closed.
+- Literature: open5/lit_wide.py (SIMBAD cone, 9 catalogues, TOI list, Gaia neighbours) and cat_detail.py; output data/census2_open5_lit_PRIVATE.txt. No TOI, no TESS EB catalogue, no paper with event times.
+- Lessons: L13 eclipse-adjacency REJECTED (real 12.1% / upside-down 29.6% / harm 31.0%); L14 background surge REJECTED (13.0 / 16.7 / 9.6%); L15 gap edge REJECTED (3.4 / 7.4 / 9.3%). Scripts research/stage3/census/l13/test_l13.py, l14/test_l14_l15.py.
+- New survivors after batch 142: 2 new stars (59734214 = S34 spacecraft window, closed; 408267839 = S55 camera moment, LIKELY). Batch 140 triage failure predates FIX 139; 141 and 142 clean.
+- Daily recap on the Tree updated; book 3.18.5.
+- Census chain c2c (bzhzp0j7u) still running toward 170 (about 2.5 h per batch).
+- Open: Ahmed's pick of next work (options asked in chat); T196 neural network GPU setup and two questions (scoreboard, retrain cadence); FIX 113 / L12 unbench ask; overdue lesson tests L2, L4, L6, L9, L10; Donnie bugs FIX 134 to 138.
+
+## EARLIER (16 Dec 2026, 4:15 pm): 29 lead stars checked, STOPPED at weekly 24% (cap 20%)
 Ahmed: "Check the 29 lead stars." Result file research/stage3/census/LEADS-29-CHECK-2026-12-16.md: found nothing yet; 10 closed (TIC 466310009 = Kostov quadruple binary B, all 7 dips; 8 spacecraft-wide S34/S36 dips; 92872537 earlier), 14 likely systematics/eclipse edges/gaps, 5 open (283950549, 418306523, 257620045, 415400513, 64705855) needing literature reading then pixels. Lessons: L11 ADOPTED (hunt-wide shared-time demote, 15/298 real vs 5/54 upside-down, harm 2.92%), L12 filed (benched fix 113 let quadruple through again; ask Ahmed to unbench), L13 filed (eclipse-adjacent dips; test due 17 Dec 4 pm). Weekly meter 24% at 4:14 pm, over the 20% cap: stopped, waiting for Ahmed. Census chain c2c still running (140-170).
 
 ## EARLIER (16 Dec 2026, 3:20 pm): Donnie ten-hour audit, plain names, Census to batch 139
