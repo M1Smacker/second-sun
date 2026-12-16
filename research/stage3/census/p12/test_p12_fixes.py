@@ -8,7 +8,7 @@ def mod(ver, name):
 def t134(M):   # catalogue secondary at phase 0.3, width missing: mask must sit at 0.3, not 0.5
     t = np.arange(0, 20, 0.01); c = dict(P=10.0, T0=0.0, eT0=np.nan, eP=np.nan, wp=0.2, ws=np.nan, phs=0.3)
     ins, _ = M.windows(t, c); at = lambda x: bool(ins[np.argmin(abs(t - x))])
-    return at(3.0) and at(13.0) and not at(5.0) and not at(15.0)
+    return at(3.0) and at(13.0) and at(5.0) and not at(7.0)   # 134b: true secondary 0.3 masked, 0.5 kept masked
 def t135(M):   # two dips 0.1 d apart straddling a cycle boundary are NOT a recurrence; a true repeat one period apart still is
     t = np.arange(0, 20, 0.01); f = np.ones_like(t); keep = np.ones_like(t, bool)
     M.find_runs = lambda *a: [(-1, 4.95, 0.05, 6.0), (-1, 5.05, 0.05, 6.0)]

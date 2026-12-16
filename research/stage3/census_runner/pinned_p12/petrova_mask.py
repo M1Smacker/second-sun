@@ -85,7 +85,10 @@ def windows(t, c, padf=None):
     phs = c["phs"] if np.isfinite(c["phs"]) else 0.5
     ws = c["ws"] if sec_ok else c["wp"]
     inside = np.zeros(len(t), bool)
-    for off, w in ((0.0, c["wp"]), (phs, ws)):
+    offs = ((0.0, c["wp"]), (phs, ws))
+    if np.isfinite(c["phs"]) and not sec_ok and abs(phs - 0.5) > 1e-9:
+        offs += ((0.5, c["wp"]),)   # FIX 134b (17 Dec 2026): width missing -> mask the catalogue phase AND 0.5; trusting the catalogue phase alone unmasked a likely true secondary at 0.494 (TIC 204395229, refused clock, catalogue 0.581)
+    for off, w in offs:
         n = np.round((t - T0) / P - off)
         cen = T0 + (n + off) * P
         half = padf * w / 2 + 3 * np.sqrt(eT0 ** 2 + (n * eP) ** 2)

@@ -1,1 +1,1 @@
-{"DATA": "data/census/b101/lc", "TARGETS": "data/census/b101/chain_targets.csv", "AUDIT": "data/census/p12/b101/audit", "RUNS": "data/census/p12/b101/runs", "PREP": "data/census/b101/prep", "TIC_LIST": "data/census/b101/stars.csv"}
+{"DATA": "data/census/b101/lc", "TARGETS": "data/census/b101/chain_targets.csv", "AUDIT": "data/census/p12b/b101/audit", "RUNS": "data/census/p12b/b101/runs", "PREP": "data/census/b101/prep", "TIC_LIST": "data/census/b101/stars.csv"}

@@ -28,7 +28,8 @@ def one(tic, g):
     preds = []   # (label, T0_btjd, P)
     b = csv(SIM, REQUEST="doQuery", LANG="ADQL", FORMAT="csv", QUERY=f"select ra, dec, oid from basic join ident on oid=oidref where id='TIC {tic}'")
     if len(b):
-        ra, de, oid = b.iloc[0]; ids = csv(SIM, REQUEST="doQuery", LANG="ADQL", FORMAT="csv", QUERY=f"select id from ident where oidref={oid}").id.tolist()
+        ra, de, oid = b.iloc[0]; oid = int(oid)   # FIX 141 (17 Dec 2026): iloc upcast oid to float ('oidref=3418586.0'), SIMBAD answered 503, every SIMBAD-known star went INCOMPLETE
+        ids = csv(SIM, REQUEST="doQuery", LANG="ADQL", FORMAT="csv", QUERY=f"select id from ident where oidref={oid}").id.tolist()
     else:
         from astroquery.mast import Catalogs
         tt = Catalogs.query_criteria(catalog="Tic", ID=int(tic)); ra, de = float(tt["ra"][0]), float(tt["dec"][0]); ids = [f"KIC {tt['KIC'][0]}"] if str(tt["KIC"][0]).isdigit() else []
