@@ -376,3 +376,4 @@ Reading: porting and re-using existing scripts ran 0.2 to 0.4 of the estimate ag
 | 17 Dec 5:12 pm | Lead check b137-150, L16 test and adopt, FIX 142, sealed-set design | Opus 5.5 | 30% -> 31% | flex past cap on Ahmed's 'search the odd dips' |
 | 17 Dec 5:29 pm | 201521488 pixel check (TESScut 2.9 MB) | Opus 5.5 | 31% -> 32% | lead closed |
 | 17 Dec 5:57 pm | Petrova 1.3 leak study, FIX 142 report, book Unit 7 lessons 7.1-7.3 | Opus 5.5 | 32% -> 34% | |
+| 17 Dec 6:33 pm | Petrova 1.3 build (FIX 113, L16, L9), bench engine, repeat-rule bench loss, book 3.19.0 publish | Opus 5.5 | 34% -> ~35% | |
