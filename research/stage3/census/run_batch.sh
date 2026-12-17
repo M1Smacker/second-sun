@@ -1,18 +1,19 @@
 #!/bin/bash
 # Census batch k end to end (lock: research/stage3/census/CENSUS-LOCK-2026-12-14.md). Stops at the first failure. Claude, 14 Dec 2026.
 set -e
-k=$1; cd /d/second-sun; PY=.venv/Scripts/python.exe; S=c_census$k
+k=$1; cd /d/second-sun; export CENSUS_PIN=${CENSUS_PIN:-pinned_p12};  # Census Petrova 1.2 from batch 145 on (Ahmed, 17 Dec 2026, 3:14 am: switch anyway; T156 888 -> 886, both losses in the FIX 134 secondary mask)
+ PY=.venv/Scripts/python.exe; S=c_census$k
 echo "{\"DATA\": \"data/census/b$k/lc\", \"TARGETS\": \"data/census/b$k/chain_targets.csv\", \"AUDIT\": \"data/census/b$k/audit\", \"RUNS\": \"data/census/b$k/runs\", \"PREP\": \"data/census/b$k/prep\", \"TIC_LIST\": \"data/census/b$k/stars.csv\"}" > research/stage3/census_runner/sets/$S.json
 $PY -W ignore research/stage3/census/fetch.py $k
 $PY -W ignore research/stage3/census/clocks.py $k
 $PY research/stage3/census_runner/prep_set.py $S data/census/lc data/census/clocks_b$k.csv
 $PY research/stage3/census_runner/run_set.py $S ${W:-6}
 $PY research/stage3/census_runner/check_run.py $(ls -d data/census/b$k/runs/${S}_pinned_* | head -1) data/census/b$k/audit/best_per_star_sector.csv || { echo "FIX 118 GUARD REFUSED"; exit 1; }
-(cd research/stage3/census_runner/pinned_p11 && SS_SET=$S VESPER_OPTS=c6,p1 ../../../../$PY -W ignore ../../census/readout.py) > data/census/readout_b$k.txt 2>&1
+(cd research/stage3/census_runner/$CENSUS_PIN && SS_SET=$S VESPER_OPTS=c6,p1 ../../../../$PY -W ignore ../../census/readout.py) > data/census/readout_b$k.txt 2>&1
 head -1 data/census/readout_b$k.txt
 echo CENSUS_BATCH_${k}_DONE
 # auto readout (15 Dec 2026, 5:31 am; Ahmed: results ready without Claude tokens): eclipse check both arms, trace every non-periodic real tier-1
-(cd research/stage3/census_runner/pinned_p11 && for A in real flip; do SS_SET=$S VESPER_OPTS=c6,p1 ../../../../$PY -W ignore ../../census/periodic_vet.py $k $A 2>&1 | grep "^{" | sed "s/^/$A /"; done) > data/census/vet_b$k.txt 2>&1 || true
+(cd research/stage3/census_runner/$CENSUS_PIN && for A in real flip; do SS_SET=$S VESPER_OPTS=c6,p1 ../../../../$PY -W ignore ../../census/periodic_vet.py $k $A 2>&1 | grep "^{" | sed "s/^/$A /"; done) > data/census/vet_b$k.txt 2>&1 || true
 $PY -c "
 import pandas as pd, glob
 for f in glob.glob('data/census/periodic_vet_b${k}_real*PRIVATE.csv'):
