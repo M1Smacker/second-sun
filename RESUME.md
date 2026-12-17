@@ -12,7 +12,7 @@
 
 ## LATEST (17 Dec 2026, 5:12 pm): lead check b137-150, L16 adopted, FIX 142, sealed-set design
 - Ahmed 5:02 pm: holds the sealed real false-alarm set himself; wants to be hands-on and invent; 100-200 min/week; phone summary as Claude artifact; Claude-only design, hand tasks over slowly; "search the odd dips". Design: research/stage3/t196/SEALED-SET-AND-WORK-SPLIT-2026-12-17.md (two star-split pools 20/80, encrypted label file, his own categories and traps, one-command test). Open: USB stick or encrypted folder on D (PC has only C and D).
-- Lead check, Census 2 batches 137-150: 22 survivor events on 14 stars. All but one carry a demote label (eclipse-sized/L16, L11 shared time, L9 quadrature, many similar dips, on the primary eclipse). Open: 201521488 (S17 QLP 1782.650, 3,809 ppm, 15 h, SNR 7.1, R* 2.36, Teff 6,560). Literature lookups failing (HTTPError); retry loop b4c758gjp, 6 tries 5 min apart.
+- Lead check, Census 2 batches 137-150: 22 survivor events on 14 stars. All but one carry a demote label (eclipse-sized/L16, L11 shared time, L9 quadrature, many similar dips, on the primary eclipse). 201521488 checked 5:16 pm: no papers; real binary 13.208 d (Gaia 31.34 d is an alias); no repeat on 4 other orbits; momentum dump 0.86 d before with a post-dump bump: LIKELY systematic, not firm (pixels not done). Result: research/stage3/census/LEADS-B137-150-CHECK-2026-12-17.md. Found nothing.
 - L16 ADOPTED (lead-sheet label, survivor_fold.py): deeper than 3x a 2-Jupiter-radius body on the star: real 51.9% vs upside-down 12.9% of tier-1; bench harm 2.6%, all on impossible plants. FIX 142 filed: bench plants impossible planets (89 of 855 found, 10.4%).
 - Weekly ~31% (cap 30%, flexed to ~33% for this check on his go).
 
