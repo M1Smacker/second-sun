@@ -35,7 +35,7 @@ body:has(.tw-kicker) .md-typeset .admonition.question { border-color: color-mix(
 .tw-plot__m--dip { stroke: var(--ss-accent); fill: var(--ss-accent); }
 .tw-plot__m--dump { stroke: #e08a2c; fill: #e08a2c; }
 .tw-plot__m--eclipse { stroke: #8a8f98; fill: #8a8f98; }
-.tw-plot__mlab { font-size: 11px; stroke: none; }
+.tw-plot__mlab { font-size: 14px; stroke: none; }
 .tw-plot__dot { fill: var(--ss-violet); stroke: var(--ss-bg); stroke-width: 2; }
 .md-typeset .tw-plot__read { font-family: var(--ss-head); font-size: 15px; margin: .4rem 0 .1rem; color: var(--ss-text); min-height: 1.5em; }
 .md-typeset .tw-plot__src { font-family: var(--ss-head); font-size: 14px; color: var(--ss-text-3); margin: 0; }

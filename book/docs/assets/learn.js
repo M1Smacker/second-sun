@@ -109,7 +109,7 @@
     const seen = {};
     const mk = (d.marks || []).map((m) => {
       const x = m.t - t0; if (x < xmin || x > xmax) return "";
-      const lab = seen[m.kind] ? "" : `<text class="tw-plot__mlab tw-plot__m--${esc(m.kind)}" x="${(X(x) + 3).toFixed(1)}" y="${T + 11 + 12 * Object.keys(seen).length}">${esc(m.label)}</text>`;
+      const lab = seen[m.kind] ? "" : `<text class="tw-plot__mlab tw-plot__m--${esc(m.kind)}" x="${(X(x) + 3).toFixed(1)}" y="${T + 14 + 16 * Object.keys(seen).length}">${esc(m.label)}</text>`;
       seen[m.kind] = 1;
       return `<line class="tw-plot__mark tw-plot__m--${esc(m.kind)}" x1="${X(x).toFixed(1)}" x2="${X(x).toFixed(1)}" y1="${T}" y2="${H - B}"/>${lab}`;
     }).join("");
