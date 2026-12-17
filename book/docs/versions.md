@@ -6,7 +6,7 @@ A version number says which exact rules or pages a result, a score or a progress
 |---|---|---|---|
 | Petrova, the search (called Vesper until 11 Nov 2026) | 1.0.0 | Vesper 0.8.1 stays as the old reference; 0.7.1 for the study; 0.8.0 on the sealed G2 stars (scored 30 Oct) | every result depends on its exact rules |
 | The G2 test (lists, rules, scorecard) | rules 1.1, scorecard 1.0 | the lock of 29 Oct | the rules were written before the results |
-| The book | 3.18.5 | 2.12.0, kept whole at /v2/ | it changes often and you read it daily |
+| The book | 3.19.0 | 2.12.0, kept whole at /v2/ | it changes often and you read it daily |
 | Learning (Twinlight) | 1.2 (lessons 1.1 to 2.2) | the old track 1.11, kept at /v2/ | a lesson marked read means what the lesson contained that day |
 | Eyes mode | 1.3 | 1.3 | scores are compared over time |
 
@@ -113,6 +113,7 @@ The rehearsal (step three of the ladder, 2 Nov 2026) is a separate page with its
 | 2.11.5 | 14 Nov | Home recap: the planet-level test (0.48 of planets reach the top list, just under the 0.50 bar) and the two real known planets |
 | 2.11.7 | 14 Nov | Evening recap: the eclipse-mask result and the next step (own eclipse times, Fable on Monday) |
 | 2.11.8 | 14 Nov | Night recap: known spacecraft events plus the dump-shape rule bring the planet score to 0.4998 with no extra upside-down alarms |
+| 3.19.0 | 17 Dec | New Unit 7, Judging a dip: dips the spacecraft makes, dips the binary makes, too deep and too early, and a practice of 30 real closed dips with a score kept on your phone. |
 | 3.18.5 | 16 Dec | Recap: Census 2 batches 101 to 142, all 29 lead stars checked, no planet; one fix adopted, three rejected with numbers. |
 | 3.18.4 | 14 Dec | Recap: hunt mode, Census batches 1, 3 and 4 found nothing. New learning problem: a short dip measured with a 3 h box keeps 71% of its depth (Kepler-47 d: five of six transits under 3 h). |
 | 3.18.3 | 14 Dec | Field note night section: a real planet's dip flagged because the filter assumes every second eclipse is halfway round (194 of 537 binaries affected); the fix adds no alarms. Two new learning problems (noise falls with brightness; distance to an eccentric second eclipse). |
