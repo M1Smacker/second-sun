@@ -10,6 +10,13 @@
 - Donnie 065 written: D:\second-sun-donnie\inbox\065-neural-network-system-architecture-research.md (research only; logs, Ahmed's screens, improvement loop, safeguards, ranked ideas; report outbox/065-NEURAL-NETWORK-SYSTEM-PLAN-REPORT.md). Plan file amended with the decisions (research/stage3/t196/OWL-PLAN-2026-12-15.md); Tree updated (T196, FIX 140, 141); tree_check PASSED.
 - Census: batches to 144 done (143: 15 real tier-1, 0 upside-down; 144: 4 real, 0 upside-down). Chain is in batch 144's survivor lookup step; catalogue servers return HTTPError, so lookups are slow and marked INCOMPLETE. Not stuck (ephem_match process using CPU).
 
+## LATEST (18 Dec 2026, 1:46 am): Ahmed "Start the neural network work", lead check b151-157, L18 testing
+- Ahmed 1:35 am: "Why ain't u doing anything rn. Do something. Start the neural network work". Cap stays 45% (meter 40% at 1:35 am).
+- Census: on Petrova 1.3 confirmed (b155 run folder _pinned_p13_fix113_l16_l9_l17), batch 157 at 1:30 am, about 1 batch/hour, 0 errors. 1:31 am I killed my own hung triage lit step (pid 34035, catalogue servers timing out); lock cleared.
+- Lead check b151-157: research/stage3/census/LEADS-B151-157-CHECK-2026-12-18.md. 10 real tier-1 events on 6 stars, 5 closed (4 on eclipses with a WRONG census clock period, 1 scattered-light edge), 142425464 OPEN (S7, 1506.734, 2,242 ppm, 8 h, no repeat) waits on literature (Harvard mirrors ReadTimeout 1:43 am) and pixels.
+- L18 filed (register): repeat rule at the light-measured period. Study research/stage3/census/l18/l18_study.py running (out data/census/l18_study.txt, csv data/census/l18_study_PRIVATE.csv).
+- Neural network phase 1: design research/stage3/t196/PHASE1-DATASET-DESIGN-2026-12-18.md (15,266 events b101-150, all light on disk); step 1 window cutter research/stage3/t196/windows.py PASSED (flip mirrors real exactly; depths match). Next: step 2 planting into raw light.
+
 ## LATEST (17 Dec 2026, 9:37 pm): cap raised to 45% (Ahmed), overnight watchdog on, then STOP
 - Ahmed 9:35 pm: "45% then stop and make sure census keeps working and no errors happen overnight. What's your plan for when census finishes?"
 - Watchdog: data/census/watchdog.sh (nohup, background), every 20 min a line in data/census/watchdog.log (batch, pin, log age, errors); if a batch log is unchanged 3 h it kills the python child of run_batch (hung network step) so the chain moves on. Ends at C2C_DONE.
