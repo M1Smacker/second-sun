@@ -16,5 +16,5 @@ exactly Vesper 0.7.1 (proved by zero_diff.py). The set is read at import, so wor
 import os
 
 ON = frozenset(x for x in os.environ.get("VESPER_OPTS", "").replace("+", ",").split(",") if x)
-KNOWN = {"bf4", "c1a", "c1b", "c1c", "c2", "c6", "dg", "nd", "fl", "p1"}
+KNOWN = {"bf4", "c1a", "c1b", "c1c", "c2", "c6", "dg", "nd", "fl", "p1", "qd"}
 assert ON <= KNOWN, f"unknown VESPER_OPTS switch: {sorted(ON - KNOWN)}"
