@@ -13,10 +13,10 @@ def R(c, s):
             except Exception: pass
         rad[(c, s)] = v
     return rad[(c, s)]
-tot = {"all": [0, 0], "physical": [0, 0], "no radius": [0, 0]}
+tot = {"all": [0, 0, 0], "physical": [0, 0, 0], "no radius": [0, 0, 0]}   # plants, found (any tier), top tier (setting B)
 for f in sorted(glob.glob(sys.argv[1] + "/T156_new-*-B.json")):
     for r in json.load(open(f))["rows"]:
         c = r["campaign"]; rr = R(c, r["star"]); k = "no radius" if rr != rr else ("physical" if r["depth_ppm"] <= 1e6 * (0.2 / rr) ** 2 else None)
-        tot["all"][0] += 1; tot["all"][1] += r["real_found"]
-        if k: tot[k][0] += 1; tot[k][1] += r["real_found"]
-for k, (n, f) in tot.items(): print(f"{k:10s}: plants {n}, found {f}")
+        tot["all"][0] += 1; tot["all"][1] += r["real_found"]; tot["all"][2] += bool(r["real"][0])
+        if k: tot[k][0] += 1; tot[k][1] += r["real_found"]; tot[k][2] += bool(r["real"][0])
+for k, (n, f, t) in tot.items(): print(f"{k:10s}: plants {n}, found {f}, top tier {t}")

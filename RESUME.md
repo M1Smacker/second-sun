@@ -10,6 +10,14 @@
 - Donnie 065 written: D:\second-sun-donnie\inbox\065-neural-network-system-architecture-research.md (research only; logs, Ahmed's screens, improvement loop, safeguards, ranked ideas; report outbox/065-NEURAL-NETWORK-SYSTEM-PLAN-REPORT.md). Plan file amended with the decisions (research/stage3/t196/OWL-PLAN-2026-12-15.md); Tree updated (T196, FIX 140, 141); tree_check PASSED.
 - Census: batches to 144 done (143: 15 real tier-1, 0 upside-down; 144: 4 real, 0 upside-down). Chain is in batch 144's survivor lookup step; catalogue servers return HTTPError, so lookups are slow and marked INCOMPLETE. Not stuck (ephem_match process using CPU).
 
+## LATEST (17 Dec 2026, 9:08 pm): CENSUS SWITCHED TO PETROVA 1.3 from batch 153 (Ahmed's yes 9:04 pm)
+- 1.3 bench (059p13, without rp): found any tier 886 (=1.2); TOP TIER setting B 551 -> 527, planet-sized plants 466 -> 457. Losses: ~15 impossible plants (size check), 5 FIX 113 dump, ~4 quarter-orbit; gained 0. Repeat rule adds 7 found-plant losses (5 on eclipses). LESSON: T156 "found" = any tier; demote flags only show in row real[0] (bench_physical.py now prints "top tier"). Note in research/stage3/census/p13/P13-RESULT-2026-12-17.md.
+- Census false alarms (b101-150): L9|L16|REP catch 253/364 real (69.5%), 16/62 upside-down.
+- One-star end-to-end test of pinned_p13 with all switches on TIC 109843030 (b152): passes, all events carry rep_f/rstar, too_deep fires right.
+- Switch: pinned_p13/vopts.py ON always includes dg,qd,rp; run_batch.sh line 4 default pinned_p12 -> pinned_p13 (same length, safe for the running bash). Batch 153 started 9:06 pm on 1.3: CHECK its runs folder is c_census153_pinned_p13_fix113_l16_l9_l17 and its readout.
+- Chain was STUCK 7:32-9:06 pm in b152 triage (ephem_match.py over all 101 survivors, slow catalogue servers; 90 s x 3 tries). Killed it (pid 33064). run_batch.sh line 22 now runs the triage in the BACKGROUND with data/census/triage.lock (skips if one is running). b152 triage did not finish: next triage covers all.
+- Open: lead check of new tier-1 dips b151 (1), b152 (4 real, 2 upside-down); book 3.19.0 LIVE.
+
 ## LATEST (17 Dec 2026, 8:38 pm): book 3.19.0 LIVE (Unit 7); repeat rule ADOPTED and built into Petrova 1.3; 1.3 bench scoring
 - Ahmed 8:35 pm (question round): ADOPT the repeat rule (L17). Lost plants list data/census/p13_bench_lost.txt: 7 of 886, 5 physical; 5 of 7 sit on an eclipse 4-22x deeper (find was the eclipse); true losses about 1-2 (trial 590, 1583).
 - Book 3.19.0 published (second try; first failed release gates: no formula in Unit 7 lessons, loose 7.1 answer, 11 px marker labels under the 14 px floor, 40 px buttons). Live page checked by fetch: 7.4 page and "Book 3.19.0" present.
