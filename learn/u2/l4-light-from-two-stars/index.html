@@ -1889,9 +1889,9 @@
 <h2 id="the-same-trick-can-fool-us">The same trick can fool us<a class="headerlink" href="#the-same-trick-can-fool-us" title="Permanent link">&para;</a></h2>
 <p>Dilution also works the other way, and it is one of the most common ways a search gets fooled. TESS pixels are large: each one is about 21 arcseconds across, so light from faint stars nearby often lands in the same pixels as our target. Now imagine one of those faint stars is itself an <a href="../../../glossary/#eclipsing-binary">eclipsing binary</a>, with eclipses 50% deep. If that star gives only 1% of the light in our pixels, its eclipse shows up in our light curve as <span class="arithmatex">\(50\% \times 0.01 = 0.5\%\)</span>: 5,000 ppm, exactly the depth a giant planet would make.</p>
 <aside class="tw-mn">
-<p><strong>Blend.</strong> A dip that comes from another star mixed into the same pixels, not from the target. The checks in Unit 7 exist to catch blends.</p>
+<p><strong>Blend.</strong> A dip that comes from another star mixed into the same pixels, not from the target. The checks in Units 7 and 8 exist to catch blends.</p>
 </aside>
-<p>That is why every <a href="../../../glossary/#candidate">candidate</a> dip gets the pixel and neighbour checks in Unit 7: is the dip centred on our star, or on a neighbour? For our pair, the TESS Input Catalog estimates that other stars add only about 0.05% to the light in the pixels, so blends are not a worry here. The partner star is.</p>
+<p>That is why every <a href="../../../glossary/#candidate">candidate</a> dip gets the pixel and neighbour checks in Units 7 and 8: is the dip centred on our star, or on a neighbour? For our pair, the TESS Input Catalog estimates that other stars add only about 0.05% to the light in the pixels, so blends are not a worry here. The partner star is.</p>
 <p><strong>A real example.</strong> In December 2026, we checked an old lead, <a href="../../../glossary/#tic">TIC</a> 300446210. Its dip was about 2,500 ppm. A picture of the light lost in each pixel put the middle of the dip 34 arcseconds from our star, and only 3.6 arcseconds from a fainter one. So the dip wasn't on our star, and the fainter one is the likely cause. Problem 5 uses its numbers.</p>
 <h2 id="in-a-few-sentences">In a few sentences<a class="headerlink" href="#in-a-few-sentences" title="Permanent link">&para;</a></h2>
 <p>When two stars share one point of light, a planet crossing one of them makes a dip diluted by the other's light: seen depth = <span class="arithmatex">\(s\)</span> times the fraction of the crossed star's light that is blocked, roughly <span class="arithmatex">\((R_p/R_\star)^2 \times s\)</span>, with <span class="arithmatex">\(s\)</span> the crossed star's share. Star 2 gives 46% of our pair's light, which turns a 6,176 ppm dip into about 2,860. Forget dilution and planets look too small; an unseen faint eclipsing binary in the same pixels can, diluted, look just like a planet.</p>
@@ -1988,7 +1988,7 @@
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Book 3.18.5 · Text CC BY 4.0, code MIT. Work in progress, not announced.
+      Book 3.19.0 · Text CC BY 4.0, code MIT. Work in progress, not announced.
     </div>
   
   

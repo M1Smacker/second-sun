@@ -105,11 +105,19 @@
     for (let v = Math.ceil(y0 / ys) * ys; v <= y1; v += ys) g += `<line class="tw-plot__grid" x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}"/><text class="tw-plot__tick" x="${L - 8}" y="${Y(v) + 4}" text-anchor="end">${+v.toFixed(3)}</text>`;
     for (let v = Math.ceil(xmin / xsStep - 1e-9) * xsStep; v <= xmax + 1e-9; v += xsStep) g += `<text class="tw-plot__tick" x="${X(v)}" y="${H - B + 18}" text-anchor="middle">${+v.toFixed(2)}</text>`;
     const pts = xs.map((x, i) => `<circle cx="${X(x).toFixed(1)}" cy="${Y(d.f[i]).toFixed(1)}" r="1.9"/>`).join("");
+    // Unit 7 (17 Dec 2026): optional marks, vertical lines for the dip, expected eclipses and momentum dumps; the label is shown once per kind.
+    const seen = {};
+    const mk = (d.marks || []).map((m) => {
+      const x = m.t - t0; if (x < xmin || x > xmax) return "";
+      const lab = seen[m.kind] ? "" : `<text class="tw-plot__mlab tw-plot__m--${esc(m.kind)}" x="${(X(x) + 3).toFixed(1)}" y="${T + 14 + 16 * Object.keys(seen).length}">${esc(m.label)}</text>`;
+      seen[m.kind] = 1;
+      return `<line class="tw-plot__mark tw-plot__m--${esc(m.kind)}" x1="${X(x).toFixed(1)}" x2="${X(x).toFixed(1)}" y1="${T}" y2="${H - B}"/>${lab}`;
+    }).join("");
     box.innerHTML = `<figure class="tw-plot__fig"><figcaption><strong>${esc(d.title)}</strong> ${esc(d.note)}</figcaption>
       <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(d.title)}: ${esc(d.y)} against ${esc(d.x)}">${g}
       <text class="tw-plot__lab" x="${(L + W - R) / 2}" y="${H - 4}" text-anchor="middle">${esc(d.xlab || "Days since the first point")}</text>
       <text class="tw-plot__lab" transform="translate(13 ${(T + H - B) / 2}) rotate(-90)" text-anchor="middle">${esc(d.y)}</text>
-      <g class="tw-plot__pts">${pts}</g><line class="tw-plot__cross" y1="${T}" y2="${H - B}" x1="-9" x2="-9"/><circle class="tw-plot__dot" r="5" cx="-9" cy="-9"/></svg>
+      <g class="tw-plot__marks">${mk}</g><g class="tw-plot__pts">${pts}</g><line class="tw-plot__cross" y1="${T}" y2="${H - B}" x1="-9" x2="-9"/><circle class="tw-plot__dot" r="5" cx="-9" cy="-9"/></svg>
       <p class="tw-plot__read" aria-live="polite">Touch or hover the plot to read a point.</p><p class="tw-plot__src">${esc(d.source)}.${d.star === undefined ? ` Star: TIC ${d.tic}, a published two-sun planet system.` : d.star ? " " + esc(d.star) : ""}</p></figure>`;
     const svg = $("svg", box), cross = $(".tw-plot__cross", box), dot = $(".tw-plot__dot", box), read = $(".tw-plot__read", box);
     const at = (ev) => {
@@ -150,6 +158,30 @@
     const a = num(given, unit), b = num(want);
     if (a != null && b != null) return Math.abs(a - b) <= Math.max(abs || 0, Math.abs(b) * tol);
     return String(given).trim().toLowerCase().replace(/[.!\s]+$/g, "") === String(want).trim().toLowerCase();
+  };
+  /* ---------- Unit 7 practice (17 Dec 2026): pick what made a real dip, then see the answer and why; score kept in this browser only ---------- */
+  const picks = (lessonId) => {
+    const boxes = $$(".tw-pick"); if (!boxes.length) return;
+    const key = `tw-pick-${lessonId}`, st = get(key, {});
+    const score = $(".tw-pick-score");
+    const show = () => { if (score) { const v = Object.values(get(key, {})); score.textContent = `Your first answers: ${v.filter((x) => x === 1).length} right out of ${v.length} tried (of ${boxes.length}).`; } };
+    boxes.forEach((b, k) => {
+      const pid = `q${k + 1}`, want = b.dataset.answer, why = b.dataset.why || "";
+      const row = document.createElement("div"); row.className = "tw-pick__row";
+      const out = document.createElement("p"); out.className = "tw-pick__out"; out.setAttribute("aria-live", "polite");
+      (b.dataset.options || "").split("|").forEach((o) => {
+        const [code, label] = o.split(":"); const btn = document.createElement("button"); btn.type = "button"; btn.className = "tw-pick__btn"; btn.textContent = label; btn.dataset.code = code;
+        btn.addEventListener("click", () => {
+          const s2 = get(key, {}); if (!(pid in s2)) { s2[pid] = code === want ? 1 : 0; set(key, s2); }
+          row.querySelectorAll("button").forEach((x) => { x.classList.toggle("is-right", x.dataset.code === want); x.classList.toggle("is-wrong", x === btn && code !== want); });
+          out.textContent = (code === want ? "Right. " : "Not this time. ") + why; show();
+        });
+        row.appendChild(btn);
+      });
+      b.appendChild(row); b.appendChild(out);
+      if (pid in st) out.textContent = "You answered this one before; your first answer is what counts in the score.";
+    });
+    show();
   };
   const dueKey = "tw-due";
   const due = () => get(dueKey, []);
@@ -351,7 +383,7 @@
     const plotsReady = Promise.all($$(".tw-plot[data-src]").map(plot));
     let rw = innerWidth, rt = 0;
     addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { if (Math.abs(innerWidth - rw) > 40) { rw = innerWidth; $$(".tw-plot[data-src]").forEach(plot); } }, 300); });
-    problems(id, title);
+    problems(id, title); picks(id);
     glossary();
     highlights(art, id, title);
     const voice = listen(art);
