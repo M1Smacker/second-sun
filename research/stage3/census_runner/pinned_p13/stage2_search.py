@@ -176,6 +176,53 @@ def star_radius(paths):
     return None
 
 
+_CLOCK = None
+def clock_periods(tic):
+    """Binary periods of the star from the set's targets table (the same table Stage 3's Ephem reads)."""
+    global _CLOCK
+    if _CLOCK is None:
+        tg = pd.read_csv(DS.TARGETS, comment="#"); _CLOCK = {}
+        for q in tg.itertuples():
+            if float(q.p_bin_d) > 0: _CLOCK.setdefault(int(q.tic), []).append(float(q.p_bin_d))
+    return _CLOCK.get(int(tic), [])
+
+
+def star_light(paths):
+    """L17: every FITS file in the star's folder (all sectors), QUALITY 0, each file normalised by its median. Same as the 17 Dec study."""
+    from astropy.io import fits
+    ts, ys = [], []
+    for f in sorted(pathlib.Path(paths[0]).parent.glob("*.fits")):
+        try:
+            with fits.open(f) as h:
+                d = h[1].data; cn = d.columns.names; t = np.asarray(d["TIME"], float)
+                col = next(x for x in ("PDCSAP_FLUX", "KSPSAP_FLUX", "SAP_FLUX") if x in cn); y = np.asarray(d[col], float); q = np.asarray(d["QUALITY"])
+            ok = np.isfinite(t) & np.isfinite(y) & (q == 0)
+            if ok.sum() > 50: ts.append(t[ok]); ys.append(y[ok] / np.nanmedian(y[ok]))
+        except Exception:
+            continue
+    return (np.concatenate(ts), np.concatenate(ys)) if ts else None
+
+
+def rep_fields(light, tic, e, kind):
+    """L17 repeat test at the clock period P: fold the star's light (more than 1 d from the event), median in +-0.067 d of the event phase
+    against a side band 3 to 6 half-widths away. rep_f = repeat depth / event depth, rep_s = repeat depth / its error. Keys exist only with 'rp'."""
+    if light is None:
+        return {}
+    t, y = light
+    if kind == "flip": y = 2 - y
+    best = (None, None)
+    for P in clock_periods(tic):
+        c, hw, depth = e["center"], 0.4 * 4 / 24, abs(e["depth_ppm"])
+        o = np.abs(t - c) > 1.0; ph = ((t[o] - c) / P + 0.5) % 1 - 0.5; m = np.abs(ph) < hw / P
+        b = (np.abs(ph) > 3 * hw / P) & (np.abs(ph) < 6 * hw / P)
+        if m.sum() < 10 or b.sum() < 10 or not depth: continue
+        yb, ym = y[o][b], y[o][m]; d = np.median(yb) - np.median(ym)
+        err = 1.4826 * np.median(np.abs(ym - np.median(ym))) * 1.25 / np.sqrt(m.sum()) + 1.4826 * np.median(np.abs(yb - np.median(yb))) * 1.25 / np.sqrt(b.sum())
+        f, sg = 1e6 * d / depth, (d / err if err > 0 else float("nan"))
+        if best[0] is None or f > best[0]: best = (float(f), float(sg))
+    return dict(rep_f=best[0], rep_s=best[1])
+
+
 def burst_n(sector, camera, center, own_tic):
     c, tics = S["burst"].get((sector, camera), (np.array([]), np.array([])))
     near = np.abs(c - center) < BURST_D
@@ -228,7 +275,8 @@ def do_group(args):
             d["real"], d["flip"] = Prod(d["t"], d["f"]), Prod(d["t"], d["f"], -1)
             prods[d["meta"]["product"]] = d
     dumps = own_dumps(paths, sector)
-    rstar = star_radius(paths)                # L16 (Petrova 1.3): the star's radius from the FITS header, for the size check in Stage 3          # FIX 113 (Petrova 1.3, 17 Dec 2026): the star's own QUALITY bit 32 times when it has a SPOC file
+    rstar = star_radius(paths)
+    rep_light = star_light(paths) if "rp" in V.ON else None   # L17 (Petrova 1.3): all of the star's light, every sector, for the repeat test                # L16 (Petrova 1.3): the star's radius from the FITS header, for the size check in Stage 3          # FIX 113 (Petrova 1.3, 17 Dec 2026): the star's own QUALITY bit 32 times when it has a SPOC file
     for name, d in prods.items():
         m = d["meta"]
         real, flip = d["real"].events(), d["flip"].events()
@@ -247,7 +295,7 @@ def do_group(args):
                     import petrova_mask as PM
                     q = m["p1"]
                     p1x = dict(p1_P=q["P"], p1_T0=q["T0"], p1_off=q["off"], recovered=PM.in_recovered(e["center"], q["recovered"]))
-                res["events"].append(dict(kind=kind, tic=tic, sector=sector, rstar=rstar, camera=m["camera"], ccd=m["ccd"], product=name,
+                res["events"].append(dict(kind=kind, tic=tic, sector=sector, rstar=rstar, **rep_fields(rep_light, tic, e, kind), camera=m["camera"], ccd=m["ccd"], product=name,
                                           column=m["column"], center=round(e["center"], 4), dur_h=e["dur_h"], snr=round(e["snr"], 2),
                                           depth_ppm=round(e["depth_ppm"]), flags="; ".join(e["flags"]),
                                           ecl_d=ed, ecl_w=ew, c8_best=max(c8) if c8 else None, c8_n=len(c8), c8_exp=(max(c8x) if c8x else None),

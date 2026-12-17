@@ -268,7 +268,7 @@ def tier_of(e):
     are exactly 1A + 1L + 1B. v7: if the event carries `common` (the common-moment flag) it replaces `burst`; if it carries `pdc_snr` (SAP-only dips) a value under PDC_MIN makes it tier 3."""
     c = e.get("common")
     bad_moment = e["burst"] if c is None or c != c else c
-    if e["gap_dump"] or bad_moment or e["flipmatch"] or e["c5"] or e.get("ecl_overlap") or e.get("repeater") or e.get("orbit_lock") or e.get("step") or e.get("ramp") or e.get("dominated") or _set(e.get("too_deep")) or _set(e.get("quad")) or _set(e.get("flare")) or _set(e.get("p1_veto")):
+    if e["gap_dump"] or bad_moment or e["flipmatch"] or e["c5"] or e.get("ecl_overlap") or e.get("repeater") or e.get("orbit_lock") or e.get("step") or e.get("ramp") or e.get("dominated") or _set(e.get("too_deep")) or _set(e.get("quad")) or _set(e.get("repeat_p")) or _set(e.get("flare")) or _set(e.get("p1_veto")):
         return "2"
     p = e.get("pdc_snr")
     if p is not None and p == p and p < PDC_MIN:
@@ -291,6 +291,9 @@ def enrich_event(e, ephem, qlp_only, n_same=0, extra=True, dominated=False):
                qlp_only_star=int(e["tic"]) in qlp_only, repeat_n=int(n_same),
                ecl_overlap=bool(extra and ephem.overlap(e["tic"], e["center"], e.get("dur_h") or 0)), repeater=bool(extra and n_same >= REPEAT_N), step=bool(extra and step_flag(e)),
                ramp=bool(extra and e.get("ramp_d") is not None and e["ramp_d"] == e["ramp_d"] and e["ramp_d"] < RAMP_D), dominated=bool(extra and dominated))
+    if extra and "rp" in V.ON:                    # L17 (Petrova 1.3, Ahmed's yes 17 Dec 2026, 8:35 pm): the dip repeats on the binary's clock
+        f, sg = e.get("rep_f"), e.get("rep_s")
+        out["repeat_p"] = bool(f is not None and sg is not None and f == f and sg == sg and f >= 0.5 and sg >= 8)
     if extra and "qd" in V.ON:
         out["quad"] = ephem.quad(e["tic"], e["center"])
     if extra and "dg" in V.ON:                                    # study switches (vopts.py): the keys exist only when the switch is on, so a default run writes exactly what it always wrote
