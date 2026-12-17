@@ -9,6 +9,10 @@ Thirty dips Petrova flagged in our Census. Every one was later closed by a check
 
 <p class="tw-pick-score"></p>
 
+<div class="tw-prob" data-answer="37.9|38" data-tol="0.02" data-unit="%" data-why="\(138/364 = 0.379\), about 38%." markdown>
+**Warm-up.** In Census 2 batches 101 to 150, Petrova's top tier held 364 real dips, and 138 of them came back on the binary's own rhythm. What percent is that, \(138/364\)?
+</div>
+
 Tips from lessons 7.1 to 7.3: a dip that repeats on the binary's rhythm, sits a quarter orbit from an eclipse, is far too deep, starts at a gap, or appears in many stars at once is not a planet. When the light alone cannot tell, the answer came from a check you cannot see here (other stars, other orbits, the star's size): guess, then read why.
 
 <div class="tw-plot" data-src="u7-p01"></div>

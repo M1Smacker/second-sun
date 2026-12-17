@@ -9,7 +9,7 @@ Petrova flagged a dip on this star, in sector 34, near BTJD 2247.6. On its own t
 
 <div class="tw-plot" data-src="u7-shared-c"></div>
 
-Now the same days for all 39 Census stars where Petrova's search marked something in that window, averaged. Each star's own noise is different, so it averages away. Whatever they share is left.
+Now the same days for all 39 Census stars where Petrova's search marked something in that window, averaged. Each star's own noise is different, so it averages away: random noise shrinks by about \(\sqrt{N}\), and \(\sqrt{39} \approx 6\). Whatever they share is left.
 
 <div class="tw-plot" data-src="u7-shared-stack"></div>
 
@@ -37,7 +37,7 @@ After the dump, the light rises by about 0.4% for half a day, then falls for abo
 
 ## Think it through
 
-<div class="tw-prob" data-answer="200|210|220|250|260" data-tol="0.35" data-unit="ppm" data-why="The averaged light sits about 200 to 260 ppm low between BTJD 2247.0 and 2247.9." markdown>
+<div class="tw-prob" data-answer="220" data-tol="0.15" data-unit="ppm" data-why="The averaged light sits about 200 to 260 ppm low between BTJD 2247.0 and 2247.9." markdown>
 **1.** On the averaged plot, about how many ppm below normal is the light between BTJD 2247.0 and 2247.9?
 </div>
 

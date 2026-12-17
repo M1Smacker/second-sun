@@ -13,7 +13,7 @@ Every star in our hunt is an eclipsing binary: two stars that take turns blockin
 
 ## A dip that comes back
 
-A planet around two stars does not keep time with them. It orbits both stars on its own, slower path, so its transits fall at different moments of the binary's orbit every time. An eclipse does the opposite: it comes back at the same moment of every orbit. So the test is simple. Fold the star's light at the binary's period and look at the same moment on the other orbits. If the dip is there again, at least half as deep, it belongs to the binary.
+A planet around two stars does not keep time with them. It orbits both stars on its own, slower path, so its transits fall at different moments of the binary's orbit every time. An eclipse does the opposite: it comes back at the same moment of every orbit. So the test is simple. Fold the star's light at the binary's period and look at the same moment on the other orbits. If the dip is there again, at least half as deep (\(d_{\text{other}}/d_{\text{dip}} \ge 0.5\)), it belongs to the binary.
 
 <aside class="tw-mn" markdown>
 **Fold.** Cut the light curve into pieces one period long and stack them. Anything that keeps time with that period lines up; anything else spreads out.

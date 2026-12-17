@@ -11,7 +11,7 @@ title: "7.3 Too deep, too early"
 
 ## The size limit
 
-A planet can only block as much light as its shadow covers. The fraction blocked is the planet's area over the star's area: (planet radius / star radius) squared. The largest planets are about twice Jupiter's size, 0.2 times the Sun's radius. So on a star of radius R (in Suns), no planet can block more than (0.2 / R) squared.
+A planet can only block as much light as its shadow covers. The fraction blocked is the planet's area over the star's area: (planet radius / star radius) squared. The largest planets are about twice Jupiter's size, 0.2 times the Sun's radius. So on a star of radius \(R\) (in Suns), no planet can block more than \(d_{\max} = (0.2/R)^2\).
 
 This star has a radius of 2.46 Suns. The most a planet could block is (0.2 / 2.46) squared, about 0.0066, or 6,600 ppm. The dip removes about 32%: nearly fifty times too much. It is an eclipse by a star.
 
