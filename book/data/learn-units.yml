@@ -53,7 +53,7 @@ units:
       - {file: u7/l1-dips-the-spacecraft-makes.md, title: "Dips the spacecraft makes", minutes: 12}
       - {file: u7/l2-dips-the-binary-makes.md, title: "Dips the binary makes", minutes: 15}
       - {file: u7/l3-too-deep-and-too-early.md, title: "Too deep, too early", minutes: 12}
-      - {title: "Practice: judge 30 real dips"}
+      - {file: u7/l4-practice-judge-30-dips.md, title: "Practice: judge 30 real dips", minutes: 30}
   - n: 8
     title: Proving it
     lessons:

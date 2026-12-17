@@ -159,6 +159,30 @@
     if (a != null && b != null) return Math.abs(a - b) <= Math.max(abs || 0, Math.abs(b) * tol);
     return String(given).trim().toLowerCase().replace(/[.!\s]+$/g, "") === String(want).trim().toLowerCase();
   };
+  /* ---------- Unit 7 practice (17 Dec 2026): pick what made a real dip, then see the answer and why; score kept in this browser only ---------- */
+  const picks = (lessonId) => {
+    const boxes = $$(".tw-pick"); if (!boxes.length) return;
+    const key = `tw-pick-${lessonId}`, st = get(key, {});
+    const score = $(".tw-pick-score");
+    const show = () => { if (score) { const v = Object.values(get(key, {})); score.textContent = `Your first answers: ${v.filter((x) => x === 1).length} right out of ${v.length} tried (of ${boxes.length}).`; } };
+    boxes.forEach((b, k) => {
+      const pid = `q${k + 1}`, want = b.dataset.answer, why = b.dataset.why || "";
+      const row = document.createElement("div"); row.className = "tw-pick__row";
+      const out = document.createElement("p"); out.className = "tw-pick__out"; out.setAttribute("aria-live", "polite");
+      (b.dataset.options || "").split("|").forEach((o) => {
+        const [code, label] = o.split(":"); const btn = document.createElement("button"); btn.type = "button"; btn.className = "tw-pick__btn"; btn.textContent = label; btn.dataset.code = code;
+        btn.addEventListener("click", () => {
+          const s2 = get(key, {}); if (!(pid in s2)) { s2[pid] = code === want ? 1 : 0; set(key, s2); }
+          row.querySelectorAll("button").forEach((x) => { x.classList.toggle("is-right", x.dataset.code === want); x.classList.toggle("is-wrong", x === btn && code !== want); });
+          out.textContent = (code === want ? "Right. " : "Not this time. ") + why; show();
+        });
+        row.appendChild(btn);
+      });
+      b.appendChild(row); b.appendChild(out);
+      if (pid in st) out.textContent = "You answered this one before; your first answer is what counts in the score.";
+    });
+    show();
+  };
   const dueKey = "tw-due";
   const due = () => get(dueKey, []);
   const setDue = (pid, entry) => { const l = due().filter((x) => x.pid !== pid); if (entry) l.push(entry); set(dueKey, l); };
@@ -359,7 +383,7 @@
     const plotsReady = Promise.all($$(".tw-plot[data-src]").map(plot));
     let rw = innerWidth, rt = 0;
     addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { if (Math.abs(innerWidth - rw) > 40) { rw = innerWidth; $$(".tw-plot[data-src]").forEach(plot); } }, 300); });
-    problems(id, title);
+    problems(id, title); picks(id);
     glossary();
     highlights(art, id, title);
     const voice = listen(art);

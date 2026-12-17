@@ -188,3 +188,12 @@ html.tw-hide .tw-edge { display: block; }
 .md-typeset .tw-pn a { min-width: 44px; min-height: 44px; }
 .tw-x { min-width: 44px; min-height: 44px; }
 .md-typeset .tw-pn small, .tw-unit header small, .md-typeset .tw-unit li.is-soon, .tw-toc li.is-soon, .tw-toc li.is-soon small { color: var(--ss-text-2); opacity: 1; }
+
+/* Unit 7 practice choices (17 Dec 2026) */
+.tw-pick { margin: 1rem 0 1.6rem; }
+.tw-pick__row { display: flex; flex-wrap: wrap; gap: .4rem; margin: .5rem 0; }
+.tw-pick__btn { font: 15px var(--ss-head); padding: .45rem .7rem; border-radius: 8px; border: 1px solid var(--ss-line); background: transparent; color: var(--ss-text); cursor: pointer; min-height: 40px; }
+.tw-pick__btn.is-right { border-color: #3fa66b; background: rgba(63,166,107,.15); }
+.tw-pick__btn.is-wrong { border-color: #d0573f; background: rgba(208,87,63,.15); }
+.md-typeset .tw-pick__out { font-size: 15px; color: var(--ss-text); min-height: 1.4em; }
+.md-typeset .tw-pick-score { font-family: var(--ss-head); font-weight: 600; }
