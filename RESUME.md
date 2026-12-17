@@ -10,6 +10,11 @@
 - Donnie 065 written: D:\second-sun-donnie\inbox\065-neural-network-system-architecture-research.md (research only; logs, Ahmed's screens, improvement loop, safeguards, ranked ideas; report outbox/065-NEURAL-NETWORK-SYSTEM-PLAN-REPORT.md). Plan file amended with the decisions (research/stage3/t196/OWL-PLAN-2026-12-15.md); Tree updated (T196, FIX 140, 141); tree_check PASSED.
 - Census: batches to 144 done (143: 15 real tier-1, 0 upside-down; 144: 4 real, 0 upside-down). Chain is in batch 144's survivor lookup step; catalogue servers return HTTPError, so lookups are slow and marked INCOMPLETE. Not stuck (ephem_match process using CPU).
 
+## LATEST (17 Dec 2026, 3:16 pm): Donnie 065 audited; Census overnight
+- Donnie task 065 (neural network system plan) done 9:36 am, 5.0 h active (receipts re-summed: 5.0017 h). Audit: research/DONNIE-AUDIT-065-NEURAL-NETWORK-PLAN-2026-12-17.md. Verdict: strong and honest, too dense for Ahmed. Recommends a read-only Judge network (re-orders Petrova's list) first; Finder only if >=15 missed plants per sign are recoverable; two failed frozen Judges stop T196. Three decisions for Ahmed: who holds the never-trained real set, weekly review minutes, phone drill-down.
+- Census 2 (bzhzp0j7u) alive: batches 145 to 149 on Petrova 1.2 gave real tier-1 3, 4, 8, 1, 0; upside-down 2, 2, 2, 0, 0. Batch 150 fetching at 3:15 pm. Leads from 140 onward not checked yet.
+- Weekly 30% = cap reached; 5-hour 4%. Waiting on Ahmed: cap for lead checks, the three 065 decisions.
+
 ## LATEST (17 Dec 2026, 12:33 am): lessons, bugs and GPU step done; Census watch next
 - GPU: research/stage3/t196/GPU-SETUP-RESULT-2026-12-17.md, fully successful (RX 6800 XT, torch 2.11.0+rocm7.13.0 in .venv-rocm, 3.9 GB; check 3/3 PASS, matmul 965x CPU).
 - Bugs: research/stage3/census/p12/P12-RESULT-2026-12-17.md. Petrova 1.2 = pinned_p12 (FIX 134b, 135, 136, 138); batch 101 identity: tier-1 unchanged 9/2, tier-2 26 gone 10 new. FIX 137 no mask (label). FIX 140 Kostov B times 7/7. FIX 141 SIMBAD oid float bug (all SIMBAD-known stars were INCOMPLETE). Census chain stays on 1.1.
