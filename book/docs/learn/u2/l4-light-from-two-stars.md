@@ -86,10 +86,10 @@ The rule: **divide the seen depth by the share before you work out the planet's 
 Dilution also works the other way, and it is one of the most common ways a search gets fooled. TESS pixels are large: each one is about 21 arcseconds across, so light from faint stars nearby often lands in the same pixels as our target. Now imagine one of those faint stars is itself an eclipsing binary, with eclipses 50% deep. If that star gives only 1% of the light in our pixels, its eclipse shows up in our light curve as \(50\% \times 0.01 = 0.5\%\): 5,000 ppm, exactly the depth a giant planet would make.
 
 <aside class="tw-mn" markdown>
-**Blend.** A dip that comes from another star mixed into the same pixels, not from the target. The checks in Unit 7 exist to catch blends.
+**Blend.** A dip that comes from another star mixed into the same pixels, not from the target. The checks in Units 7 and 8 exist to catch blends.
 </aside>
 
-That is why every candidate dip gets the pixel and neighbour checks in Unit 7: is the dip centred on our star, or on a neighbour? For our pair, the TESS Input Catalog estimates that other stars add only about 0.05% to the light in the pixels, so blends are not a worry here. The partner star is.
+That is why every candidate dip gets the pixel and neighbour checks in Units 7 and 8: is the dip centred on our star, or on a neighbour? For our pair, the TESS Input Catalog estimates that other stars add only about 0.05% to the light in the pixels, so blends are not a worry here. The partner star is.
 
 **A real example.** In December 2026, we checked an old lead, TIC 300446210. Its dip was about 2,500 ppm. A picture of the light lost in each pixel put the middle of the dip 34 arcseconds from our star, and only 3.6 arcseconds from a fainter one. So the dip wasn't on our star, and the fainter one is the likely cause. Problem 5 uses its numbers.
 

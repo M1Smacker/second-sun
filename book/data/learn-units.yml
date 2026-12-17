@@ -48,13 +48,20 @@ units:
       - {title: "The upside-down test"}
       - {title: "Hiding fake planets"}
   - n: 7
+    title: Judging a dip
+    lessons:
+      - {file: u7/l1-dips-the-spacecraft-makes.md, title: "Dips the spacecraft makes", minutes: 12}
+      - {file: u7/l2-dips-the-binary-makes.md, title: "Dips the binary makes", minutes: 15}
+      - {file: u7/l3-too-deep-and-too-early.md, title: "Too deep, too early", minutes: 12}
+      - {title: "Practice: judge 30 real dips"}
+  - n: 8
     title: Proving it
     lessons:
       - {title: "What a clean null means"}
       - {title: "Blind runs and rules written first"}
       - {title: "Vetting a dip: pixels and neighbours"}
       - {title: "Lead, candidate, claim: the two keys"}
-  - n: 8
+  - n: 9
     title: Our Sun and the lives of stars
     lessons:
       - {title: "The Sun, an ordinary star up close"}
@@ -62,21 +69,21 @@ units:
       - {title: "The star census: the HR diagram"}
       - {title: "How stars and planets are born"}
       - {title: "How stars die"}
-  - n: 9
+  - n: 10
     title: Distances, the galaxy, black holes
     lessons:
       - {title: "Parallax: measuring distance with Earth's orbit"}
       - {title: "Standard candles: Leavitt's Cepheids"}
       - {title: "The Milky Way"}
       - {title: "Black holes and curved spacetime"}
-  - n: 10
+  - n: 11
     title: The universe
     lessons:
       - {title: "Galaxies"}
       - {title: "The expanding universe"}
       - {title: "The Big Bang and the oldest light"}
       - {title: "Dark matter and dark energy"}
-  - n: 11
+  - n: 12
     title: Other worlds and life
     lessons:
       - {title: "The planets we know"}

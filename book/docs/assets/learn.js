@@ -105,11 +105,19 @@
     for (let v = Math.ceil(y0 / ys) * ys; v <= y1; v += ys) g += `<line class="tw-plot__grid" x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}"/><text class="tw-plot__tick" x="${L - 8}" y="${Y(v) + 4}" text-anchor="end">${+v.toFixed(3)}</text>`;
     for (let v = Math.ceil(xmin / xsStep - 1e-9) * xsStep; v <= xmax + 1e-9; v += xsStep) g += `<text class="tw-plot__tick" x="${X(v)}" y="${H - B + 18}" text-anchor="middle">${+v.toFixed(2)}</text>`;
     const pts = xs.map((x, i) => `<circle cx="${X(x).toFixed(1)}" cy="${Y(d.f[i]).toFixed(1)}" r="1.9"/>`).join("");
+    // Unit 7 (17 Dec 2026): optional marks, vertical lines for the dip, expected eclipses and momentum dumps; the label is shown once per kind.
+    const seen = {};
+    const mk = (d.marks || []).map((m) => {
+      const x = m.t - t0; if (x < xmin || x > xmax) return "";
+      const lab = seen[m.kind] ? "" : `<text class="tw-plot__mlab tw-plot__m--${esc(m.kind)}" x="${(X(x) + 3).toFixed(1)}" y="${T + 11 + 12 * Object.keys(seen).length}">${esc(m.label)}</text>`;
+      seen[m.kind] = 1;
+      return `<line class="tw-plot__mark tw-plot__m--${esc(m.kind)}" x1="${X(x).toFixed(1)}" x2="${X(x).toFixed(1)}" y1="${T}" y2="${H - B}"/>${lab}`;
+    }).join("");
     box.innerHTML = `<figure class="tw-plot__fig"><figcaption><strong>${esc(d.title)}</strong> ${esc(d.note)}</figcaption>
       <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(d.title)}: ${esc(d.y)} against ${esc(d.x)}">${g}
       <text class="tw-plot__lab" x="${(L + W - R) / 2}" y="${H - 4}" text-anchor="middle">${esc(d.xlab || "Days since the first point")}</text>
       <text class="tw-plot__lab" transform="translate(13 ${(T + H - B) / 2}) rotate(-90)" text-anchor="middle">${esc(d.y)}</text>
-      <g class="tw-plot__pts">${pts}</g><line class="tw-plot__cross" y1="${T}" y2="${H - B}" x1="-9" x2="-9"/><circle class="tw-plot__dot" r="5" cx="-9" cy="-9"/></svg>
+      <g class="tw-plot__marks">${mk}</g><g class="tw-plot__pts">${pts}</g><line class="tw-plot__cross" y1="${T}" y2="${H - B}" x1="-9" x2="-9"/><circle class="tw-plot__dot" r="5" cx="-9" cy="-9"/></svg>
       <p class="tw-plot__read" aria-live="polite">Touch or hover the plot to read a point.</p><p class="tw-plot__src">${esc(d.source)}.${d.star === undefined ? ` Star: TIC ${d.tic}, a published two-sun planet system.` : d.star ? " " + esc(d.star) : ""}</p></figure>`;
     const svg = $("svg", box), cross = $(".tw-plot__cross", box), dot = $(".tw-plot__dot", box), read = $(".tw-plot__read", box);
     const at = (ev) => {
