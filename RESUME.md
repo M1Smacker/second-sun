@@ -17,6 +17,7 @@
 - Switch: pinned_p13/vopts.py ON always includes dg,qd,rp; run_batch.sh line 4 default pinned_p12 -> pinned_p13 (same length, safe for the running bash). Batch 153 started 9:06 pm on 1.3: CHECK its runs folder is c_census153_pinned_p13_fix113_l16_l9_l17 and its readout.
 - Chain was STUCK 7:32-9:06 pm in b152 triage (ephem_match.py over all 101 survivors, slow catalogue servers; 90 s x 3 tries). Killed it (pid 33064). run_batch.sh line 22 now runs the triage in the BACKGROUND with data/census/triage.lock (skips if one is running). b152 triage did not finish: next triage covers all.
 - Open: lead check of new tier-1 dips b151 (1), b152 (4 real, 2 upside-down); book 3.19.0 LIVE.
+- 9:08 pm: weekly meter 39% of the 40% cap -> STOPPED new work. Chain runs on its own (b153 on 1.3). Weekly reset 22 Dec 1:00 am Kuwait. Next session: confirm b153 runs folder is pinned_p13 and its readout, then lead-check b151-153.
 
 ## LATEST (17 Dec 2026, 8:38 pm): book 3.19.0 LIVE (Unit 7); repeat rule ADOPTED and built into Petrova 1.3; 1.3 bench scoring
 - Ahmed 8:35 pm (question round): ADOPT the repeat rule (L17). Lost plants list data/census/p13_bench_lost.txt: 7 of 886, 5 physical; 5 of 7 sit on an eclipse 4-22x deeper (find was the eclipse); true losses about 1-2 (trial 590, 1583).
