@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-03T20:28",
+ "generated": "2026-12-17T17:53",
  "goal": {
   "title": "Find a planet around two suns",
   "plain": "The whole project in one line. We search NASA's TESS light for a planet that circles two stars at once. Finding one is a win, and so is proving, with measured numbers, that none was there to find.",
@@ -25,34 +25,130 @@
  "now": "",
  "live": [
   {
+   "name": "Cockpit",
+   "id": "T195",
+   "line": "one app for Ahmed, Claude, Codex and Donnie with our rules inside it",
+   "waiting": "planning only; Donnie's start kit, then Ahmed's word to build"
+  },
+  {
+   "name": "two-dip round 2",
+   "id": "T199",
+   "line": "deep dive on the two-dip engine; Ahmed reads first, then a long Donnie pass with a fair planted test",
+   "waiting": "Ahmed's reading and his go"
+  },
+  {
+   "name": "clock wobble round 2",
+   "id": "T200",
+   "line": "deep dive on eclipse timing (planets that never cross); never counts toward P",
+   "waiting": "Ahmed's reading and his go"
+  },
+  {
+   "name": "fifteen fresh binaries",
+   "id": "T201",
+   "line": "Donnie's 15 unsearched post-G1 binaries as the first end-to-end Census run",
+   "waiting": "Ahmed's approval of the 13 Dec plan; after Donnie 056"
+  },
+  {
+   "name": "clean-flux check",
+   "id": "T202",
+   "line": "QLP SYS_RM depth-kept line on the vet sheet (camera dips vanish, real transits stay)",
+   "waiting": "DONE 14 Dec: research/stage3/vet/vet_sheet.py, plus a detrended-kept line"
+  },
+  {
+   "name": "triple flag",
+   "id": "T203",
+   "line": "timing third-body flag for Census binaries (common primary+secondary timing swings)",
+   "waiting": "built 14 Dec: 9 of 204 design binaries flagged"
+  },
+  {
+   "name": "clock builder",
+   "id": "T189",
+   "line": "Census clock builder (refit eclipse clocks on a star's own light)",
+   "waiting": "v0, v1 built 13 Dec; gates failed; fork for Ahmed"
+  },
+  {
    "name": "second-eclipse fix",
    "id": "T190",
    "line": "mask the binary's real second eclipse, not the halfway point",
-   "waiting": "Codex 041b (running)"
+   "waiting": "not tested on real light yet (041b); needs a sealed two-step Codex job (043)"
   },
   {
    "name": "Kepler-47 check",
    "id": "T184",
    "line": "known planets as a test of Petrova; Kepler-47 2027 to 2028 windows",
-   "waiting": "Codex 041b (running)"
+   "waiting": "FROZEN 3 Dec; scored when the 2027 light arrives"
   },
   {
    "name": "timing test v2",
    "id": "T189",
    "line": "redo the new-star timing test with a fairer design",
-   "waiting": "new fitter, then 20 design-star controls"
+   "waiting": "FAIL 17 of 20 (Donnie 016); next: check the flux column at eligibility, requalify"
   },
   {
    "name": "next Petrova version",
    "id": "FIX 101, 111 to 114, T190",
    "line": "bundle of filter fixes",
-   "waiting": "Codex 042 patch set (after 041b)"
+   "waiting": "Codex 042 patch set (running from 3 Dec 11:15 pm)"
   },
   {
    "name": "missed-planet examples",
    "id": "T175",
    "line": "study planted planets Petrova missed, Ahmed answers first",
    "waiting": "done (6 of 6); summary given"
+  },
+  {
+   "name": "short dips lane",
+   "id": "T192",
+   "line": "extra 0.75 to 2.5 h boxes beside the 3 h minimum (Donnie side dice: 107 to 225 of 781 short planted dips)",
+   "waiting": "filed; full-tier shadow test next"
+  },
+  {
+   "name": "orbit-linked dips, now the two-dip engine",
+   "id": "T193, Donnie 047",
+   "line": "add weak dips at orbit-predicted times; engine built and tested by Donnie",
+   "waiting": "Donnie 047 (sent 9 Dec, overnight chain)"
+  },
+  {
+   "name": "eclipse timing",
+   "id": "Donnie 049",
+   "line": "find planets that never cross, from shifts in eclipse times; never counts toward P",
+   "waiting": "Donnie 049 (after 047, 048)"
+  },
+  {
+   "name": "review ranker",
+   "id": "Donnie 050",
+   "line": "small learned model that sorts dips for review; never vetoes",
+   "waiting": "Donnie 050 (last of the chain)"
+  },
+  {
+   "name": "Owl",
+   "id": "T196",
+   "line": "Petrova's neural network: Owl-J judges events, Owl-F finds missed dips (renamed 15 Dec 2026 from \"learned dip finder\"; T151 dataset merged in)",
+   "waiting": "ACTIVE build, plan research/stage3/t196/OWL-PLAN-2026-12-15.md"
+  },
+  {
+   "name": "AI eye test",
+   "id": "T194",
+   "line": "Donnie qualifies as an eye on a fresh blind deck; then looks first on known planets and G1",
+   "waiting": "rules next"
+  },
+  {
+   "name": "G1 launcher",
+   "id": "T165, FIX 118",
+   "line": "the program that will run the sealed G1 search, with its safety locks",
+   "waiting": "Codex 050 building"
+  },
+  {
+   "name": "known-planet check",
+   "id": "T109",
+   "line": "12 known circumbinary systems, AI eye first, then Petrova 1.1",
+   "waiting": "after 1.1"
+  },
+  {
+   "name": "pixel check",
+   "id": "T191",
+   "line": "which star really dims, for every serious dip (L5 was the neighbour)",
+   "waiting": "Donnie 048 (sent 9 Dec, after 047)"
   },
   {
    "name": "eye-review exam",
@@ -150,18 +246,20 @@
    "status_text": "NEXT (first after Codex's report).",
    "detail": "Loss: 53 of 222 Saturn-like; 158 of 439 strong (6,000 ppm or more). The biggest and most fixable.",
    "history": [
-    "l:4",
-    "l:69",
-    "l:77",
-    "l:68",
-    "l:78",
+    "l:1",
+    "l:45",
+    "l:13",
+    "l:93",
+    "l:101",
+    "l:92",
+    "l:102",
     "d:2026-11-14-2125-fix91-92-bench",
     "d:2026-11-14-1933-twin-transit-rejected",
     "d:2026-11-14-1637-known-planets-oae",
-    "l:104",
-    "l:105",
-    "l:106",
-    "l:107"
+    "l:128",
+    "l:129",
+    "l:130",
+    "l:131"
    ]
   },
   {
@@ -181,13 +279,14 @@
    "status_text": "NEXT (second).",
    "detail": "Loss: 45 + 7 of 222.",
    "history": [
-    "l:47",
-    "l:53",
-    "l:54",
-    "l:72",
-    "l:66",
-    "l:73",
-    "l:108"
+    "l:42",
+    "l:71",
+    "l:77",
+    "l:78",
+    "l:96",
+    "l:90",
+    "l:97",
+    "l:132"
    ]
   },
   {
@@ -207,9 +306,18 @@
    "status_text": "ACTIVE. c1a (shorter detrending) TESTED at tier level on 17 Nov 2026 and FAILED (Codex 027): the detector finds more injected single dips (863 to 986 of 2,000) but fewer pass tier 1 (499 to 437), on both arms alike, and untouched upside-down alarms rise 79 to 111. Which flag holds the extra dips is NOT attributed; the too-faint pool is still open.",
    "detail": "Loss: 41 of 222 (570 of 2,000 over all depths, mostly shallow); Fable X4: the too-faint pool (22 points of P) is mostly slow wiggles left by the 2-day detrending.",
    "history": [
+    "l:1",
+    "l:0",
+    "l:4",
+    "l:5",
+    "l:6",
+    "l:7",
+    "l:50",
     "l:37",
-    "l:56",
-    "l:71"
+    "l:46",
+    "l:61",
+    "l:80",
+    "l:95"
    ]
   },
   {
@@ -229,16 +337,16 @@
    "status_text": "ACTIVE (FIX 94, Codex 010).",
    "detail": "Loss: 15 of 222 on T156; planet bench: up to about 64 of 408 never-found planets (RS-025). FIX 24 G2 ephemeris for the eclipse flags; FIX 94 timing padding blanks light curves.",
    "history": [
-    "l:50",
+    "l:74",
     "d:2026-11-15-0002-codex-014-part2",
-    "l:68",
+    "l:92",
     "d:2026-11-14-2127-codex-012-and-rs030",
     "d:2026-11-14-1904-codex-011-and-rs027",
     "d:2026-11-14-1635-codex-011-brief",
     "d:2026-11-14-1635-fix94-decision-rule",
     "d:2026-11-14-1530-codex-010-mask-timing",
-    "l:86",
-    "l:108"
+    "l:110",
+    "l:132"
    ]
   },
   {
@@ -255,16 +363,17 @@
    "status_text": "NEXT after 1.1.",
    "detail": "R 0.13 (6 of 48). Codex 003: the loss is BEFORE detection (19 of 48 give no event, 40%, against 13% in other bins); flags are not the cause (6 of 48). Binary variability or residual structure upsetting the detrending is LIKELY, not shown. T161 diagnosis (build queue).",
    "history": [
-    "l:8",
-    "l:9",
-    "l:13",
-    "l:34",
-    "l:77",
-    "l:67",
-    "l:78",
-    "l:108",
-    "l:3",
-    "l:10"
+    "l:48",
+    "l:17",
+    "l:18",
+    "l:22",
+    "l:58",
+    "l:101",
+    "l:91",
+    "l:102",
+    "l:132",
+    "l:12",
+    "l:19"
    ]
   },
   {
@@ -281,12 +390,19 @@
    "status_text": "PARKED; each item is priced on the bench when its node is active.",
    "detail": "The other side of every fix. FIX 95 known spacecraft events (sector 4 pointing shift) not flagged (RS-029: the hold PASSES as a safety fix, 4 upside-down and 2 real alarms removed for 2 planets; with DS it reaches P 49.98% at equal upside-down count); RS-028 built the known-events list (removes 2 real, 4 upside-down tier-1 events for 33 of 5,308 crossings). FIX 96 events deeper than any planet reach tier 1 (51 of 176 real background over 3%); deep bench done 15 Nov (Codex 014 part 3): the cap costs 0 planted dips, removes 50 real / 26 upside-down; radius check PASS (1:39 am: all 76 held events stay held with Gaia radii); ready for Fable.",
    "history": [
-    "l:32",
-    "l:35",
+    "l:2",
+    "l:3",
+    "l:47",
+    "l:38",
+    "l:39",
     "l:40",
+    "l:45",
+    "l:56",
+    "l:59",
+    "l:64",
     "d:2026-11-15-0139-fix96-radius-check",
     "d:2026-11-15-0137-codex014-part3-key",
-    "l:68",
+    "l:92",
     "d:2026-11-14-2347-codex-014-part1",
     "d:2026-11-14-2333-rs033-pointing",
     "d:2026-11-14-2329-t35-box",
@@ -301,10 +417,10 @@
     "d:2026-11-14-1939-moment-flag-rejected",
     "d:2026-11-14-1922-too-deep-guard",
     "d:2026-11-14-1920-sector4-pointing-shift",
-    "l:91",
-    "l:92",
-    "l:104",
-    "l:105"
+    "l:115",
+    "l:116",
+    "l:128",
+    "l:129"
    ]
   },
   {
@@ -336,8 +452,8 @@
    "status_text": "WAITS on branch 1 (no new fuel into a 1-in-4 engine).",
    "detail": "(about 1,400 good targets, about 1 to 2 planets expected at Kepler's rate).",
    "history": [
-    "l:0",
-    "l:33"
+    "l:9",
+    "l:57"
    ]
   },
   {
@@ -352,9 +468,9 @@
    "weight": 5,
    "status": "WAITS",
    "status_text": "WAITS: FIX FIRST verdict, then Amendment 4 and a frozen Petrova version that passes the bar.",
-   "detail": "T37b (a fresh-set test) folds into this.",
+   "detail": "4 Dec 2026 (Ahmed): AI eye first (T194), then frozen Petrova 1.1; target about 19 to 23 Dec; Fence A wording change waits for his yes. T37b (a fresh-set test) folds into this.",
    "history": [
-    "l:108"
+    "l:132"
    ]
   },
   {
@@ -369,7 +485,7 @@
    "weight": 2,
    "status": "PARKED",
    "status_text": "PARKED.",
-   "detail": "FIX 25 \"sector 1751\" files; FIX 72 MAST timeouts; T150 the Annex index; T151 machine-learning dataset (T150 gets a by-catch extension: IDEA, 14 Nov).",
+   "detail": "FIX 25 \"sector 1751\" files; FIX 72 MAST timeouts; T150 the Annex index; T151 machine-learning dataset, MERGED into T196 (neural network for Petrova) phase 1 on 15 Dec 2026 (T150 gets a by-catch extension: IDEA, 14 Nov).",
    "history": [
     "d:2026-11-15-0013-fix84-closed"
    ]
@@ -403,6 +519,8 @@
    "status_text": "86 and 87 FIXED 14 Nov 2026 night (tested, mutation red, filed results unchanged; drop 2026-11-14-2109).",
    "detail": "FIX 86 power line test (now pipeline/s1_sensitivity.py, the full stratified rule, worded as a sensitivity, reproduces Codex 002); FIX 87 gate PASS on empty bins (now pipeline/gate_judge.py: PASS ON TESTED BINS with coverage); FIX 88 \"floor\" wording; PARKED: T101 scrambled control, T129 effective sample size, T117 evidence ladder, T118 negative controls, T54 funnel test.",
    "history": [
+    "l:43",
+    "l:44",
     "d:2026-11-14-2109-fix86-87-statistics-tools"
    ]
   },
@@ -420,12 +538,14 @@
    "status_text": "PARKED.",
    "detail": "FIX 89 amendment times; FIX 83 tests that pass after skip; FIX 85 file encodings; T128 and T142 run record; T165 the G1 runner (not built: waits for the Petrova 1.1 freeze and the G1 preregistration; pins the G1 manifest hash for FIX 70); T130 number-to-file audit; T52 settings read from the run.",
    "history": [
-    "l:6",
+    "l:49",
+    "l:41",
+    "l:15",
     "d:2026-11-15-0008-fix83-test-runner",
-    "l:82",
+    "l:106",
     "d:2026-11-14-2309-t130-map",
     "d:2026-11-14-2308-t52-run-inputs",
-    "l:106"
+    "l:130"
    ]
   },
   {
@@ -442,11 +562,13 @@
    "status_text": "PARKED until a lead exists.",
    "detail": "FIX 27 eclipse-timing second key; T46 to T49 lead cards; T106 and T141 linkers; T125 to T127 follow-up, second implementation, novelty; T60 Rabtsevich follow-up (date-driven: after 26 Nov 2026 Claude checks the Sector 110 result and tells Ahmed plainly either way; note his candidate is a single-star planet, not circumbinary). T162 exploratory lane for sub-bar events (IDEA, RS-023; PARKED until after G1, then decided with a rule written first, Ahmed agreed 14 Nov).",
    "history": [
-    "l:28",
-    "l:27",
-    "l:29",
-    "l:30",
-    "l:109"
+    "l:50",
+    "l:51",
+    "l:52",
+    "l:36",
+    "l:53",
+    "l:54",
+    "l:133"
    ]
   },
   {
@@ -463,8 +585,8 @@
    "status_text": "PARKED.",
    "detail": "T108 playbook; T149 is our upside-down result new.",
    "history": [
-    "l:62",
-    "l:63"
+    "l:86",
+    "l:87"
    ]
   },
   {
@@ -484,19 +606,19 @@
     "d:2026-11-15-0635-twinlight-factcheck",
     "d:2026-11-15-0429-twinlight-app",
     "d:2026-11-15-0415-rs035-how-to-teach",
-    "l:61",
-    "l:62",
-    "l:63",
-    "l:64",
-    "l:65",
-    "l:82",
-    "l:84",
+    "l:85",
+    "l:86",
+    "l:87",
+    "l:88",
+    "l:89",
+    "l:106",
+    "l:108",
     "d:2026-11-14-1935-book-2117",
     "d:2026-11-14-1634-fable-brief",
     "d:2026-11-14-1615-star-data-not-private",
     "d:2026-11-14-1605-drop-box-idea",
-    "l:79",
-    "l:80"
+    "l:103",
+    "l:104"
    ]
   },
   {
@@ -528,8 +650,8 @@
    "status_text": "PARKED.",
    "detail": "FIX 82 hard-coded paths; FIX 69 preview loop; FIX 78 stale task records; FIX 80 flaky browser test; T55 preview recipe; T143 slim RESUME.",
    "history": [
-    "l:7",
-    "l:39"
+    "l:16",
+    "l:63"
    ]
   },
   {
@@ -546,13 +668,524 @@
    "status_text": "PARKED.",
    "detail": "T59d, T59e, T59g, T110.",
    "history": [
-    "l:85"
+    "l:8",
+    "l:109"
    ]
   }
  ],
  "leaves": [
   {
-   "id": "l:28",
+   "id": "l:1",
+   "kind": "log",
+   "type": "note",
+   "node": "1.1",
+   "also": [
+    "1.3"
+   ],
+   "date": "2026-12-10",
+   "when": "2026-12-10T00:00",
+   "status": "done",
+   "plain": "Note: all null or advisory, P 48.4; three findings for circumbinary dips filed.",
+   "why": "",
+   "explanation": "",
+   "technical": "all null or advisory, P 48.4; three findings for circumbinary dips filed. research/DONNIE-AUDIT-034-TO-050-2026-12-10.md.",
+   "ids": [
+    "Donnie audit 034 to 050"
+   ],
+   "links": [],
+   "superseded": false,
+   "by": "Claude",
+   "label": null
+  },
+  {
+   "id": "l:2",
+   "kind": "log",
+   "type": "codex job",
+   "node": "1.6",
+   "also": [],
+   "date": "2026-12-10",
+   "when": "2026-12-10T00:00",
+   "status": "done",
+   "plain": "Codex job: 048n stopped NOT READY on a real bug (::sap path reaches the file reader in materialize and family_map); fix, requalify, reseal; Claude then starts K.",
+   "why": "",
+   "explanation": "",
+   "technical": "048n stopped NOT READY on a real bug (::sap path reaches the file reader in materialize and family_map); fix, requalify, reseal; Claude then starts K.",
+   "ids": [
+    "Codex 048n2 K SAP fix and READY"
+   ],
+   "links": [],
+   "superseded": false,
+   "by": "Codex",
+   "label": null
+  },
+  {
+   "id": "l:0",
+   "kind": "log",
+   "type": "note",
+   "node": "1.3",
+   "also": [],
+   "date": "2026-12-09",
+   "when": "2026-12-09T00:00",
+   "status": "done",
+   "plain": "Note: frozen build rejected (new alerts on 149 fresh stars: 4 real, 13 flipped; zero allowed).",
+   "why": "",
+   "explanation": "",
+   "technical": "frozen build rejected (new alerts on 149 fresh stars: 4 real, 13 flipped; zero allowed). Its planted test was blind (needed score above 57 to 76), so the idea is NOT tested. research/DONNIE-AUDIT-047-2026-12-09.md.",
+   "ids": [
+    "Donnie 047 two-dip engine"
+   ],
+   "links": [],
+   "superseded": false,
+   "by": "Claude",
+   "label": null
+  },
+  {
+   "id": "l:3",
+   "kind": "log",
+   "type": "codex job",
+   "node": "1.6",
+   "also": [],
+   "date": "2026-12-09",
+   "when": "2026-12-09T00:00",
+   "status": "done",
+   "plain": "Codex job: connect fast and pausable parts to the real Recipe K, qualify, measure the full time; no seed.",
+   "why": "",
+   "explanation": "",
+   "technical": "connect fast and pausable parts to the real Recipe K, qualify, measure the full time; no seed. Claude reviews, then starts K.",
+   "ids": [
+    "Codex 048n K wired and timed"
+   ],
+   "links": [],
+   "superseded": false,
+   "by": "Codex",
+   "label": null
+  },
+  {
+   "id": "l:4",
+   "kind": "log",
+   "type": "note",
+   "node": "1.3",
+   "also": [],
+   "date": "2026-12-09",
+   "when": "2026-12-09T00:00",
+   "status": "done",
+   "plain": "Note: 30 minutes, no building; verdict TRY, WAIT or DROP.",
+   "why": "",
+   "explanation": "",
+   "technical": "30 minutes, no building; verdict TRY, WAIT or DROP.",
+   "ids": [
+    "Donnie 051 learned dip finder research"
+   ],
+   "links": [],
+   "superseded": false,
+   "by": "Claude",
+   "label": null
+  },
+  {
+   "id": "l:5",
+   "kind": "log",
+   "type": "research",
+   "node": "1.3",
+   "also": [],
+   "date": "2026-12-09",
+   "when": "2026-12-09T00:00",
+   "status": "done",
+   "plain": "Research: both abstracts read in full; no paper or code found; no measured gain for us.",
+   "why": "",
+   "explanation": "",
+   "technical": "both abstracts read in full; no paper or code found; no measured gain for us. Filed as T196, parked. research/notes/ZHANG-ISEF-2026-ETV-CHECK.md.",
+   "ids": [
+    "RS-062 Zhang's ML search (BLSiNet) and the ISEF link"
+   ],
+   "links": [],
+   "superseded": false,
+   "by": "Claude",
+   "label": null
+  },
+  {
+   "id": "l:6",
+   "kind": "log",
+   "type": "research",
+   "node": "1.3",
+   "also": [],
+   "date": "2026-12-09",
+   "when": "2026-12-09T00:00",
+   "status": "done",
+   "plain": "Research: main text of TransitNet, DELOS, GPFC and Salinas et al.",
+   "why": "",
+   "explanation": "",
+   "technical": "main text of TransitNet, DELOS, GPFC and Salinas et al. read in full; none usable as is; own small design waits on the detection-loss floor count. research/notes/RS063-LEARNED-DIP-FINDER-PAPERS.md.",
+   "ids": [
+    "RS-063 four published networks for a learned dip finder"
+   ],
+   "links": [],
+   "superseded": false,
+   "by": "Claude",
+   "label": null
+  },
+  {
+   "id": "l:7",
+   "kind": "log",
+   "type": "codex job",
+   "node": "1.3",
+   "also": [],
+   "date": "2026-12-09",
+   "when": "2026-12-09T00:00",
+   "status": "done",
+   "plain": "Codex job: oracle test of how many missed dips any better finder could reach at the same false alarm rate; under 15 per sign drops T196.",
+   "why": "",
+   "explanation": "",
+   "technical": "oracle test of how many missed dips any better finder could reach at the same false alarm rate; under 15 per sign drops T196.",
+   "ids": [
+    "Codex 051 dip finder ceiling"
+   ],
+   "links": [],
+   "superseded": false,
+   "by": "Codex",
+   "label": null
+  },
+  {
+   "id": "l:47",
+   "kind": "log",
+   "type": "codex job",
+   "node": "1.6",
+   "also": [],
+   "date": "2026-12-09",
+   "when": "2026-12-09T00:00",
+   "status": "done",
+   "plain": "Codex job: Recipe K's one-seed confirmation: seal, entry point and run.",
+   "why": "",
+   "explanation": "",
+   "technical": "Recipe K's one-seed confirmation: seal, entry point and run. K has not run yet; no seed drawn.",
+   "ids": [
+    "Codex 048"
+   ],
+   "links": [],
+   "superseded": false,
+   "by": "Codex",
+   "label": null
+  },
+  {
+   "id": "l:50",
+   "kind": "log",
+   "type": "note",
+   "node": "1.3",
+   "also": [
+    "3.3"
+   ],
+   "date": "2026-12-09",
+   "when": "2026-12-09T00:00",
+   "status": "done",
+   "plain": "Note: Claude's take in research/DONNIE-AUDIT-SEARCH-AND-VETTING-REQUEST-2026-12-09.md.",
+   "why": "",
+   "explanation": "",
+   "technical": "Claude's take in research/DONNIE-AUDIT-SEARCH-AND-VETTING-REQUEST-2026-12-09.md. Ahmed's go 12:30 am: Donnie overnight chain 047 to 050, each 45 min research and 60 min testing minimum, no maximum, design stars and made-up data only, K first on the PC: two-dip engine (047, T193), pixel check (048, T191), eclipse timing (049, never counts toward P), review ranker (050, sorts only, must beat today's order without lifting upside-down events). Briefs in D:\\second-sun-donnie\\inbox\\047-050-OVERNIGHT-CHAIN.md and 047 to 050.",
+   "ids": [
+    "Donnie's four-module request"
+   ],
+   "links": [],
+   "superseded": false,
+   "by": "Claude",
+   "label": null
+  },
+  {
+   "id": "l:48",
+   "kind": "log",
+   "type": "codex job",
+   "node": "1.5",
+   "also": [],
+   "date": "2026-12-08",
+   "when": "2026-12-08T00:00",
+   "status": "done",
+   "plain": "Codex job: parallel hunt for more P.",
+   "why": "",
+   "explanation": "",
+   "technical": "parallel hunt for more P. Restart waits on Ahmed and on K.",
+   "ids": [
+    "Codex 049"
+   ],
+   "links": [],
+   "superseded": false,
+   "by": "Codex",
+   "label": null
+  },
+  {
+   "id": "l:49",
+   "kind": "log",
+   "type": "codex job",
+   "node": "3.2",
+   "also": [],
+   "date": "2026-12-08",
+   "when": "2026-12-08T00:00",
+   "status": "done",
+   "plain": "Codex job: the G1 launcher and unfinished visits (T165, FIX 118, FIX 119).",
+   "why": "",
+   "explanation": "",
+   "technical": "the G1 launcher and unfinished visits (T165, FIX 118, FIX 119).",
+   "ids": [
+    "Codex 050"
+   ],
+   "links": [],
+   "superseded": false,
+   "by": "Codex",
+   "label": null
+  },
+  {
+   "id": "l:8",
+   "kind": "log",
+   "type": "build",
+   "node": "4.4",
+   "also": [],
+   "date": "2026-12-05",
+   "when": "2026-12-05T00:00",
+   "status": "done",
+   "plain": "Build: assessed Donnie's 37-section brief, Ahmed's answers (interlocks plus sign-off ledger; engine call then console; Claude and Codex build equally; tiered research), master plan research/stage3/T195-COCKPIT-PLAN-2026-12-05.md, Donnie task 026 (",
+   "why": "",
+   "explanation": "",
+   "technical": "assessed Donnie's 37-section brief, Ahmed's answers (interlocks plus sign-off ledger; engine call then console; Claude and Codex build equally; tiered research), master plan research/stage3/T195-COCKPIT-PLAN-2026-12-05.md, Donnie task 026 (start kit for Claude after the reset). Nothing built.",
+   "ids": [
+    "T195 Cockpit plan"
+   ],
+   "links": [],
+   "superseded": false,
+   "by": "Claude",
+   "label": null
+  },
+  {
+   "id": "l:37",
+   "kind": "log",
+   "type": "build",
+   "node": "1.3",
+   "also": [],
+   "date": "2026-12-04",
+   "when": "2026-12-04T00:00",
+   "status": "done",
+   "plain": "Build: short dips lane, extra boxes of 0.75 to 2.5 h beside the frozen 3 to 20 h grid, as an add-on shadow queue.",
+   "why": "",
+   "explanation": "",
+   "technical": "short dips lane, extra boxes of 0.75 to 2.5 h beside the frozen 3 to 20 h grid, as an add-on shadow queue. Pilot (scorer only, not full Stage 3, 88 design visits): planted dips under 3 h found 107 of 781 by stock, 225 of 781 with the lane; held-out alarms +1 real, +1 upside-down. Claude recounted every number from the raw rows (CONFIRMED). Next: full-tier test on a new fence-cleared design split under T156 rules (Codex 044 brief written 4 Dec, starts after 042d). BUILD-QUEUE.",
+   "ids": [
+    "T192"
+   ],
+   "links": [],
+   "superseded": false,
+   "by": "Claude",
+   "label": null
+  },
+  {
+   "id": "l:38",
+   "kind": "log",
+   "type": "codex job",
+   "node": "1.6",
+   "also": [],
+   "date": "2026-12-04",
+   "when": "2026-12-04T00:00",
+   "status": "done",
+   "plain": "Codex job: recipe K fresh confirmation, LOCK only (no seed), with Ahmed's protected weak spots; merge = seal, 045b runs it.",
+   "why": "",
+   "explanation": "",
+   "technical": "recipe K fresh confirmation, LOCK only (no seed), with Ahmed's protected weak spots; merge = seal, 045b runs it. research/astra/inbox/045-k-confirmation-lock.md",
+   "ids": [
+    "Codex 045"
+   ],
+   "links": [],
+   "superseded": false,
+   "by": "Codex",
+   "label": null
+  },
+  {
+   "id": "l:39",
+   "kind": "log",
+   "type": "codex job",
+   "node": "1.6",
+   "also": [],
+   "date": "2026-12-04",
+   "when": "2026-12-04T00:00",
+   "status": "done",
+   "plain": "Codex job: recipe K confirmation part 2, build and qualify the run, no seed; merge = second seal, then 045c runs.",
+   "why": "",
+   "explanation": "",
+   "technical": "recipe K confirmation part 2, build and qualify the run, no seed; merge = second seal, then 045c runs. research/astra/inbox/045b-k-confirmation-build.md",
+   "ids": [
+    "Codex 045b"
+   ],
+   "links": [],
+   "superseded": false,
+   "by": "Codex",
+   "label": null
+  },
+  {
+   "id": "l:40",
+   "kind": "log",
+   "type": "codex job",
+   "node": "1.6",
+   "also": [],
+   "date": "2026-12-04",
+   "when": "2026-12-04T00:00",
+   "status": "done",
+   "plain": "Codex job: K confirmation build under lock amendment 1 (045b found the lock used the event matcher for planet recovery); no seed.",
+   "why": "",
+   "explanation": "",
+   "technical": "K confirmation build under lock amendment 1 (045b found the lock used the event matcher for planet recovery); no seed. research/astra/inbox/045c-k-confirmation-build.md",
+   "ids": [
+    "Codex 045c"
+   ],
+   "links": [],
+   "superseded": false,
+   "by": "Codex",
+   "label": null
+  },
+  {
+   "id": "l:41",
+   "kind": "log",
+   "type": "codex job",
+   "node": "3.2",
+   "also": [],
+   "date": "2026-12-04",
+   "when": "2026-12-04T00:00",
+   "status": "done",
+   "plain": "Codex job: known-planet truth list for T109 (published transit times inside TESS, decoys, sealed in data/t109; Donnie fenced from it).",
+   "why": "",
+   "explanation": "",
+   "technical": "known-planet truth list for T109 (published transit times inside TESS, decoys, sealed in data/t109; Donnie fenced from it). research/astra/inbox/047-known-planet-truth-list.md",
+   "ids": [
+    "Codex 047"
+   ],
+   "links": [],
+   "superseded": false,
+   "by": "Codex",
+   "label": null
+  },
+  {
+   "id": "l:42",
+   "kind": "log",
+   "type": "note",
+   "node": "1.2",
+   "also": [],
+   "date": "2026-12-04",
+   "when": "2026-12-04T00:00",
+   "status": "done",
+   "plain": "Note: single-visit depth test PROMISING, NOT PASSED (+20% shallow dips, interval touches zero); recount CONFIRMED.",
+   "why": "",
+   "explanation": "",
+   "technical": "single-visit depth test PROMISING, NOT PASSED (+20% shallow dips, interval touches zero); recount CONFIRMED. research/DONNIE-AUDIT-021-2026-12-04.md",
+   "ids": [
+    "Donnie 021"
+   ],
+   "links": [],
+   "superseded": false,
+   "by": "Claude",
+   "label": null
+  },
+  {
+   "id": "l:43",
+   "kind": "log",
+   "type": "codex job",
+   "node": "3.1",
+   "also": [],
+   "date": "2026-12-04",
+   "when": "2026-12-04T00:00",
+   "status": "done",
+   "plain": "Codex job: build the T194 AI eye test decks (300 planted vs 300 upside-down crossings, practice deck, sealed key).",
+   "why": "",
+   "explanation": "",
+   "technical": "build the T194 AI eye test decks (300 planted vs 300 upside-down crossings, practice deck, sealed key). research/astra/inbox/046-t194-ai-eye-decks.md",
+   "ids": [
+    "Codex 046"
+   ],
+   "links": [],
+   "superseded": false,
+   "by": "Codex",
+   "label": null
+  },
+  {
+   "id": "l:44",
+   "kind": "log",
+   "type": "build",
+   "node": "3.1",
+   "also": [],
+   "date": "2026-12-04",
+   "when": "2026-12-04T00:00",
+   "status": "done",
+   "plain": "Build: Donnie qualifies as an AI eye on a fresh blind design-star deck with its own rules written first; a passed AI eye looks FIRST (answers hashed) before frozen Petrova on the bigger known-planet check (T109) and on G1.",
+   "why": "",
+   "explanation": "",
+   "technical": "Donnie qualifies as an AI eye on a fresh blind design-star deck with its own rules written first; a passed AI eye looks FIRST (answers hashed) before frozen Petrova on the bigger known-planet check (T109) and on G1. Plan research/stage3/AI-EYE-AND-KNOWN-PLANETS-PLAN-2026-12-04.md. Status: OPEN, rules next.",
+   "ids": [
+    "T194 AI eye test"
+   ],
+   "links": [],
+   "superseded": false,
+   "by": "Claude",
+   "label": null
+  },
+  {
+   "id": "l:45",
+   "kind": "log",
+   "type": "note",
+   "node": "1.1",
+   "also": [
+    "1.6"
+   ],
+   "date": "2026-12-04",
+   "when": "2026-12-04T00:00",
+   "status": "done",
+   "plain": "Note: recipe K re-check, arithmetic CONFIRMED by two programs; all-observed P -2.21 and bright-star alarm rises behind the headline; K goes alone to a fresh confirmation (Codex 045), M2 separate.",
+   "why": "",
+   "explanation": "",
+   "technical": "recipe K re-check, arithmetic CONFIRMED by two programs; all-observed P -2.21 and bright-star alarm rises behind the headline; K goes alone to a fresh confirmation (Codex 045), M2 separate. research/DONNIE-AUDIT-020-2026-12-04.md.",
+   "ids": [
+    "Donnie 020"
+   ],
+   "links": [],
+   "superseded": false,
+   "by": "Claude",
+   "label": null
+  },
+  {
+   "id": "l:46",
+   "kind": "log",
+   "type": "build",
+   "node": "1.3",
+   "also": [],
+   "date": "2026-12-04",
+   "when": "2026-12-04T00:00",
+   "status": "done",
+   "plain": "Build: orbit-linked weak dips, add up sub-threshold dips at orbit-predicted times (extends T158).",
+   "why": "",
+   "explanation": "",
+   "technical": "orbit-linked weak dips, add up sub-threshold dips at orbit-predicted times (extends T158). Kepler-47 d: none of its six dips cleared 7 alone, together they stand out at the known times (mechanism only); blind use NOT TESTED: must predict a withheld visit. BUILD-QUEUE, after T192.",
+   "ids": [
+    "T193"
+   ],
+   "links": [],
+   "superseded": false,
+   "by": "Claude",
+   "label": null
+  },
+  {
+   "id": "l:51",
+   "kind": "log",
+   "type": "build",
+   "node": "3.3",
+   "also": [],
+   "date": "2026-12-03",
+   "when": "2026-12-03T00:00",
+   "status": "done",
+   "plain": "Build: pixel check, source localisation for every serious shortlisted dip (in/out difference pixels against the Gaia scene, injected losses at target and neighbours, ON TARGET / OFF TARGET / UNRESOLVED with an error); benchmark on design and synth",
+   "why": "",
+   "explanation": "",
+   "technical": "pixel check, source localisation for every serious shortlisted dip (in/out difference pixels against the Gaia scene, injected losses at target and neighbours, ON TARGET / OFF TARGET / UNRESOLVED with an error); benchmark on design and synthetic blends first; never fenced pixels. research/stage3/BUILD-QUEUE.md.",
+   "ids": [
+    "T191"
+   ],
+   "links": [],
+   "superseded": false,
+   "by": "Claude",
+   "label": null
+  },
+  {
+   "id": "l:52",
    "kind": "log",
    "type": "build",
    "node": "3.3",
@@ -573,7 +1206,7 @@
    "label": null
   },
   {
-   "id": "l:27",
+   "id": "l:36",
    "kind": "log",
    "type": "build",
    "node": "3.3",
@@ -584,7 +1217,7 @@
    "plain": "Build: the four open G2 leads got the full check: no planet candidate.",
    "why": "",
    "explanation": "",
-   "technical": "the four open G2 leads got the full check: no planet candidate. L2 is off target, L4 is the pair's own eclipse, L5 repeats every 15.14 days (likely another star) and L6 is an eclipse in a known system with two eclipsing pairs. Fixed words: EXPLAINED, EXPLAINED, OPEN, WEAKENED. L1 and L3 (fence B) and the G1 clues (fence A) stay sealed until the points in research/stage3/t180/SEALED-CLUES.md. Result: t180/RESULT-STEP2-2026-12-01.md.",
+   "technical": "the four open G2 leads got the full check: no planet candidate. L2 is off target, L4 is the pair's own eclipse, L5 repeats every 15.14 days (likely another star) and L6 is an eclipse in a known system with two eclipsing pairs. Fixed words: EXPLAINED, EXPLAINED, OPEN, WEAKENED. L1 and L3 (fence B) and the G1 clues (fence A) stay sealed until the points in research/stage3/t180/SEALED-CLUES.md. Result: t180/RESULT-STEP2-2026-12-01.md. 3 Dec 11:17 pm (Donnie 016, audit research/DONNIE-AUDIT-16-2026-12-03.md): L5 KILLED, off target: the neighbour TIC 151267227 dims (Claude's own difference images agree); the filed word OPEN stays as preregistered.",
    "ids": [
     "T180"
    ],
@@ -594,7 +1227,7 @@
    "label": null
   },
   {
-   "id": "l:29",
+   "id": "l:53",
    "kind": "log",
    "type": "build",
    "node": "3.3",
@@ -615,7 +1248,7 @@
    "label": null
   },
   {
-   "id": "l:30",
+   "id": "l:54",
    "kind": "log",
    "type": "build",
    "node": "3.3",
@@ -636,7 +1269,7 @@
    "label": null
   },
   {
-   "id": "l:0",
+   "id": "l:9",
    "kind": "log",
    "type": "codex job",
    "node": "2.1",
@@ -657,7 +1290,7 @@
    "label": null
   },
   {
-   "id": "l:4",
+   "id": "l:13",
    "kind": "log",
    "type": "build",
    "node": "1.1",
@@ -678,7 +1311,7 @@
    "label": null
   },
   {
-   "id": "l:6",
+   "id": "l:15",
    "kind": "log",
    "type": "fix",
    "node": "3.2",
@@ -699,7 +1332,7 @@
    "label": null
   },
   {
-   "id": "l:7",
+   "id": "l:16",
    "kind": "log",
    "type": "fix",
    "node": "4.3",
@@ -720,7 +1353,7 @@
    "label": null
   },
   {
-   "id": "l:8",
+   "id": "l:17",
    "kind": "log",
    "type": "codex job",
    "node": "1.5",
@@ -741,7 +1374,7 @@
    "label": null
   },
   {
-   "id": "l:9",
+   "id": "l:18",
    "kind": "log",
    "type": "build",
    "node": "1.5",
@@ -762,7 +1395,7 @@
    "label": null
   },
   {
-   "id": "l:13",
+   "id": "l:22",
    "kind": "log",
    "type": "note",
    "node": "1.5",
@@ -783,7 +1416,7 @@
    "label": null
   },
   {
-   "id": "l:32",
+   "id": "l:56",
    "kind": "log",
    "type": "codex job",
    "node": "1.6",
@@ -804,7 +1437,7 @@
    "label": null
   },
   {
-   "id": "l:33",
+   "id": "l:57",
    "kind": "log",
    "type": "codex job",
    "node": "2.1",
@@ -825,7 +1458,7 @@
    "label": null
   },
   {
-   "id": "l:34",
+   "id": "l:58",
    "kind": "log",
    "type": "note",
    "node": "1.5",
@@ -846,7 +1479,7 @@
    "label": null
   },
   {
-   "id": "l:35",
+   "id": "l:59",
    "kind": "log",
    "type": "note",
    "node": "1.6",
@@ -867,7 +1500,7 @@
    "label": null
   },
   {
-   "id": "l:37",
+   "id": "l:61",
    "kind": "log",
    "type": "codex job",
    "node": "1.3",
@@ -888,7 +1521,7 @@
    "label": null
   },
   {
-   "id": "l:39",
+   "id": "l:63",
    "kind": "log",
    "type": "fix",
    "node": "4.3",
@@ -909,7 +1542,7 @@
    "label": null
   },
   {
-   "id": "l:40",
+   "id": "l:64",
    "kind": "log",
    "type": "research",
    "node": "1.6",
@@ -930,7 +1563,7 @@
    "label": null
   },
   {
-   "id": "l:50",
+   "id": "l:74",
    "kind": "log",
    "type": "codex job",
    "node": "1.4",
@@ -951,7 +1584,7 @@
    "label": null
   },
   {
-   "id": "l:47",
+   "id": "l:71",
    "kind": "log",
    "type": "research",
    "node": "1.2",
@@ -972,7 +1605,7 @@
    "label": null
   },
   {
-   "id": "l:53",
+   "id": "l:77",
    "kind": "log",
    "type": "research",
    "node": "1.2",
@@ -993,7 +1626,7 @@
    "label": null
   },
   {
-   "id": "l:54",
+   "id": "l:78",
    "kind": "log",
    "type": "note",
    "node": "1.2",
@@ -1014,7 +1647,7 @@
    "label": null
   },
   {
-   "id": "l:56",
+   "id": "l:80",
    "kind": "log",
    "type": "research",
    "node": "1.3",
@@ -1035,7 +1668,7 @@
    "label": null
   },
   {
-   "id": "l:69",
+   "id": "l:93",
    "kind": "log",
    "type": "codex job",
    "node": "1.1",
@@ -1056,7 +1689,7 @@
    "label": null
   },
   {
-   "id": "l:71",
+   "id": "l:95",
    "kind": "log",
    "type": "codex job",
    "node": "1.3",
@@ -1077,7 +1710,7 @@
    "label": null
   },
   {
-   "id": "l:72",
+   "id": "l:96",
    "kind": "log",
    "type": "codex job",
    "node": "1.2",
@@ -1098,7 +1731,7 @@
    "label": null
   },
   {
-   "id": "l:77",
+   "id": "l:101",
    "kind": "log",
    "type": "note",
    "node": "1.1",
@@ -1402,7 +2035,7 @@
    "superseded": false
   },
   {
-   "id": "l:61",
+   "id": "l:85",
    "kind": "log",
    "type": "codex job",
    "node": "4.1",
@@ -1423,7 +2056,7 @@
    "label": null
   },
   {
-   "id": "l:62",
+   "id": "l:86",
    "kind": "log",
    "type": "build",
    "node": "4.1",
@@ -1446,7 +2079,7 @@
    "label": null
   },
   {
-   "id": "l:63",
+   "id": "l:87",
    "kind": "log",
    "type": "build",
    "node": "4.1",
@@ -1469,7 +2102,7 @@
    "label": null
   },
   {
-   "id": "l:64",
+   "id": "l:88",
    "kind": "log",
    "type": "codex job",
    "node": "4.1",
@@ -1490,7 +2123,7 @@
    "label": null
   },
   {
-   "id": "l:65",
+   "id": "l:89",
    "kind": "log",
    "type": "research",
    "node": "4.1",
@@ -1511,7 +2144,7 @@
    "label": null
   },
   {
-   "id": "l:66",
+   "id": "l:90",
    "kind": "log",
    "type": "codex job",
    "node": "1.2",
@@ -1532,7 +2165,7 @@
    "label": null
   },
   {
-   "id": "l:67",
+   "id": "l:91",
    "kind": "log",
    "type": "codex job",
    "node": "1.5",
@@ -1553,7 +2186,7 @@
    "label": null
   },
   {
-   "id": "l:68",
+   "id": "l:92",
    "kind": "log",
    "type": "codex job",
    "node": "1.1",
@@ -1577,7 +2210,7 @@
    "label": null
   },
   {
-   "id": "l:73",
+   "id": "l:97",
    "kind": "log",
    "type": "fix",
    "node": "1.2",
@@ -1598,7 +2231,7 @@
    "label": null
   },
   {
-   "id": "l:78",
+   "id": "l:102",
    "kind": "log",
    "type": "note",
    "node": "1.1",
@@ -1621,7 +2254,7 @@
    "label": null
   },
   {
-   "id": "l:82",
+   "id": "l:106",
    "kind": "log",
    "type": "codex job",
    "node": "4.1",
@@ -1644,7 +2277,7 @@
    "label": null
   },
   {
-   "id": "l:84",
+   "id": "l:108",
    "kind": "log",
    "type": "codex job",
    "node": "4.1",
@@ -1665,7 +2298,7 @@
    "label": null
   },
   {
-   "id": "l:85",
+   "id": "l:109",
    "kind": "log",
    "type": "codex job",
    "node": "4.4",
@@ -2688,7 +3321,7 @@
    "superseded": true
   },
   {
-   "id": "l:86",
+   "id": "l:110",
    "kind": "log",
    "type": "research",
    "node": "1.4",
@@ -2709,7 +3342,7 @@
    "label": null
   },
   {
-   "id": "l:91",
+   "id": "l:115",
    "kind": "log",
    "type": "build",
    "node": "1.6",
@@ -2730,7 +3363,7 @@
    "label": null
   },
   {
-   "id": "l:92",
+   "id": "l:116",
    "kind": "log",
    "type": "build",
    "node": "1.6",
@@ -2751,7 +3384,7 @@
    "label": null
   },
   {
-   "id": "l:104",
+   "id": "l:128",
    "kind": "log",
    "type": "codex job",
    "node": "1.1",
@@ -2774,7 +3407,7 @@
    "label": null
   },
   {
-   "id": "l:105",
+   "id": "l:129",
    "kind": "log",
    "type": "research",
    "node": "1.1",
@@ -2797,7 +3430,7 @@
    "label": null
   },
   {
-   "id": "l:106",
+   "id": "l:130",
    "kind": "log",
    "type": "codex job",
    "node": "1.1",
@@ -2820,7 +3453,7 @@
    "label": null
   },
   {
-   "id": "l:107",
+   "id": "l:131",
    "kind": "log",
    "type": "codex job",
    "node": "1.1",
@@ -2841,7 +3474,7 @@
    "label": null
   },
   {
-   "id": "l:108",
+   "id": "l:132",
    "kind": "log",
    "type": "codex job",
    "node": "1.2",
@@ -2866,7 +3499,7 @@
    "label": null
   },
   {
-   "id": "l:109",
+   "id": "l:133",
    "kind": "log",
    "type": "research",
    "node": "3.3",
@@ -2887,7 +3520,7 @@
    "label": null
   },
   {
-   "id": "l:3",
+   "id": "l:12",
    "kind": "log",
    "type": "build",
    "node": "1.5",
@@ -2908,7 +3541,7 @@
    "label": null
   },
   {
-   "id": "l:10",
+   "id": "l:19",
    "kind": "log",
    "type": "build",
    "node": "1.5",
@@ -2929,7 +3562,7 @@
    "label": null
   },
   {
-   "id": "l:79",
+   "id": "l:103",
    "kind": "log",
    "type": "codex job",
    "node": "4.1",
@@ -2950,7 +3583,7 @@
    "label": null
   },
   {
-   "id": "l:80",
+   "id": "l:104",
    "kind": "log",
    "type": "build",
    "node": "4.1",
@@ -3051,21 +3684,21 @@
    "date": "2026-11-13",
    "diary": null,
    "leaves": [
-    "l:109"
+    "l:133"
    ]
   },
   {
    "date": "2026-11-14",
    "diary": "field-notes/2026-11-14/",
    "leaves": [
-    "l:86",
-    "l:91",
-    "l:92",
-    "l:104",
-    "l:105",
-    "l:106",
-    "l:107",
-    "l:108",
+    "l:110",
+    "l:115",
+    "l:116",
+    "l:128",
+    "l:129",
+    "l:130",
+    "l:131",
+    "l:132",
     "d:2026-11-14-1530-codex-010-mask-timing",
     "d:2026-11-14-1605-drop-box-idea",
     "d:2026-11-14-1615-star-data-not-private",
@@ -3101,19 +3734,19 @@
    "date": "2026-11-15",
    "diary": null,
    "leaves": [
-    "l:61",
-    "l:62",
-    "l:63",
-    "l:64",
-    "l:65",
-    "l:66",
-    "l:67",
-    "l:68",
-    "l:73",
-    "l:78",
-    "l:82",
-    "l:84",
     "l:85",
+    "l:86",
+    "l:87",
+    "l:88",
+    "l:89",
+    "l:90",
+    "l:91",
+    "l:92",
+    "l:97",
+    "l:102",
+    "l:106",
+    "l:108",
+    "l:109",
     "d:2026-11-15-0002-codex-014-part2",
     "d:2026-11-15-0008-fix83-test-runner",
     "d:2026-11-15-0013-fix84-closed",
@@ -3128,16 +3761,16 @@
    "date": "2026-11-16",
    "diary": null,
    "leaves": [
-    "l:72",
-    "l:77"
+    "l:96",
+    "l:101"
    ]
   },
   {
    "date": "2026-11-17",
    "diary": null,
    "leaves": [
-    "l:69",
-    "l:71"
+    "l:93",
+    "l:95"
    ]
   },
   {
@@ -3149,17 +3782,17 @@
    "date": "2026-11-22",
    "diary": "field-notes/2026-11-22/",
    "leaves": [
-    "l:47",
-    "l:53",
-    "l:54",
-    "l:56"
+    "l:71",
+    "l:77",
+    "l:78",
+    "l:80"
    ]
   },
   {
    "date": "2026-11-23",
    "diary": "field-notes/2026-11-23/",
    "leaves": [
-    "l:50"
+    "l:74"
    ]
   },
   {
@@ -3171,29 +3804,29 @@
    "date": "2026-11-30",
    "diary": "field-notes/2026-11-30/",
    "leaves": [
-    "l:0",
-    "l:4",
-    "l:6",
-    "l:7",
-    "l:8",
     "l:9",
     "l:13",
-    "l:32",
-    "l:33",
-    "l:34",
-    "l:35",
-    "l:37",
-    "l:39",
-    "l:40"
+    "l:15",
+    "l:16",
+    "l:17",
+    "l:18",
+    "l:22",
+    "l:56",
+    "l:57",
+    "l:58",
+    "l:59",
+    "l:61",
+    "l:63",
+    "l:64"
    ]
   },
   {
    "date": "2026-12-01",
    "diary": "field-notes/2026-12-01/",
    "leaves": [
-    "l:27",
-    "l:29",
-    "l:30"
+    "l:36",
+    "l:53",
+    "l:54"
    ]
   },
   {
@@ -3205,8 +3838,67 @@
    "date": "2026-12-03",
    "diary": null,
    "leaves": [
-    "l:28"
+    "l:51",
+    "l:52"
    ]
+  },
+  {
+   "date": "2026-12-04",
+   "diary": null,
+   "leaves": [
+    "l:37",
+    "l:38",
+    "l:39",
+    "l:40",
+    "l:41",
+    "l:42",
+    "l:43",
+    "l:44",
+    "l:45",
+    "l:46"
+   ]
+  },
+  {
+   "date": "2026-12-05",
+   "diary": null,
+   "leaves": [
+    "l:8"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "diary": null,
+   "leaves": [
+    "l:48",
+    "l:49"
+   ]
+  },
+  {
+   "date": "2026-12-09",
+   "diary": null,
+   "leaves": [
+    "l:0",
+    "l:3",
+    "l:4",
+    "l:5",
+    "l:6",
+    "l:7",
+    "l:47",
+    "l:50"
+   ]
+  },
+  {
+   "date": "2026-12-10",
+   "diary": null,
+   "leaves": [
+    "l:1",
+    "l:2"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "diary": "field-notes/2026-12-14/",
+   "leaves": []
   }
  ],
  "phases": [
