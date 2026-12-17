@@ -189,3 +189,4 @@ abtsevich_zenodo | zenodo.org | RS-007 research; each logged in research/downloa
 - 17 Dec 2026 2:29 am: T156 bench of Census Petrova 1.2 (engine research/astra/scripts/059p12_engine in D:\second-sun-astra, built by research/stage3/census/p12/make_bench_engine.py; bg byzctl5lv; output data/astra/059p12; compare vs frozen 888). Ahmed's yes 2:27 am.
 - 17 Dec 2026 5:42 pm: Census 2 prefetch downloader, batches 170 down to 152 (MAST light curves, same as the chain, about 50 stars per batch, a few GB total), into data/census/lc; to speed up the Census (Ahmed).
 | 17 Dec 2026 6:07 pm | T156 bench of Census Petrova 1.3 (D:/second-sun-astra/data/astra/059p13/run.sh, serial for RAM) | local | no download | running |
+| 17 Dec 2026 9:36 pm | Census overnight watchdog (data/census/watchdog.sh, log data/census/watchdog.log) | local | no download | running until C2C_DONE |
