@@ -3,6 +3,7 @@ at every published period (TOI, KOI, Kepler EB, TESS EB; x1 and x2) and at the t
 +-0.4 x duration of the event's own phase. A dip >= 30% of the event depth over >= 10 points = the event repeats on that clock (eclipse or known transit).
 Also: depth class (>= 30,000 ppm = eclipse-sized). Private output data/survivors_fold_PRIVATE.csv."""
 import sys, re, pathlib, numpy as np, pandas as pd
+from astropy.io import fits
 sys.path[:0] = ['research/stage3/t201', 'research/stage3/t197', 'research/stage3/clocks', 'research/stage3/census']
 import seed2 as S, os
 PRE = os.environ.get("SURV", "survivors_rs2_g1"); POST = os.environ.get("SURVOUT", "survivors")
@@ -19,6 +20,17 @@ for _s in sorted({x for x in sv.set.astype(str) if x.startswith("c_census")}):
     if not (_EV / f"ev_{_s}.csv").exists():
         _sp.run([sys.executable, "-W", "ignore", "D:/second-sun/research/stage3/census/l11/dump_events.py"], cwd=_PIN, env={**os.environ, "SS_SET": _s}, capture_output=True)
 _E = pd.concat([pd.read_csv(f) for f in _g.glob(str(_EV / "ev_c_census*.csv"))], ignore_index=True) if _g.glob(str(_EV / "ev_c_census*.csv")) else None
+_RAD = {}
+def _radius(r):
+    if r.tic not in _RAD:
+        v = None
+        for f in sorted(lcdir(r).glob("*.fits"))[:3]:
+            try:
+                x = fits.getheader(f, 0).get("RADIUS")
+                if x not in (None, "") and float(x) > 0: v = float(x); break
+            except Exception: pass
+        _RAD[r.tic] = v
+    return _RAD[r.tic]
 def labels(r):
     lab = ""
     if _E is not None and str(r.set).startswith("c_census"):
@@ -29,6 +41,9 @@ def labels(r):
             if n >= 3: lab += f" | shared-time moment, {n} other stars (L11 demote)"
         else: lab += " | shared-time check NOT RUN (event not in dump)"
     if r.P < 7 and (0.15 < r.phase % 1 < 0.35 or 0.65 < r.phase % 1 < 0.85): lab += " | close-binary quadrature (L9 demote)"
+    R = _radius(r)   # L16 (17 Dec 2026): deeper than 3x what a 2-Jupiter-radius body could make on this star (TIC radius from the FITS header)
+    if R is None: lab += " | size check NOT RUN (no radius)"
+    elif r.depth > 3 * 1e6 * (0.2 / R) ** 2: lab += f" | deeper than any planet, R*={R:.2f} (L16 demote)"
     if _E is not None:   # L6 (17 Dec 2026): show what the tier-1 view hides - real-arm dips of any tier on the same star at a similar depth
         o = _E[(_E.tic == r.tic) & (_E.kind == "real") & (np.abs(_E.center - r.center) > 0.5) & (_E.depth_ppm > 0.5 * r.depth) & (_E.depth_ppm < 2 * r.depth)]
         if len(o): lab += f" | {len(o)} similar dips elsewhere on star, any tier (L6)"
