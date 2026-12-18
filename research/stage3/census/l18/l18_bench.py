@@ -4,6 +4,7 @@ L17 = at the bench's binary period; L18 = at the period measured from the star's
 import sys, glob, json, numpy as np
 sys.path[:0] = ['research/stage3/t201', 'research/stage3/t197', 'research/stage3/clocks', 'research/stage3/census', 'research/stage3/census/l18']
 from astropy.io import fits
+sys.path.insert(0, 'research/stage3/census_runner/pinned_p14'); import periodcheck_l18 as RF
 from l18_study import rep
 def light(c, s):
     ts, ys = [], []
@@ -30,6 +31,7 @@ def main():
             L[k] = light(*k)
             m = PC.measure(*L[k]) if len(L[k][0]) >= 200 else {}
             Pm[k] = m.get("P", np.nan) if m.get("ok", True) else np.nan
+            if Pm[k] == Pm[k]: Pm[k] = RF.refine(*L[k], Pm[k])
         t, y = L[k]
         if len(t) < 200: continue
         p = Pm[k]
@@ -42,6 +44,6 @@ def main():
         print(f"{lab}: lost {len(lost)} of {n} found plants ({len(lost)/n:.1%}); of top-tier {len(lt)} of {len(top)}; trials {[o[0] for o in lt][:20]}")
     both = [o for o in top if o[3] or o[4]]
     print(f"L17 or L18 on top tier: {len(both)} of {len(top)}")
-    json.dump(out, open("data/census/l18_bench_PRIVATE.json", "w"))
+    json.dump([[int(a), float(b), bool(c), bool(d), bool(e)] for a, b, c, d, e in out], open("data/census/l18_bench_PRIVATE.json", "w"))
 if __name__ == "__main__":
     main()

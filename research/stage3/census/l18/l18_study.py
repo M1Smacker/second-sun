@@ -7,6 +7,7 @@ Writes data/census/l18_study_PRIVATE.csv."""
 import sys, glob, pathlib, numpy as np, pandas as pd
 sys.path[:0] = ['research/stage3/t201', 'research/stage3/t197', 'research/stage3/clocks', 'research/stage3/census']
 from astropy.io import fits
+sys.path.insert(0, 'research/stage3/census_runner/pinned_p14'); import periodcheck_l18 as RF
 def light(tic):
     ts, ys = [], []
     for f in sorted(glob.glob(f"data/census/lc/{tic}/*.fits")):
@@ -42,6 +43,7 @@ def main():
         L[tic] = light(int(tic))
         if L[tic] is None: continue
         m = PC.measure(*L[tic]); Pm[tic] = m["P"] if m.get("ok", True) and "P" in m else np.nan
+        if Pm[tic] == Pm[tic]: Pm[tic] = RF.refine(*L[tic], Pm[tic])
     R = []
     for r in T.itertuples():
         x = L.get(r.tic)
@@ -54,7 +56,7 @@ def main():
     R = pd.DataFrame(R, columns="tic b kind center depth P_clock P_light f17 s17 f18 s18".split())
     R["c17"] = (R.f17 >= 0.5) & (R.s17 >= 8); R["c18"] = (R.f18 >= 0.5) & (R.s18 >= 8)
     R["mismatch"] = (np.abs(R.P_light / R.P_clock - 1) > 0.01)
-    R.to_csv("data/census/l18_study_PRIVATE.csv", index=False)
+    R.to_csv("data/census/l18r_study_PRIVATE.csv", index=False)
     for k in ("real", "flip"):
         s = R[R.kind == k]
         print(f"{k}: {len(s)} tier-1 | clock vs light period differ >1%: {s.mismatch.sum()} | L17 catches {s.c17.sum()} | L18 catches {s.c18.sum()} | L18 only {(s.c18 & ~s.c17).sum()} | either {(s.c17 | s.c18).sum()}")
