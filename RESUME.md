@@ -10,6 +10,13 @@
 - Donnie 065 written: D:\second-sun-donnie\inbox\065-neural-network-system-architecture-research.md (research only; logs, Ahmed's screens, improvement loop, safeguards, ranked ideas; report outbox/065-NEURAL-NETWORK-SYSTEM-PLAN-REPORT.md). Plan file amended with the decisions (research/stage3/t196/OWL-PLAN-2026-12-15.md); Tree updated (T196, FIX 140, 141); tree_check PASSED.
 - Census: batches to 144 done (143: 15 real tier-1, 0 upside-down; 144: 4 real, 0 upside-down). Chain is in batch 144's survivor lookup step; catalogue servers return HTTPError, so lookups are slow and marked INCOMPLETE. Not stuck (ephem_match process using CPU).
 
+## LATEST (18 Dec 2026, 4:31 am): Census 2 DONE; network v1; Petrova 1.4 bench engine built
+- Census 2 finished (C2C_DONE ~4:05 am, 0 errors; watchdog ended). b158-170 lead check in LEADS-B151-157-CHECK-2026-12-18.md: 453062738 closed (eccentric secondary, real P 12.206 d), 142460505 OPEN (weak S7 dip), 142425464 and 144882339 OPEN. Literature servers still ReadTimeout.
+- L18 rerun with refine: study real 229/374 vs upside-down 0/65 (set now includes b154-155). Bench rerun pid 40223 (data/census/l18r_bench.txt). L19 study real 174/0 (20 beyond L17/L18); bench pid 40672 (data/census/l19_bench.txt, approximate mask).
+- Network v1 (V0-RESULT file, v1 section): real tier-1 67% vs upside-down 17% rejected at 95% plants kept; weak on steps/ramps and shallow plants.
+- Petrova 1.4 bench engine built: D:\second-sun-astra\research\astra\scripts\059p14_engine (from 059p12 + p12->p14 diffs + periodcheck_l18.py, opts c6,p1,dg,qd,rp,lp). Folder tree copy to data/astra/059p14 running (bg b7ln0tia5), then run.sh (sed from 059p13). Start the bench once L18 bench rerun confirms (needs a jobs.md line).
+- Next after bench: rerun Census 2 batches 101-152 on 1.4 (plan step 2), Census 2 verdict note.
+
 ## LATEST (18 Dec 2026, 3:45 am): neural network v0 works; L18 adopted; 144882339 reopened
 - Neural network event judge v0 (research/stage3/t196/V0-RESULT-2026-12-18.md): set v0 24,187 windows (data/t196), AUC 0.970/0.958 on held-out stars, 264 of 360 real tier-1 rejected at 95% plants kept (dev only, synthetic plants). Next: v1 with limb-darkened plants and harder negatives, then T156 gate.
 - L18 ADOPTED (Ahmed 3:40 am question round): first test real 230/364 vs upside-down 0/62, bench top tier 8 of 551. Petrova 1.4 draft research/stage3/census_runner/pinned_p14 (switch lp, periodcheck_l18.py with refine()). Refinement added after TIC 144882339 test, so study and bench RERUN with refine (pids 40222/40223, out data/census/l18r_study.txt, l18r_bench.txt). If they hold: make bench engine for p14 (copy p13/make_bench_engine.py), run bench, switch Census reruns to 1.4.
