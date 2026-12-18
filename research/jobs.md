@@ -191,3 +191,4 @@ abtsevich_zenodo | zenodo.org | RS-007 research; each logged in research/downloa
 | 17 Dec 2026 6:07 pm | T156 bench of Census Petrova 1.3 (D:/second-sun-astra/data/astra/059p13/run.sh, serial for RAM) | local | no download | running |
 | 17 Dec 2026 9:36 pm | Census overnight watchdog (data/census/watchdog.sh, log data/census/watchdog.log) | local | no download | running until C2C_DONE |
 | 18 Dec 2026 1:53 am | pandas into .venv-rocm (PyPI, about 12 MB) for the neural network training | D:\second-sun\.venv-rocm |
+| 18 Dec 2026 4:40 am | T156 bench of Petrova 1.4 (059p14, 1.3 + L17 + L18), D:\second-sun-astra\data\astra\059p14\run.sh | local | no download | running, ends with P14_BENCH_DONE |
