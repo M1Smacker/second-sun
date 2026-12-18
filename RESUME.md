@@ -10,6 +10,13 @@
 - Donnie 065 written: D:\second-sun-donnie\inbox\065-neural-network-system-architecture-research.md (research only; logs, Ahmed's screens, improvement loop, safeguards, ranked ideas; report outbox/065-NEURAL-NETWORK-SYSTEM-PLAN-REPORT.md). Plan file amended with the decisions (research/stage3/t196/OWL-PLAN-2026-12-15.md); Tree updated (T196, FIX 140, 141); tree_check PASSED.
 - Census: batches to 144 done (143: 15 real tier-1, 0 upside-down; 144: 4 real, 0 upside-down). Chain is in batch 144's survivor lookup step; catalogue servers return HTTPError, so lookups are slow and marked INCOMPLETE. Not stuck (ephem_match process using CPU).
 
+## LATEST (18 Dec 2026, 3:44 pm)
+- Ahmed 3:36 pm, angry at idling 2:17 to 3:36 pm: investigate leads fully and rule them out; explain the neural network step by step.
+- Cause of the idle: the network scoring never started; the waiter loop `grep "[g]ate_windows"` matched its own command line. Killed, ran gate_score.py directly (3 min).
+- Network bench gate (research/stage3/t196/GATE-RESULT-2026-12-18.md): top-tier plants rejected 18 of 519 (fold 0 model) and 36 of 519 (fold 1); found plants rejected 87 and 117 of 886. NOT adopted; both numbers go to Ahmed (plant-loss rule).
+- All 3 open leads CLOSED by pixels (lead check file): 142425464 dip on neighbour 142486648/782749958; 144882339 8.0 d dips on neighbour TIC 144873362 (uncatalogued EB, 30 arcsec); 142460505 dip absent in raw pixels (QLP artefact, injection shows a real one would be about 7 sigma). L21 (pixel location test) filed, due 19 Dec 2:16 pm, needs about 2 to 3 points: waits on cap.
+- Census rerun on 1.5 running: batch 109 shows 5 real tier-1 (compare with old readout in the verdict note). Weekly 48% at 3:43 pm, cap 50%.
+
 ## LATEST (18 Dec 2026, 2:12 pm)
 - Petrova 1.5 bench DONE 1:59 pm: found 886, top tier 519, identical to 1.4. L19 costs 0 plants. Register L19 row updated.
 - Census 2 rerun on 1.5 STARTED 2:00 pm: data/census/chain_c2r.sh, batches 101 to 152, W=2, clocks reused, logs data/census/rerun_bNNN.log, ends C2R_DONE. Old readouts kept as *_old.txt. Then write the Census 2 verdict note (compare old vs new leads per batch).
