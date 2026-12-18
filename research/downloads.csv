@@ -2487,3 +2487,4 @@ s039\cbp-archive\pscomppars_cb_flag.csv,RS-039 A4 bench realism: test-planet siz
 2026-12-16 21:26,TESScut 11x11 cutout Sector 84 TIC 418306523,https://mast.stsci.edu/tesscut,27000000,data/census/open5_px,pixel check of open Census lead,census2
 2026-12-16 21:14,PyTorch 2.11.0+rocm7.13.0 and ROCm SDK wheels for RX 6800 XT,https://repo.amd.com/rocm/whl/gfx103X-all/,4190000000,.venv-rocm (cache data/rocm_pip),neural network for Petrova step 1 GPU setup,t196
 2026-12-17,TESScut S17 11x11 TIC 201521488,MAST TESScut,~10 MB,data/tesscut_201521488,pixel check of lead
+18 Dec 2026,TESScut,MAST,TIC 142425464 sector 7 15x15 cutout,4.9 MB,data/leadpix_142425464
