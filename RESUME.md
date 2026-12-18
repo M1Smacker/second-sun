@@ -10,6 +10,12 @@
 - Donnie 065 written: D:\second-sun-donnie\inbox\065-neural-network-system-architecture-research.md (research only; logs, Ahmed's screens, improvement loop, safeguards, ranked ideas; report outbox/065-NEURAL-NETWORK-SYSTEM-PLAN-REPORT.md). Plan file amended with the decisions (research/stage3/t196/OWL-PLAN-2026-12-15.md); Tree updated (T196, FIX 140, 141); tree_check PASSED.
 - Census: batches to 144 done (143: 15 real tier-1, 0 upside-down; 144: 4 real, 0 upside-down). Chain is in batch 144's survivor lookup step; catalogue servers return HTTPError, so lookups are slow and marked INCOMPLETE. Not stuck (ephem_match process using CPU).
 
+## LATEST (18 Dec 2026, 3:45 am): neural network v0 works; L18 adopted; 144882339 reopened
+- Neural network event judge v0 (research/stage3/t196/V0-RESULT-2026-12-18.md): set v0 24,187 windows (data/t196), AUC 0.970/0.958 on held-out stars, 264 of 360 real tier-1 rejected at 95% plants kept (dev only, synthetic plants). Next: v1 with limb-darkened plants and harder negatives, then T156 gate.
+- L18 ADOPTED (Ahmed 3:40 am question round): first test real 230/364 vs upside-down 0/62, bench top tier 8 of 551. Petrova 1.4 draft research/stage3/census_runner/pinned_p14 (switch lp, periodcheck_l18.py with refine()). Refinement added after TIC 144882339 test, so study and bench RERUN with refine (pids 40222/40223, out data/census/l18r_study.txt, l18r_bench.txt). If they hold: make bench engine for p14 (copy p13/make_bench_engine.py), run bench, switch Census reruns to 1.4.
+- 144882339 reopened: clock 7.047 d right; second dip series every 8.0 d, 17,000 ppm (not a planet: 3.3 Rjup); L19 filed (second binary search). FIX 143 DONE (lead_check refuses untrusted periods).
+- Open: 142425464 (literature servers ReadTimeout), L19 test, Census at batch 169-170.
+
 ## LATEST (18 Dec 2026, 1:46 am): Ahmed "Start the neural network work", lead check b151-157, L18 testing
 - Ahmed 1:35 am: "Why ain't u doing anything rn. Do something. Start the neural network work". Cap stays 45% (meter 40% at 1:35 am).
 - Census: on Petrova 1.3 confirmed (b155 run folder _pinned_p13_fix113_l16_l9_l17), batch 157 at 1:30 am, about 1 batch/hour, 0 errors. 1:31 am I killed my own hung triage lit step (pid 34035, catalogue servers timing out); lock cleared.
