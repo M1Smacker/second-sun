@@ -13,7 +13,7 @@
 ## LATEST 18 Dec 2026, 9:30 am
 - Petrova 1.4 bench DONE (059p14): found 886 of 1,986 (same as 1.2 and 1.3), top tier 519 (1.3: 527, 1.2: 551). L18 cost exactly the 8 top-tier plants the study predicted. Physical plants: top tier 450 (1.3: 457).
 - Petrova 1.5 built: research/stage3/census_runner/pinned_p15 = 1.4 + L19 (second_periods() in stage2_search.py, switch 'sb'); PINNED-HASH-pinned_p15.txt. Bench engine 059p15_engine built by research/stage3/census/p13/make_bench_engine_p15.py; run script D:/second-sun-astra/data/astra/059p15/run.sh (ends P15_BENCH_DONE). Unit test on TIC 144882339: L19 gives 4.567 d, same as the study (the study never found the 8.0 d series either: L19 does NOT catch its own motivating case; its 20 extra real catches are on other stars). 1.5 now uses the clock widths from chain_targets like the study, falls back to measured widths on the bench. Bench started 9:39 am.
-- Next: 1.5 bench, expect top tier 519 (L19 bench cost 0); then rerun Census 2 b101-152 on pinned_p15.
+- Next: 1.5 bench (restarted 9:50 am after a missing-folder crash), expect top tier 519; then `nohup bash data/census/chain_c2r.sh > data/census/chain_c2r.log` (rerun b101-152 on pinned_p15, old readouts kept as _old; run_batch.sh now picks the run folder of the current pin and REUSE_CLOCKS=1 keeps clocks).
 
 ## LATEST 18 Dec 2026, 6:00 am
 - L19 (second-binary repeat rule) bench: 0 of 886 found plants lost, 0 of 551 top tier (data/census/l19_bench.txt). Study: 20 extra real tier-1 caught, 0 upside-down. ADOPTED for Petrova 1.5 (no plant cost, no yes needed).
