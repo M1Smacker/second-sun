@@ -10,6 +10,13 @@
 - Donnie 065 written: D:\second-sun-donnie\inbox\065-neural-network-system-architecture-research.md (research only; logs, Ahmed's screens, improvement loop, safeguards, ranked ideas; report outbox/065-NEURAL-NETWORK-SYSTEM-PLAN-REPORT.md). Plan file amended with the decisions (research/stage3/t196/OWL-PLAN-2026-12-15.md); Tree updated (T196, FIX 140, 141); tree_check PASSED.
 - Census: batches to 144 done (143: 15 real tier-1, 0 upside-down; 144: 4 real, 0 upside-down). Chain is in batch 144's survivor lookup step; catalogue servers return HTTPError, so lookups are slow and marked INCOMPLETE. Not stuck (ephem_match process using CPU).
 
+## LATEST (18 Dec 2026, 2:12 pm)
+- Petrova 1.5 bench DONE 1:59 pm: found 886, top tier 519, identical to 1.4. L19 costs 0 plants. Register L19 row updated.
+- Census 2 rerun on 1.5 STARTED 2:00 pm: data/census/chain_c2r.sh, batches 101 to 152, W=2, clocks reused, logs data/census/rerun_bNNN.log, ends C2R_DONE. Old readouts kept as *_old.txt. Then write the Census 2 verdict note (compare old vs new leads per batch).
+- Network gate: windows built (886 plants, 0 missing clock T0); gate_score.py (.venv-rocm) training both folds, result to data/t196/gate_p14_result.json; waiter b33pes8sv. Report bench top-tier plants rejected at the 95%-kept threshold.
+- Open leads 142425464, 142460505, 144882339: SIMBAD reference lists still NOT checked (server unreachable).
+- Weekly 46% at 2:01 pm, cap 50%.
+
 ## LATEST 18 Dec 2026, 11:57 am (Ahmed: cap now 50%)
 - 1.5 bench was running its 4 parts one after another (19% after 1.5 h); 11:17 am killed my run.sh parent, kept slot 0 (pid 328) and started g2-1, g2-2, g3 in parallel (data/astra/059p15/run_par.sh, appends to run.log, ends P15_BENCH_DONE). Waiter bv5xox5ny.
 - Open leads: VizieR works at Harvard (SIMBAD does not, Harvard or CDS). 142425464 = VSX EA 11.9955 d (= our clock), dip unexplained; 144882339 Gaia 5.285 d = 3/4 of clock (alias); 142460505 in no catalogue. Note in LEADS-B151-157-CHECK.

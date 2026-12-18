@@ -193,3 +193,5 @@ abtsevich_zenodo | zenodo.org | RS-007 research; each logged in research/downloa
 | 18 Dec 2026 1:53 am | pandas into .venv-rocm (PyPI, about 12 MB) for the neural network training | D:\second-sun\.venv-rocm |
 | 18 Dec 2026 4:40 am | T156 bench of Petrova 1.4 (059p14, 1.3 + L17 + L18), D:\second-sun-astra\data\astra\059p14\run.sh | local | no download | running, ends with P14_BENCH_DONE |
 - 18 Dec 2026, 9:39 am: Petrova 1.5 T156 bench (1.4 + L19), D:/second-sun-astra/data/astra/059p15, run.sh ends P15_BENCH_DONE. Machine time only, a few hours. Expect top tier 519.
+- 18 Dec 2026, 2:00 pm: 1.5 bench DONE 1:59 pm: found 886, top tier 519, identical to 1.4 (L19 cost 0 plants).
+- 18 Dec 2026, 2:00 pm: Census 2 rerun on Petrova 1.5, batches 101 to 152 (data/census/chain_c2r.sh, log chain_c2r.log, per batch rerun_bNNN.log), W=2, clocks reused. Ends C2R_DONE. Machine time only.
