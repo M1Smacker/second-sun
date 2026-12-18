@@ -10,6 +10,13 @@
 - Donnie 065 written: D:\second-sun-donnie\inbox\065-neural-network-system-architecture-research.md (research only; logs, Ahmed's screens, improvement loop, safeguards, ranked ideas; report outbox/065-NEURAL-NETWORK-SYSTEM-PLAN-REPORT.md). Plan file amended with the decisions (research/stage3/t196/OWL-PLAN-2026-12-15.md); Tree updated (T196, FIX 140, 141); tree_check PASSED.
 - Census: batches to 144 done (143: 15 real tier-1, 0 upside-down; 144: 4 real, 0 upside-down). Chain is in batch 144's survivor lookup step; catalogue servers return HTTPError, so lookups are slow and marked INCOMPLETE. Not stuck (ephem_match process using CPU).
 
+## LATEST (18 Dec 2026, 3:55 pm)
+- Ahmed 3:51 pm asked for a plan for more cap (L21 built and tested), latest P, my take; and to save the waiter lesson myself. Plan given, waiting for his cap number (58% whole plan, 55% pixel check only).
+- Plan: T207 pixel check build (3 pts), tests on made-up cutouts and 5 known answers (1), real vs upside-down on Census 2 tier-1 (2), Petrova 1.6 plus bench plus census rerun (1), network retrain to separate real from upside-down (2).
+- P: not measured since 1.0 (48.4); bench top tier 551 (1.2) to 519 (1.5); estimate 45 to 47, NOT measured.
+- Lesson saved: research/mistakes.md 2026-12-18, auditor skill section 6, memory feedback_waiters_and_silent_failures.md, sync_kit run. T207 on Tree and BUILD-QUEUE; tree check passes.
+- Rerun batches 109 and 111 checked: no open lead. Census rerun running (batch 112 of 152).
+
 ## LATEST (18 Dec 2026, 3:44 pm)
 - Ahmed 3:36 pm, angry at idling 2:17 to 3:36 pm: investigate leads fully and rule them out; explain the neural network step by step.
 - Cause of the idle: the network scoring never started; the waiter loop `grep "[g]ate_windows"` matched its own command line. Killed, ran gate_score.py directly (3 min).
