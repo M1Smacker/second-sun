@@ -10,6 +10,13 @@
 - Donnie 065 written: D:\second-sun-donnie\inbox\065-neural-network-system-architecture-research.md (research only; logs, Ahmed's screens, improvement loop, safeguards, ranked ideas; report outbox/065-NEURAL-NETWORK-SYSTEM-PLAN-REPORT.md). Plan file amended with the decisions (research/stage3/t196/OWL-PLAN-2026-12-15.md); Tree updated (T196, FIX 140, 141); tree_check PASSED.
 - Census: batches to 144 done (143: 15 real tier-1, 0 upside-down; 144: 4 real, 0 upside-down). Chain is in batch 144's survivor lookup step; catalogue servers return HTTPError, so lookups are slow and marked INCOMPLETE. Not stuck (ephem_match process using CPU).
 
+## LATEST 18 Dec 2026, 11:57 am (Ahmed: cap now 50%)
+- 1.5 bench was running its 4 parts one after another (19% after 1.5 h); 11:17 am killed my run.sh parent, kept slot 0 (pid 328) and started g2-1, g2-2, g3 in parallel (data/astra/059p15/run_par.sh, appends to run.log, ends P15_BENCH_DONE). Waiter bv5xox5ny.
+- Open leads: VizieR works at Harvard (SIMBAD does not, Harvard or CDS). 142425464 = VSX EA 11.9955 d (= our clock), dip unexplained; 144882339 Gaia 5.285 d = 3/4 of clock (alias); 142460505 in no catalogue. Note in LEADS-B151-157-CHECK.
+- L20 (event-spacing repeat) TESTED and REJECTED in three forms (register): all-years 5 vs 1; 30-day 18 vs 1 but flawed; fixed L20c 28 of 379 real vs 6 of 65 upside-down extra.
+- Network T156 gate: research/stage3/t196/gate_windows.py building data/t196/gate_p14.npz (slow: measures T0 per bench star), then gate_score.py with .venv-rocm.
+- Next: gate score; 1.5 bench result; then bash data/census/chain_c2r.sh (rerun b101-152 on pinned_p15).
+
 ## LATEST 18 Dec 2026, 9:30 am
 - Petrova 1.4 bench DONE (059p14): found 886 of 1,986 (same as 1.2 and 1.3), top tier 519 (1.3: 527, 1.2: 551). L18 cost exactly the 8 top-tier plants the study predicted. Physical plants: top tier 450 (1.3: 457).
 - Petrova 1.5 built: research/stage3/census_runner/pinned_p15 = 1.4 + L19 (second_periods() in stage2_search.py, switch 'sb'); PINNED-HASH-pinned_p15.txt. Bench engine 059p15_engine built by research/stage3/census/p13/make_bench_engine_p15.py; run script D:/second-sun-astra/data/astra/059p15/run.sh (ends P15_BENCH_DONE). Unit test on TIC 144882339: L19 gives 4.567 d, same as the study (the study never found the 8.0 d series either: L19 does NOT catch its own motivating case; its 20 extra real catches are on other stars). 1.5 now uses the clock widths from chain_targets like the study, falls back to measured widths on the bench. Bench started 9:39 am.
