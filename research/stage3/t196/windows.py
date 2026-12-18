@@ -32,10 +32,19 @@ def load(fn, product):
     return t[ok], y[ok] / np.nanmedian(y[ok]), cad
 
 
-def plant(t, y, tc, depth_ppm, dur_h, ingress_frac=0.15):
-    """Planet-like dip put into the RAW normalised flux (before any binning, mask or detrending): trapezoid, depth as a fraction of the flux."""
-    T = dur_h / 24; ti = ingress_frac * T; a = np.abs(t - tc)
+def plant(t, y, tc, depth_ppm, dur_h, ingress_frac=0.15, shape="trap", u=0.0):
+    """Something put into the RAW normalised flux (before any binning, mask or detrending).
+    shape "trap": planet dip (trapezoid; u > 0 adds a limb-darkened round bottom, v1); "step": flux drops by depth at tc and stays;
+    "ramp": linear fall of depth over dur_h ending at tc, then flat (negatives, v1, plan rule 4)."""
+    T = dur_h / 24; a = np.abs(t - tc)
+    if shape == "step":
+        return y * (1 - 1e-6 * depth_ppm * (t >= tc))
+    if shape == "ramp":
+        return y * (1 - 1e-6 * depth_ppm * np.clip((t - (tc - T)) / T, 0, 1))
+    ti = ingress_frac * T
     s = np.clip((T / 2 - a) / ti, 0, 1)
+    if u > 0:
+        r = np.clip(a / (T / 2), 0, 1); s = s * (1 - u * (1 - np.sqrt(1 - r ** 2))) / (1 - u / 3)
     return y * (1 - 1e-6 * depth_ppm * s)
 
 
