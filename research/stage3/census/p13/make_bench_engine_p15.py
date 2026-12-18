@@ -45,3 +45,8 @@ D = pathlib.Path(r"D:\second-sun-astra\data\astra")
 shutil.copy2(D / "059p12" / "chosen.json", D / "059p15" / "chosen.json")
 shutil.copytree(D / "059p12" / "records", D / "059p15" / "records")
 print("built", DST, "hashed", names)
+# 18 Dec 2026, 9:50 am: the generator asserts its output folders exist ("Output folders must be pre-created"). The first 1.5 start failed on this.
+# Copy the empty folder tree from the 1.4 bench (folders only, no files) before running run.sh.
+for d in (D / "059p14").rglob("*"):
+    if d.is_dir() and "records" not in d.parts and "numba-cache" not in d.parts:
+        (D / "059p15" / d.relative_to(D / "059p14")).mkdir(parents=True, exist_ok=True)
