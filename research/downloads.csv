@@ -2489,3 +2489,4 @@ s039\cbp-archive\pscomppars_cb_flag.csv,RS-039 A4 bench realism: test-planet siz
 2026-12-17,TESScut S17 11x11 TIC 201521488,MAST TESScut,~10 MB,data/tesscut_201521488,pixel check of lead
 18 Dec 2026,TESScut,MAST,TIC 142425464 sector 7 15x15 cutout,4.9 MB,data/leadpix_142425464
 18 Dec 2026,TESScut,MAST,TIC 142460505 sector 7 15x15 cutout,about 5 MB,data/leadpix_142460505
+18 Dec 2026,TESScut,MAST,TIC 144882339 sector 12 15x15 cutout,about 5 MB,data/leadpix_144882339
