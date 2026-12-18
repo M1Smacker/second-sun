@@ -10,6 +10,11 @@
 - Donnie 065 written: D:\second-sun-donnie\inbox\065-neural-network-system-architecture-research.md (research only; logs, Ahmed's screens, improvement loop, safeguards, ranked ideas; report outbox/065-NEURAL-NETWORK-SYSTEM-PLAN-REPORT.md). Plan file amended with the decisions (research/stage3/t196/OWL-PLAN-2026-12-15.md); Tree updated (T196, FIX 140, 141); tree_check PASSED.
 - Census: batches to 144 done (143: 15 real tier-1, 0 upside-down; 144: 4 real, 0 upside-down). Chain is in batch 144's survivor lookup step; catalogue servers return HTTPError, so lookups are slow and marked INCOMPLETE. Not stuck (ephem_match process using CPU).
 
+## LATEST 18 Dec 2026, 6:00 am
+- L19 (second-binary repeat rule) bench: 0 of 886 found plants lost, 0 of 551 top tier (data/census/l19_bench.txt). Study: 20 extra real tier-1 caught, 0 upside-down. ADOPTED for Petrova 1.5 (no plant cost, no yes needed).
+- Petrova 1.4 bench (L18) still running since 4:40 am in D:/second-sun-astra/data/astra/059p14, on gen-g2-0 at 6:00 am (slower than 1.3: light-period search per star). Waiter b613we268.
+- Next: read 1.4 bench; build 1.5 = 1.4 + L19, bench it; then rerun Census 2 b101-152 on the final version. Weekly 43% of 45% cap.
+
 ## LATEST (18 Dec 2026, 4:31 am): Census 2 DONE; network v1; Petrova 1.4 bench engine built
 - Census 2 finished (C2C_DONE ~4:05 am, 0 errors; watchdog ended). b158-170 lead check in LEADS-B151-157-CHECK-2026-12-18.md: 453062738 closed (eccentric secondary, real P 12.206 d), 142460505 OPEN (weak S7 dip), 142425464 and 144882339 OPEN. Literature servers still ReadTimeout.
 - L18 rerun with refine: study real 229/374 vs upside-down 0/65 (set now includes b154-155). Bench rerun pid 40223 (data/census/l18r_bench.txt). L19 study real 174/0 (20 beyond L17/L18); bench pid 40672 (data/census/l19_bench.txt, approximate mask).
