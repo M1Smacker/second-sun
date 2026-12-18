@@ -5,7 +5,7 @@ One window per event: 4 days centred on the dip, 30-minute bins (192 bins), chan
   2 eclipse phase distance: distance of the bin centre to the nearest primary or secondary eclipse of the clock (in days, clipped at 2)
 Empty bins: flux 0, coverage 0. Light: the event's own sector and product file from data/census/lc/<tic>.
 Usage (test): windows.py TIC CENTER SECTOR PRODUCT KIND"""
-import glob, sys, numpy as np
+import glob, sys, functools, numpy as np
 from astropy.io import fits
 
 HALF, NB = 2.0, 192
@@ -21,6 +21,7 @@ def pick(tic, sector, product):
     return (L or o or [None])[0]
 
 
+@functools.lru_cache(maxsize=64)
 def load(fn, product):
     with fits.open(fn) as h:
         d = h[1].data; cn = d.columns.names; t = np.asarray(d["TIME"], float); q = np.asarray(d["QUALITY"])
@@ -31,13 +32,23 @@ def load(fn, product):
     return t[ok], y[ok] / np.nanmedian(y[ok]), cad
 
 
-def cut(tic, center, sector, product, kind, P=None, T0=None, phs=0.5):
+def plant(t, y, tc, depth_ppm, dur_h, ingress_frac=0.15):
+    """Planet-like dip put into the RAW normalised flux (before any binning, mask or detrending): trapezoid, depth as a fraction of the flux."""
+    T = dur_h / 24; ti = ingress_frac * T; a = np.abs(t - tc)
+    s = np.clip((T / 2 - a) / ti, 0, 1)
+    return y * (1 - 1e-6 * depth_ppm * s)
+
+
+def cut(tic, center, sector, product, kind, P=None, T0=None, phs=0.5, inj=None):
+    """inj = (tc, depth_ppm, dur_h): plant a dip in the raw light first (positives); the window is then centred on `center`."""
     fn = pick(tic, sector, product)
     if fn is None:
         return None
-    t, y, cad = load(fn, product)
+    t, y, cad = load(fn, product); y = y.copy()
     if kind == "flip":
         y = 2 - y
+    if inj is not None:  # planted after the flip: a planet dip in both arms (as the T156 bench plants both signs)
+        y = plant(t, y, *inj)
     x = t - center; m = np.abs(x) < HALF
     i = np.digitize(x[m], EDGES) - 1
     flux = np.zeros(NB); cov = np.zeros(NB)
