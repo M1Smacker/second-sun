@@ -220,6 +220,23 @@ def light_periods(tic, t, y):
     return _LP[tic]
 
 
+_EPH = None
+def _clock_eph(tic):
+    """L19: the clock's P, T0, primary and secondary widths and secondary phase from the set's targets table, or None when the table lacks them."""
+    global _EPH
+    if _EPH is None:
+        tg = pd.read_csv(DS.TARGETS, comment="#"); _EPH = {}
+        if all(c in tg.columns for c in ("P", "T0", "wp")):
+            for q in tg.itertuples():
+                try:
+                    P, T0, wp = float(q.P), float(q.T0), float(q.wp)
+                    ws = float(getattr(q, "ws", np.nan)); phs = float(getattr(q, "phs", np.nan))
+                    if P > 0 and T0 == T0 and wp == wp: _EPH.setdefault(int(q.tic), (P, T0, wp, ws if ws == ws else wp, phs if phs == phs else 0.5))
+                except (TypeError, ValueError):
+                    pass
+    return _EPH.get(int(tic))
+
+
 _SP = {}
 
 
@@ -231,10 +248,14 @@ def second_periods(tic, t, y):
         import periodcheck_l18 as PC
         out = []
         try:
-            cp = clock_periods(tic); m = PC.measure(t, y, pcat=cp[0]) if cp else PC.measure(t, y)
-            P, T0, w = float(m["P"]), float(m["T0"]), float(m["dur"])
-            ph = ((t - T0) / P) % 1; d1 = np.abs((ph + 0.5) % 1 - 0.5) * P; d2 = np.abs(ph - 0.5) * P
-            keep = (d1 > 0.75 * w) & (d2 > 0.75 * w)
+            cp = clock_periods(tic); k = _clock_eph(tic)
+            if k is not None:   # census: the clock's own ephemeris and widths (same as l19_study.py, which gave 174 real vs 0 upside-down)
+                P, T0, wp, ws, phs = k
+            else:               # no clock widths (bench tables): measure them (same as l19_bench.py)
+                m = PC.measure(t, y, pcat=cp[0]) if cp else PC.measure(t, y)
+                P, T0, wp = float(m["P"]), float(m["T0"]), float(m["dur"]); ws, phs = wp, 0.5
+            ph = ((t - T0) / P) % 1; d1 = np.abs((ph + 0.5) % 1 - 0.5) * P; d2 = np.abs(((ph - phs) + 0.5) % 1 - 0.5) * P
+            keep = (d1 > 0.75 * wp) & (d2 > 0.75 * ws)
             if len(t) >= 500 and keep.sum() >= 500:
                 q = PC.measure(t[keep], y[keep]); p2 = float(q["P"]) if q.get("ok", True) and "P" in q else float("nan")
                 if p2 == p2: p2 = PC.refine(t[keep], y[keep], p2)
