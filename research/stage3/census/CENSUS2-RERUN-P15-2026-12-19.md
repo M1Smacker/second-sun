@@ -46,3 +46,15 @@ Status: OPEN, not checked yet.
 ### TIC 260861158 closed, 19 Dec 2026, 10:51 pm
 lead_pix.py on TESScut S19 at BTJD 1836.53 (5 h, 2800 ppm guess): label ON, dip 5,665 ppm on the target pixel (z 7.9), aperture 5,179 ppm (z 6.9), injected 2,800 ppm gives z 10.6, best box 0.34 px from the star. So the binary dims by about 0.5% on target at phase 0.41 of P 26.70707 d in two orbits 41 cycles apart (S19 and S59), same depth. Read: the star's own SECOND eclipse in an eccentric orbit (phase 0.41, not 0.5), about 5,000 to 6,000 ppm against a 9% primary. Other cycles at that phase fall in data gaps (S73, S86). Verdict: own second eclipse, LIKELY (SIMBAD still unchecked). All 21 stars now closed.
 Petrova lesson: the L22 study missed it because the S19 QLP light shows only about 2,000 to 2,800 ppm there (less than half the S59 event depth), while the pixels show 5,665; the product light is shallower than the pixels in that sector. Added to L22's notes: compare depths in pixels, or allow a lower ratio when the product changes.
+
+### Why L18 (Petrova 1.4/1.5 light period) missed 6 of the 7 second-eclipse leads (20 Dec 2026, 12:23 am; Ahmed asked why)
+Ran Petrova 1.5's own periodcheck_l18.measure + refine on each star's light (star_deep.load):
+| TIC | true P | L18 period | right? | repeat score in the lead file | why it passed |
+|---|---|---|---|---|---|
+| 356787834 | 89.34 | 29.78 | no | rep_f 0.61, rep_s 7.69 | search capped at 40 d (pmax=40.0) |
+| 396977795 | 22.80 | 37.69 | no | rep_f 1.19, rep_s 4.83 | first BLS guess 18.73 on a 51 d stretch; 0.5/1/2x of it never reaches 22.80 |
+| 260861158 | 26.71 | 18.25 | no | - | longest unbroken stretch 26.7 d, so the first search stops at 13.4 d |
+| 358794875 | 6.304 | 6.304 | yes | rep_f 0.10, rep_s 0.67 | event 2.6 h from the second eclipse, the fold window is +-0.067 d (1.6 h): looks in the wrong place |
+| 252687288 | 8.043 | 8.043 | yes | rep_f 0.89, rep_s 1.5 | depth matched but significance far below the line of 8 |
+| 150465032 | 27.66 | 27.65 | yes | rep_f 0.99, rep_s 3.79 | depth matched, significance below 8 |
+Two separate faults, both CONFIRMED by running the frozen code: (a) the period search only looks within one unbroken stretch and up to min(40 d, half that stretch), and the 0.5/1/2x step cannot reach periods it never saw; (b) the repeat rule's significance line (rep_s >= 8) is too strict for a shallow second eclipse seen on a few orbits, and its fold window is narrow. L22 fixes (a) with the deep-dip period over all sectors and (b) with a red-noise z >= 3 and a window of 0.8 x half the duration; its study gave real 13/72 vs upside-down 0/52. Bench harm running.
