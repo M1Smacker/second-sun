@@ -34,3 +34,12 @@ Method: research/stage3/lead/lead_pix.py (literature + pixel location; passed th
 
 Next for 260861158: SIMBAD reference list when a server answers; pixel check of the S19 dip at 1836.51; TESScut S73 and S86 at phase 0.41 (both in gaps of QLP light, check FFI); then two keys.
 Petrova lessons from this batch: (1) 7 of 21 stars were the star's own second eclipse missed because the clock period was wrong (L22 filed); (2) L11 hunt-wide shared-time flag was never run on the rerun: it flags 12 of 72 real tier-1; the upside-down count first written (0 of 52) was wrong (0 of 0); recount 1 of 13 (camera known for 13 of 52 only). L22 study: real 13 of 72 vs upside-down 0 of 52; (3) pixel check (L21/T207) settled 9 stars.
+
+### TIC 260861158 literature, 19 Dec 2026, 10:42 to 10:48 pm (SIMBAD still down: Harvard times out, CDS returns 404 on every service incl. VizieR and TAP)
+Workarounds used: ADS full-text search through its API (the web page now shows a bot check, not bypassed) and the Harvard VizieR mirror called directly.
+- Ids from the TIC: Gaia DR3 206646716452396928, 2MASS 05035405+4537165, AllWISE J050354.05+453716.5, UCAC4 679-032564; Tmag 12.31, Teff 6280 K, R 1.26 Rsun, d 542 pc.
+- ADS full text and abstracts: 0 papers for any of the six ids (positive control "TIC 260128333" = 3 papers). CONFIRMED no paper names it under those ids.
+- VizieR (Harvard): 0 rows in GCVS, VSX, ASAS-SN variables, ZTF periodic, ATLAS variables, Gaia DR3 variable class and EB, Prsa TESS EB, WISE periodic (10 arcsec), WDS (60 arcsec).
+- Gaia DR3: the star at 0.07 arcsec, G 12.80, RUWE 1.007 (no sign of an unresolved companion). Nearest neighbour 6.0 arcsec, G 20.12: at most 0.2% of the light, so even a total eclipse of it cannot make a 0.44 to 0.63% dip. Brightest within 60 arcsec: G 17.58 at 29 arcsec (about 1% of the light), so it would need a 45%+ deep eclipse AND it is 1.4 TESS pixels away while the dip light sits on the target pixel.
+- Still not checked: SIMBAD references (waits on a server), the S19 dip pixels.
+Status: OPEN, not checked yet.
