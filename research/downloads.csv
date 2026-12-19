@@ -2491,3 +2491,5 @@ s039\cbp-archive\pscomppars_cb_flag.csv,RS-039 A4 bench realism: test-planet siz
 18 Dec 2026,TESScut,MAST,TIC 142460505 sector 7 15x15 cutout,about 5 MB,data/leadpix_142460505
 18 Dec 2026,TESScut,MAST,TIC 144882339 sector 12 15x15 cutout,about 5 MB,data/leadpix_144882339
 18 Dec 2026,TESScut,MAST,TIC 148582552 sector 7 15x15 cutout,about 5 MB,data/leadpix_148582552
+19 Dec 2026,ExoFOP TOI and CTOI lists (csv),exofop.ipac.caltech.edu,5.9 MB,data/exofop_toi_20261219
+19 Dec 2026,TESScut 15x15 cutouts for 24 Census 2 rerun events plus guide tests,MAST,729 MB,data/leadpix

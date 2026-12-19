@@ -4,3 +4,33 @@
 - Real tier-1 events: 359 before (1.3) to 72 now (1.5), down 80%. Upside-down tier-1: 68 to 52, down 24%. Real fell much faster than upside-down: the new rules remove mostly real-light false alarms.
 - 72 events sit on 53 stars: 27 already closed in earlier lead notes, 26 never checked.
 - Of the 26: 4 are closed on size even with no dilution (73248090 36 Re, 82807253 28, 306048396 36, 342075490 26). 22 stars left to check (literature, then pixels), about 3 to 4 points. Waits on cap (weekly 53% at 9:18 pm, cap 50%).
+
+## The 21 stars checked, 19 Dec 2026, 9:22 to 10:11 pm (TIC 445644876 left to Ahmed, guide HOW-TO-CHECK-A-LEAD-BY-HAND.md)
+Method: research/stage3/lead/lead_pix.py (literature + pixel location; passed the 4 known answers of 18 Dec after two fixes the test caught) and research/stage3/lead/star_deep.py (event phase at catalogue/derived periods, similar dips in all local light; passed the known 18.16 d case after a per-sector cadence fix). Literature: VizieR VSX, Gaia DR3 EB, Prsa 2022, Kostov 2026 (positive control passed) and ExoFOP TOI/CTOI lists (downloaded 19 Dec, data/exofop_toi_20261219, 5.9 MB). SIMBAD NOT checked (Harvard hangs, CDS "Page unavailable").
+
+| TIC | Verdict | Killed by | Label |
+|---|---|---|---|
+| 356787834 (2 events) | own second eclipse | binary is 89.33 d (clock 15.69 wrong); 1.2% dips sit 17.1 d before every 20% eclipse in 7 cycles; other light at that phase 9,400 to 11,100 ppm | CONFIRMED |
+| 396977795 | own second eclipse | P 22.8009 d fits all three deep eclipses; event 0.5 h from the second eclipse; other light there 3,227 ppm (event 3,701) | CONFIRMED |
+| 358794875 | own second eclipse | P 6.3042 d; event 2.6 h from the second eclipse; other light there 2,352 ppm | CONFIRMED |
+| 252687288 | own second eclipse | P 8.0426 d; event at phase 0.483, same phase as four 6,000 to 7,300 ppm dips in S57 | CONFIRMED |
+| 150465032 | own second eclipse | P about 27.66 d; dips 11.6 d before the deep eclipse in three cycles (2235.35, 2982.02, event 3700.91) | LIKELY |
+| 148294643 | own second eclipse | dips 15.46 d after a deep eclipse in two cycles (1513.27, event 2222.39) | LIKELY |
+| 98415611 | own eclipse family | dips about 14.9 d before a deep eclipse twice (1938.08, event 2673.39); Petrova repeat 7.98 (catch line 8) | LIKELY |
+| 125188768 | own eclipse, shifted and shallow | same duration as the deep eclipses (5.8 h vs 5.8 and 5.6 h), 0.62 d after the predicted primary where no 8% eclipse appears: eclipse timing and depth change (third body?) ; 20.3 Re | LIKELY |
+| 184504303 (3 events) | variable star | many deep 10 to 20 h dips of mixed depth in S35, S61, S62, S89; VSX VAR; Gaia 4.91 d fold shows nothing | LIKELY |
+| 350276872 | variable or systematic | several equal or deeper dips in the same sector (3106.86, 3124.12); a box 8.6 px away dips too | LIKELY |
+| 194562667 | spacecraft-wide | 8 other census stars with events within 0.3 d (L11 window 0.1 d: 3 stars); in PDC only about 950 ppm | CONFIRMED |
+| 348812537 | spacecraft-wide | inside the known Sector 34 window 2247.3 to 2247.9 (12 other stars within 0.1 d) | CONFIRMED |
+| 322009465 | scattered-light surge (L14 type) | the whole cutout brightens about 19 e/s per pixel during the dip; SPOC background +156 e/s | LIKELY |
+| 406594474 | not on target | target pixels show no dip (z -3.9) though an injected one is plain (z 13.8); also 3 other stars within 0.1 d; 23.5 Re | CONFIRMED |
+| 147290591 | neighbour star | no dip on target (z -1.8); a 34% eclipse of TIC 147290523 (Tmag 13.8, 78 arcsec) at the same time | LIKELY |
+| 412773046 | neighbour star | no dip on target pixels; a box 2 px away loses 8.7%; centroid shift p = 0.01 | LIKELY |
+| 158272057 | neighbour star | half depth on target; a box 2.6 px away dips 10x more than the star's own eclipse leak would allow | LIKELY |
+| 193824417 | not on target | target box brightens while the next box dims; aperture 875 ppm vs product 6,706 | LIKELY |
+| 393898548 | not in pixels | target and aperture show no dip (z 0.5, 1.3), injected z 24; 22.7 Re | CONFIRMED |
+| 170628721 | too big, known EB | 24.8 Re; VSX EA 6.375 d (= clock) | CONFIRMED |
+| **260861158** | **OPEN, not checked yet** | clean flat 4,400 to 6,300 ppm, 6.3 h dip on target pixels (QLP S59, BTJD 2931.50), about 9 to 11 Earth radii if on target. Binary P 26.70707 d (only period whose predicted eclipses all exist). Not at the primary; the S19 light at the same phase shows 2,000 to 3,700 ppm over about 5 h but S19 scatter is ±5,000 per hour bin (2 to 3 sigma only). No catalogue, no TOI; SIMBAD not checked; no spacecraft event (camera 1 dip share 0.17 vs random 0.13, 90th pct 0.17). | UNCERTAIN |
+
+Next for 260861158: SIMBAD reference list when a server answers; pixel check of the S19 dip at 1836.51; TESScut S73 and S86 at phase 0.41 (both in gaps of QLP light, check FFI); then two keys.
+Petrova lessons from this batch: (1) 7 of 21 stars were the star's own second eclipse missed because the clock period was wrong (L22 filed); (2) L11 hunt-wide shared-time flag was never run on the rerun: it flags 12 of 72 real and 0 of 52 upside-down tier-1 (build it into Petrova 1.6); (3) pixel check (L21/T207) settled 9 stars.

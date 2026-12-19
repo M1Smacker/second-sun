@@ -10,6 +10,14 @@
 - Donnie 065 written: D:\second-sun-donnie\inbox\065-neural-network-system-architecture-research.md (research only; logs, Ahmed's screens, improvement loop, safeguards, ranked ideas; report outbox/065-NEURAL-NETWORK-SYSTEM-PLAN-REPORT.md). Plan file amended with the decisions (research/stage3/t196/OWL-PLAN-2026-12-15.md); Tree updated (T196, FIX 140, 141); tree_check PASSED.
 - Census: batches to 144 done (143: 15 real tier-1, 0 upside-down; 144: 4 real, 0 upside-down). Chain is in batch 144's survivor lookup step; catalogue servers return HTTPError, so lookups are slow and marked INCOMPLETE. Not stuck (ephem_match process using CPU).
 
+## LATEST (19 Dec 2026, 10:12 pm)
+- Ahmed 9:22 pm: cap 60%; asked whether lead checks can go into Petrova or the network; check 21 of the 22 unchecked rerun stars, leave 1 to him with exact manual steps in a .md.
+- Built research/stage3/lead/lead_pix.py (literature + pixel location; known-answer test caught 2 bugs, now 4/4) and star_deep.py (phase at catalogue/derived periods, similar dips; known 18.16 d case passes after a cadence fix). Guide: research/stage3/census/HOW-TO-CHECK-A-LEAD-BY-HAND.md for TIC 445644876 (all commands run-tested; one bug fixed: TPF has no truncate).
+- 21 stars: 20 closed (table in research/stage3/census/CENSUS2-RERUN-P15-2026-12-19.md): 7 own second eclipse with wrong clock, 1 shifted own eclipse, 2 variable, 2 spacecraft, 1 scattered light, 5 neighbour or not on target, 1 not in pixels, 1 size. OPEN: TIC 260861158 (S59 2931.50, about 10 Re, on target, P 26.70707 binary, weak same-phase hint in S19; SIMBAD unchecked).
+- Lessons: L22 filed (deep-dip period, due 20 Dec 10:12 pm). L11 hunt-wide flag never run on rerun: 12/72 real vs 0/52 upside-down, build into 1.6. T207 pixel check prototype exists.
+- SIMBAD down (Harvard hangs, CDS unavailable). Weekly 56% at 10:11 pm, cap 60%. Downloads: ExoFOP TOI/CTOI 5.9 MB, TESScut 729 MB data/leadpix.
+- Next: 260861158 SIMBAD + S19 pixels; L22 test; T207 and L11 into Petrova 1.6 with bench.
+
 ## LATEST (19 Dec 2026, 9:19 pm)
 - Ahmed had a power cut while away. Census 2 rerun on 1.5 had already finished (C2R_DONE, 52 of 52, files intact). Nothing to resume.
 - Result (research/stage3/census/CENSUS2-RERUN-P15-2026-12-19.md): real tier-1 359 to 72, upside-down 68 to 52; 53 stars, 27 closed before, 4 closed on size, 22 unchecked. FIX 144 (summary KeyError, cosmetic).
