@@ -10,6 +10,13 @@
 - Donnie 065 written: D:\second-sun-donnie\inbox\065-neural-network-system-architecture-research.md (research only; logs, Ahmed's screens, improvement loop, safeguards, ranked ideas; report outbox/065-NEURAL-NETWORK-SYSTEM-PLAN-REPORT.md). Plan file amended with the decisions (research/stage3/t196/OWL-PLAN-2026-12-15.md); Tree updated (T196, FIX 140, 141); tree_check PASSED.
 - Census: batches to 144 done (143: 15 real tier-1, 0 upside-down; 144: 4 real, 0 upside-down). Chain is in batch 144's survivor lookup step; catalogue servers return HTTPError, so lookups are slow and marked INCOMPLETE. Not stuck (ephem_match process using CPU).
 
+## LATEST (20 Dec 2026, 1:42 am)
+- All 21 rerun stars closed (260861158: own second eclipse at phase 0.41, on target S19 and S59). Root cause of L18 misses written (search capped by one stretch and 40 d; rep_s line 8 too strict; narrow window).
+- L22 bench harm test running since 10:52 pm (PID 12452, data/census/l22_bench.log prints only at end).
+- SIMBAD: CDS degraded by a cyber incident (Ahmed's search 1:30 am); Harvard and IDIA (simbad.idia.ac.za) mirrors both time out from this PC at 1:34 am. ADS API + Harvard VizieR work.
+- New 4 TB Seagate E: (exFAT, empty). Ahmed: use for bigger hunts first; he will reformat to NTFS himself (Claude not admin). No backup of D: yet.
+- Next: read L22 bench; Petrova 1.6 (L22 + L11) needs a little more cap (weekly 58% of 60%).
+
 ## LATEST (19 Dec 2026, 10:12 pm)
 - Ahmed 9:22 pm: cap 60%; asked whether lead checks can go into Petrova or the network; check 21 of the 22 unchecked rerun stars, leave 1 to him with exact manual steps in a .md.
 - Built research/stage3/lead/lead_pix.py (literature + pixel location; known-answer test caught 2 bugs, now 4/4) and star_deep.py (phase at catalogue/derived periods, similar dips; known 18.16 d case passes after a cadence fix). Guide: research/stage3/census/HOW-TO-CHECK-A-LEAD-BY-HAND.md for TIC 445644876 (all commands run-tested; one bug fixed: TPF has no truncate).
