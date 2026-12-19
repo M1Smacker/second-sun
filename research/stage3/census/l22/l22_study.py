@@ -71,23 +71,28 @@ def light_at_phase(t, y, P, E0, T, dur_h):
 
 
 rows = []
+DUR = 4.0   # same duration for both arms (the upside-down files carry none)
 for k in range(101, 153):
     L = pd.read_csv(f"D:/second-sun/data/census/leads_c_census{k}_PRIVATE.csv")
-    ev = L[L.tier.astype(str).str.startswith("1")]
+    ev = L[L.tier.astype(str).str.startswith("1")][["tic", "center", "depth_ppm"]].assign(kind="real")
+    try:
+        F = pd.read_csv(f"D:/second-sun/data/census/periodic_vet_b{k}_flip_PRIVATE.csv")
+        ev = pd.concat([ev, F[F.tier.astype(str).str.startswith("1")][["tic", "center", "depth_ppm"]].assign(kind="flip")])
+    except Exception:
+        pass
     for tic, g in ev.groupby("tic"):
         try:
             t, y, s = S.load(k, tic)
-        except Exception as e:
+        except Exception:
             continue
         T, dmax = deep_times(t, y, s); P = solve_P(t, y, T, dmax)
         for _, r in g.iterrows():
             out = dict(b=k, tic=tic, kind=r.kind, center=r.center, depth=r.depth_ppm, P=P, caught=False)
             if P:
                 for PP in (P, 2 * P):
-                    d, z, n = light_at_phase(t, y, PP, T[0], r.center, r.dur_h)
+                    d, z, n = light_at_phase(t, y, PP, T[0], r.center, DUR)
                     if np.isfinite(d) and d >= 0.5 * r.depth_ppm / 1e6 and z >= 3:
                         out.update(caught=True, PP=PP, d=round(d * 1e6), z=round(z, 1), n=n); break
-                    out.update(PP=PP, d=round(d * 1e6) if np.isfinite(d) else None, z=round(z, 1) if np.isfinite(z) else None, n=n)
             rows.append(out); print(out, flush=True)
 D = pd.DataFrame(rows); D.to_csv("D:/second-sun/data/census/l22_study_PRIVATE.csv", index=False)
 for kind in ("real", "flip"):
