@@ -10,6 +10,11 @@
 - Donnie 065 written: D:\second-sun-donnie\inbox\065-neural-network-system-architecture-research.md (research only; logs, Ahmed's screens, improvement loop, safeguards, ranked ideas; report outbox/065-NEURAL-NETWORK-SYSTEM-PLAN-REPORT.md). Plan file amended with the decisions (research/stage3/t196/OWL-PLAN-2026-12-15.md); Tree updated (T196, FIX 140, 141); tree_check PASSED.
 - Census: batches to 144 done (143: 15 real tier-1, 0 upside-down; 144: 4 real, 0 upside-down). Chain is in batch 144's survivor lookup step; catalogue servers return HTTPError, so lookups are slow and marked INCOMPLETE. Not stuck (ephem_match process using CPU).
 
+## LATEST (19 Dec 2026, 9:19 pm)
+- Ahmed had a power cut while away. Census 2 rerun on 1.5 had already finished (C2R_DONE, 52 of 52, files intact). Nothing to resume.
+- Result (research/stage3/census/CENSUS2-RERUN-P15-2026-12-19.md): real tier-1 359 to 72, upside-down 68 to 52; 53 stars, 27 closed before, 4 closed on size, 22 unchecked. FIX 144 (summary KeyError, cosmetic).
+- Weekly 53% at 9:18 pm, above the 50% cap: stopped. Next with cap: 22 stars literature then pixels (3 to 4 pts), then T207 pixel check plan.
+
 ## LATEST (18 Dec 2026, 3:55 pm)
 - Ahmed 3:51 pm asked for a plan for more cap (L21 built and tested), latest P, my take; and to save the waiter lesson myself. Plan given, waiting for his cap number (58% whole plan, 55% pixel check only).
 - Plan: T207 pixel check build (3 pts), tests on made-up cutouts and 5 known answers (1), real vs upside-down on Census 2 tier-1 (2), Petrova 1.6 plus bench plus census rerun (1), network retrain to separate real from upside-down (2).
