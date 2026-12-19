@@ -12,7 +12,7 @@
 
 ## LATEST (20 Dec 2026, 1:42 am)
 - All 21 rerun stars closed (260861158: own second eclipse at phase 0.41, on target S19 and S59). Root cause of L18 misses written (search capped by one stretch and 40 d; rep_s line 8 too strict; narrow window).
-- L22 bench harm test running since 10:52 pm (PID 12452, data/census/l22_bench.log prints only at end).
+- L22 bench DONE 1:57 am: 0 of 551 top-tier plants lost, 5 of 886 any tier. Ready for 1.6 on his yes (needs cap to about 62%). Asked him 2:03 am: backup D:\second-sun to E: daily (size up to 680 GB, measuring) and 1.6 go.
 - SIMBAD: CDS degraded by a cyber incident (Ahmed's search 1:30 am); Harvard and IDIA (simbad.idia.ac.za) mirrors both time out from this PC at 1:34 am. ADS API + Harvard VizieR work.
 - New 4 TB Seagate E: (exFAT, empty). Ahmed: use for bigger hunts first; he will reformat to NTFS himself (Claude not admin). No backup of D: yet.
 - Next: read L22 bench; Petrova 1.6 (L22 + L11) needs a little more cap (weekly 58% of 60%).
