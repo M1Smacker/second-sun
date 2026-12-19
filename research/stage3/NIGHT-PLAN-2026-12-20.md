@@ -27,8 +27,23 @@
 - A: Census 3 star list: EVERY eligible star, ranked (detached EBs most likely to host circumbinary planets: period, brightness, TESS sectors), from Gaia DR3 EB, TESS EB catalogues, TGV quadruples, minus the stars already searched; download size estimate; check known CBP hosts rank high.
 - B: a better binary clock: how professional CBP searches handle long periods, eccentric orbits (second eclipse not at phase 0.5) and eclipse timing changes; design and test a period and eclipse module on our worst stars (the 7 of 21 own-eclipse leads of 19 Dec).
 - C: Petrova on every known circumbinary planet with TESS light, positive controls only, never training data.
-- Downloads up to 50 GB, into E:\second-sun-data\donnie-066\ once E: is confirmed NTFS (else D:), every one logged.
+- Downloads up to 50 GB, into E:\second-sun-data\donnie\066\ (layout below), every one logged.
 - Idle rule above applies.
+
+## Drive E: (Seagate 4 TB, NTFS, checked healthy and empty 2:45 am)
+One top folder only, `E:\second-sun-data\`, nothing loose at the top of E:.
+```
+E:\second-sun-data\
+  README.md                 what lives here and the rules below
+  catalogues\               shared star catalogues, one subfolder each (gaia-dr3-eb\, tess-eb-prsa2022\, tgv-kostov\ ...), downloaded once, used by everyone
+  census3\
+    lc\                     Census 3 light curves, one subfolder per batch (only after the ranked list and Ahmed's go)
+  donnie\066\               Donnie's own downloads for task 066 (lc-known-cbp\, lc-clock-tests\)
+  codex\c2-pixel-bench\     TESScut cutouts for the pixel injection bench (if Codex's sandbox can write to E:, else its astra data folder)
+```
+Rules: one folder per job; each job folder has a 3-line README (what, from where, date, size); temporary files never go on E: (scratchpad only); every download is a row in research/downloads.csv with its E: path; a shared catalogue is downloaded once into catalogues\ and reused, never copied per job.
+What stays on D: (not moved tonight, so no path breaks): the repo, .venv, all existing data\ folders, and every lead list, event table and readout (real events stay in D:\second-sun\data\). E: holds raw downloaded data only.
+The drive label reads `Seagate_4TB` (underscore); fine as is.
 
 ## Status
 Plan only until Ahmed's go (he chose "change something first" at 2:22 am; this rule added 2:24 am).
