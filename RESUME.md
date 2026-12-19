@@ -16,7 +16,7 @@
 - 21 stars: 20 closed (table in research/stage3/census/CENSUS2-RERUN-P15-2026-12-19.md): 7 own second eclipse with wrong clock, 1 shifted own eclipse, 2 variable, 2 spacecraft, 1 scattered light, 5 neighbour or not on target, 1 not in pixels, 1 size. OPEN: TIC 260861158 (S59 2931.50, about 10 Re, on target, P 26.70707 binary, weak same-phase hint in S19; SIMBAD unchecked).
 - Lessons: L22 filed (deep-dip period, due 20 Dec 10:12 pm). L11 hunt-wide flag never run on rerun: 12/72 real vs 0/52 upside-down, build into 1.6. T207 pixel check prototype exists.
 - SIMBAD down (Harvard hangs, CDS unavailable). Weekly 56% at 10:11 pm, cap 60%. Downloads: ExoFOP TOI/CTOI 5.9 MB, TESScut 729 MB data/leadpix.
-- L22 study running (data/census/l22_study.log, ends with two "L22 real/flip" lines); then bench harm.
+- L22 study DONE 10:29 pm: real 13/72 vs upside-down 0/52. Next: bench harm test, then into 1.6. L11 control corrected (was 0 of 0): 1 of 13 upside-down, real 12 of 72; mistakes.md row 2026-12-19.
 - Next: 260861158 SIMBAD + S19 pixels; L22 test; T207 and L11 into Petrova 1.6 with bench.
 
 ## LATEST (19 Dec 2026, 9:19 pm)
