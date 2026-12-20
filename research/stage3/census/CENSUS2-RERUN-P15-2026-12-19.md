@@ -74,3 +74,6 @@ Codex 062 pixel injection bench: the pixel check labels 40 of 150 real planted p
 
 ### Batches 153 to 155 on Petrova 1.6 (20 Dec 2026, 6:47 am; lead_batch.py)
 5 real tier-1 events on 4 stars, all the same as the old 1.3 leads: 142425464, 144882339 (closed 18 Dec, 24 to 36 Re); 360308357 (36.4 Re); 338683208 CLOSED, LIKELY own eclipse: the S38 event (QLP SAP, 12 h, 2,677 ppm; KSPSAP shows only about 270 ppm) and two more of its alarms (3043.11, 15 h; 4081.75, 12 h; both about 2,600 ppm) each sit 14.1 d before a deep eclipse (3057.23, 4095.84, and 2354.57 in S38); evolved star, 3.5 Rsun. Filed as Petrova lesson L25.
+
+### VERDICT batches 153 to 170 on Petrova 1.6 (20 Dec 2026, 12:00 pm): found nothing
+The 1.6 bench passed (found 886 = 886, top tier 519 = 519, no trial lost or gained vs 1.5), so the 1.6 run stands. 9 real tier-1 events on 6 stars in 18 batches (153: 0, 154: 1, 155: 4, 159: 1, 163: 3, rest 0), all closed: 142425464, 144882339, 142460505, 360308357 (24 to 36 Re if on target); 338683208 (own eclipse family, 14.1 d offset in 3 cycles); 453062738 (three events one deep-dip period apart, 12.2075 d; about 33 Re). Upside-down tier-1: 6. L11 over all of Census 2 (101 to 170): real tier-1 81 -> 60 left, upside-down 57 -> 50 left.

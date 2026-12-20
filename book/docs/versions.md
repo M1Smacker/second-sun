@@ -4,7 +4,7 @@ A version number says which exact rules or pages a result, a score or a progress
 
 | Thing | Version now | Baseline (frozen reference) | Why it has one |
 |---|---|---|---|
-| Petrova, the search (called Vesper until 11 Nov 2026) | 1.0.0 | Vesper 0.8.1 stays as the old reference; 0.7.1 for the study; 0.8.0 on the sealed G2 stars (scored 30 Oct) | every result depends on its exact rules |
+| Petrova, the search (called Vesper until 11 Nov 2026) | 1.6.0 | Vesper 0.8.1 stays as the old reference; 0.7.1 for the study; 0.8.0 on the sealed G2 stars (scored 30 Oct) | every result depends on its exact rules |
 | The G2 test (lists, rules, scorecard) | rules 1.1, scorecard 1.0 | the lock of 29 Oct | the rules were written before the results |
 | The book | 3.19.0 | 2.12.0, kept whole at /v2/ | it changes often and you read it daily |
 | Learning (Twinlight) | 1.2 (lessons 1.1 to 2.2) | the old track 1.11, kept at /v2/ | a lesson marked read means what the lesson contained that day |
@@ -29,6 +29,8 @@ Earlier names: Stage 2 and "v1 to v7". The full record, with fingerprints of eac
 | 0.8.0 | 30 Oct | The orbit-locked check. Frozen (fingerprint 5f73692944aa) and used for the one-time search of the sealed G2 stars. Result: no excess of real dips over noise |
 | 0.8.1 | 3 Nov | The same rules, now able to read the third star list (G3). Frozen (fingerprint e7886a71a61f). Proved to give exactly the same events as before on three samples of 300 test star-sectors each. Used once, for the G3 search (4 Nov) |
 | 1.0.0 | 11 Nov | The eclipse mask changed: eclipses are hidden from a catalogue of binary periods, start times and widths instead of from the data, so planet dips in slow binaries are no longer deleted (audit finding F-01); dips that repeat at the same binary phase inside one sector are masked; an event check across sectors flags (never deletes) repeats. Renamed from Vesper at the freeze. Frozen (fingerprint bcd29c7aabb0). With the new switch off it gives exactly the old events (three samples of 300 test star-sectors, 300 of 300 each). Used for Re-search 1 |
+| 1.1 to 1.5 | 16 Nov to 18 Dec | The Census versions: smarter eclipse masks, the repeat test on the binary's clock, the period measured from the light, a second-period search, the size check, the known-planet and quality fixes. Each one passed the planted-planet bench before use |
+| 1.6.0 | 20 Dec | Two new checks for the star's own eclipses and for spacecraft moments: the deepest dips of the star give its binary period, and a dip that sits where the binary's own eclipse falls on other orbits is demoted; after the hunt, a dip shared in time with three or more other stars on the same camera is flagged. Plus three fixes (a crash in a report step, a much faster period search that gives the same answers, and the passing period now wins). Bench: 886 planted planets found and 519 at top tier, exactly as 1.5. Frozen and used for the last 18 Census 2 batches |
 
 Tested in the study and not taken: wider smoothing windows, a looser step test, retrained check weights, a waiver for strong dips, and dropping the 3 hour box. None gave more real dips without more false alarms than our budget allows.
 
