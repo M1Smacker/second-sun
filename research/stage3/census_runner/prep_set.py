@@ -13,7 +13,13 @@ for r in clk.itertuples():
     d = cfg["DATA"] / str(int(r.tic)); d.mkdir(exist_ok=True)
     sd = (ROOT / "data" / r.list / str(int(r.tic))) if str(src) == "bylist" else (src / str(int(r.tic)))   # re-hunt (15 Dec): light stays in data/g2 or data/g3
     for p in sorted(sd.glob("*.fits")):
-        shutil.copy2(p, d / p.name)
+        q = d / p.name                                     # FIX 152 (Codex 066 B2): hard link when source and batch folder share a drive (Census 3 on E:), else copy
+        if q.exists(): q.unlink()
+        try:
+            if p.drive.upper() != q.drive.upper(): raise OSError
+            __import__("os").link(p, q)
+        except OSError:
+            shutil.copy2(p, q)
         a = "QLP" if "_qlp_" in p.name else "TESS-SPOC" if "tess-spoc" in p.name else "SPOC"
         man.append(dict(tic=int(r.tic), author=a, file=p.name, bytes=p.stat().st_size, path=str(d / p.name)))
     (d / "_done").write_text("ok")

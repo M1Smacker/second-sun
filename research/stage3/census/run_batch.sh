@@ -3,7 +3,8 @@
 set -e
 k=$1; cd /d/second-sun; [ -n "$CENSUS_LC" ] && export LCDIR="$CENSUS_LC"; export CENSUS_PIN=${CENSUS_PIN:-pinned_p13};  # Census Petrova 1.2 from batch 145 on (Ahmed, 17 Dec 2026, 3:14 am: switch anyway; T156 888 -> 886, both losses in the FIX 134 secondary mask)
  PY=.venv/Scripts/python.exe; S=c_census$k
-echo "{\"DATA\": \"data/census/b$k/lc\", \"TARGETS\": \"data/census/b$k/chain_targets.csv\", \"AUDIT\": \"data/census/b$k/audit\", \"RUNS\": \"data/census/b$k/runs\", \"PREP\": \"data/census/b$k/prep\", \"TIC_LIST\": \"data/census/b$k/stars.csv\"}" > research/stage3/census_runner/sets/$S.json
+DL=data/census/b$k/lc; [ -n "$CENSUS_LC" ] && DL="$(dirname "$CENSUS_LC")/batches/b$k/lc"   # FIX 152 (Codex 066 B2): Census 3 batch light on E: (hard links)
+echo "{\"DATA\": \"$DL\", \"TARGETS\": \"data/census/b$k/chain_targets.csv\", \"AUDIT\": \"data/census/b$k/audit\", \"RUNS\": \"data/census/b$k/runs\", \"PREP\": \"data/census/b$k/prep\", \"TIC_LIST\": \"data/census/b$k/stars.csv\"}" > research/stage3/census_runner/sets/$S.json
 $PY -W ignore research/stage3/census/fetch.py $k
 [ -n "$REUSE_CLOCKS" ] && [ -s data/census/clocks_b$k.csv ] || $PY -W ignore research/stage3/census/clocks.py $k   # 18 Dec 2026: a Petrova rerun keeps the batch's clocks (REUSE_CLOCKS=1)
 $PY research/stage3/census_runner/prep_set.py $S ${CENSUS_LC:-data/census/lc} data/census/clocks_b$k.csv   # 20 Dec 2026: CENSUS_LC; LCDIR follows it for lead checks
