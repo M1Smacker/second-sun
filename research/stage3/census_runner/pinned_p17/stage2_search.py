@@ -264,15 +264,17 @@ def _solve_P(t, y, T, dmax):
 
 def _light_at_phase(t, y, P, E0, T, dur_h):
     import pandas as _pd
-    ph = ((T - E0) / P) % 1; hw = dur_h / 2 / 24; far = np.abs(t - T) > 1.0; vals = []
+    ph = ((T - E0) / P) % 1; hw = dur_h / 2 / 24; far = np.abs(t - T) > 1.0; vals = []; hrs = []
     for k in range(int((t.min() - E0) / P) - 1, int((t.max() - E0) / P) + 2):
         c = E0 + (k + ph) * P
         if abs(c - T) <= 1.0: continue
         m = far & (np.abs(t - c) < 0.8 * hw)
-        if m.sum() >= 3: vals.append(np.median(y[m]))
+        if m.sum() >= 3: vals.append(np.median(y[m])); hrs.append((max(len(np.unique(np.floor(t[m] * 24))), 1), int(m.sum())))
     if not vals: return float("nan"), float("nan")
     d = 1 - np.mean(vals); o = far & ~np.isnan(y)
-    bv = _pd.Series(y[o]).groupby(np.floor(t[o] * 24)).median(); err = bv.std() / np.sqrt(len(vals) * max(dur_h * 0.8, 1))
+    bv = _pd.Series(y[o]).groupby(np.floor(t[o] * 24)).median()
+    sp = 1.4826 * np.median(np.abs(y[o] - np.median(y[o]))) * 1.25           # FIX 149 (Claude, 20 Dec 2026; same flaw as Codex 065 A1 found in L25):
+    err = np.sqrt(sum(max(bv.std() ** 2 / h, sp ** 2 / n) for h, n in hrs)) / len(vals)   # each window's own error: red noise over its covered hours, or white noise over its points, whichever is larger
     return float(d), (float(d / err) if err > 0 else float("nan"))
 
 
