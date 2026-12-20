@@ -10,6 +10,15 @@
 - Donnie 065 written: D:\second-sun-donnie\inbox\065-neural-network-system-architecture-research.md (research only; logs, Ahmed's screens, improvement loop, safeguards, ranked ideas; report outbox/065-NEURAL-NETWORK-SYSTEM-PLAN-REPORT.md). Plan file amended with the decisions (research/stage3/t196/OWL-PLAN-2026-12-15.md); Tree updated (T196, FIX 140, 141); tree_check PASSED.
 - Census: batches to 144 done (143: 15 real tier-1, 0 upside-down; 144: 4 real, 0 upside-down). Chain is in batch 144's survivor lookup step; catalogue servers return HTTPError, so lookups are slow and marked INCOMPLETE. Not stuck (ephem_match process using CPU).
 
+## LATEST (20 Dec 2026, 2:37 pm): Donnie 067 audited; FIX 150-153; 1.7 bench restarted 2:35 pm
+- Rules today: check Donnie myself every status (ACTIVE/DONE/IDLE + why, unblock at once; limits = his own processes); Donnie night tasks NON-STOP; night mode hook.
+- Donnie 067 (report 1:21 pm, missed until 2:25 pm): ran nothing (counted my 6 processes against "3 workers"); archive plan for 235 strict stars (4,288 files, ~5.8 GB); found L22 seam + duplicate products -> CONFIRMED -> FIX 153. Audit research/DONNIE-AUDIT-067-*.md. Task 068 written (unblocked; L23, direct tests, download 179 strict non-pilot + conditional to E:).
+- Codex 066 (done 1:45 pm): FIX 151 (fetch validates files, no manifest shortcut), FIX 152 (Census 3 batch light on E: via hard links); T208 (red-noise significance) queued.
+- FIX 150 (L11 picks pinned version's run). FIX 153 in pinned_p17 (one product per sector, gap segments; short-segment guard). All tests pass.
+- 1.7 bench RESTARTED 2:35 pm (FIX 147, 148, 149, 153; old partials *_prefix147/149/153_stopped). Ends P17_BENCH_DONE ~8 pm; compare with 1.6 (886/519); Codex recount script ready (astra/066 recount.py).
+- Census 3 batch 300 download running (E:, slow disk). FIX 153 Census 2 effect running (data/census/fix153_effect_p17.log).
+- Census 3 hunt waits on 1.7 verdict + Ahmed go.
+
 ## LATEST (20 Dec 2026, 1:38 pm): Donnie NON-STOP rule; Census 3 prepared; FIX 149; Codex 066
 - Ahmed 12:36 pm angry (Donnie 066 stopped at 1 h 8 min): rule in CLAUDE.md + memory: ask "sleeping or active?" before any Donnie task; night tasks NON-STOP (D:/second-sun-donnie/inbox/NONSTOP-RULES.md). 067 rewritten non-stop (defaults per blocker, backup list). Ahmed: "Active, but non-stop". Part C: option 1 (fence stays; clock validation on published non-CBP EBs added to 067 backup list). Donnie 067 waits on Ahmed telling Donnie start.
 - Ahmed 1:17 pm: "why are u sitting idle". Census 3 PREPARED: batch.py k=300 (Donnie pilot 56) and 301-364 (3,168 more; total 3,224 unique), lists frozen in data/census3_lists_2026-12-20 (SHA256SUMS), CENSUS_LC env (fetch.py, clocks.py, run_batch.sh; LCDIR follows) for E:, fetch reuses Donnie 067 files after a file check. Tested: fetch 2 stars to scratchpad OK; clocks OK (P within 0.04% of catalogue). Lock draft research/stage3/census/CENSUS3-LOCK-DRAFT-2026-12-20.md. Hunt start waits on 1.7 verdict and Ahmed go.
