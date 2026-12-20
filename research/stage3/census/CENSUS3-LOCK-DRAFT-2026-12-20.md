@@ -1,3 +1,5 @@
+> **BINDING from 20 Dec 2026, 10:27 pm** (Ahmed: "start the census 3 pilot hunt ... on Petrova 1.8"). Petrova 1.8 (pinned_p18, FROZEN-pinned_p18.txt); light on D: (CENSUS_LC=D:/second-sun/data/census3/lc).
+
 # Census 3 lock (DRAFT, Claude, 20 Dec 2026, 1:32 pm; becomes binding when Ahmed says go, before any Census 3 light is searched)
 
 **Stars.** 3,224 detached eclipsing binaries from Donnie 066 (audited 20 Dec 2026, `research/DONNIE-AUDIT-066-census3-binary-clock.md`): strict lane 235, conditional 592, larger-planet 2,397; none of the 3,853 stars searched in Census 1 and 2; positive controls TIC 172900988 and TOI-1338 (TIC 260128333) excluded. Frozen copies: `data/census3_lists_2026-12-20/` (SHA256SUMS.txt).
