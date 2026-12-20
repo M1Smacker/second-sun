@@ -10,6 +10,13 @@
 - Donnie 065 written: D:\second-sun-donnie\inbox\065-neural-network-system-architecture-research.md (research only; logs, Ahmed's screens, improvement loop, safeguards, ranked ideas; report outbox/065-NEURAL-NETWORK-SYSTEM-PLAN-REPORT.md). Plan file amended with the decisions (research/stage3/t196/OWL-PLAN-2026-12-15.md); Tree updated (T196, FIX 140, 141); tree_check PASSED.
 - Census: batches to 144 done (143: 15 real tier-1, 0 upside-down; 144: 4 real, 0 upside-down). Chain is in batch 144's survivor lookup step; catalogue servers return HTTPError, so lookups are slow and marked INCOMPLETE. Not stuck (ephem_match process using CPU).
 
+## LATEST (20 Dec 2026, 11:55 pm): Census 3 PILOT DONE on 1.8: 2 real vs 12 upside-down tier-1, no planet
+- Readout data/census/readout_b300.txt; leads private data/census/LEADS-B300-PILOT-PRIVATE.md. TIC 259151170 CLOSED (TOI-1567.01, TFOPWG FP; primary eclipse of the 17.32 d binary, leaked because the clock refused). TIC 396720998 OPEN, weak (TOI-709 host, 2.7 d after an eclipse; depth differs 2-min 7,079 vs FFI 2,474 ppm; SNR 7.5 at the noise floor); waits on SIMBAD snapshot + TOI-709 papers.
+- FIX 160 / L29 (repeat rule star_light counts every product; Donnie 068 A3): tested real 98 -> 96, upside-down 0 -> 1. FIX 161 / L30 (clock refuses when the catalogue period drifts): in 6 of 14 pilot refusals a refined period fits more eclipses.
+- Asked Ahmed: fix the clock (FIX 161) before more Census 3 batches, or run batches 301+ on frozen 1.8 now.
+- Local literature store works (lit_local.py found both pilot stars as TOIs in seconds). Snapshot builder still waits for CDS.
+- Donnie 068 ACTIVE: A3 recovery challenge, official gain 0 so far (audit research/DONNIE-AUDIT-068-A3-recovery.md).
+
 ## LATEST (20 Dec 2026, 10:53 pm): Census 3 pilot hunt RUNNING on 1.8; local literature store on E:
 - Ahmed 10:26 pm: stop manual literature-server checks; keep a literature copy on disk (E:, max 100 GB); start the Census 3 pilot hunt on 1.8. Lock draft made binding (top line).
 - Hunt: CENSUS_LC=D:/second-sun/data/census3/lc CENSUS_PIN=pinned_p18 REUSE_CLOCKS=1 bash research/stage3/census/run_batch.sh 300 -> data/census/run_b300.log (task bqckfcbns, ends HUNT300_DONE). Then plain verdict, literature first on any lead.
