@@ -201,3 +201,4 @@ abtsevich_zenodo | zenodo.org | RS-007 research; each logged in research/downloa
 - 20 Dec 2026 1:42 pm: Census 3 batch 300 light download (56 stars) to E:\second-sun-data\census3\lc, fetch.py with CENSUS_LC, logs data/census/fetch_b300*.log; ends FETCH300_DONE
 - 20 Dec 2026 3:29 pm: Census 3 batch 300 download STOPPED (E: stalling: 13 files in 1.5 h, a 100 MB write over 2 min, disk queries hang). Nothing searched. Waits on Ahmed checking E: (cable, port).
 - 20 Dec 2026 4:26 pm: Census 3 batch 300 download restarted on D: (data/census3/lc) because E: failed a 100 MB write (semaphore timeout after 40 min). Run later with CENSUS_LC=D:/second-sun/data/census3/lc.
+- 20 Dec 2026 9:04 pm: E: fixed by Ahmed (other USB port): 100 MB write 1.1 s, 200 x 2 MB files 2.8 s. Batch 300 light stays on D: (data/census3/lc) for now; to move to E: in one block before Census 3 grows. Donnie 068 part B back on E: (inbox/068-E-OK.md).
