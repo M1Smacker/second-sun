@@ -58,3 +58,8 @@ Ran Petrova 1.5's own periodcheck_l18.measure + refine on each star's light (sta
 | 252687288 | 8.043 | 8.043 | yes | rep_f 0.89, rep_s 1.5 | depth matched but significance far below the line of 8 |
 | 150465032 | 27.66 | 27.65 | yes | rep_f 0.99, rep_s 3.79 | depth matched, significance below 8 |
 Two separate faults, both CONFIRMED by running the frozen code: (a) the period search only looks within one unbroken stretch and up to min(40 d, half that stretch), and the 0.5/1/2x step cannot reach periods it never saw; (b) the repeat rule's significance line (rep_s >= 8) is too strict for a shallow second eclipse seen on a few orbits, and its fold window is narrow. L22 fixes (a) with the deep-dip period over all sectors and (b) with a red-noise z >= 3 and a window of 0.8 x half the duration; its study gave real 13/72 vs upside-down 0/52. Bench harm running.
+
+### Petrova 1.6 rules applied to batches 101 to 152 (20 Dec 2026, 3:07 am; no new search, the rules act after the search)
+- L22, symmetric version (upside-down arm folds the upside-down light, as 1.6 does; research/stage3/census/l22/l22_study_sym.py): real 13 of 72 tier-1, upside-down 0 of 52 (same as the first, asymmetric study).
+- L11 hunt-wide (pinned_p16/hunt_shared.py, both kinds with camera): real 14 of 72, upside-down 5 of 52.
+- No event caught by both. Together: real tier-1 72 -> 45 (on 37 stars), upside-down 52 -> 47. All 45 real survivors were already closed by hand (19 Dec and earlier).
