@@ -2495,3 +2495,4 @@ s039\cbp-archive\pscomppars_cb_flag.csv,RS-039 A4 bench realism: test-planet siz
 19 Dec 2026,TESScut 15x15 cutouts for 24 Census 2 rerun events plus guide tests,MAST,729 MB,data/leadpix
 2026-12-20T10:41:58Z,Census 3 batch 300 light (Donnie pilot 56 stars: SPOC 2-min / TESS-SPOC / QLP via lightkurve),MAST,about 0.5 to 1.5 GB (estimate),E:\second-sun-data\census3\lc\<tic>\ (cache E:\second-sun-data\census3\_cache),Census 3 hunt prep so the hunt starts on Ahmed's go; Donnie 067 reuses these files,census3
 2026-12-20T13:25:23Z,Census 3 batch 300 light (56 stars; SPOC 2-min / TESS-SPOC / QLP),MAST,about 1 GB (estimate),D:\second-sun\data\census3\lc\<tic>\ (cache D:\second-sun\data\census3\_cache),E: failed (USB semaphore timeout); temporary on D:; move to E: once fixed,census3
+2026-12-20T18:22:53Z,Census 3 batch 300 light DONE (56 stars; 1,052 files; all pass valid()),MAST,1.9 GB (incl. cache),D:\second-sun\data\census3\lc,final size of the 4:26 pm download,census3
