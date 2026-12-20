@@ -10,6 +10,18 @@
 - Donnie 065 written: D:\second-sun-donnie\inbox\065-neural-network-system-architecture-research.md (research only; logs, Ahmed's screens, improvement loop, safeguards, ranked ideas; report outbox/065-NEURAL-NETWORK-SYSTEM-PLAN-REPORT.md). Plan file amended with the decisions (research/stage3/t196/OWL-PLAN-2026-12-15.md); Tree updated (T196, FIX 140, 141); tree_check PASSED.
 - Census: batches to 144 done (143: 15 real tier-1, 0 upside-down; 144: 4 real, 0 upside-down). Chain is in batch 144's survivor lookup step; catalogue servers return HTTPError, so lookups are slow and marked INCOMPLETE. Not stuck (ephem_match process using CPU).
 
+## LATEST (20 Dec 2026, 3:08 am): NIGHT RUN IN PROGRESS (plan research/stage3/NIGHT-PLAN-2026-12-20.md; Ahmed's go 2:47 am, cap 85%, Codex up to 20 weekly points)
+- Rule (Ahmed 2:24 am, all AIs): no fixed clock times; never idle (fill waits with Petrova bugs, P, research). Memory feedback_no_clock_timings_never_idle_all_ais.md.
+- DONNIE task 066 written (D:\second-sun-donnie\inbox\066-...md; README banner points to it): A Census 3 ranked list (every eligible), B better binary clock, C known CBPs ONLY if inbox/066-C-OK.md exists (asked Ahmed whether to lift the known-system fence; no answer yet; default = Petrova mask bug hunt). Downloads up to 50 GB on E:. Ahmed was told "tell Donnie start".
+- DRIVE E: NTFS, healthy; layout E:\second-sun-data\ (README, catalogues\, census3\lc\, donnie\066\, codex\). Backup of D: declined for now.
+- PETROVA 1.6 BUILT: research/stage3/census_runner/pinned_p16 (+ PINNED-HASH-pinned_p16.txt) = 1.5 + L22 (switch dp: deep_light, _deep_times, _solve_P, _light_at_phase, deep_rep_fields in stage2_search.py; flag deep_p in stage3_core.py tier_of) + L11 (hunt_shared.py, post-hunt, subprocess per batch, caches primary_events_*_PRIVATE.csv) + FIX 144 (audit_all_summary.py guard; fails on p15, passes on p16 for batch 112). test_l22_p16.py: ALL PASS (3 known second eclipses flagged, upside-down not, planted dips not, mutation fails).
+- 1.6 rules on batches 101-152 (no new search): L22 symmetric real 13/72 vs upside-down 0/52; L11 real 14/72 vs 5/52; together real tier-1 72 -> 45, upside-down 52 -> 47.
+- BENCH 1.6 RUNNING since 2:58 am: D:/second-sun-astra/data/astra/059p16/run_par.sh -> run.log ends P16_BENCH_DONE (about 3 h). Compare with 1.5: 886 found, 519 top tier, 450 physical top tier. Ahmed's rule: 0 to 2 top-tier lost -> hunt on 1.6; more -> 1.5.
+- THEN: PIN=pinned_p16 bash data/census/chain_c2r16.sh (batches 153-170, only ever on 1.3; ends C2R16_DONE, then L11 over 101-170). Check every new tier-1 lead (lead_pix, star_deep, ADS API, Harvard VizieR).
+- CODEX 062 RUNNING since 3:02 am in D:\second-sun-astra5 (branch astra/062-p16-pixel-bench; runner log data/astra_062_runner.log; exec log data/astra/062/exec-1.log): A pixel injection bench (T207/L21), B five L22 bench losses, C 1.6 review + bench check + planet-level P. (Reset an assume-unchanged file in astra5 to start it; backup in astra5 data/astra/062.)
+- Crons (session only): night check every 15 min to 10 am (2af9ba9c). Wake test fired OK.
+- Weekly 62% at 3:08 am (cap 85%); 5-hour 12%.
+
 ## LATEST (20 Dec 2026, 1:42 am)
 - All 21 rerun stars closed (260861158: own second eclipse at phase 0.41, on target S19 and S59). Root cause of L18 misses written (search capped by one stretch and 40 d; rep_s line 8 too strict; narrow window).
 - L22 bench DONE 1:57 am: 0 of 551 top-tier plants lost, 5 of 886 any tier. Ready for 1.6 on his yes (needs cap to about 62%). Asked him 2:03 am: backup D:\second-sun to E: daily (size up to 680 GB, measuring) and 1.6 go.
