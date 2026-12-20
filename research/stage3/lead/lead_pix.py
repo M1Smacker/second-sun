@@ -188,6 +188,12 @@ def pixels(tic, sector, T0, dur_h, depth_ppm, ra, de, own=None, seed=7):
             lab = "UNSURE"
     else:
         lab = "OFF" if (zb >= 4 and zt < 2.5 and dist > 1.5) else ("ON" if max(zt, za) >= 3 and zb < zt + 3 else "UNSURE")
+    own = res.get("own_eclipses")
+    if lab == "OFF" and isinstance(own, dict) and (ob <= 0 or ot * 1e6 < 5000):
+        # Codex 064 (20 Dec 2026): an eclipse footprint whose neighbour loss is not positive, or whose pooled target eclipse is under the
+        # 5,000 ppm selection floor, cannot calibrate leakage; OFF on that evidence becomes UNSURE (real TOIs OFF 15 -> 4, plants 40 -> 21,
+        # upside-down ON unchanged at 4). Labels stay advisory: a lead is never closed on a pixel label alone.
+        lab = "UNSURE"; res["correction"] = "invalid eclipse footprint (Codex 064): nonpositive neighbour loss or shallow pooled control"
     res["label"] = lab
     # neighbours on the cutout
     from astroquery.mast import Catalogs
@@ -225,7 +231,7 @@ def check(tic, sector, T0, dur_h, depth_ppm, own=None, lit=True):
 
 
 KNOWN = [  # (tic, sector, T0, dur_h, depth, expected) from the 18 Dec lead checks
-    (142425464, 7, 1506.734, 8.0, 3000, "OFF"),
+    (142425464, 7, 1506.734, 8.0, 3000, "UNSURE"),  # was OFF until Codex 064 (20 Dec 2026): its OFF used an invalid eclipse footprint; closure stands on size (24.5 Re) and a 15,791 ppm box elsewhere
     (144882339, 12, 1641.11, 5.0, 15000, "OFF"),
     (148582552, 7, 1497.505, 3.0, 31036, "ON"),
     (142460505, 7, 1512.713, 8.0, 3769, "NOT-IN-PIXELS"),
