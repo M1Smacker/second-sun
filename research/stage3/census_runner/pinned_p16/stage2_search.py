@@ -242,16 +242,22 @@ def _deep_times(t, y, s):
 
 
 def _solve_P(t, y, T, dmax):
+    # FIX 145 (20 Dec 2026, 5:35 am, before the 1.6 freeze): same answer as the first 1.6 build, found by binary search on sorted times instead of
+    # scanning all the light for every orbit (a 95-file star took about an hour per call). Identity test: research/stage3/census/l22/solve_fast.py (7 of 7 stars).
     if len(T) < 2: return None
     T = np.array(T); best = None
+    order = np.argsort(t, kind="stable"); ts = t[order]; tmin, tmax = t.min(), t.max()
     for P in np.arange(1.0, 120, 0.0005):
         r = (T - T[0]) / P
         if np.max(np.abs(r - np.round(r))) * P > 0.06: continue
         nchk = nfail = 0
-        for k in range(int((t.min() - T[0]) / P) - 1, int((t.max() - T[0]) / P) + 2):
-            e = T[0] + k * P; m = np.abs(t - e) < 0.1
-            if m.sum() >= 5:
-                nchk += 1; nfail += 1 - np.min(np.convolve(y[m], np.ones(3) / 3, "valid")) < 0.3 * dmax
+        for k in range(int((tmin - T[0]) / P) - 1, int((tmax - T[0]) / P) + 2):
+            e = T[0] + k * P
+            lo = np.searchsorted(ts, e - 0.1, "right"); hi = np.searchsorted(ts, e + 0.1, "left")
+            if hi - lo < 5: continue
+            idx = np.sort(order[lo:hi]); idx = idx[np.abs(t[idx] - e) < 0.1]
+            if len(idx) >= 5:
+                nchk += 1; nfail += 1 - np.min(np.convolve(y[idx], np.ones(3) / 3, "valid")) < 0.3 * dmax
         if nfail <= int(0.15 * nchk): best = P
     return best
 
