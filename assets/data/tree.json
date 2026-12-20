@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-17T17:53",
+ "generated": "2026-12-20T12:10",
  "goal": {
   "title": "Find a planet around two suns",
   "plain": "The whole project in one line. We search NASA's TESS light for a planet that circles two stars at once. Finding one is a win, and so is proving, with measured numbers, that none was there to find.",
@@ -247,19 +247,19 @@
    "detail": "Loss: 53 of 222 Saturn-like; 158 of 439 strong (6,000 ppm or more). The biggest and most fixable.",
    "history": [
     "l:1",
-    "l:45",
-    "l:13",
-    "l:93",
-    "l:101",
-    "l:92",
+    "l:46",
+    "l:14",
+    "l:94",
     "l:102",
+    "l:93",
+    "l:103",
     "d:2026-11-14-2125-fix91-92-bench",
     "d:2026-11-14-1933-twin-transit-rejected",
     "d:2026-11-14-1637-known-planets-oae",
-    "l:128",
     "l:129",
     "l:130",
-    "l:131"
+    "l:131",
+    "l:132"
    ]
   },
   {
@@ -279,14 +279,14 @@
    "status_text": "NEXT (second).",
    "detail": "Loss: 45 + 7 of 222.",
    "history": [
-    "l:42",
-    "l:71",
-    "l:77",
+    "l:43",
+    "l:72",
     "l:78",
-    "l:96",
-    "l:90",
+    "l:79",
     "l:97",
-    "l:132"
+    "l:91",
+    "l:98",
+    "l:133"
    ]
   },
   {
@@ -306,18 +306,19 @@
    "status_text": "ACTIVE. c1a (shorter detrending) TESTED at tier level on 17 Nov 2026 and FAILED (Codex 027): the detector finds more injected single dips (863 to 986 of 2,000) but fewer pass tier 1 (499 to 437), on both arms alike, and untouched upside-down alarms rise 79 to 111. Which flag holds the extra dips is NOT attributed; the too-faint pool is still open.",
    "detail": "Loss: 41 of 222 (570 of 2,000 over all depths, mostly shallow); Fable X4: the too-faint pool (22 points of P) is mostly slow wiggles left by the 2-day detrending.",
    "history": [
+    "l:4",
     "l:1",
     "l:0",
-    "l:4",
     "l:5",
     "l:6",
     "l:7",
-    "l:50",
-    "l:37",
-    "l:46",
-    "l:61",
-    "l:80",
-    "l:95"
+    "l:8",
+    "l:51",
+    "l:38",
+    "l:47",
+    "l:62",
+    "l:81",
+    "l:96"
    ]
   },
   {
@@ -337,16 +338,16 @@
    "status_text": "ACTIVE (FIX 94, Codex 010).",
    "detail": "Loss: 15 of 222 on T156; planet bench: up to about 64 of 408 never-found planets (RS-025). FIX 24 G2 ephemeris for the eclipse flags; FIX 94 timing padding blanks light curves.",
    "history": [
-    "l:74",
+    "l:75",
     "d:2026-11-15-0002-codex-014-part2",
-    "l:92",
+    "l:93",
     "d:2026-11-14-2127-codex-012-and-rs030",
     "d:2026-11-14-1904-codex-011-and-rs027",
     "d:2026-11-14-1635-codex-011-brief",
     "d:2026-11-14-1635-fix94-decision-rule",
     "d:2026-11-14-1530-codex-010-mask-timing",
-    "l:110",
-    "l:132"
+    "l:111",
+    "l:133"
    ]
   },
   {
@@ -363,17 +364,17 @@
    "status_text": "NEXT after 1.1.",
    "detail": "R 0.13 (6 of 48). Codex 003: the loss is BEFORE detection (19 of 48 give no event, 40%, against 13% in other bins); flags are not the cause (6 of 48). Binary variability or residual structure upsetting the detrending is LIKELY, not shown. T161 diagnosis (build queue).",
    "history": [
-    "l:48",
-    "l:17",
+    "l:49",
     "l:18",
-    "l:22",
-    "l:58",
-    "l:101",
-    "l:91",
+    "l:19",
+    "l:23",
+    "l:59",
     "l:102",
-    "l:132",
-    "l:12",
-    "l:19"
+    "l:92",
+    "l:103",
+    "l:133",
+    "l:13",
+    "l:20"
    ]
   },
   {
@@ -392,17 +393,17 @@
    "history": [
     "l:2",
     "l:3",
-    "l:47",
-    "l:38",
+    "l:48",
     "l:39",
     "l:40",
-    "l:45",
-    "l:56",
-    "l:59",
-    "l:64",
+    "l:41",
+    "l:46",
+    "l:57",
+    "l:60",
+    "l:65",
     "d:2026-11-15-0139-fix96-radius-check",
     "d:2026-11-15-0137-codex014-part3-key",
-    "l:92",
+    "l:93",
     "d:2026-11-14-2347-codex-014-part1",
     "d:2026-11-14-2333-rs033-pointing",
     "d:2026-11-14-2329-t35-box",
@@ -417,10 +418,10 @@
     "d:2026-11-14-1939-moment-flag-rejected",
     "d:2026-11-14-1922-too-deep-guard",
     "d:2026-11-14-1920-sector4-pointing-shift",
-    "l:115",
     "l:116",
-    "l:128",
-    "l:129"
+    "l:117",
+    "l:129",
+    "l:130"
    ]
   },
   {
@@ -452,8 +453,8 @@
    "status_text": "WAITS on branch 1 (no new fuel into a 1-in-4 engine).",
    "detail": "(about 1,400 good targets, about 1 to 2 planets expected at Kepler's rate).",
    "history": [
-    "l:9",
-    "l:57"
+    "l:10",
+    "l:58"
    ]
   },
   {
@@ -470,7 +471,7 @@
    "status_text": "WAITS: FIX FIRST verdict, then Amendment 4 and a frozen Petrova version that passes the bar.",
    "detail": "4 Dec 2026 (Ahmed): AI eye first (T194), then frozen Petrova 1.1; target about 19 to 23 Dec; Fence A wording change waits for his yes. T37b (a fresh-set test) folds into this.",
    "history": [
-    "l:132"
+    "l:133"
    ]
   },
   {
@@ -519,8 +520,8 @@
    "status_text": "86 and 87 FIXED 14 Nov 2026 night (tested, mutation red, filed results unchanged; drop 2026-11-14-2109).",
    "detail": "FIX 86 power line test (now pipeline/s1_sensitivity.py, the full stratified rule, worded as a sensitivity, reproduces Codex 002); FIX 87 gate PASS on empty bins (now pipeline/gate_judge.py: PASS ON TESTED BINS with coverage); FIX 88 \"floor\" wording; PARKED: T101 scrambled control, T129 effective sample size, T117 evidence ladder, T118 negative controls, T54 funnel test.",
    "history": [
-    "l:43",
     "l:44",
+    "l:45",
     "d:2026-11-14-2109-fix86-87-statistics-tools"
    ]
   },
@@ -538,14 +539,14 @@
    "status_text": "PARKED.",
    "detail": "FIX 89 amendment times; FIX 83 tests that pass after skip; FIX 85 file encodings; T128 and T142 run record; T165 the G1 runner (not built: waits for the Petrova 1.1 freeze and the G1 preregistration; pins the G1 manifest hash for FIX 70); T130 number-to-file audit; T52 settings read from the run.",
    "history": [
-    "l:49",
-    "l:41",
-    "l:15",
+    "l:50",
+    "l:42",
+    "l:16",
     "d:2026-11-15-0008-fix83-test-runner",
-    "l:106",
+    "l:107",
     "d:2026-11-14-2309-t130-map",
     "d:2026-11-14-2308-t52-run-inputs",
-    "l:130"
+    "l:131"
    ]
   },
   {
@@ -562,13 +563,13 @@
    "status_text": "PARKED until a lead exists.",
    "detail": "FIX 27 eclipse-timing second key; T46 to T49 lead cards; T106 and T141 linkers; T125 to T127 follow-up, second implementation, novelty; T60 Rabtsevich follow-up (date-driven: after 26 Nov 2026 Claude checks the Sector 110 result and tells Ahmed plainly either way; note his candidate is a single-star planet, not circumbinary). T162 exploratory lane for sub-bar events (IDEA, RS-023; PARKED until after G1, then decided with a rule written first, Ahmed agreed 14 Nov).",
    "history": [
-    "l:50",
     "l:51",
     "l:52",
-    "l:36",
     "l:53",
+    "l:37",
     "l:54",
-    "l:133"
+    "l:55",
+    "l:134"
    ]
   },
   {
@@ -585,8 +586,8 @@
    "status_text": "PARKED.",
    "detail": "T108 playbook; T149 is our upside-down result new.",
    "history": [
-    "l:86",
-    "l:87"
+    "l:87",
+    "l:88"
    ]
   },
   {
@@ -606,19 +607,19 @@
     "d:2026-11-15-0635-twinlight-factcheck",
     "d:2026-11-15-0429-twinlight-app",
     "d:2026-11-15-0415-rs035-how-to-teach",
-    "l:85",
     "l:86",
     "l:87",
     "l:88",
     "l:89",
-    "l:106",
-    "l:108",
+    "l:90",
+    "l:107",
+    "l:109",
     "d:2026-11-14-1935-book-2117",
     "d:2026-11-14-1634-fable-brief",
     "d:2026-11-14-1615-star-data-not-private",
     "d:2026-11-14-1605-drop-box-idea",
-    "l:103",
-    "l:104"
+    "l:104",
+    "l:105"
    ]
   },
   {
@@ -650,8 +651,8 @@
    "status_text": "PARKED.",
    "detail": "FIX 82 hard-coded paths; FIX 69 preview loop; FIX 78 stale task records; FIX 80 flaky browser test; T55 preview recipe; T143 slim RESUME.",
    "history": [
-    "l:16",
-    "l:63"
+    "l:17",
+    "l:64"
    ]
   },
   {
@@ -668,12 +669,33 @@
    "status_text": "PARKED.",
    "detail": "T59d, T59e, T59g, T110.",
    "history": [
-    "l:8",
-    "l:109"
+    "l:9",
+    "l:110"
    ]
   }
  ],
  "leaves": [
+  {
+   "id": "l:4",
+   "kind": "log",
+   "type": "build",
+   "node": "1.3",
+   "also": [],
+   "date": "2026-12-18",
+   "when": "2026-12-18T00:00",
+   "status": "done",
+   "plain": "Build: TESScut box depths, on-target and present-in-pixels labels; it killed 3 of 3 open leads on 18 Dec.",
+   "why": "",
+   "explanation": "",
+   "technical": "TESScut box depths, on-target and present-in-pixels labels; it killed 3 of 3 open leads on 18 Dec. Waits on cap. Also FIX 143 (lead_check.py phase from a NaN-fold period, done 18 Dec). Also FIX 144 (KeyError SPOC in the rerun report step; fix in the Petrova 1.6 copy). Codex 062 (20 Dec, node 1.3): pixel injection bench for this check, the five L22 bench losses, Petrova 1.6 second key and planet-level P. Petrova 1.6 (L22, L11, FIX 144, FIX 145 fast L22 solver) built 20 Dec, bench running. Also L24 (repeat-test witness choice, Donnie 066) studied, waits on bench harm test. Codex 063 (20 Dec): pixel check on real confirmed TESS planets (is the 30% OFF the classifier or the injection model?), second key on FIX 145, FIX 146 and L24, 1.6 bench recount. Codex 064 (20 Dec): find why the pixel check's own-eclipse leakage control throws out real on-target transits and propose a fixed classifier; 1.6 bench recount. Petrova 1.6 FROZEN 20 Dec (bench 886/519 = 1.5); Census 2 batches 153-170 on 1.6: found nothing. Petrova 1.7 (L24, L25) built, bench running. Codex 065 (20 Dec): second key on Petrova 1.7, 1.7 bench recount, 064 pixel leftovers.",
+   "ids": [
+    "T207 pixel location check for Petrova (lesson L21)"
+   ],
+   "links": [],
+   "superseded": false,
+   "by": "Claude",
+   "label": null
+  },
   {
    "id": "l:1",
    "kind": "log",
@@ -761,7 +783,7 @@
    "label": null
   },
   {
-   "id": "l:4",
+   "id": "l:5",
    "kind": "log",
    "type": "note",
    "node": "1.3",
@@ -782,7 +804,7 @@
    "label": null
   },
   {
-   "id": "l:5",
+   "id": "l:6",
    "kind": "log",
    "type": "research",
    "node": "1.3",
@@ -803,7 +825,7 @@
    "label": null
   },
   {
-   "id": "l:6",
+   "id": "l:7",
    "kind": "log",
    "type": "research",
    "node": "1.3",
@@ -824,7 +846,7 @@
    "label": null
   },
   {
-   "id": "l:7",
+   "id": "l:8",
    "kind": "log",
    "type": "codex job",
    "node": "1.3",
@@ -845,7 +867,7 @@
    "label": null
   },
   {
-   "id": "l:47",
+   "id": "l:48",
    "kind": "log",
    "type": "codex job",
    "node": "1.6",
@@ -866,7 +888,7 @@
    "label": null
   },
   {
-   "id": "l:50",
+   "id": "l:51",
    "kind": "log",
    "type": "note",
    "node": "1.3",
@@ -889,7 +911,7 @@
    "label": null
   },
   {
-   "id": "l:48",
+   "id": "l:49",
    "kind": "log",
    "type": "codex job",
    "node": "1.5",
@@ -910,7 +932,7 @@
    "label": null
   },
   {
-   "id": "l:49",
+   "id": "l:50",
    "kind": "log",
    "type": "codex job",
    "node": "3.2",
@@ -931,7 +953,7 @@
    "label": null
   },
   {
-   "id": "l:8",
+   "id": "l:9",
    "kind": "log",
    "type": "build",
    "node": "4.4",
@@ -952,7 +974,7 @@
    "label": null
   },
   {
-   "id": "l:37",
+   "id": "l:38",
    "kind": "log",
    "type": "build",
    "node": "1.3",
@@ -973,7 +995,7 @@
    "label": null
   },
   {
-   "id": "l:38",
+   "id": "l:39",
    "kind": "log",
    "type": "codex job",
    "node": "1.6",
@@ -994,7 +1016,7 @@
    "label": null
   },
   {
-   "id": "l:39",
+   "id": "l:40",
    "kind": "log",
    "type": "codex job",
    "node": "1.6",
@@ -1015,7 +1037,7 @@
    "label": null
   },
   {
-   "id": "l:40",
+   "id": "l:41",
    "kind": "log",
    "type": "codex job",
    "node": "1.6",
@@ -1036,7 +1058,7 @@
    "label": null
   },
   {
-   "id": "l:41",
+   "id": "l:42",
    "kind": "log",
    "type": "codex job",
    "node": "3.2",
@@ -1057,7 +1079,7 @@
    "label": null
   },
   {
-   "id": "l:42",
+   "id": "l:43",
    "kind": "log",
    "type": "note",
    "node": "1.2",
@@ -1078,7 +1100,7 @@
    "label": null
   },
   {
-   "id": "l:43",
+   "id": "l:44",
    "kind": "log",
    "type": "codex job",
    "node": "3.1",
@@ -1099,7 +1121,7 @@
    "label": null
   },
   {
-   "id": "l:44",
+   "id": "l:45",
    "kind": "log",
    "type": "build",
    "node": "3.1",
@@ -1120,7 +1142,7 @@
    "label": null
   },
   {
-   "id": "l:45",
+   "id": "l:46",
    "kind": "log",
    "type": "note",
    "node": "1.1",
@@ -1143,7 +1165,7 @@
    "label": null
   },
   {
-   "id": "l:46",
+   "id": "l:47",
    "kind": "log",
    "type": "build",
    "node": "1.3",
@@ -1164,7 +1186,7 @@
    "label": null
   },
   {
-   "id": "l:51",
+   "id": "l:52",
    "kind": "log",
    "type": "build",
    "node": "3.3",
@@ -1185,7 +1207,7 @@
    "label": null
   },
   {
-   "id": "l:52",
+   "id": "l:53",
    "kind": "log",
    "type": "build",
    "node": "3.3",
@@ -1206,7 +1228,7 @@
    "label": null
   },
   {
-   "id": "l:36",
+   "id": "l:37",
    "kind": "log",
    "type": "build",
    "node": "3.3",
@@ -1227,7 +1249,7 @@
    "label": null
   },
   {
-   "id": "l:53",
+   "id": "l:54",
    "kind": "log",
    "type": "build",
    "node": "3.3",
@@ -1248,7 +1270,7 @@
    "label": null
   },
   {
-   "id": "l:54",
+   "id": "l:55",
    "kind": "log",
    "type": "build",
    "node": "3.3",
@@ -1269,7 +1291,7 @@
    "label": null
   },
   {
-   "id": "l:9",
+   "id": "l:10",
    "kind": "log",
    "type": "codex job",
    "node": "2.1",
@@ -1290,7 +1312,7 @@
    "label": null
   },
   {
-   "id": "l:13",
+   "id": "l:14",
    "kind": "log",
    "type": "build",
    "node": "1.1",
@@ -1311,7 +1333,7 @@
    "label": null
   },
   {
-   "id": "l:15",
+   "id": "l:16",
    "kind": "log",
    "type": "fix",
    "node": "3.2",
@@ -1332,7 +1354,7 @@
    "label": null
   },
   {
-   "id": "l:16",
+   "id": "l:17",
    "kind": "log",
    "type": "fix",
    "node": "4.3",
@@ -1353,7 +1375,7 @@
    "label": null
   },
   {
-   "id": "l:17",
+   "id": "l:18",
    "kind": "log",
    "type": "codex job",
    "node": "1.5",
@@ -1374,7 +1396,7 @@
    "label": null
   },
   {
-   "id": "l:18",
+   "id": "l:19",
    "kind": "log",
    "type": "build",
    "node": "1.5",
@@ -1395,7 +1417,7 @@
    "label": null
   },
   {
-   "id": "l:22",
+   "id": "l:23",
    "kind": "log",
    "type": "note",
    "node": "1.5",
@@ -1416,7 +1438,7 @@
    "label": null
   },
   {
-   "id": "l:56",
+   "id": "l:57",
    "kind": "log",
    "type": "codex job",
    "node": "1.6",
@@ -1437,7 +1459,7 @@
    "label": null
   },
   {
-   "id": "l:57",
+   "id": "l:58",
    "kind": "log",
    "type": "codex job",
    "node": "2.1",
@@ -1458,7 +1480,7 @@
    "label": null
   },
   {
-   "id": "l:58",
+   "id": "l:59",
    "kind": "log",
    "type": "note",
    "node": "1.5",
@@ -1479,7 +1501,7 @@
    "label": null
   },
   {
-   "id": "l:59",
+   "id": "l:60",
    "kind": "log",
    "type": "note",
    "node": "1.6",
@@ -1500,7 +1522,7 @@
    "label": null
   },
   {
-   "id": "l:61",
+   "id": "l:62",
    "kind": "log",
    "type": "codex job",
    "node": "1.3",
@@ -1521,7 +1543,7 @@
    "label": null
   },
   {
-   "id": "l:63",
+   "id": "l:64",
    "kind": "log",
    "type": "fix",
    "node": "4.3",
@@ -1542,7 +1564,7 @@
    "label": null
   },
   {
-   "id": "l:64",
+   "id": "l:65",
    "kind": "log",
    "type": "research",
    "node": "1.6",
@@ -1563,7 +1585,7 @@
    "label": null
   },
   {
-   "id": "l:74",
+   "id": "l:75",
    "kind": "log",
    "type": "codex job",
    "node": "1.4",
@@ -1584,7 +1606,7 @@
    "label": null
   },
   {
-   "id": "l:71",
+   "id": "l:72",
    "kind": "log",
    "type": "research",
    "node": "1.2",
@@ -1605,7 +1627,7 @@
    "label": null
   },
   {
-   "id": "l:77",
+   "id": "l:78",
    "kind": "log",
    "type": "research",
    "node": "1.2",
@@ -1626,7 +1648,7 @@
    "label": null
   },
   {
-   "id": "l:78",
+   "id": "l:79",
    "kind": "log",
    "type": "note",
    "node": "1.2",
@@ -1647,7 +1669,7 @@
    "label": null
   },
   {
-   "id": "l:80",
+   "id": "l:81",
    "kind": "log",
    "type": "research",
    "node": "1.3",
@@ -1668,7 +1690,7 @@
    "label": null
   },
   {
-   "id": "l:93",
+   "id": "l:94",
    "kind": "log",
    "type": "codex job",
    "node": "1.1",
@@ -1689,7 +1711,7 @@
    "label": null
   },
   {
-   "id": "l:95",
+   "id": "l:96",
    "kind": "log",
    "type": "codex job",
    "node": "1.3",
@@ -1710,7 +1732,7 @@
    "label": null
   },
   {
-   "id": "l:96",
+   "id": "l:97",
    "kind": "log",
    "type": "codex job",
    "node": "1.2",
@@ -1731,7 +1753,7 @@
    "label": null
   },
   {
-   "id": "l:101",
+   "id": "l:102",
    "kind": "log",
    "type": "note",
    "node": "1.1",
@@ -2035,7 +2057,7 @@
    "superseded": false
   },
   {
-   "id": "l:85",
+   "id": "l:86",
    "kind": "log",
    "type": "codex job",
    "node": "4.1",
@@ -2056,7 +2078,7 @@
    "label": null
   },
   {
-   "id": "l:86",
+   "id": "l:87",
    "kind": "log",
    "type": "build",
    "node": "4.1",
@@ -2079,7 +2101,7 @@
    "label": null
   },
   {
-   "id": "l:87",
+   "id": "l:88",
    "kind": "log",
    "type": "build",
    "node": "4.1",
@@ -2102,7 +2124,7 @@
    "label": null
   },
   {
-   "id": "l:88",
+   "id": "l:89",
    "kind": "log",
    "type": "codex job",
    "node": "4.1",
@@ -2123,7 +2145,7 @@
    "label": null
   },
   {
-   "id": "l:89",
+   "id": "l:90",
    "kind": "log",
    "type": "research",
    "node": "4.1",
@@ -2144,7 +2166,7 @@
    "label": null
   },
   {
-   "id": "l:90",
+   "id": "l:91",
    "kind": "log",
    "type": "codex job",
    "node": "1.2",
@@ -2165,7 +2187,7 @@
    "label": null
   },
   {
-   "id": "l:91",
+   "id": "l:92",
    "kind": "log",
    "type": "codex job",
    "node": "1.5",
@@ -2186,7 +2208,7 @@
    "label": null
   },
   {
-   "id": "l:92",
+   "id": "l:93",
    "kind": "log",
    "type": "codex job",
    "node": "1.1",
@@ -2210,7 +2232,7 @@
    "label": null
   },
   {
-   "id": "l:97",
+   "id": "l:98",
    "kind": "log",
    "type": "fix",
    "node": "1.2",
@@ -2231,7 +2253,7 @@
    "label": null
   },
   {
-   "id": "l:102",
+   "id": "l:103",
    "kind": "log",
    "type": "note",
    "node": "1.1",
@@ -2254,7 +2276,7 @@
    "label": null
   },
   {
-   "id": "l:106",
+   "id": "l:107",
    "kind": "log",
    "type": "codex job",
    "node": "4.1",
@@ -2277,7 +2299,7 @@
    "label": null
   },
   {
-   "id": "l:108",
+   "id": "l:109",
    "kind": "log",
    "type": "codex job",
    "node": "4.1",
@@ -2298,7 +2320,7 @@
    "label": null
   },
   {
-   "id": "l:109",
+   "id": "l:110",
    "kind": "log",
    "type": "codex job",
    "node": "4.4",
@@ -3321,7 +3343,7 @@
    "superseded": true
   },
   {
-   "id": "l:110",
+   "id": "l:111",
    "kind": "log",
    "type": "research",
    "node": "1.4",
@@ -3342,7 +3364,7 @@
    "label": null
   },
   {
-   "id": "l:115",
+   "id": "l:116",
    "kind": "log",
    "type": "build",
    "node": "1.6",
@@ -3363,7 +3385,7 @@
    "label": null
   },
   {
-   "id": "l:116",
+   "id": "l:117",
    "kind": "log",
    "type": "build",
    "node": "1.6",
@@ -3384,7 +3406,7 @@
    "label": null
   },
   {
-   "id": "l:128",
+   "id": "l:129",
    "kind": "log",
    "type": "codex job",
    "node": "1.1",
@@ -3407,7 +3429,7 @@
    "label": null
   },
   {
-   "id": "l:129",
+   "id": "l:130",
    "kind": "log",
    "type": "research",
    "node": "1.1",
@@ -3430,7 +3452,7 @@
    "label": null
   },
   {
-   "id": "l:130",
+   "id": "l:131",
    "kind": "log",
    "type": "codex job",
    "node": "1.1",
@@ -3453,7 +3475,7 @@
    "label": null
   },
   {
-   "id": "l:131",
+   "id": "l:132",
    "kind": "log",
    "type": "codex job",
    "node": "1.1",
@@ -3474,7 +3496,7 @@
    "label": null
   },
   {
-   "id": "l:132",
+   "id": "l:133",
    "kind": "log",
    "type": "codex job",
    "node": "1.2",
@@ -3499,7 +3521,7 @@
    "label": null
   },
   {
-   "id": "l:133",
+   "id": "l:134",
    "kind": "log",
    "type": "research",
    "node": "3.3",
@@ -3520,7 +3542,7 @@
    "label": null
   },
   {
-   "id": "l:12",
+   "id": "l:13",
    "kind": "log",
    "type": "build",
    "node": "1.5",
@@ -3541,7 +3563,7 @@
    "label": null
   },
   {
-   "id": "l:19",
+   "id": "l:20",
    "kind": "log",
    "type": "build",
    "node": "1.5",
@@ -3562,7 +3584,7 @@
    "label": null
   },
   {
-   "id": "l:103",
+   "id": "l:104",
    "kind": "log",
    "type": "codex job",
    "node": "4.1",
@@ -3583,7 +3605,7 @@
    "label": null
   },
   {
-   "id": "l:104",
+   "id": "l:105",
    "kind": "log",
    "type": "build",
    "node": "4.1",
@@ -3684,21 +3706,21 @@
    "date": "2026-11-13",
    "diary": null,
    "leaves": [
-    "l:133"
+    "l:134"
    ]
   },
   {
    "date": "2026-11-14",
    "diary": "field-notes/2026-11-14/",
    "leaves": [
-    "l:110",
-    "l:115",
+    "l:111",
     "l:116",
-    "l:128",
+    "l:117",
     "l:129",
     "l:130",
     "l:131",
     "l:132",
+    "l:133",
     "d:2026-11-14-1530-codex-010-mask-timing",
     "d:2026-11-14-1605-drop-box-idea",
     "d:2026-11-14-1615-star-data-not-private",
@@ -3734,7 +3756,6 @@
    "date": "2026-11-15",
    "diary": null,
    "leaves": [
-    "l:85",
     "l:86",
     "l:87",
     "l:88",
@@ -3742,11 +3763,12 @@
     "l:90",
     "l:91",
     "l:92",
-    "l:97",
-    "l:102",
-    "l:106",
-    "l:108",
+    "l:93",
+    "l:98",
+    "l:103",
+    "l:107",
     "l:109",
+    "l:110",
     "d:2026-11-15-0002-codex-014-part2",
     "d:2026-11-15-0008-fix83-test-runner",
     "d:2026-11-15-0013-fix84-closed",
@@ -3761,16 +3783,16 @@
    "date": "2026-11-16",
    "diary": null,
    "leaves": [
-    "l:96",
-    "l:101"
+    "l:97",
+    "l:102"
    ]
   },
   {
    "date": "2026-11-17",
    "diary": null,
    "leaves": [
-    "l:93",
-    "l:95"
+    "l:94",
+    "l:96"
    ]
   },
   {
@@ -3782,17 +3804,17 @@
    "date": "2026-11-22",
    "diary": "field-notes/2026-11-22/",
    "leaves": [
-    "l:71",
-    "l:77",
+    "l:72",
     "l:78",
-    "l:80"
+    "l:79",
+    "l:81"
    ]
   },
   {
    "date": "2026-11-23",
    "diary": "field-notes/2026-11-23/",
    "leaves": [
-    "l:74"
+    "l:75"
    ]
   },
   {
@@ -3804,29 +3826,29 @@
    "date": "2026-11-30",
    "diary": "field-notes/2026-11-30/",
    "leaves": [
-    "l:9",
-    "l:13",
-    "l:15",
+    "l:10",
+    "l:14",
     "l:16",
     "l:17",
     "l:18",
-    "l:22",
-    "l:56",
+    "l:19",
+    "l:23",
     "l:57",
     "l:58",
     "l:59",
-    "l:61",
-    "l:63",
-    "l:64"
+    "l:60",
+    "l:62",
+    "l:64",
+    "l:65"
    ]
   },
   {
    "date": "2026-12-01",
    "diary": "field-notes/2026-12-01/",
    "leaves": [
-    "l:36",
-    "l:53",
-    "l:54"
+    "l:37",
+    "l:54",
+    "l:55"
    ]
   },
   {
@@ -3838,15 +3860,14 @@
    "date": "2026-12-03",
    "diary": null,
    "leaves": [
-    "l:51",
-    "l:52"
+    "l:52",
+    "l:53"
    ]
   },
   {
    "date": "2026-12-04",
    "diary": null,
    "leaves": [
-    "l:37",
     "l:38",
     "l:39",
     "l:40",
@@ -3855,22 +3876,23 @@
     "l:43",
     "l:44",
     "l:45",
-    "l:46"
+    "l:46",
+    "l:47"
    ]
   },
   {
    "date": "2026-12-05",
    "diary": null,
    "leaves": [
-    "l:8"
+    "l:9"
    ]
   },
   {
    "date": "2026-12-08",
    "diary": null,
    "leaves": [
-    "l:48",
-    "l:49"
+    "l:49",
+    "l:50"
    ]
   },
   {
@@ -3879,12 +3901,12 @@
    "leaves": [
     "l:0",
     "l:3",
-    "l:4",
     "l:5",
     "l:6",
     "l:7",
-    "l:47",
-    "l:50"
+    "l:8",
+    "l:48",
+    "l:51"
    ]
   },
   {
@@ -3899,6 +3921,13 @@
    "date": "2026-12-14",
    "diary": "field-notes/2026-12-14/",
    "leaves": []
+  },
+  {
+   "date": "2026-12-18",
+   "diary": null,
+   "leaves": [
+    "l:4"
+   ]
   }
  ],
  "phases": [
