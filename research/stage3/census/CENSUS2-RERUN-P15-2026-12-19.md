@@ -63,3 +63,6 @@ Two separate faults, both CONFIRMED by running the frozen code: (a) the period s
 - L22, symmetric version (upside-down arm folds the upside-down light, as 1.6 does; research/stage3/census/l22/l22_study_sym.py): real 13 of 72 tier-1, upside-down 0 of 52 (same as the first, asymmetric study).
 - L11 hunt-wide (pinned_p16/hunt_shared.py, both kinds with camera): real 14 of 72, upside-down 5 of 52.
 - No event caught by both. Together: real tier-1 72 -> 45 (on 37 stars), upside-down 52 -> 47. All 45 real survivors were already closed by hand (19 Dec and earlier).
+
+### Pre-check of the OLD Petrova 1.3 leads in batches 153 to 170 (20 Dec 2026, 3:51 am; lead_batch.py, data/census/lead_batch_p13_153_170_PRIVATE.jsonl)
+9 real tier-1 events on 6 stars, all 19.8 to 36.4 Earth radii if on target: 142425464, 144882339, 142460505 (closed 18 Dec: off target / not in pixels); 453062738 (three events exactly one deep-dip period apart, 12.2075 d: own eclipse, about 33 Re); 360308357 (36 Re); 338683208 (19.8 Re, on target, ADS call failed once: recheck if it survives on 1.6). None is a planet candidate. The 1.6 rerun of these batches replaces this list.
