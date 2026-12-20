@@ -3,7 +3,7 @@ import sys, pathlib, shutil, glob, socket
 socket.setdefaulttimeout(120)
 import pandas as pd, lightkurve as lk
 sys.path.insert(0, str(pathlib.Path(__file__).parent)); import batch as B
-k = int(sys.argv[1]); ROOT = pathlib.Path(r"D:\second-sun"); OUT = ROOT / "data" / "census" / "lc"; CACHE = ROOT / "data" / "census" / "_cache"
+k = int(sys.argv[1]); ROOT = pathlib.Path(r"D:\second-sun"); OUT = pathlib.Path(__import__("os").environ.get("CENSUS_LC", str(ROOT / "data" / "census" / "lc"))); CACHE = OUT.parent / "_cache"   # 20 Dec 2026: CENSUS_LC (Census 3 on E:); default unchanged
 OUT.mkdir(parents=True, exist_ok=True); log = []
 L = list(B.stars(k).tic.astype(int))
 if len(sys.argv) > 3:                       # helper downloader i of n (9:05 pm): every n-th star from the END, so it meets the main downloader late
@@ -12,6 +12,16 @@ for tic in L:
     d = OUT / str(tic); d.mkdir(exist_ok=True)
     if (d / "_fetched").exists():
         continue
+    if __import__("os").environ.get("CENSUS_LC") and any(d.glob("*.fits")) and (OUT.parent / "MANIFEST.csv").exists() and str(tic) in (OUT.parent / "MANIFEST.csv").read_text():
+        from astropy.io import fits as _F           # Census 3: Donnie 067 already downloaded this star (manifest row): check every file opens, then skip the download
+        ok = True
+        for f in d.glob("*.fits"):
+            try:
+                with _F.open(f, memmap=False) as _h: _h[1].data["TIME"][:1]
+            except Exception:
+                ok = False; f.unlink(missing_ok=True)
+        if ok:
+            (d / "_fetched").write_text("ok (Donnie 067 files)"); log.append((tic, "donnie067", len(list(d.glob("*.fits"))))); print(tic, "reused", flush=True); continue
     for author in ("SPOC", "TESS-SPOC", "QLP"):
         for attempt in range(3):
             try:

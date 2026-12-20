@@ -7,7 +7,7 @@ os.environ["CLOCK_REFUSE_QLP119"] = "1"
 import seed2 as S, clockbuild1c as C, batch as B
 k = int(sys.argv[1]); rows = []
 for r in B.stars(k).itertuples():
-    tic = int(r.tic); d = ROOT / "data/census/lc" / str(tic)
+    tic = int(r.tic); d = pathlib.Path(os.environ.get("CENSUS_LC", str(ROOT / "data/census/lc"))) / str(tic)   # 20 Dec 2026: CENSUS_LC
     try:
         t, f = S.train(d, heldout=-1)
     except Exception as e:
