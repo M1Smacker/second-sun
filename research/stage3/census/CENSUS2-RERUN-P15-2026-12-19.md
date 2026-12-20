@@ -66,3 +66,8 @@ Two separate faults, both CONFIRMED by running the frozen code: (a) the period s
 
 ### Pre-check of the OLD Petrova 1.3 leads in batches 153 to 170 (20 Dec 2026, 3:51 am; lead_batch.py, data/census/lead_batch_p13_153_170_PRIVATE.jsonl)
 9 real tier-1 events on 6 stars, all 19.8 to 36.4 Earth radii if on target: 142425464, 144882339, 142460505 (closed 18 Dec: off target / not in pixels); 453062738 (three events exactly one deep-dip period apart, 12.2075 d: own eclipse, about 33 Re); 360308357 (36 Re); 338683208 (19.8 Re, on target, ADS call failed once: recheck if it survives on 1.6). None is a planet candidate. The 1.6 rerun of these batches replaces this list.
+
+### Pixel-only closures re-checked after Codex 062 (20 Dec 2026, 5:56 am)
+Codex 062 pixel injection bench: the pixel check labels 40 of 150 real planted planets OFF and 5 NOT-IN-PIXELS (30%), so a pixel label alone no longer closes a lead. Closures above that rested on pixels: 147290591, 412773046, 158272057 (a neighbour that dims far more, independent); 406594474 (3 other stars within 0.1 d); 142425464, 144882339, 142460505 (24 to 36 Re if on target). Two had no strong second reason and were re-checked by product depth in the same sector (research note, numbers from the FITS files):
+- 193824417 (S80, event 3485.923): TESS-SPOC PDCSAP 5,817 +- 674 ppm, SAP 5,802; QLP SAP 2,169 +- 293, QLP detrended 348 +- 257. Depth depends on aperture: not on target. Stays closed, LIKELY.
+- 393898548 (S26, event 2019.359): TESS-SPOC PDCSAP 12,578 +- 389, SAP 11,836; QLP 1,219 to 1,769 +- 600 (4 points). Same sign; stays closed, LIKELY (22.7 Re if on target).
