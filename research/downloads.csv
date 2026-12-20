@@ -2493,3 +2493,4 @@ s039\cbp-archive\pscomppars_cb_flag.csv,RS-039 A4 bench realism: test-planet siz
 18 Dec 2026,TESScut,MAST,TIC 148582552 sector 7 15x15 cutout,about 5 MB,data/leadpix_148582552
 19 Dec 2026,ExoFOP TOI and CTOI lists (csv),exofop.ipac.caltech.edu,5.9 MB,data/exofop_toi_20261219
 19 Dec 2026,TESScut 15x15 cutouts for 24 Census 2 rerun events plus guide tests,MAST,729 MB,data/leadpix
+2026-12-20T10:41:58Z,Census 3 batch 300 light (Donnie pilot 56 stars: SPOC 2-min / TESS-SPOC / QLP via lightkurve),MAST,about 0.5 to 1.5 GB (estimate),E:\second-sun-data\census3\lc\<tic>\ (cache E:\second-sun-data\census3\_cache),Census 3 hunt prep so the hunt starts on Ahmed's go; Donnie 067 reuses these files,census3

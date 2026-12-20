@@ -198,3 +198,4 @@ abtsevich_zenodo | zenodo.org | RS-007 research; each logged in research/downloa
 - 20 Dec 2026, 2:58 am: Petrova 1.6 full T156 bench (1,986 planted planets, 4 parallel slots), D:/second-sun-astra/data/astra/059p16/run_par.sh, ends P16_BENCH_DONE; about 3 h. Also L22 symmetric study (data/census/l22_study_sym.log).
 - 20 Dec 2026 6:15 am: Census 2 batches 153-170 on Petrova 1.6 (W=1, RAM 3.8 GB free), data/census/chain_c2r16.sh, logs data/census/rerun16_b*.log; results NOT read until the 1.6 bench verdict (if 1.6 fails Ahmed's rule, rerun on 1.5)
 - 20 Dec 2026 12:05 pm: Petrova 1.7 T156 bench, D:/second-sun-astra/data/astra/059p17/run_par.sh -> run.log (ends P17_BENCH_DONE), compare with 1.6 (886 found, 519 top tier); about 5 to 6 h
+- 20 Dec 2026 1:42 pm: Census 3 batch 300 light download (56 stars) to E:\second-sun-data\census3\lc, fetch.py with CENSUS_LC, logs data/census/fetch_b300*.log; ends FETCH300_DONE
