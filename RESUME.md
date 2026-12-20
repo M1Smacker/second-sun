@@ -10,6 +10,14 @@
 - Donnie 065 written: D:\second-sun-donnie\inbox\065-neural-network-system-architecture-research.md (research only; logs, Ahmed's screens, improvement loop, safeguards, ranked ideas; report outbox/065-NEURAL-NETWORK-SYSTEM-PLAN-REPORT.md). Plan file amended with the decisions (research/stage3/t196/OWL-PLAN-2026-12-15.md); Tree updated (T196, FIX 140, 141); tree_check PASSED.
 - Census: batches to 144 done (143: 15 real tier-1, 0 upside-down; 144: 4 real, 0 upside-down). Chain is in batch 144's survivor lookup step; catalogue servers return HTTPError, so lookups are slow and marked INCOMPLETE. Not stuck (ephem_match process using CPU).
 
+## LATEST (20 Dec 2026, 7:37 pm): Petrova 1.7 FROZEN; FIX 154; E: failing, Census 3 light on D:
+- 1.7 bench done 7:32 pm (059p17 vs 059p16): 1,986 trials, found 886 = 886; top tier (1A+1B+1L) 521 -> 519: lost g2 688 (TIC 12723924) and g2 1267 (TIC 55497281), both 1A -> 2; 0 gained. Within Ahmed's 3 for L25. (Note: the 519 quoted for 1.6 all day was really 521 by this count; the pair comparison is what matters.)
+- Frozen: research/stage3/census_runner/FROZEN-pinned_p17.txt (sha256 of all files); pin token p17_l24_l25_fix147_fix148_fix149_fix150_fix153; tests ALL PASS. Register L24/L25 FROZEN IN 1.7. versions.md 1.7.0 row; book 3.19.2.
+- FIX 154: pin files back to one token (run_set uses it as a folder name); freeze notes in FROZEN-pinned_pNN.txt.
+- E: (Seagate Backup Plus 4 TB, USB) failed a 100 MB write with semaphore timeout after 40 min; Census 3 light now D:/second-sun/data/census3/lc (CENSUS_LC). Batch 300 download running (44 of 56 folders at 7:15 pm). Donnie 068 part B redirected to D:\second-sun-donnie\data\census3-lc (cap 30 GB).
+- Donnie IDLE since 1:21 pm (068 untouched; needs his window resumed). Codex idle.
+- Next: when batch 300 download finishes, validate files, clocks + prep only; then Census 3 pilot on 1.7 on Ahmed's go (run with CENSUS_PIN=pinned_p17, CENSUS_LC=D:/second-sun/data/census3/lc).
+
 ## LATEST (20 Dec 2026, 2:37 pm): Donnie 067 audited; FIX 150-153; 1.7 bench restarted 2:35 pm
 - Rules today: check Donnie myself every status (ACTIVE/DONE/IDLE + why, unblock at once; limits = his own processes); Donnie night tasks NON-STOP; night mode hook.
 - Donnie 067 (report 1:21 pm, missed until 2:25 pm): ran nothing (counted my 6 processes against "3 workers"); archive plan for 235 strict stars (4,288 files, ~5.8 GB); found L22 seam + duplicate products -> CONFIRMED -> FIX 153. Audit research/DONNIE-AUDIT-067-*.md. Task 068 written (unblocked; L23, direct tests, download 179 strict non-pilot + conditional to E:).
