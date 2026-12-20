@@ -15,7 +15,7 @@
 - Donnie 068 (report 9:11 pm, ACTIVE, downloads to E: running): L23 8 of 18 supported; FIX 158 short-gap seam (gaps under 0.5 d) and FIX 159 no product fallback, both CONFIRMED by me on frozen 1.8, both for a 1.9 with a bench (not blocking Census 3). Audit research/DONNIE-AUDIT-068-*.md.
 - Batch 300: all 56 stars, 1,052 files, all pass valid(); the full-list fetcher is doing its last pass (task bifa00app, ends FETCH300_DONE). Then clocks + prep only.
 - Leads TIC 466700341 / 323325254: CDS still down 9:13 pm; implied sizes 24 and 30 Earth radii (LIKELY not planets).
-- Census 3 pilot on 1.8: waits on clocks, then Ahmed's go.
+- Batch 300 PREPARED 9:27 pm (clocks 41 OK, 14 REFUSE, 1 NOLIGHT; hard links verified). Census 3 pilot on 1.8 waits only on Ahmed's go (command in research/jobs.md).
 
 ## LATEST (20 Dec 2026, 9:12 pm): Petrova 1.8 FROZEN (OAE in the hunt); E: fixed; leads wait on CDS
 - Ahmed 9:02 pm: "OAE into 1.8 first"; and plugged E: into another port.
