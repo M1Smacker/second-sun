@@ -40,6 +40,18 @@
           }
         ]
       }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "AskUserQuestion",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash /d/second-sun/.claude/hooks/night_mode_ask.sh",
+            "timeout": 5
+          }
+        ]
+      }
     ]
   }
 }
