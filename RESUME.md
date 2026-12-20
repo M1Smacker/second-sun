@@ -10,6 +10,13 @@
 - Donnie 065 written: D:\second-sun-donnie\inbox\065-neural-network-system-architecture-research.md (research only; logs, Ahmed's screens, improvement loop, safeguards, ranked ideas; report outbox/065-NEURAL-NETWORK-SYSTEM-PLAN-REPORT.md). Plan file amended with the decisions (research/stage3/t196/OWL-PLAN-2026-12-15.md); Tree updated (T196, FIX 140, 141); tree_check PASSED.
 - Census: batches to 144 done (143: 15 real tier-1, 0 upside-down; 144: 4 real, 0 upside-down). Chain is in batch 144's survivor lookup step; catalogue servers return HTTPError, so lookups are slow and marked INCOMPLETE. Not stuck (ephem_match process using CPU).
 
+## LATEST (20 Dec 2026, 9:21 pm): book 3.19.2 LIVE; WebKit hang was the failing E: drive; Donnie 068 audited
+- Book 3.19.2 published and confirmed live 9:20 pm (versions page shows Petrova 1.8.0). The WebKit page-load timeouts were caused by the stalling E: drive (after the port change claims/ loads in 1.7 s); mistakes.md row.
+- Donnie 068 (report 9:11 pm, ACTIVE, downloads to E: running): L23 8 of 18 supported; FIX 158 short-gap seam (gaps under 0.5 d) and FIX 159 no product fallback, both CONFIRMED by me on frozen 1.8, both for a 1.9 with a bench (not blocking Census 3). Audit research/DONNIE-AUDIT-068-*.md.
+- Batch 300: all 56 stars, 1,052 files, all pass valid(); the full-list fetcher is doing its last pass (task bifa00app, ends FETCH300_DONE). Then clocks + prep only.
+- Leads TIC 466700341 / 323325254: CDS still down 9:13 pm; implied sizes 24 and 30 Earth radii (LIKELY not planets).
+- Census 3 pilot on 1.8: waits on clocks, then Ahmed's go.
+
 ## LATEST (20 Dec 2026, 9:12 pm): Petrova 1.8 FROZEN (OAE in the hunt); E: fixed; leads wait on CDS
 - Ahmed 9:02 pm: "OAE into 1.8 first"; and plugged E: into another port.
 - E: fixed: 100 MB write 1.1 s, 200 x 2 MB files 2.8 s. Donnie told (inbox/068-E-OK.md): part B back on E:. Batch 300 light stays on D:/second-sun/data/census3/lc for now.
