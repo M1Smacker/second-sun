@@ -10,6 +10,13 @@
 - Donnie 065 written: D:\second-sun-donnie\inbox\065-neural-network-system-architecture-research.md (research only; logs, Ahmed's screens, improvement loop, safeguards, ranked ideas; report outbox/065-NEURAL-NETWORK-SYSTEM-PLAN-REPORT.md). Plan file amended with the decisions (research/stage3/t196/OWL-PLAN-2026-12-15.md); Tree updated (T196, FIX 140, 141); tree_check PASSED.
 - Census: batches to 144 done (143: 15 real tier-1, 0 upside-down; 144: 4 real, 0 upside-down). Chain is in batch 144's survivor lookup step; catalogue servers return HTTPError, so lookups are slow and marked INCOMPLETE. Not stuck (ephem_match process using CPU).
 
+## LATEST (20 Dec 2026, 10:53 pm): Census 3 pilot hunt RUNNING on 1.8; local literature store on E:
+- Ahmed 10:26 pm: stop manual literature-server checks; keep a literature copy on disk (E:, max 100 GB); start the Census 3 pilot hunt on 1.8. Lock draft made binding (top line).
+- Hunt: CENSUS_LC=D:/second-sun/data/census3/lc CENSUS_PIN=pinned_p18 REUSE_CLOCKS=1 bash research/stage3/census/run_batch.sh 300 -> data/census/run_b300.log (task bqckfcbns, ends HUNT300_DONE). Then plain verdict, literature first on any lead.
+- Literature store E:\second-sun-data\literature (research/stage3/literature/): toi, ctoi, pscomppars, tess_ebs (copy of Donnie 011), stars_20261220.csv (7,077 stars), gaia_ecl_ours (2,406 stars; full Gaia table capped at 50k by ESA, truncated copy kept and labelled). Offline check: lit_local.py <tic>. snapshot.py waits for CDS by itself (30 min tests, 72 h; task bj2dn4cth, log data/census/lit_snapshot.log); its query code is untested until CDS answers: read the log when it starts.
+- Leads TIC 466700341 / 323325254: 0 matches in TOI, CTOI, archive, TESS EB, Gaia EB; SIMBAD/VizieR part waits on the snapshot.
+- Donnie 068 continuation: Ahmed's 3 voice tasks (fallback bench, Census 3 download audit, +101 planted planets on 1.8); FYI note sent that fallback changed 0 real visits.
+
 ## LATEST (20 Dec 2026, 9:21 pm): book 3.19.2 LIVE; WebKit hang was the failing E: drive; Donnie 068 audited
 - Book 3.19.2 published and confirmed live 9:20 pm (versions page shows Petrova 1.8.0). The WebKit page-load timeouts were caused by the stalling E: drive (after the port change claims/ loads in 1.7 s); mistakes.md row.
 - Donnie 068 (report 9:11 pm, ACTIVE, downloads to E: running): L23 8 of 18 supported; FIX 158 short-gap seam (gaps under 0.5 d) and FIX 159 no product fallback, both CONFIRMED by me on frozen 1.8, both for a 1.9 with a bench (not blocking Census 3). Audit research/DONNIE-AUDIT-068-*.md.
