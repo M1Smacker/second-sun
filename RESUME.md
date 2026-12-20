@@ -10,6 +10,12 @@
 - Donnie 065 written: D:\second-sun-donnie\inbox\065-neural-network-system-architecture-research.md (research only; logs, Ahmed's screens, improvement loop, safeguards, ranked ideas; report outbox/065-NEURAL-NETWORK-SYSTEM-PLAN-REPORT.md). Plan file amended with the decisions (research/stage3/t196/OWL-PLAN-2026-12-15.md); Tree updated (T196, FIX 140, 141); tree_check PASSED.
 - Census: batches to 144 done (143: 15 real tier-1, 0 upside-down; 144: 4 real, 0 upside-down). Chain is in batch 144's survivor lookup step; catalogue servers return HTTPError, so lookups are slow and marked INCOMPLETE. Not stuck (ephem_match process using CPU).
 
+## LATEST (20 Dec 2026, 8:36 pm): FIX 157 (OAE never reached the hunt); fork waiting on Ahmed
+- L27 rescore: real plants 519 -> 522, upside-down 540 -> 543: neutral, NOT ADOPTED.
+- FIX 157 CONFIRMED: OAE dominated rule (adopted 14 Nov, RS-024 + Codex 009) exists only in the bench scorer (033_planet_score decision/hold_details); hunt (pinned_p17 stage3_core.enrich_group) uses the old opposite-kind rule. All Census hunts 1.1-1.7 ran without OAE. mistakes.md row + rule.
+- ASKED AHMED (8:34 pm): Census 3 on 1.7 now, or OAE into 1.8 first (recommended). Meanwhile Claude drafts the OAE port in pinned_p18 (switch "oa", not frozen, reversible).
+- Book 3.19.2 still unpublished (WebKit hang, LIKELY this PC); Ahmed asked to open Claims on iPhone.
+
 ## LATEST (20 Dec 2026, 8:30 pm): Codex 067 audited; L27 rescore running; book 3.19.2 NOT published (WebKit)
 - Codex 067 (done 8:21 pm, report research/astra/067-REPORT-codex-p17-second-key.md): hashes OK; recount 521 -> 519 CONFIRMED; 688 chain CONFIRMED with orbit_lock step (register L26); 1267 offset match from 3 of 6 windows, UNCERTAIN. Bench engine differs from pinned in add_pdc, secondary phase source, eb_widths, builder clock, load_catalogue, audit paths: Claude checked, SAME set for 1.6 and 1.7 (comparison fair) -> FIX 156 (document, low).
 - Codex 067 first refused: astra worktree had Claude's 14 Dec 059_engine edits; stashed (git stash list in D:/second-sun-astra, stash@{0}), not deleted.
