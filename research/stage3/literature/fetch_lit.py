@@ -29,6 +29,6 @@ for name in sys.argv[1:]:
             from astroquery.gaia import Gaia
             q = "SELECT * FROM gaiadr3.vari_eclipsing_binary"
             j = Gaia.launch_job_async(q, dump_to_file=False); t = j.get_results()
-            import io; buf = io.BytesIO(); t.write(buf, format="csv"); b = buf.getvalue(); save(name, b, "ESA Gaia archive TAP: " + q, len(t))
+            import io; buf = io.StringIO(); t.write(buf, format="csv"); b = buf.getvalue().encode("utf-8"); save(name, b, "ESA Gaia archive TAP: " + q, len(t))
         else: print("unknown", name)
     except Exception as e: print(f"{name}: FAILED {str(e)[:150]}", flush=True)
