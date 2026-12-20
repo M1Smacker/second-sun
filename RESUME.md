@@ -19,6 +19,7 @@
 - BENCH 1.6 RUNNING since 2:58 am: D:/second-sun-astra/data/astra/059p16/run_par.sh -> run.log ends P16_BENCH_DONE (about 3 h). Compare with 1.5: 886 found, 519 top tier, 450 physical top tier. Ahmed's rule: 0 to 2 top-tier lost -> hunt on 1.6; more -> 1.5.
 - THEN: PIN=pinned_p16 bash data/census/chain_c2r16.sh (batches 153-170, only ever on 1.3; ends C2R16_DONE, then L11 over 101-170). Check every new tier-1 lead (lead_pix, star_deep, ADS API, Harvard VizieR).
 - CODEX 062 RUNNING since 3:02 am in D:\second-sun-astra5 (branch astra/062-p16-pixel-bench; runner log data/astra_062_runner.log; exec log data/astra/062/exec-1.log): A pixel injection bench (T207/L21), B five L22 bench losses, C 1.6 review + bench check + planet-level P. (Reset an assume-unchanged file in astra5 to start it; backup in astra5 data/astra/062.)
+- WHEN BENCH ENDS: Codex 062 waits on D:\second-sun-astra5\data\astra\059p16\run.log (wrong relative path); copy the finished run.log there: mkdir -p /d/second-sun-astra5/data/astra/059p16 && cp /d/second-sun-astra/data/astra/059p16/run.log /d/second-sun-astra5/data/astra/059p16/
 - Crons (session only): night check every 15 min to 10 am (2af9ba9c). Wake test fired OK.
 - Weekly 62% at 3:08 am (cap 85%); 5-hour 12%.
 
