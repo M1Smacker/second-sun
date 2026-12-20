@@ -10,6 +10,13 @@
 - Donnie 065 written: D:\second-sun-donnie\inbox\065-neural-network-system-architecture-research.md (research only; logs, Ahmed's screens, improvement loop, safeguards, ranked ideas; report outbox/065-NEURAL-NETWORK-SYSTEM-PLAN-REPORT.md). Plan file amended with the decisions (research/stage3/t196/OWL-PLAN-2026-12-15.md); Tree updated (T196, FIX 140, 141); tree_check PASSED.
 - Census: batches to 144 done (143: 15 real tier-1, 0 upside-down; 144: 4 real, 0 upside-down). Chain is in batch 144's survivor lookup step; catalogue servers return HTTPError, so lookups are slow and marked INCOMPLETE. Not stuck (ephem_match process using CPU).
 
+## LATEST (20 Dec 2026, 6:33 am): night run update 2
+- Codex 063 DONE (astra5 branch astra/063-pixel-real-planets, report research/astra/reports/063-report.md; fence_check before any merge): FIX 145 float-edge defect -> FIX 145b (bounds widened one float; Codex counterexample gone; solve_fast.py now vs ORIGINAL solver, 7/7 SAME, exits 1 on mismatch). Pixel check on 80 confirmed TESS planets: 15 of 61 with data OFF (25%), mostly via the own-eclipse leakage control -> classifier problem; labels advisory.
+- FIX 146 scan done: 25 bench star-sectors had changed L22 fields; markers moved aside (.prefix146); bench second pass redoes them.
+- Census 2 batches 153-170 on 1.6 RUNNING (W=1, data/census/chain_c2r16.sh, log chain_c2r16.log, ends C2R16_DONE then L11 over 101-170). Results NOT read until the 1.6 bench verdict.
+- Codex 064 RUNNING since 6:32 am (branch astra/064-pixel-leak-fix, log data/astra_064_runner.log): pixel leakage-control mechanism + fixed classifier; bench recount at P16_BENCH_DONE.
+- L24 harm test still running (data/census/l24_bench.log). Donnie 067 waits on Ahmed's start.
+
 ## LATEST (20 Dec 2026, 5:58 am): night run update
 - Donnie 066 DONE and audited (research/DONNIE-AUDIT-066-census3-binary-clock.md): Census 3 lists verified (235 strict / 592 conditional / 2,397 larger = 3,224, none searched before); L17 witness bug confirmed -> L24. Only 1 h 8 min active -> task 067 written (L23 18-star list released TIC+batch only; Census 3 pilot + 235 strict light download to E:; 1.6 bug hunt). Ahmed must say start to Donnie.
 - L24 study: Census 2 tier-1 real 3 -> 5 flagged, upside-down 0 -> 0 (2 more real removed after 1.6). Bench harm running: research/stage3/census/l24/l24_bench.py -> data/census/l24_bench.log.
