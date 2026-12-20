@@ -6,7 +6,7 @@
 
 **Filter.** Petrova 1.7 (pinned_p17) if its T156 bench passes Ahmed's rule (top-tier loss vs 1.6 within what he accepted: L25's 3 of 551); otherwise Petrova 1.6 (frozen). The version is fixed before batch 300 starts and kept for the whole census; a new version mid-census means rerunning earlier batches on it, as in Census 2.
 
-**Light.** SPOC 2-min, TESS-SPOC, QLP (same products as Census 1 and 2), stored on E: (`E:\second-sun-data\census3\lc\<tic>\`, `CENSUS_LC`); stars Donnie 067 already downloaded are reused after a file check. Clocks from the catalogue period seed plus the light (no catalogue T0 needed).
+**Light.** SPOC 2-min, TESS-SPOC, QLP (same products as Census 1 and 2), stored on D: for now (`D:\second-sun\data\census3\lc\<tic>\`, `CENSUS_LC`; E: failed with a USB semaphore timeout on 20 Dec, move there once fixed); stars Donnie 067 already downloaded are reused after a file check. Clocks from the catalogue period seed plus the light (no catalogue T0 needed).
 
 **Run.** `CENSUS_LC=E:/second-sun-data/census3/lc CENSUS_PIN=pinned_p17 bash research/stage3/census/run_batch.sh <k>`, then hunt_shared (L11) over the census, then `lead_batch.py` and hand checks (product depth, offset pattern, size, literature first) on every real tier-1. Pixel labels are advisory only. Plain verdict after every batch; leads stay private until two keys and Ahmed's yes.
 
