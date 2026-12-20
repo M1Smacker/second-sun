@@ -253,7 +253,7 @@ def _solve_P(t, y, T, dmax):
         nchk = nfail = 0
         for k in range(int((tmin - T[0]) / P) - 1, int((tmax - T[0]) / P) + 2):
             e = T[0] + k * P
-            lo = np.searchsorted(ts, e - 0.1, "right"); hi = np.searchsorted(ts, e + 0.1, "left")
+            lo = np.searchsorted(ts, np.nextafter(e - 0.1, -np.inf), "left"); hi = np.searchsorted(ts, np.nextafter(e + 0.1, np.inf), "right")   # widened by one float (Codex 063 B1), exact test below
             if hi - lo < 5: continue
             idx = np.sort(order[lo:hi]); idx = idx[np.abs(t[idx] - e) < 0.1]
             if len(idx) >= 5:
