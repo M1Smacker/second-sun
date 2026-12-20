@@ -10,6 +10,13 @@
 - Donnie 065 written: D:\second-sun-donnie\inbox\065-neural-network-system-architecture-research.md (research only; logs, Ahmed's screens, improvement loop, safeguards, ranked ideas; report outbox/065-NEURAL-NETWORK-SYSTEM-PLAN-REPORT.md). Plan file amended with the decisions (research/stage3/t196/OWL-PLAN-2026-12-15.md); Tree updated (T196, FIX 140, 141); tree_check PASSED.
 - Census: batches to 144 done (143: 15 real tier-1, 0 upside-down; 144: 4 real, 0 upside-down). Chain is in batch 144's survivor lookup step; catalogue servers return HTTPError, so lookups are slow and marked INCOMPLETE. Not stuck (ephem_match process using CPU).
 
+## LATEST (20 Dec 2026, 12:28 pm): night mode built; 1.7 fixed (FIX 147, 148), bench restarted
+- Ahmed woke 12:16 pm furious: the 7:10 am L25 question box idled the session ~5 h. Built NIGHT MODE: .claude/NIGHT-MODE file + PreToolUse hook (.claude/hooks/night_mode_ask.sh) refuses AskUserQuestion; log choices in research/stage3/NIGHT-QUESTIONS.md; rule in CLAUDE.md, memory, mistakes.md. Tested live (refused). File deleted (he is awake).
+- Ahmed YES to L25 at 11:57 am. Book 3.19.1 live (1.6 on versions page).
+- Codex 065 done (12 min): two L25 defects -> FIX 147 (error with unequal coverage: null spread 4.93 -> 0.98, false flags 47 -> 0) and FIX 148 (solver failure kept deep times); both fixed in pinned_p17 and l25 scripts, Codex regressions pass (research/stage3/census/l25/review065_regressions.py), known-answer tests pass. 40 pixel leftovers done, match 064 correction.
+- 1.7 bench RESTARTED 12:25 pm on fixed engine (old partial run in data/astra/059p17_prefix147_stopped; builder now merges close diff blocks). Ends P17_BENCH_DONE about 6 pm; compare with 1.6 (886/519). L25 study + harm rerunning (task, ends L25_REDO_DONE; old outputs *_prefix147). If top-tier loss <= 3, Ahmed's yes stands; more -> ask him.
+- Waiting: Donnie 067 (Ahmed's start), Part C fence. Census 3 hunt waits on 067 B downloads.
+
 ## LATEST (20 Dec 2026, 12:02 pm): 1.6 frozen, Census 2 done, 1.7 next
 - 1.6 BENCH PASSED: found 886 = 886, top tier 519 = 519 vs 1.5, no trial lost or gained (scored files 059p15 vs 059p16). Petrova 1.6 FROZEN 12:01 pm (book/docs/versions.md row, PINNED-HASH-pinned_p16.txt, register L22/L11 ADOPTED).
 - CENSUS 2 batches 153-170 on 1.6: FOUND NOTHING. 9 real tier-1 on 6 stars, all closed (research/stage3/census/CENSUS2-RERUN-P15-2026-12-19.md). L11 over 101-170: real tier-1 81 -> 60, upside-down 57 -> 50.
