@@ -10,7 +10,10 @@ for tic, g in A.groupby("tic"):
     dl = S2.deep_light(fs) if fs else None
     for r in g.itertuples():
         q = S2.deep_rep_fields(dl, tic, dict(center=r.center, depth_ppm=r.depth), r.kind)
-        f, z = q["dp_f"], q["dp_z"]; rows.append(dict(tic=tic, kind=r.kind, center=r.center, dp_f=f, dp_z=z, flag=bool(f is not None and z is not None and f == f and z == z and f >= .5 and z >= 3)))
+        f, z = q["dp_f"], q["dp_z"]; o = S2.offset_fields(dl, tic, dict(center=r.center, depth_ppm=r.depth), r.kind) if hasattr(S2, "offset_fields") else dict(of_f=None, of_z=None)
+        of = bool(o["of_f"] is not None and o["of_z"] is not None and o["of_f"] >= .5 and o["of_z"] >= 3)
+        rows.append(dict(tic=tic, kind=r.kind, center=r.center, dp_f=f, dp_z=z, flag=bool(f is not None and z is not None and f == f and z == z and f >= .5 and z >= 3), of_f=o["of_f"], of_z=o["of_z"], of_flag=of))
     print(tic, flush=True)
-out = pd.DataFrame(rows); out.to_csv(rf"D:\second-sun\data\census\fix149_effect_{os.path.basename(pin)}_PRIVATE.csv", index=False)
-for k in ("real", "flip"): print(os.path.basename(pin), k, int(out[out.kind == k].flag.sum()), "of", int((out.kind == k).sum()))
+out = pd.DataFrame(rows); out.to_csv(rf"D:\second-sun\data\census\fix149_effect_{os.path.basename(pin)}{os.environ.get("TAG","")}_PRIVATE.csv", index=False)
+for k in ("real", "flip"):
+    x = out[out.kind == k]; print(os.path.basename(pin), k, "L22", int(x.flag.sum()), "L25", int(x.of_flag.sum()), "either", int((x.flag | x.of_flag).sum()), "of", len(x))

@@ -212,7 +212,18 @@ def deep_light(paths):
     from astropy.io import fits
     from scipy.ndimage import median_filter
     T, Y, S = [], [], []
+    # FIX 153 (Claude, 20 Dec 2026; Donnie 067 C): one product per sector (SPOC 2-min, then TESS-SPOC, then QLP), so the same moments are not counted
+    # two or three times; each file is split at gaps over 0.5 d and the segment id replaces the sector, so no moving average runs across a gap or product seam.
+    rank = lambda n: 0 if (n.startswith("tess") and n.endswith("-s_lc.fits")) else 1 if "tess-spoc" in n else 2 if "_qlp_" in n else 9
+    best = {}
     for fn in sorted(pathlib.Path(paths[0]).parent.glob("*.fits")):
+        try:
+            with fits.open(fn) as h: sec = h[0].header.get("SECTOR")
+        except Exception:
+            continue
+        if rank(fn.name) < 9 and (sec not in best or rank(fn.name) < rank(best[sec].name)): best[sec] = fn
+    seg = 0
+    for fn in [best[k] for k in sorted(best, key=lambda x: (x is None, x))]:
         try:
             with fits.open(fn) as h:
                 d = h[1].data; sec = h[0].header.get("SECTOR"); cn = d.columns.names
@@ -221,7 +232,8 @@ def deep_light(paths):
             ok = np.isfinite(t) & np.isfinite(f) & (q == 0); t, f = t[ok], f[ok]
             if len(t) < 100: continue
             f = f / np.median(f); w = int(1.0 / np.median(np.diff(t))) | 1
-            T.append(t); Y.append(f / median_filter(f, w, mode="nearest")); S.append(np.full(len(t), sec or 0))
+            o = np.argsort(t, kind="stable"); t, f = t[o], f[o]
+            T.append(t); Y.append(f / median_filter(f, w, mode="nearest")); S.append(seg + np.concatenate([[0], np.cumsum(np.diff(t) > 0.5)])); seg = int(S[-1][-1]) + 1
         except Exception:
             continue
     return (np.concatenate(T), np.concatenate(Y), np.concatenate(S)) if T else None
@@ -229,8 +241,11 @@ def deep_light(paths):
 
 def _deep_times(t, y, s):
     sm = np.ones(len(t))
-    for sec in set(s):
-        ii = np.where(s == sec)[0]; dt = np.median(np.diff(t[ii])); k = max(int(0.1 / dt), 1)
+    for sec in set(s):                              # FIX 153: s is a gap-free segment id (one product), not the sector
+        ii = np.where(s == sec)[0]
+        if len(ii) < 3: continue
+        dt = np.median(np.diff(t[ii])); k = max(int(0.1 / dt), 1)
+        if len(ii) < 2 * k + 1: continue            # FIX 153: a segment shorter than two windows has no interior (stays 1), and convolve would overrun it
         sm[ii] = np.convolve(y[ii], np.ones(k) / k, "same"); sm[ii[:k]] = 1; sm[ii[-k:]] = 1
     dmax = 1 - sm.min()
     if dmax < 0.01: return [], dmax
