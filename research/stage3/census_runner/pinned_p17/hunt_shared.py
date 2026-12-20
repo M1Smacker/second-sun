@@ -18,7 +18,9 @@ def load_batch(k):
     runs = sorted(glob.glob(str(OUT / f"b{k}" / "runs" / f"c_census{k}_pinned_*")))
     if not runs:
         return None
-    run = pathlib.Path(runs[-1]); cache = OUT / f"b{k}" / f"primary_events_{run.name}_PRIVATE.csv"
+    pin = os.environ.get("CENSUS_PIN", "")                  # FIX 150 (20 Dec 2026): pick the run of the pinned version, else the newest; never alphabetical order
+    mine = [r for r in runs if pin and f"_{pin}_" in r.replace(f"c_census{k}_", "_")] if pin else []
+    run = pathlib.Path(max(mine or runs, key=lambda r: pathlib.Path(r).stat().st_mtime)); cache = OUT / f"b{k}" / f"primary_events_{run.name}_PRIVATE.csv"
     if not cache.exists():
         code = ("import stage3_report as R; ev, _ = R.load(r'%s'); "
                 "ev[ev.primary][['kind','tic','sector','camera','center','tier','depth_ppm','snr']].to_csv(r'%s', index=False)") % (run / "groups", cache)
