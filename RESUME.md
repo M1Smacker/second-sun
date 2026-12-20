@@ -10,6 +10,13 @@
 - Donnie 065 written: D:\second-sun-donnie\inbox\065-neural-network-system-architecture-research.md (research only; logs, Ahmed's screens, improvement loop, safeguards, ranked ideas; report outbox/065-NEURAL-NETWORK-SYSTEM-PLAN-REPORT.md). Plan file amended with the decisions (research/stage3/t196/OWL-PLAN-2026-12-15.md); Tree updated (T196, FIX 140, 141); tree_check PASSED.
 - Census: batches to 144 done (143: 15 real tier-1, 0 upside-down; 144: 4 real, 0 upside-down). Chain is in batch 144's survivor lookup step; catalogue servers return HTTPError, so lookups are slow and marked INCOMPLETE. Not stuck (ephem_match process using CPU).
 
+## LATEST (20 Dec 2026, 9:12 pm): Petrova 1.8 FROZEN (OAE in the hunt); E: fixed; leads wait on CDS
+- Ahmed 9:02 pm: "OAE into 1.8 first"; and plugged E: into another port.
+- E: fixed: 100 MB write 1.1 s, 200 x 2 MB files 2.8 s. Donnie told (inbox/068-E-OK.md): part B back on E:. Batch 300 light stays on D:/second-sun/data/census3/lc for now.
+- Petrova 1.8 = 1.7 + oa (stage3_report.oae_dominated, FIX 157). FROZEN 9:11 pm: research/stage3/census_runner/FROZEN-pinned_p18.txt (sha256), pin token p18_oa_fix157. Bench: 059p18_engine rescoring the 1.7 generated groups (scorer tiers() calls apply_v7 -> OAE): identical to 1.7 (886 / 519, upside-down 540, 0 changes). Census 2: real tier 1 9 -> 11, upside-down 5 -> 7. Register L28 ADOPTED; versions 1.8.0 row (book 3.19.2, unpublished: WebKit hang).
+- New leads (from 1.8 on Census 2): TIC 466700341 (b159, S100 QLP, 4081.058, 12 h, 6,697 ppm, SNR 8.5), TIC 323325254 (b162, S100 QLP, 4084.70, 6.5 h, 10,272 ppm, SNR 8.9). S100 has sector-wide junk at 4085-4086 and 4099 but these two are not in it. Literature first: CDS (SIMBAD, VizieR) down 9:07 pm, Harvard mirrors overloaded; SIMBAD Harvard: nothing within 30" of 466700341. Script research/stage3/census/oae/lead_lit.py (SIMBAD_SERVER, VIZIER_SERVER env for mirrors). LEADS WAIT on CDS.
+- Next: batch 300 file check + clocks; Census 3 pilot on 1.8 waits for Ahmed's go (run with CENSUS_PIN=pinned_p18, CENSUS_LC=D:/second-sun/data/census3/lc); publish retry.
+
 ## LATEST (20 Dec 2026, 8:36 pm): FIX 157 (OAE never reached the hunt); fork waiting on Ahmed
 - L27 rescore: real plants 519 -> 522, upside-down 540 -> 543: neutral, NOT ADOPTED.
 - FIX 157 CONFIRMED: OAE dominated rule (adopted 14 Nov, RS-024 + Codex 009) exists only in the bench scorer (033_planet_score decision/hold_details); hunt (pinned_p17 stage3_core.enrich_group) uses the old opposite-kind rule. All Census hunts 1.1-1.7 ran without OAE. mistakes.md row + rule.
