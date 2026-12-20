@@ -292,10 +292,12 @@ def deep_rep_fields(dl, tic, e, kind):
             _DPL[tic] = ([], None)
     T, P = _DPL[tic]
     if not P: return dict(dp_f=None, dp_z=None, dp_P=None)
-    yy = 2 - y if kind == "flip" else y; depth = abs(e["depth_ppm"]) / 1e6; best = (None, None)
+    yy = 2 - y if kind == "flip" else y; depth = abs(e["depth_ppm"]) / 1e6; best = (None, None); ok = None
     for PP in (P, 2 * P):
         d, z = _light_at_phase(t, yy, PP, T[0], e["center"], DP_DUR)
         if d == d and depth and (best[0] is None or d / depth > best[0]): best = (float(d / depth), z)
+        if d == d and depth and z == z and d / depth >= 0.5 and z >= 3 and (ok is None or z > ok[1]): ok = (float(d / depth), z)
+    if ok: best = ok   # FIX 146 (20 Dec 2026, 5:43 am, Codex 062 C1): a period that passes both tests wins, as in the L22 study and bench (either P or 2P)
     return dict(dp_f=best[0], dp_z=best[1], dp_P=float(P))
 
 

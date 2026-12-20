@@ -43,7 +43,18 @@ def main():
         if flagged(p): bad.append(f"{tic} planted planet flagged")
     # the Stage 3 flag uses the same lines
     e = dict(dp_f=0.9, dp_z=5.0); assert C.enrich_event.__doc__ is not None
+    # FIX 146 (Codex 062 C1): P has the larger ratio but fails significance, 2P passes both -> the passing period must be kept
+    import numpy as _np
+    keep = S2._light_at_phase; S2._DPL[-1] = ([0.0], 5.0)
+    S2._light_at_phase = lambda t, y, PP, E0, T, dur: (0.9e-3, 2.0) if abs(PP - 5.0) < 1e-9 else (0.6e-3, 4.0)
+    try:
+        q = S2.deep_rep_fields((_np.arange(10.0), _np.ones(10), _np.zeros(10)), -1, dict(center=3.0, depth_ppm=1000), "real")
+    finally:
+        S2._light_at_phase = keep; S2._DPL.pop(-1, None)
+    print(f"   FIX 146 case: dp_f {q['dp_f']}, dp_z {q['dp_z']} -> flagged {flagged(q)}")
+    if not flagged(q): bad.append("FIX 146: passing 2P not kept")
     print("ALL L22 1.6 TESTS PASS" if not bad else "FAILURES: " + "; ".join(bad))
+    if bad: raise SystemExit(1)   # Codex 062 C3: a failure must fail the process
 
 
 if __name__ == "__main__":
