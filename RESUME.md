@@ -10,6 +10,13 @@
 - Donnie 065 written: D:\second-sun-donnie\inbox\065-neural-network-system-architecture-research.md (research only; logs, Ahmed's screens, improvement loop, safeguards, ranked ideas; report outbox/065-NEURAL-NETWORK-SYSTEM-PLAN-REPORT.md). Plan file amended with the decisions (research/stage3/t196/OWL-PLAN-2026-12-15.md); Tree updated (T196, FIX 140, 141); tree_check PASSED.
 - Census: batches to 144 done (143: 15 real tier-1, 0 upside-down; 144: 4 real, 0 upside-down). Chain is in batch 144's survivor lookup step; catalogue servers return HTTPError, so lookups are slow and marked INCOMPLETE. Not stuck (ephem_match process using CPU).
 
+## LATEST (20 Dec 2026, 1:38 pm): Donnie NON-STOP rule; Census 3 prepared; FIX 149; Codex 066
+- Ahmed 12:36 pm angry (Donnie 066 stopped at 1 h 8 min): rule in CLAUDE.md + memory: ask "sleeping or active?" before any Donnie task; night tasks NON-STOP (D:/second-sun-donnie/inbox/NONSTOP-RULES.md). 067 rewritten non-stop (defaults per blocker, backup list). Ahmed: "Active, but non-stop". Part C: option 1 (fence stays; clock validation on published non-CBP EBs added to 067 backup list). Donnie 067 waits on Ahmed telling Donnie start.
+- Ahmed 1:17 pm: "why are u sitting idle". Census 3 PREPARED: batch.py k=300 (Donnie pilot 56) and 301-364 (3,168 more; total 3,224 unique), lists frozen in data/census3_lists_2026-12-20 (SHA256SUMS), CENSUS_LC env (fetch.py, clocks.py, run_batch.sh; LCDIR follows) for E:, fetch reuses Donnie 067 files after a file check. Tested: fetch 2 stars to scratchpad OK; clocks OK (P within 0.04% of catalogue). Lock draft research/stage3/census/CENSUS3-LOCK-DRAFT-2026-12-20.md. Hunt start waits on 1.7 verdict and Ahmed go.
+- L25 after FIX 147/148: real 13/72, flip 0/52, bench 3 of 551 (unchanged) -> yes stands.
+- FIX 149: L22 error miscalibrated with uneven coverage (p16 null spread 2.50, 47/400; p17 fixed 0.87, 0/400); L22 known-answer tests pass on p17. 1.7 bench RESTARTED 1:35 pm (old partials *_prefix147_stopped, *_prefix149_stopped). Effect on Census 2 alarms: fix149_effect.py running (data/census/fix149_effect_p16.log / _p17.log).
+- Codex 066 running (second key FIX 149, Census 3 prep, 1.7 recount at P17_BENCH_DONE).
+
 ## LATEST (20 Dec 2026, 12:28 pm): night mode built; 1.7 fixed (FIX 147, 148), bench restarted
 - Ahmed woke 12:16 pm furious: the 7:10 am L25 question box idled the session ~5 h. Built NIGHT MODE: .claude/NIGHT-MODE file + PreToolUse hook (.claude/hooks/night_mode_ask.sh) refuses AskUserQuestion; log choices in research/stage3/NIGHT-QUESTIONS.md; rule in CLAUDE.md, memory, mistakes.md. Tested live (refused). File deleted (he is awake).
 - Ahmed YES to L25 at 11:57 am. Book 3.19.1 live (1.6 on versions page).
