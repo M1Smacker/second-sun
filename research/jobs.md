@@ -195,3 +195,4 @@ abtsevich_zenodo | zenodo.org | RS-007 research; each logged in research/downloa
 - 18 Dec 2026, 9:39 am: Petrova 1.5 T156 bench (1.4 + L19), D:/second-sun-astra/data/astra/059p15, run.sh ends P15_BENCH_DONE. Machine time only, a few hours. Expect top tier 519.
 - 18 Dec 2026, 2:00 pm: 1.5 bench DONE 1:59 pm: found 886, top tier 519, identical to 1.4 (L19 cost 0 plants).
 - 18 Dec 2026, 2:00 pm: Census 2 rerun on Petrova 1.5, batches 101 to 152 (data/census/chain_c2r.sh, log chain_c2r.log, per batch rerun_bNNN.log), W=2, clocks reused. Ends C2R_DONE. Machine time only.
+- 20 Dec 2026, 2:58 am: Petrova 1.6 full T156 bench (1,986 planted planets, 4 parallel slots), D:/second-sun-astra/data/astra/059p16/run_par.sh, ends P16_BENCH_DONE; about 3 h. Also L22 symmetric study (data/census/l22_study_sym.log).

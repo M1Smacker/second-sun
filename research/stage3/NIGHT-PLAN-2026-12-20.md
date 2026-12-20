@@ -46,4 +46,4 @@ What stays on D: (not moved tonight, so no path breaks): the repo, .venv, all ex
 The drive label reads `Seagate_4TB` (underscore); fine as is.
 
 ## Status
-Plan only until Ahmed's go (he chose "change something first" at 2:22 am; this rule added 2:24 am).
+Ahmed said go at 2:47 am. Wake test fired at 2:55 am (one-shot wake works). The 2:54 am test stop was Ahmed changing the effort level, not the wake..
