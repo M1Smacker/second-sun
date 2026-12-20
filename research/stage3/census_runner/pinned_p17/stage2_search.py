@@ -287,9 +287,14 @@ def deep_rep_fields(dl, tic, e, kind):
     t, y, s = dl
     if tic not in _DPL:
         try:
-            T, dmax = _deep_times(t, y, s); _DPL[tic] = (T, _solve_P(t, y, T, dmax))
+            T, dmax = _deep_times(t, y, s)
         except Exception:
-            _DPL[tic] = ([], None)
+            T, dmax = [], None
+        try:   # FIX 148 (Codex 065 A2): a period-search failure keeps the deep-dip times, which L25 needs without a period
+            P0 = _solve_P(t, y, T, dmax) if len(T) else None
+        except Exception:
+            P0 = None
+        _DPL[tic] = (T, P0)
     T, P = _DPL[tic]
     if not P: return dict(dp_f=None, dp_z=None, dp_P=None)
     yy = 2 - y if kind == "flip" else y; depth = abs(e["depth_ppm"]) / 1e6; best = (None, None); ok = None
@@ -317,7 +322,7 @@ def offset_fields(dl, tic, e, kind):
         m = far & (np.abs(t - (Ti + off)) < 0.8 * hw)
         if m.sum() >= 3: vals.append((np.median(yy[m]), int(m.sum())))
     if len(vals) < 2: return dict(of_f=None, of_z=None)
-    sd = 1.4826 * np.median(np.abs(yy - np.median(yy))); d = 1 - np.mean([v for v, _ in vals]); err = sd * 1.25 / np.sqrt(sum(k for _, k in vals))
+    sd = 1.4826 * np.median(np.abs(yy - np.median(yy))); d = 1 - np.mean([v for v, _ in vals]); err = sd * 1.25 * np.sqrt(sum(1.0 / k for _, k in vals)) / len(vals)   # FIX 147 (Codex 065 A1): each window's own error, equal-weight mean
     depth = abs(e["depth_ppm"]) / 1e6
     return dict(of_f=(float(d / depth) if depth else None), of_z=(float(d / err) if err > 0 else None))
 

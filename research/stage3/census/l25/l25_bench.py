@@ -30,7 +30,7 @@ for c in ("g2", "g3"):
                     m = far & (np.abs(t - (Ti + off)) < 0.8 * hw)
                     if m.sum() >= 3: vals.append((np.median(y[m]), m.sum()))
                 if len(vals) >= 2:
-                    d = 1 - np.mean([v for v, _ in vals]); err = sd * 1.25 / np.sqrt(sum(k2 for _, k2 in vals))
+                    d = 1 - np.mean([v for v, _ in vals]); err = sd * 1.25 * np.sqrt(sum(1.0 / k2 for _, k2 in vals)) / len(vals)   # FIX 147
                     lost = bool(d / (R["depth_ppm"] / 1e6) >= 0.5 and err > 0 and d / err >= 3)
         out.append((r["trial"], bool(r["real"][0]), lost))
 n = len(out); top = [o for o in out if o[1]]

@@ -24,7 +24,7 @@ for r in A.itertuples():
                 m = far & (np.abs(t - (Ti + off)) < 0.8 * hw)
                 if m.sum() >= 3: vals.append((np.median(yy[m]), m.sum()))
             if len(vals) >= 2:
-                d = 1 - np.mean([v for v, _ in vals]); err = sd * 1.25 / np.sqrt(sum(k for _, k in vals))
+                d = 1 - np.mean([v for v, _ in vals]); err = sd * 1.25 * np.sqrt(sum(1.0 / k for _, k in vals)) / len(vals)   # FIX 147
                 f = d / (abs(r.depth) / 1e6); z = d / err if err > 0 else np.nan
                 res.update(n=len(vals), f=f, z=z, flag=bool(f >= 0.5 and z >= 3))
     rows.append(res)

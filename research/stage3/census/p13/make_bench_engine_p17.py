@@ -18,6 +18,11 @@ for name in ("stage2_search.py", "stage3_core.py", "vopts.py"):
     a = rd(P12 / name).replace("\r\n", "\n").split("\n"); b = rd(P13 / name).replace("\r\n", "\n").split("\n")
     raw = rd(DST / "source" / name); n = "\r\n" if "\r\n" in raw else "\n"; s = raw.replace("\r\n", "\n")
     ops = [o for o in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes() if o[0] != "equal"]
+    merged = []   # FIX 148 rebuild (20 Dec 2026, 12:23 pm): blocks closer than 5 lines overlap in context, so merge them into one replace
+    for o in ops:
+        if merged and o[1] - merged[-1][2] < 5: m = merged[-1]; merged[-1] = ("replace", m[1], o[2], m[3], o[4])
+        else: merged.append(o)
+    ops = merged
     for tag, i1, i2, j1, j2 in reversed(ops):
         ctx = max(0, i1 - 2)
         old = "\n".join(a[ctx:i2 + 2]); new = "\n".join(a[ctx:i1] + b[j1:j2] + a[i2:i2 + 2])
