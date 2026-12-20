@@ -26,7 +26,7 @@ for name in sys.argv[1:]:
         if name in URL:
             b = http(URL[name]); save(name, b, URL[name], b.count(b"\n") - 1)
         elif name == "gaia_ecl":   # Gaia DR3 eclipsing-binary candidates (Mowlavi et al. 2023), ESA archive, async TAP
-            from astroquery.gaia import Gaia
+            from astroquery.gaia import Gaia; Gaia.ROW_LIMIT = -1
             q = "SELECT * FROM gaiadr3.vari_eclipsing_binary"
             j = Gaia.launch_job_async(q, dump_to_file=False); t = j.get_results()
             import io; buf = io.StringIO(); t.write(buf, format="csv"); b = buf.getvalue().encode("utf-8"); save(name, b, "ESA Gaia archive TAP: " + q, len(t))
