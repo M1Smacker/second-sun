@@ -220,3 +220,4 @@ abtsevich_zenodo | zenodo.org | RS-007 research; each logged in research/downloa
 - 21 Dec 2026 4:57 pm: FIX 162 accuracy test on the 1.9 light, 2 workers, RAM gated.
 - 21 Dec 2026 10:02 pm: E: repaired (chkdsk /x), Healthy, 4 files recovered; contents check running.
 - 21 Dec 2026 10:15 pm: refetch of the 7 damaged light files (TIC 58142170 and 266194572), MAST, about 6 MB, to data/e_refetch_20261221 then E:.
+- 21 Dec 2026 10:19 pm: 7 damaged files replaced on E:; literature snapshot job restarted (waits for CDS).
