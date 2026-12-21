@@ -64,3 +64,17 @@ def stars(k):
     if k == 300:
         return _c3_cols(p)
     return _c3_cols(rest.iloc[(k - 301) * 50:(k - 300) * 50])
+
+
+# Known-planet control batch 399 (Claude, 21 Dec 2026, night plan step D; Ahmed approved). Positive control ONLY: the full Census path is run on it
+# to ask whether it would flag a known circumbinary planet. Never part of any hunt batch (300 to 364) and never used to tune anything.
+# TOI-1338 (TIC 260128333): binary P 14.608583 d (TESS EB catalogue, Prsa 2022, local copy E:\second-sun-data\literature\tess_ebs_prsa2022_20261203);
+# Tmag 11.4881, R 1.51811 Rsun (TIC via MAST, 21 Dec 2026). TIC 172900988 waits for a verified catalogue period.
+_stars3 = stars
+
+
+def stars(k):
+    if k != 399:
+        return _stars3(k)
+    return pd.DataFrame([dict(tic=260128333, p_bin_d=14.608583, p_err_d=float("nan"), phase_sec=float("nan"), w_sec_d=float("nan"),
+                              tic_tmag=11.4881, tic_rad=1.51811, Tmag=11.4881, period=14.608583, lane="control")])
