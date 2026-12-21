@@ -214,3 +214,4 @@ abtsevich_zenodo | zenodo.org | RS-007 research; each logged in research/downloa
 - 21 Dec 2026 6:33 am: Codex 068e ended BLOCKED (two bench workers stopped on the 3 GiB RAM floor at 5:31 and 5:39, caused by my extra jobs; 563 of 1,986 trials generated). Claude as keeper relaunched the unchanged master research/astra/scripts/068e_run.py in D:\second-sun-astra (log data/astra/068e/run-resume-0633.log); it skips completed star-sectors, then scores both arms. My own jobs limited to 1 while it runs.
 - 21 Dec 2026 12:42 pm: keeper bench 068e stopped, no verdict (clock-mask setting differed between arms, research/mistakes.md). Census 2 rescore for FIX 160+162 restarted 12:44 pm, 1 worker, RAM gated (3.3 GiB).
 - 21 Dec 2026 2:49 pm: corrected Census 2 rescore (FIX 160+162, fix162_regroup.py), 2 workers, RAM gated.
+- 21 Dec 2026 2:52 pm: E: needs a file-system repair (1 unreadable folder); Census 3 fetch on hold until Ahmed says yes to chkdsk.
