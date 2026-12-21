@@ -10,6 +10,12 @@
 - Donnie 065 written: D:\second-sun-donnie\inbox\065-neural-network-system-architecture-research.md (research only; logs, Ahmed's screens, improvement loop, safeguards, ranked ideas; report outbox/065-NEURAL-NETWORK-SYSTEM-PLAN-REPORT.md). Plan file amended with the decisions (research/stage3/t196/OWL-PLAN-2026-12-15.md); Tree updated (T196, FIX 140, 141); tree_check PASSED.
 - Census: batches to 144 done (143: 15 real tier-1, 0 upside-down; 144: 4 real, 0 upside-down). Chain is in batch 144's survivor lookup step; catalogue servers return HTTPError, so lookups are slow and marked INCOMPLETE. Not stuck (ephem_match process using CPU).
 
+## LATEST (22 Dec 2026, 1:28 am): sprint PLANNED, not started; waits for Ahmed's "go" and D5
+- Ahmed 1:25 am: D1 yes (rerun +10 arm), D2 yes (fresh sealed bench), D3 no weekly cap (use the whole doubled week in a day or two, then he presses the free full reset before 25 Dec, then normal pace), D4 yes (new chat rules in CLAUDE.md and the Stop hook). "Only plan, do not start working." Model Opus 5.6 medium. He will be present.
+- D5 open: up to 3 Claude helpers at once for this sprint (ask-before-helpers rule).
+- Phases: 0 chat rules and hook; 1 rerun +10 (parity check first) beside the audit of Donnie 069 A, repairs of FIX 160, 161, 164, and the clearance of his 30 rows; 2 lock the bench with three arms (1.8, repaired 1.9, 1.9 plus the +21), Ahmed approves the gates first (check whether "at most 3 new normal alarms" is realistic at 2,000 trials); 3 bug-list sweep, T207, T208, Census 3 light, clocks and literature; 4 verdict, freeze, known-planet check; 5 Census 3 hunt.
+- GitHub: short connection drop at 1:15 am, works again, all pushed.
+
 ## LATEST (22 Dec 2026, 1:17 am): status page made; waiting for D1 to D4
 - Status page (private): https://claude.ai/artifact/ToewCkkh96vJGps5ZE3A3b, slug d9113251-fe64-4a04-a706-48b48f5e7ffa, source research/status-page/index.html (edit only the STATE block, then republish with slug and base_version). Ahmed chose it first, 1:13 am. Update it in place.
 - Ahmed 11:48 pm and 12:33 am: chat is too scattered. Wants full detail (file names, fix numbers, statistics, status) but no message spam: one full report per block of work, fixed sections, numbered decisions. Changing CLAUDE.md report rules and the Stop hook = D4, waits for his yes.

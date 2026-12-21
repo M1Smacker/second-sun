@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Second Sun status</title>
-<meta name="claude:search" content="Live status board for the Second Sun planet hunt: open decisions, the steps to Petrova 1.9, what each helper is doing, fix results with numbers, the plan and recent results. Read it top to bottom on a phone; it is updated in place. Coral header, plain white or dark page. Also a project dashboard or progress tracker.">
+<meta name="claude:search" content="Live status board for the Second Sun planet hunt: open decisions, the sprint plan, what each helper is doing, fix results with numbers, the plan and recent results. Read it top to bottom on a phone; it is updated in place. Coral header, plain white or dark page. Also a project dashboard or progress tracker.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -25,35 +25,32 @@ code{font-size:13.5px;overflow-wrap:anywhere;color:var(--soft)}
 <header><h1>Second Sun status</h1><p id="head"></p><p class="when" id="when"></p></header>
 <section class="need"><h2>Needs you</h2><div id="need"></div></section>
 <section><h2 id="ct"></h2><div id="chart"></div><p class="soft" id="cn"></p></section>
-<section><h2>The road to Petrova 1.9 and Census 3</h2><div id="road"></div></section>
+<section><h2>The sprint plan</h2><div id="road"></div></section>
 <section><h2>Who is doing what</h2><div class="two" id="who"></div></section>
 <section><h2>The Petrova 1.9 fixes</h2><div class="two" id="fix"></div></section>
-<section><h2>Usage and the Christmas plan</h2><div id="use"></div><div id="plan"></div></section>
+<section><h2>Usage</h2><div id="use"></div><div id="plan"></div></section>
 <section><h2>Latest results</h2><div id="log"></div></section>
 <script>
 {
 // ---- STATE: edit only this block. [label, title, text, file or commit] ----
 const S={
-updated:"Tue 22 Dec, 1:16 am",
-head:"Petrova 1.9 is a draft with three fixes in it. Donnie has finished testing them; I still have to audit his report.",
+updated:"Tue 22 Dec, 1:28 am",
+head:"Planning a two-day sprint to use the whole doubled week. No work starts until you say go.",
 need:[
-["D1","Rerun the +10 test?","The first try gave no verdict because the two sides used different eclipse-mask settings, my mistake. About 7 hours of PC time, about 1 point of my usage, no Codex quota. My pick: yes, now."],
-["D2","Build the fresh sealed bench?","About 2,000 new hidden trials, one shot. It is the only fair test of Petrova 1.9 with Donnie's +21. Pass mark in the draft: at least +50 net and at most 3 new normal alarms. About 3 to 4 points. My pick: yes, after I repair the fixes below.","research/stage3/FRESH-BENCH-PREREG-DRAFT-2026-12-21.md"],
-["D3","My usage cap for this week?","My pick: use up to 95% before 25 Dec, then you press the free full reset before it expires."],
-["D4","Switch on the new chat rules?","One full report per block of work, fixed sections, numbered decisions. I would replace the old report rules and change the reminder hook so it stops forcing extra messages. My pick: yes."]],
+["D5","Let me run helpers side by side?","Working alone I would use only about 15% to 20% of the doubled week in two days. Up to 3 Claude helpers at once would build, check and hunt bugs in parallel. My pick: yes, for this sprint only."],
+["Go","Say go when you want the sprint to start","Phase 0 begins at once. Answered already: D1 yes, D2 yes, D3 no weekly cap, D4 yes."]],
 ct:"Planted planets caught, out of 200",
 chart:[["Petrova 1.8",49],["1.9 draft fixes",51],["1.9 fixes plus Donnie's +21",72]],max:200,
 cn:"Donnie's practice cases, the same ones his +21 was designed on, so this is not proof. With everything on: 24 gained, 1 lost, 0 new normal alarms, 2 new upside-down alarms. Not audited by me yet. Source: 069-A-P19-FIX-TESTS-REPORT.md",
 road:[
-["Done","Donnie tests the fixes","+2 from the fixes alone, +23 with his +21."],
-["Next","Audit his report, repair the weak spots he found","One planted planet is lost to a false repeat, and both light-choice fixes can pick a bad file on invented data."],
-["Next","Clear his 30 stars for the pixel pilot","He is waiting for my check against the protected lists.","069-B-PARCEL-PROPOSED.csv"],
-["D1","Rerun the +10 test","Check a few trials against the saved 1.8 results first."],
-["D2","Fresh sealed bench","Decides whether 1.9 and the +21 are real."],
-["Later","Freeze Petrova 1.9","Then repeat the known-planet check."],
-["Later","Census 3 hunt","Runs only on 1.9. Light complete for batches 302 to 310; 301 has 49 of 50 stars, 311 has 47 of 50; 317 to 324 partly downloaded."]],
+["Phase 0","Set up","New chat rules and the reminder hook. Small."],
+["Phase 1","Repair Petrova 1.9","The +10 rerun runs on the PC, with a match check on a few trials first. Beside it I audit Donnie's report, repair FIX 160, 161 and 164, and clear his 30 stars. Checkpoint with you: what goes into 1.9."],
+["Phase 2","Lock the fresh sealed bench","About 2,000 new hidden trials, three versions side by side: 1.8, the repaired 1.9, and 1.9 plus Donnie's +21. Checkpoint with you: you approve the pass marks before anything is generated.","research/stage3/FRESH-BENCH-PREREG-DRAFT-2026-12-21.md"],
+["Phase 3","Bug sweep while the bench runs","Check every open entry in the bug list against today's code, fix what is still real, and test two parked ideas: pixel location (T207) and red-noise-aware checks (T208). Census 3 downloads, clocks and literature get ready."],
+["Phase 4","Verdict and freeze","Open the bench once. Freeze what passed, then repeat the known-planet check on TOI-1338 and TIC 172900988. Checkpoint with you: freeze yes or no."],
+["Phase 5","Census 3 hunt on 1.9","Strongest stars first. Every lead gets literature first, then light, pixels and pictures. Then you press the free reset, before 25 Dec."]],
 who:[
-["Claude","Waiting for your answers","No heavy job of mine is running on the PC."],
+["Claude","Waiting for your go","No heavy job of mine is running on the PC."],
 ["Donnie","Active","Part A done. On part B, the pixel pilot: 30 stars proposed, no pixels downloaded, waiting for my clearance.","last file 1:12 am"],
 ["Codex","Hands off","By your order, to save its quota for persistent mode."],
 ["Literature job","Waiting","The servers were still down at 12:49 am. It retries every 30 minutes by itself."]],
@@ -63,13 +60,13 @@ fix:[
 ["FIX 164","In the draft","Ignores the PDC light when it is 4 or more times noisier than SAP. Lifts a known planet's transit (TIC 172900988 b) from tier 3 to 1B. Donnie: 0 gained, 0 lost. Needs a same-file check.","pinned_p19/stage3.py"],
 ["FIX 162","Rejected","Wider period search: right on 268 of 436 stars, the old one on 269. Known cost: TIC 98415611 loses its repeat catch.","research/stage3/FIX-QUEUE.md"],
 ["FIX 163b","Measured only","Momentum-dump flag: it alone holds 3 planted planets, and dropping it adds 1 normal and 1 upside-down alarm."]],
-use:[["Weekly limit used",0],["5-hour limit used, resets 3:00 am",24]],
+use:[["Weekly limit used",1],["5-hour limit used, resets 3:00 am",26]],
 plan:[
-["First","Tonight","Audit Donnie, repair the fixes, clear his 30 stars. The +10 rerun runs beside it if you say yes."],
-["Then","Before 25 Dec","Build and run the fresh sealed bench, freeze 1.9 if it passes, and finish the Census 3 downloads."],
-["Reset","By 24 Dec, late","Press \"Reset for free\" when my weekly use is nearly full. It expires 25 Dec, and only you can press it."],
-["After","25 Dec to 4 Jan, double usage","The Census 3 hunt on 1.9, with every lead checked."]],
+["Pace","About 7 full 5-hour windows use up the week","Rough: on 1 Dec, 29% of a 5-hour window cost 4% of the week. So two days works only if nearly every window is filled, nights included."],
+["Limit","The PC is the slow part, not me","16 GB of memory runs one heavy job at a time. Closing Chrome and Edge during heavy runs helps a lot."],
+["Reset","Before 25 Dec","You press \"Reset for free\" when the week is nearly used up. Then normal pace until the usual reset on Tue 29 Dec, 1:00 am."]],
 log:[
+["22 Dec","GitHub works again","It was a short connection drop. GitHub reports no outage, and everything is backed up.","commit 037fa593"],
 ["21 Dec","Drive E: repaired","Windows calls it healthy. 7 light files from two stars were ruined and have been replaced; the other 13,792 read fine.","commit 98d546f6"],
 ["21 Dec","Wider period search dropped","Tested on 436 Census 2 stars, no gain.","census/p19/fix162_accuracy_light19.py"],
 ["21 Dec","1.9 fixes checked on Census 2","Top tier unchanged: real 10 to 10, upside-down 5 to 5.","data/census/p19cmp/fix162_census2.csv"],
