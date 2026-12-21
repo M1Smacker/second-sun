@@ -11,7 +11,7 @@
 6. **Fresh sealed bench for later Petrova challengers:** preregistration DRAFT written (research/stage3/FRESH-BENCH-PREREG-DRAFT-2026-12-21.md); needs your yes.
 
 ## Codex and Donnie
-- Codex keeper bench (068e): generating trials, about a fifth done at 5:40 am; one worker stopped at 5:31 because MY jobs pushed free RAM under 3 GiB; Codex re-split its trials, nothing lost (logged in research/mistakes.md).
+- Codex keeper bench (068e): two workers stopped on the 3 GiB RAM floor (5:31 and 5:39), both caused by MY extra jobs; the Codex session then ended BLOCKED with 563 of 1,986 trials generated and no verdict. At 6:33 am I relaunched the same unchanged runner as keeper; it resumes from the finished trials and then scores both arms. Gate verdict expected late morning.
 - Donnie: best +21 on his 200 design cases (49 -> 70, 0 new normal alerts). Tested and rejected four ideas with numbers. +50 looks out of reach on current light; most remaining misses lack enough prepared light.
 
 ## Mistake
