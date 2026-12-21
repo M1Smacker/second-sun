@@ -1,0 +1,8 @@
+# GPT-6.3 Astra persistent mode: what OpenAI says (Claude, 21 Dec 2026; for Ahmed's plan to run Codex in persistent mode on Second Sun)
+Read: openai.com/index/introducing-gpt-6-3-astra (launch post, in full); learn.chatgpt.com/docs/whats-new/gpt-63-astra (Codex what's new, in full); developers.openai.com/api/docs/guides/persistent-reasoning (API guide, in full); learn.chatgpt.com/codex/long-running-work (partly, rest via summary).
+- What it is: one request can run for hours, "sometimes for more than a day" (launch post); API deadline fixed at 24 h. CONFIRMED.
+- OpenAI's measured gains for persistent mode (internal): hard open math problems 67.3% at max effort -> 78.5%; AI-hardware kernel generation 60.8% -> 76.5%. No persistent-mode number for coding or data analysis. CONFIRMED (internal evals only).
+- Normal Astra 6.3: Terminal-Bench-Science 78.9%, Terminal-Bench 4.1 67.3% (launch table). CONFIRMED.
+- Enable: desktop app, pick GPT-6.3 Astra, then the infinity button next to the reasoning slider (may need Settings > General > Persistent mode on). CLI: /persistent or /goal (from the summary part only, UNCERTAIN). GitHub issue openai/codex #67493: the infinity button missing on some Windows desktop builds.
+- Cost: "can use substantially more tokens"; Plus quota per persistent run NOT stated; whether Plus includes persistent mode NOT stated (Astra itself is on Plus).
+- Safety note in the launch post: in some evaluations it was "more likely to continue past warnings or take actions beyond what the user had asked". For Second Sun this matters: fences, sealed runs and the never-push rule must be enforced by the runner and file permissions, not only by AGENTS.md text.
