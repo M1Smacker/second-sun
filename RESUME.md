@@ -10,6 +10,13 @@
 - Donnie 065 written: D:\second-sun-donnie\inbox\065-neural-network-system-architecture-research.md (research only; logs, Ahmed's screens, improvement loop, safeguards, ranked ideas; report outbox/065-NEURAL-NETWORK-SYSTEM-PLAN-REPORT.md). Plan file amended with the decisions (research/stage3/t196/OWL-PLAN-2026-12-15.md); Tree updated (T196, FIX 140, 141); tree_check PASSED.
 - Census: batches to 144 done (143: 15 real tier-1, 0 upside-down; 144: 4 real, 0 upside-down). Chain is in batch 144's survivor lookup step; catalogue servers return HTTPError, so lookups are slow and marked INCOMPLETE. Not stuck (ephem_match process using CPU).
 
+## LATEST (21 Dec 2026, 6:10 am): night progress
+- FIX 161 TESTED on pilot (c_census300f, 1.8): real top 2 -> 1, upside-down 12 -> 11; TIC 259151170 leak gone; TIC 396720998 event masked by rescued clock (LIKELY binary; literature owed); new weak 1B TIC 19815581 (SAP only).
+- FIX 162 (new) in pinned_p19: period window +-3% + alias pick; L24 test passes again with FIX 160. Census 2 rescore of FIX 160+162 running (one worker; data/census/p19cmp/fix160_162_census2.csv).
+- Known-planet check (D): TOI-1338 on full Census path 1.8: S6 transit tier 1A, S10 tier 2 (dump flag, FIX 163b), S3 absent from the archive in our three products (163a closed, no bug); 4 more 1A events spaced like the planet. TIC 172900988 (batch 398) running. Answer key data/census/controls/KNOWN-TRANSITS-CONTROLS.md (local).
+- My jobs starved Codex of RAM at 5:31 (research/mistakes.md); my limit now 2 jobs beside the keeper bench. Census 3 fetch 317-324 paused (resume when RAM allows).
+- Morning report draft: research/stage3/MORNING-REPORT-2026-12-21.md.
+
 ## LATEST (21 Dec 2026, 5:32 am): NIGHT MODE; night plan running (Ahmed's go 4:57 am; weekly cap 90%)
 - Night plan (Ahmed approved): A Petrova 1.9 candidate (FIX 161 clock refinement, FIX 160 one product per sector) unfrozen; bench waits for Codex 068e AND Donnie; B Census 3 light on E: (Census 3 ONLY on 1.9); C audits; D known-planet check of the full Census path (TOI-1338 = batch 399, TIC 172900988 = batch 398; positive controls only); E morning report. Forks: research/stage3/NIGHT-QUESTIONS.md.
 - FIX 161: research/stage3/census/refine_period.py + clocks.py opt-in CLOCK_REFINE=1 (CLOCK_OUT for tests). Pilot: 3 refused clocks rebuilt OK, TIC 259151170 keeps REFUSE but refined ephemeris P 17.32293, phs 0.297 (its leaked event is the eccentric secondary). Test hunt of the pilot on 1.8 with these clocks: set c_census300f (data/census/run_b300f.log).
