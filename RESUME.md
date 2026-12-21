@@ -15,7 +15,7 @@
 - Ahmed 11:53 am: Claude weekly cap 95% today; Codex hands off (saving for GPT-6.3 Astra persistent mode, notes research/astra/CODEX-PERSISTENT-MODE-NOTES-2026-12-21.md); overflow to Donnie. The +21 is tested with 1.9 before any freeze: Donnie 069 step A0 (package lock) and a fresh sealed bench (draft prereg, WAITS FOR AHMED'S YES).
 - FIX 164 tested: TIC 172900988 b tier 3 -> 1B on the 1.9 draft, 0 of 9 Census 2 releases.
 - Donnie 069 not started (no new files since 10:35 am).
-- Census 2 rescore for FIX 160+162 restarted 12:43 pm, 3 workers -> data/census/p19cmp/fix160_162_census2.csv.
+- Census 2 rescore for FIX 160+162 restarted 12:44 pm, 1 worker, each batch waits for 3.3 GiB free RAM -> data/census/p19cmp/fix160_162_census2.csv.
 
 ## LATEST (21 Dec 2026, 11:53 am): Ahmed back; night mode off
 - Keeper bench 068e resumed by Claude 6:33 am (D:\second-sun-astra, research/astra/scripts/068e_run.py, log data/astra/068e/run-resume-0633.log); generation nearly done at 11:46, then scoring; verdict this afternoon.
