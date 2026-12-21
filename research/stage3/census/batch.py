@@ -78,3 +78,15 @@ def stars(k):
         return _stars3(k)
     return pd.DataFrame([dict(tic=260128333, p_bin_d=14.608583, p_err_d=float("nan"), phase_sec=float("nan"), w_sec_d=float("nan"),
                               tic_tmag=11.4881, tic_rad=1.51811, Tmag=11.4881, period=14.608583, lane="control")])
+
+
+# Known-planet control batch 398 (Claude, 21 Dec 2026): TIC 172900988 (Kostov et al. 2021, arXiv:2105.08614, Section III.1 verbatim: "P=19.658025,
+# T0=3878.33860" BJD - 2,455,000; planet transits in Sector 21 at BTJD 1883.37 and 1888.30). Tmag 9.6319, R 2.02879 Rsun (TIC via MAST). Control only.
+_stars4 = stars
+
+
+def stars(k):
+    if k != 398:
+        return _stars4(k)
+    return pd.DataFrame([dict(tic=172900988, p_bin_d=19.658025, p_err_d=float("nan"), phase_sec=float("nan"), w_sec_d=float("nan"),
+                              tic_tmag=9.6319, tic_rad=2.02879, Tmag=9.6319, period=19.658025, lane="control")])
