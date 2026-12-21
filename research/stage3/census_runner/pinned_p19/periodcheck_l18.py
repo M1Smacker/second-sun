@@ -17,27 +17,6 @@ def _bin(t, f, w=1 / 48):
     return (np.bincount(k, t)[m] / n[m]), (np.bincount(k, f)[m] / n[m])
 
 
-def _alias_score(t, f, P, T0, dur, depth):
-    """FIX 162: predicted eclipses that have light: +1 if the in-box median sits below 1 - depth/2, else -1."""
-    n0, n1 = int(np.floor((t.min() - T0) / P)), int(np.ceil((t.max() - T0) / P)); sc = 0
-    for k in range(n0, n1 + 1):
-        m = np.abs(t - (T0 + k * P)) < dur / 2
-        if m.sum() >= 3: sc += 1 if np.median(f[m]) < 1 - depth / 2 else -1
-    return sc
-
-
-def _alias_pick(t, f, q, keep=0.7, max_peaks=8):
-    """FIX 162 (Petrova 1.9 draft, Claude 21 Dec 2026): with sectors years apart, BLS aliases P +- k P^2/T sit close and nearly tie on SNR, so
-    the plain argmax is luck (TIC 98415611: 9.3087 vs true 9.5504 d). Among local SNR peaks within keep x the best, take the one whose predicted
-    eclipses land on dips most often; ties go to the higher SNR."""
-    pw = np.asarray(q.power); i0 = int(np.argmax(pw))
-    pk = [i for i in range(1, len(pw) - 1) if pw[i] >= pw[i - 1] and pw[i] >= pw[i + 1] and pw[i] >= keep * pw[i0]]
-    pk = sorted(set(pk) | {i0}, key=lambda i: -pw[i])[:max_peaks]
-    if len(pk) == 1: return i0
-    sc = {i: _alias_score(t, f, float(q.period[i]), float(q.transit_time[i]), float(q.duration[i]), float(q.depth[i])) for i in pk}
-    return max(pk, key=lambda i: (sc[i], pw[i]))
-
-
 def measure(t, f, pmax=40.0, pcat=None):
     t = np.asarray(t, float); f = np.asarray(f, float); o = np.argsort(t); t, f = _bin(t[o], f[o])
     s = _chunk(t); tc, fc = t[s], f[s]; span = tc[-1] - tc[0]
@@ -51,8 +30,8 @@ def measure(t, f, pmax=40.0, pcat=None):
     for c in cands:
         if c < 1.0:
             continue
-        g = np.linspace(c * 0.97, c * 1.03, 12001)   # FIX 162: was +-1.5% (6001); one-sector p0 is only good to a few % (TIC 98415611: p0 9.2725, true 9.5504)
-        q = BoxLeastSquares(t, f).power(g, DURS, objective="snr"); i = _alias_pick(t, f, q)   # FIX 162 (Petrova 1.9 draft): was np.argmax(q.power)
+        g = np.linspace(c * 0.985, c * 1.015, 6001)
+        q = BoxLeastSquares(t, f).power(g, DURS, objective="snr"); i = np.argmax(q.power)
         if best is None or q.power[i] > best[1]:
             best = (g[i], q.power[i], q.depth[i], q.transit_time[i], q.duration[i])
     return dict(ok=True, P=float(best[0]), snr=float(best[1]), depth=float(best[2]), T0=float(best[3]), dur=float(best[4]), p_chunk=float(p0))
