@@ -115,13 +115,16 @@ def _init_pdc():
     S2._init(); C.use_grid(S2, C.GRID_V5); T.install(S2)
 
 
+PDC_NOISE_MAX = 4.0   # FIX 164: Census 2 seen set max ratio among held SAP-only events 3.0 (0 released); known planet TIC 172900988 b 7.6
+
+
 def add_pdc(a):
     """v7: for every event of the SAP twin of the best product, the SNR the PDCSAP flux of the SAME file shows at that time and box length (Prod.snr_near, the rule C8 measure), on the
     real curve for a real event and on the upside-down curve for an upside-down event. The PDCSAP curve is read with nothing filled from SAP (sap_twin.load_pdc). Written into the group JSON as
     `pdc_snr`; NaN where the PDCSAP curve has no score there (PDC dropped those cadences): then the check says nothing."""
     p, paths, best = a
     g = json.load(open(p))
-    if g.get("pdc_check") == "v7w":
+    if g.get("pdc_check") == "v7w164":
         return p
     prods = {}
     for q in paths:
@@ -132,6 +135,16 @@ def add_pdc(a):
         if d is not None:
             prods[d["meta"]["product"]] = d
     d = prods.get(best)
+    ratio = np.nan                 # FIX 164 (Petrova 1.9 draft, Claude 21 Dec 2026): PDC scatter / SAP scatter of the same file (robust point-to-point)
+    if d is not None:
+        try:
+            for q in paths:
+                ds, _ = S2.prepare(q + T.SUFFIX)
+                if ds is not None and ds["meta"]["product"].replace("-SAP", "") == best:   # the SAP read is labelled best + "-SAP"
+                    rs = lambda f: 1.4826 * np.nanmedian(np.abs(np.diff(f) - np.nanmedian(np.diff(f))))
+                    ratio = float(rs(d["f"]) / rs(ds["f"])); break
+        except Exception:
+            ratio = np.nan
     if d is not None:
         P = {1: S2.Prod(d["t"], d["f"]), -1: S2.Prod(d["t"], d["f"], -1)}
         for e in g["events"]:
@@ -139,7 +152,9 @@ def add_pdc(a):
                 cc, sn, _ = P[1 if e["kind"] == "real" else -1].scores(e["dur_h"])      # FIX 130 (Census Petrova 1.1, 15 Dec 2026): match the PDCSAP dip within
                 sel = (np.abs(cc - e["center"]) < max(1 / 24, e["dur_h"] / 96)) & np.isfinite(sn)   # +-max(1 h, dur/4), not +-(dur/2 + 0.1 d): a feature 4.8 h away had 'confirmed' two SAP-only leads
                 e["pdc_snr"] = float(np.max(sn[sel])) if sel.any() else np.nan
-    g["pdc_check"] = "v7w"
+                e["pdc_sap_noise"] = ratio
+                if ratio == ratio and ratio >= PDC_NOISE_MAX: e["pdc_snr"] = np.nan   # FIX 164: PDC far noisier than SAP: the check cannot judge (TIC 172900988 b, ratio about 7.6)
+    g["pdc_check"] = "v7w164"
     json.dump(g, open(p, "w"), default=lambda o: None if o != o else float(o))
     return p
 
