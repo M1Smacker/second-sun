@@ -216,3 +216,4 @@ abtsevich_zenodo | zenodo.org | RS-007 research; each logged in research/downloa
 - 21 Dec 2026 2:49 pm: corrected Census 2 rescore (FIX 160+162, fix162_regroup.py), 2 workers, RAM gated.
 - 21 Dec 2026 2:52 pm: E: needs a file-system repair (1 unreadable folder); Census 3 fetch on hold until Ahmed says yes to chkdsk.
 - 21 Dec 2026 3:36 pm: corrected Census 2 rescore done, 0 top-tier changes.
+- 21 Dec 2026 3:40 pm: FIX 162 accuracy test on Census 2 stars, 2 workers, RAM gated.
