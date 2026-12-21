@@ -1,0 +1,18 @@
+# 068: keeper bench runner for Donnie's 068 A3 challenger vs frozen Petrova 1.8 (Claude, 21 Dec 2026, 3:47 am)
+
+Ahmed forwarded Donnie's request (21 Dec, 3:43 am). Claude is the authorized keeper of the T156 bench (the 1,986-trial planted-planet bench, `059*` engines). You build and run the bench for Claude; Claude audits. Donnie never sees per-trial results.
+
+## Inputs (verified by Claude, 3:46 am)
+- Stock: frozen Petrova 1.8 = main commit 654406df; its bench engine is `research/astra/scripts/059p18_engine` (committed on branch `astra/067-second-key-p17`, commit 3fda1da1: get it with `git checkout astra/067-second-key-p17 -- research/astra/scripts/059p18_engine`). Stock 1.8 bench result already exists: `data/astra/059p18/` (886 found, 519 top tier, upside-down top tier 540). Its generated groups are hard links of `data/astra/059p17/`.
+- Challenger package: `data/astra/068/package/` (8 files; all 7 sha256 in `068-A3-MEASURED-KEEPER-PACKAGE-LOCK.json` checked OK by Claude). Re-check them first; stop if any differs. Read `068-A3-RECOMMENDED-KEEPER-CHALLENGER.md` first. The challenger = the MEASURED native PDC adapter (`068-A3-NATIVE-MEASURED-STOCK-FIRST-REVIEW-ADAPTER.py` + parity json) and the learned TESS-SPOC FFI adapter (`068-A3-FFI-LEARNED-STOCK-FIRST-REVIEW-ADAPTER.py` + `068-A3-FFI-LEARNED-FROZEN-MODEL.json`), with `preserve_stock_sap`. NOT the older placeholder-score prototype.
+
+## Work, in order
+1. Confirm and write down the project's existing official match rule (the bench scorer `033_planet_score` in the engine: how a plant counts as found and as top tier, and the rival/alert definitions). Do not change it.
+2. Make `research/astra/scripts/068ch_engine` = copy of 059p18_engine, with the two adapters hooked in exactly as the package describes (stage 2 proposals added after stock events; stock-first safeguards; native adapter on SPOC PDC only, FFI adapter on TESS-SPOC only; Stage 3 adjudication unchanged). If the adapters cannot be hooked in without changing the candidate, masks, eligibility, denominator or tier rules: STOP and report "not run" with the reason. Do not tune anything.
+3. Runner + tests on INVENTED fixtures first (no bench data): identical stock/challenger inputs give 0 gain and 0 loss; one count per planted planet (no double credit for two events on one plant); net = gains minus losses; paired controls complete (every trial scored in both arms or the run fails); gross NEW normal-light false alarms counted with no credit for removals; inverted (upside-down) controls reported separately. Show each test can fail (one mutation).
+4. Input parity check: stock and challenger read the same trial list, same light files, same injection times and depths (hash the trial manifest both sides).
+5. Full challenger bench on the same 1,986 trials (generate groups with 068ch_engine; score with the unchanged scorer). Write the bench output under `data/astra/068/` (per-trial files stay there, private).
+6. Report `research/astra/068-REPORT-keeper-bench.md`, AGGREGATE COUNTS ONLY: eligible planets (denominator), stock and challenger top-tier totals, gains, losses, net gain, normal-light alerts added and removed, inverted alerts added and removed, total trials, run problems. Plain verdict line first: gate PASSED or FAILED. Gate: net top-tier gain >= +10 AND gross new normal-light false alarms <= 3. No trial ids, star ids, times or truth in the report.
+
+## Rules
+Fences as always (never G1, Fence B, data/rs2, data/g1run, t109, t194, t174, astra/046*, 047*, any key file). Never edit pinned_p18 or main's frozen code. No deployment, no retuning. CPU at most 70%, RAM floor 3 GiB, numba threads capped. If authorization or parity cannot be verified: report "not run" and why.
