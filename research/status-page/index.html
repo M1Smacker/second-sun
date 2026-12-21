@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Second Sun status</title>
-<meta name="claude:search" content="Live status board for the Second Sun planet hunt: open decisions, the sprint plan, what each helper is doing, fix results with numbers, the plan and recent results. Read it top to bottom on a phone; it is updated in place. It also holds the Petrova 2.0 change list, the hunt order and a usage ledger. Coral header, plain white or dark page. Also a project dashboard or progress tracker.">
+<meta name="claude:search" content="Live status board for the Second Sun planet hunt: open decisions, the sprint plan, what each helper is doing, fix results with numbers, the plan and recent results. Read it top to bottom on a phone; it is updated in place. It also holds the Petrova 2.0 change list, the hunt order. Coral header, plain white or dark page. Also a project dashboard or progress tracker.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -19,7 +19,7 @@ section+section{border-top:1px solid var(--line)}.need{background:var(--pale)}
 .row p{margin:2px 0 0}.id{font-weight:800;color:var(--mark);font-size:20px;line-height:1.25}
 .st{font-weight:800;color:var(--mark)}
 .bar{margin-block:0 14px}.bar div{display:flex;justify-content:space-between;gap:12px}.bar b{font-size:20px}.bar i{display:block;height:22px;background:light-dark(#f0e6e2,#2e2522);margin-top:4px}.bar i::before{content:"";display:block;height:100%;width:var(--w);background:var(--sun)}
-table{width:100%;border-collapse:collapse;margin-block:18px 8px}th,td{text-align:left;padding:9px 8px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}code{font-size:13.5px;overflow-wrap:anywhere;color:var(--soft)}
+code{font-size:13.5px;overflow-wrap:anywhere;color:var(--soft)}
 @media(min-width:820px){.two{display:grid;grid-template-columns:1fr 1fr;gap:0 40px}.two .row:nth-child(2){border:0}}
 </style></head><body>
 <header><h1>Second Sun status</h1><p id="head"></p><p class="when" id="when"></p></header>
@@ -29,26 +29,24 @@ table{width:100%;border-collapse:collapse;margin-block:18px 8px}th,td{text-align
 <section><h2>Petrova 2.0: ten changes, best first</h2><div id="ten"></div></section>
 <section><h2>Three hunts for circumbinary planets</h2><div id="hunt"></div></section>
 <section><h2>Who is doing what</h2><div class="two" id="who"></div></section>
-<section><h2>The Petrova 1.9 fixes</h2><div class="two" id="fix"></div></section>
-<section><h2>Usage ledger</h2><div id="use"></div><table><thead><tr><th>Part<th>My guess<th>Range<th>Real</tr></thead><tbody id="led"></tbody></table><p class="soft">In weekly points. First guesses, not yet tuned for Opus 5.6 or the doubled limits.</p><div id="plan"></div></section>
+<section><h2>The fixes in the 2.0 draft</h2><div class="two" id="fix"></div></section>
+<section><h2>Usage</h2><div id="use"></div><div id="plan"></div></section>
 <section><h2>Latest results</h2><div id="log"></div></section>
 <script>
 {
 // ---- STATE: edit only this block. [label, title, text, file or commit] ----
 const S={
-updated:"Tue 22 Dec, 1:36 am",
-head:"Goal: Petrova 2.0, then hunt slow binaries, where circumbinary planets are found. Planned, not started.",
+updated:"Tue 22 Dec, 1:52 am",
+head:"Work on Petrova 2.0 has started. The first four repairs are built and pass their tests.",
 need:[
-["D5","Let me run up to 3 helpers side by side?","For building, checking and bug hunting in parallel. My pick: yes, until the 2.0 freeze."],
-["D6","Ten changes or three for Petrova 2.0?","My pick: test all ten in order, but freeze early once at least three have proved themselves and the next two add almost nothing."],
-["D7","Put slow binaries first in Census 3?","Only 383 of its 3,224 stars are slower than 7 days. My pick: yes. The 2,841 faster ones move to the back; none is deleted."],
-["Go","Say go when you want it to start","Answered already: D1 yes, D2 yes, D3 no weekly cap, D4 yes. New: the hunt starts only on Petrova 2.0."]],
+["Help","Close Chrome and Edge when you can","The +10 rerun waits for free memory. The two browsers use about 4 GB of the 16."],
+["OK","No open decisions","D1 to D7 are all answered."]],
 ct:"Planted planets caught, out of 200",
 chart:[["Petrova 1.8",49],["1.9 draft fixes",51],["1.9 fixes plus Donnie's +21",72]],max:200,
 cn:"Donnie's practice cases, the same ones his +21 was designed on, so this is not proof. With everything on: 24 gained, 1 lost, 0 new normal alarms, 2 new upside-down alarms. Not audited by me yet. Source: 069-A-P19-FIX-TESTS-REPORT.md",
 road:[
-["1","Set up","Chat rules, reminder hook, strict usage ledger."],
-["2","Repair what we have","+10 rerun on the PC. Audit Donnie, repair FIX 160, 161 and 164, clear his 30 stars."],
+["1","Done: set up","Chat rules and reminder hook are live."],
+["2","Now: repair what we have","+10 rerun on the PC. Audit Donnie, repair FIX 160, 161 and 164, clear his 30 stars."],
 ["3","Build Petrova 2.0","The ten changes below, one at a time, each kept only if its test shows a gain."],
 ["4","Prove it once","The sealed bench: about 2,000 new hidden trials, 1.8 against 2.0. You approve the pass marks first."],
 ["5","Better stars, at the same time as parts 2 to 4","Build the three star lists below, download the light, fix the binary clocks that were refused."],
@@ -58,14 +56,16 @@ road:[
 ["9","Keep watching","Every new TESS sector for our best stars gets searched when it comes out (the Vigil idea, T120)."],
 ["10","Learn from it","Every false alarm feeds Petrova 2.1, and the book gets the new lessons."]],
 who:[
-["Claude","Waiting for your go","No heavy job of mine is running on the PC."],
-["Donnie","Active","Part A done. On part B, the pixel pilot: 30 stars proposed, no pixels downloaded, waiting for my clearance.","last file 1:12 am"],
+["Claude","Working","Repairs for Petrova 2.0. Two of the slots for the +10 rerun are waiting for memory."],
+["Three helpers","Working","One audits Donnie's report, one checks the old bug list against today's code, one builds the slow-binary star lists."],
+["Donnie","Active","I cleared 26 of his 30 stars, so he can start downloading pixels. 4 were dropped.","069-B-PARCEL-OK.md"],
 ["Codex","Hands off","By your order, to save its quota for persistent mode."],
-["Literature job","Waiting","The servers were still down at 12:49 am. It retries every 30 minutes by itself."]],
+["Literature job","Waiting","It retries the servers every 30 minutes by itself."]],
 fix:[
-["FIX 160","In the draft","One light product per sector. Census 2: 0 of 3,022 events changed top tier. Donnie: 3 gained, 1 lost, 0 new alarms. Needs a repair for bad files.","pinned_p19/stage2_search.py"],
-["FIX 161","In the draft","Rebuilds a refused binary clock. Census 3 pilot: working clocks went from 41 to 45. Donnie: 0 of 200 clocks changed.","census/refine_period.py"],
-["FIX 164","In the draft","Ignores the PDC light when it is 4 or more times noisier than SAP. Lifts a known planet's transit (TIC 172900988 b) from tier 3 to 1B. Donnie: 0 gained, 0 lost. Needs a same-file check.","pinned_p19/stage3.py"],
+["FIX 165","Built, tests pass","One GOOD light file per sector. An empty or gappy file can no longer hide a healthy one. Repairs FIX 160.","pinned_p20/stage2_search.py"],
+["FIX 166","Built, tests pass","A repeat needs two other orbits when the period was fitted to the same light. Aims at the one planet Donnie's test lost.","pinned_p20/stage2_search.py"],
+["FIX 167","Built, known planet passes","PDC and SAP noise are compared on the same file and the same times. Repairs FIX 164. TIC 172900988 b stays at tier 1B.","pinned_p20/stage3.py"],
+["FIX 168","Built, tests pass","The refined clock counts orbits, not dips, and starts from a real eclipse. Repairs FIX 161.","census/refine_period.py"],
 ["FIX 162","Rejected","Wider period search: right on 268 of 436 stars, the old one on 269. Known cost: TIC 98415611 loses its repeat catch.","research/stage3/FIX-QUEUE.md"],
 ["FIX 163b","Measured only","Momentum-dump flag: it alone holds 3 planted planets, and dropping it adds 1 normal and 1 upside-down alarm."]],
 ten:[
@@ -83,13 +83,8 @@ hunt:[
 ["Hunt 1","2,213 slow binaries we already have on disk","The Census 2 stars with periods of 7 days or more, searched again with 2.0. Fastest start, no download."],
 ["Hunt 2","383 slow binaries from Census 3","New to us."],
 ["Hunt 3","Up to 4,381 fainter slow binaries from Gaia DR4","Magnitude 13 to 14.5, period 7 to 60 days, narrow eclipses. Raw count: giants, crowding and TESS coverage are not checked yet. About 30 GB for drive E:."]],
-led:[
-["Setup","1","0.5 to 2"],["Repair and Donnie audit","3","2 to 5"],["Ten changes","12","8 to 18"],["Sealed bench and freeze","5","3 to 8"],["Star lists, light, clocks","3","2 to 5"],["Lead checker","3","2 to 5"],["Hunts 1 and 2","8","5 to 14"],["Hunt 3","8","5 to 14"],["Lessons and book","3","2 to 4"]],
 use:[["Weekly limit used",1],["5-hour limit used, resets 3:00 am",28]],
-plan:[
-["Rule","Predict, measure, learn","Before every task I write my guess. After it I write the real cost. If I am more than 30% off, I write why and correct the next guess."],
-["Ruler","About 8 points of the 5-hour meter are 1 weekly point","That is from our October ledger. It finds costs too small for the weekly meter."],
-["Reset","Before 25 Dec","Your free full reset expires then. We take our time; if a lot of the week is used by late 24 Dec, press it."]],
+plan:[["Reset","Before 25 Dec","Your free full reset expires then. If a lot of the week is used by late 24 Dec, press it."]],
 log:[
 ["22 Dec","GitHub works again","It was a short connection drop. GitHub reports no outage, and everything is backed up.","commit 037fa593"],
 ["21 Dec","Drive E: repaired","Windows calls it healthy. 7 light files from two stars were ruined and have been replaced; the other 13,792 read fine.","commit 98d546f6"],
@@ -102,6 +97,6 @@ const rows=a=>a.map(([k,t,x,f])=>`<div class="row"><span class="id">${e(k)}</spa
 const cards=a=>a.map(([k,s,x,f])=>`<div class="row" style="grid-template-columns:1fr"><h3>${e(k)} <span class="st">${e(s)}</span></h3><p>${e(x)}</p>${f?`<code>${e(f)}</code>`:""}</div>`).join("");
 const bars=(a,m,u)=>a.map(([l,n])=>`<div class="bar"><div><span>${e(l)}</span><b>${n}${u}</b></div><i style="--w:${100*n/m}%"></i></div>`).join("");
 $("head").textContent=S.head;$("when").textContent="Updated "+S.updated;$("ct").textContent=S.ct;$("cn").textContent=S.cn;
-$("need").innerHTML=rows(S.need);$("chart").innerHTML=bars(S.chart,S.max,"");$("road").innerHTML=rows(S.road);$("who").innerHTML=cards(S.who);$("fix").innerHTML=cards(S.fix);$("use").innerHTML=bars(S.use,100,"%");$("plan").innerHTML=rows(S.plan);$("ten").innerHTML=rows(S.ten);$("hunt").innerHTML=rows(S.hunt);$("led").innerHTML=S.led.map(r=>`<tr><td>${e(r[0])}<td>${e(r[1])}<td>${e(r[2])}<td>${e(r[3]||"not started")}</tr>`).join("");$("log").innerHTML=rows(S.log);
+$("need").innerHTML=rows(S.need);$("chart").innerHTML=bars(S.chart,S.max,"");$("road").innerHTML=rows(S.road);$("who").innerHTML=cards(S.who);$("fix").innerHTML=cards(S.fix);$("use").innerHTML=bars(S.use,100,"%");$("plan").innerHTML=rows(S.plan);$("ten").innerHTML=rows(S.ten);$("hunt").innerHTML=rows(S.hunt);$("log").innerHTML=rows(S.log);
 }
 </script></body></html>

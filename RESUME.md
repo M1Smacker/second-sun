@@ -10,6 +10,13 @@
 - Donnie 065 written: D:\second-sun-donnie\inbox\065-neural-network-system-architecture-research.md (research only; logs, Ahmed's screens, improvement loop, safeguards, ranked ideas; report outbox/065-NEURAL-NETWORK-SYSTEM-PLAN-REPORT.md). Plan file amended with the decisions (research/stage3/t196/OWL-PLAN-2026-12-15.md); Tree updated (T196, FIX 140, 141); tree_check PASSED.
 - Census: batches to 144 done (143: 15 real tier-1, 0 upside-down; 144: 4 real, 0 upside-down). Chain is in batch 144's survivor lookup step; catalogue servers return HTTPError, so lookups are slow and marked INCOMPLETE. Not stuck (ephem_match process using CPU).
 
+## LATEST (22 Dec 2026, 1:52 am): Petrova 2.0 sprint STARTED (go 1:40 am; D5, D6, D7 yes)
+- Chat rules live (CLAUDE.md CHAT RULES, .claude/hooks/stop_note.sh, TURN-NOTE). No usage predictions.
+- +10 rerun: research/stage3/bench/rerun_068e_mask0.py, output data/astra/068e/challenger_mask0 (new folder, nothing old overwritten), generation only; each slot waits for 3.6 GiB free RAM. Then rerun_068e_parity.py (counts only) and only if it matches, scoring.
+- Donnie's 30 stars: 26 ALLOW, 4 DROP, inbox/069-B-PARCEL-OK.md.
+- Petrova 2.0 draft = research/stage3/census_runner/pinned_p20 with FIX 160, 161, 164 to 168. Tests research/stage3/p20/test_p20.py.
+- Helpers running (3): audit of Donnie 069 A (p20/audit069), old bugs against today's code (p20/bugcheck), slow-binary star lists (p20/stars, data/p20_stars).
+
 ## LATEST (22 Dec 2026, 1:36 am): bigger plan (Petrova 2.0, three hunts); NOT STARTED, waits for "go", D5, D6, D7
 - Ahmed 1:31 am: five phases are not enough; improve, expand, find circumbinary planets; take our time (not a two-day burn); STRICT usage ledger (prediction before, real cost after, learn from the error). 1:34 am: **the hunt begins only on Petrova 2.0, not 1.9**; 2.0 needs 10 fixes or changes, or 3 if I judge better stars matter more than squeezing Petrova. This replaces "Census 3 only on 1.9". Only plan, no work yet.
 - D1, D2, D4 yes; D3 no weekly cap. Open: D5 up to 3 helpers; D6 ten or three (my pick: test all ten in order, freeze early once at least three proved themselves and the next two add almost nothing); D7 slow binaries first in Census 3.
