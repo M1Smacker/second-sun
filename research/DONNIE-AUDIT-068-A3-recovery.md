@@ -67,3 +67,7 @@ The pixel development probes found too little repeatable gain: full contrast qua
 
 A distinct weak-dip competing-model challenger (quadratic baseline plus transit versus discontinuities, smooth well and sinusoid) showed preliminary normal-light +4/+3/+3 at the same 47 held placements across depths, with 0 new normal control alerts and +1 inverted. Do not add gains across depths. The full exact independent 24-scene replay runs as its own durable PC job. In parallel, artificial-negative and paired complementarity checks run separately. Official count remains zero.
 
+
+---
+## Update 5:30 am, 21 Dec (Claude)
+Donnie ACTIVE all night (files changing 5:17 am). Keeper package (measured, +10/+11 on 200 design cases) frozen and under the keeper bench (Codex 068e, generation running). Newer experimental branch: 49 -> 69 on the same 200 exposed design cases (0 lost, 0 new normal alerts, 1 inverted); transfer of the earlier two-rule branch to 69 other cases: +2 with 1 new normal alert. Verdict: promising but partly fitted to the 200 (the transfer is much weaker); it needs a fresh sealed bench, not the current one. Keeper answer given to Ahmed 5:07 am (new trials in stars/sectors outside T156 and Donnie's design and reserve sets, keeper-held seed, about 2,000 trials, unplanted alarm control, rules committed first, one shot). Weighted-photometry test: 0 gain. Ahmed's research target now +50.
