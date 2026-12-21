@@ -18,7 +18,7 @@
 - "Sector 1751" (TIC 117247507, batch 163) is NOT a bug: the archive's TESS-SPOC file has SECTOR 1751 in its header, a 7-day pointing, BTJD 4055.76 to 4063.00 (15 to 22 Jan 2026); purpose of the pointing not looked up.
 - Stored 1.6 against recomputed 1.8 repeat values: 28 of 3,022 events change pass/fail, all fail to pass (LIKELY the 1.7 L24 rule); most others differ by under 0.05 (LIKELY rounded event times in the saved files, not tested).
 - Donnie 069 not started (no new files since 10:35 am).
-- Census 2 rescore: FIX 160 alone DONE 2:45 pm, no top-tier change (real 10 to 10, upside-down 5 to 5, 3,022 events). FIX 162 was not in it (import mistake, research/mistakes.md 2:50 pm); corrected run started 2:49 pm, 2 workers, RAM gated -> data/census/p19cmp/fix162_census2.csv.
+- Census 2 rescore (3:36 pm, 18 batches, 3,022 events): FIX 160 plus FIX 162 change 716 repeat values and move 0 events in or out of the top tier (real 10 to 10, upside-down 5 to 5). FIX 162 alone changes 603 values on 161 stars; 31 events newly fail as repeats of the binary, 12 stop failing. The 12 are not checked one by one. Files: data/census/p19cmp/fix162_census2.csv. Still needed before a freeze: fresh bench, Donnie 069 Part A.
 
 ## LATEST (21 Dec 2026, 11:53 am): Ahmed back; night mode off
 - Keeper bench 068e resumed by Claude 6:33 am (D:\second-sun-astra, research/astra/scripts/068e_run.py, log data/astra/068e/run-resume-0633.log); generation nearly done at 11:46, then scoring; verdict this afternoon.

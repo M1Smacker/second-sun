@@ -16,3 +16,9 @@
 
 ## Mistake
 - My jobs starved Codex of RAM (above). New rule for me: at most 2 of my own jobs beside a keeper bench, check RAM before each.
+
+## Added 21 Dec 2026, 3:37 pm
+- Keeper bench of the +10 package: no verdict, the two arms used different eclipse-mask settings (research/mistakes.md). Rerun waits for Ahmed.
+- FIX 164 test: passes on the 1.9 draft, fails on 1.8.
+- Census 2 rescore (3:36 pm, 18 batches, 3,022 events): FIX 160 plus FIX 162 change 716 repeat values and move 0 events in or out of the top tier (real 10 to 10, upside-down 5 to 5). FIX 162 alone changes 603 values on 161 stars; 31 events newly fail as repeats of the binary, 12 stop failing. The 12 are not checked one by one.
+- Drive E: needs a file-system repair; waits for Ahmed.

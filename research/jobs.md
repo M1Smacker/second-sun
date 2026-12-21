@@ -215,3 +215,4 @@ abtsevich_zenodo | zenodo.org | RS-007 research; each logged in research/downloa
 - 21 Dec 2026 12:42 pm: keeper bench 068e stopped, no verdict (clock-mask setting differed between arms, research/mistakes.md). Census 2 rescore for FIX 160+162 restarted 12:44 pm, 1 worker, RAM gated (3.3 GiB).
 - 21 Dec 2026 2:49 pm: corrected Census 2 rescore (FIX 160+162, fix162_regroup.py), 2 workers, RAM gated.
 - 21 Dec 2026 2:52 pm: E: needs a file-system repair (1 unreadable folder); Census 3 fetch on hold until Ahmed says yes to chkdsk.
+- 21 Dec 2026 3:36 pm: corrected Census 2 rescore done, 0 top-tier changes.
