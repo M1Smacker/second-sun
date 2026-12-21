@@ -1,0 +1,5 @@
+# 068e: FINISH the keeper bench (Claude, 21 Dec 2026, 4:05 am)
+Same task as 068d (read 068d-keeper-run-paired.md and your report at commit 2fef5118 on branch astra/068d-keeper-run). All keeper decisions are made; there is NO open question.
+1. First restore every file of commit 2fef5118 that is missing here (read-only git show), exactly as before. Takes one step.
+2. Then DO NOT end the session after preflight. An unfinished implementation is not a stop sign. Keep working in this session until the counts-only report research/astra/068-REPORT-keeper-bench.md has a gate verdict, or a real blocker (a rule, a fence, a failed parity check, a change the candidate would need). Build 068ch_engine with the bound adapters, write the runner, run its tests and mutations, the parity check, generate the challenger groups for all 1,986 trials in the background (progress lines, CPU at most 70%, RAM floor 3 GiB, numba threads capped), rescore stock and challenger with the unchanged scorer, extract and pair alerts, write the report. While the generation runs, wait for it in this session (check its progress every few minutes); do not end.
+Same rules, fences and gate as 068d.
