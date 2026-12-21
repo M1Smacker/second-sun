@@ -10,6 +10,13 @@
 - Donnie 065 written: D:\second-sun-donnie\inbox\065-neural-network-system-architecture-research.md (research only; logs, Ahmed's screens, improvement loop, safeguards, ranked ideas; report outbox/065-NEURAL-NETWORK-SYSTEM-PLAN-REPORT.md). Plan file amended with the decisions (research/stage3/t196/OWL-PLAN-2026-12-15.md); Tree updated (T196, FIX 140, 141); tree_check PASSED.
 - Census: batches to 144 done (143: 15 real tier-1, 0 upside-down; 144: 4 real, 0 upside-down). Chain is in batch 144's survivor lookup step; catalogue servers return HTTPError, so lookups are slow and marked INCOMPLETE. Not stuck (ephem_match process using CPU).
 
+## LATEST (21 Dec 2026, 12:43 pm): keeper bench 068e NOT RUN as locked, no verdict
+- Cause and counts: research/mistakes.md (12:42 pm). Generated trials used the clock mask ON; the saved 1.8 arm used it OFF (ASTRA_059_CLOCK_MASK=0). Neither arm's scores were opened. Needed: regenerate the +10 arm with the setting at 0 (parity check on a few trials first), then score. Runs on this PC, no Codex quota. WAITS FOR AHMED (he said 11:53 am: do not touch Codex's run).
+- Ahmed 11:53 am: Claude weekly cap 95% today; Codex hands off (saving for GPT-6.3 Astra persistent mode, notes research/astra/CODEX-PERSISTENT-MODE-NOTES-2026-12-21.md); overflow to Donnie. The +21 is tested with 1.9 before any freeze: Donnie 069 step A0 (package lock) and a fresh sealed bench (draft prereg, WAITS FOR AHMED'S YES).
+- FIX 164 tested: TIC 172900988 b tier 3 -> 1B on the 1.9 draft, 0 of 9 Census 2 releases.
+- Donnie 069 not started (no new files since 10:35 am).
+- Census 2 rescore for FIX 160+162 restarted 12:43 pm, 3 workers -> data/census/p19cmp/fix160_162_census2.csv.
+
 ## LATEST (21 Dec 2026, 11:53 am): Ahmed back; night mode off
 - Keeper bench 068e resumed by Claude 6:33 am (D:\second-sun-astra, research/astra/scripts/068e_run.py, log data/astra/068e/run-resume-0633.log); generation nearly done at 11:46, then scoring; verdict this afternoon.
 - Donnie IDLE since 10:35 (design best +21; neighbour regression and SAP switches closed). Ahmed 11:49: "Both, fixes first". Task D:\second-sun-donnie\inbox\069-test-p19-fixes-then-pixel-pilot.md (NON-STOP, active day) + 069-B-HELP.md; Claude owes the fence check of outbox\069-B-PARCEL-PROPOSED.csv.
