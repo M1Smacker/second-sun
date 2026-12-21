@@ -7,3 +7,4 @@ While `.claude/NIGHT-MODE` exists, question boxes are blocked by a hook (`.claud
 
 ## Night 21 Dec 2026 (night mode on 4:45 am; Ahmed: Donnie works all night, Claude weekly cap now 90%)
 - 4:45 am: open question "fix the clock period drift (FIX 161) before more Census 3 batches, or run batches now?" Took the recommended option: FIX 161 first (with FIX 160) as a Petrova 1.9 candidate, benched; Census 3 batches 301+ run on 1.9 if it passes, else on 1.8.
+- 5:23 am: how much Census 3 light to fetch to E: tonight (no budget set for Claude's Census 3 share; Donnie's was 50 GB). Took: larger-planet lane batches 317 to 324 only (400 stars, about 14 GB estimate), so Census 3 on E: stays under about 30 GB; the conditional lane (batches up to 316) is left to Donnie's gated downloader to avoid two writers on one file.
